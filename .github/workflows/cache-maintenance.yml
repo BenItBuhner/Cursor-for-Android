@@ -17,11 +17,13 @@ name: Cache maintenance
 # by hand ("Run workflow"). Deleting an entry a job is about to restore costs that job a fallback restore, nothing more.
 
 on:
-  workflow_run:
+  # Both privileged triggers below are reviewed (security-baseline/zizmor): neither checks out or runs code from the
+  # triggering run or pull request; they read only its number and branch name, passed through env.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [CI]
     types: [completed]
     branches: [main]
-  pull_request_target:
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
     types: [closed]
   schedule:
     - cron: "17 4 * * *"
@@ -31,7 +33,6 @@ on:
     paths: [.github/workflows/cache-maintenance.yml]
 
 permissions:
-  actions: write # list and delete caches
   contents: read
 
 defaults:
@@ -50,6 +51,9 @@ jobs:
     name: Prune the Actions cache
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      actions: write # list and delete caches
+      contents: read
     concurrency:
       group: cache-maintenance
       cancel-in-progress: false

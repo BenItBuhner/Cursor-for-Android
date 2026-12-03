@@ -197,7 +197,7 @@ class NoRepoLaunchWireTest {
 
     @Test
     fun `a machine without a repository hears the server's refusal at once, in its words`() = runBlocking<Unit> {
-        val onMachine = fromScratch.copy(env = DeviceTarget.machine("bennett#/home/bennett/app"))
+        val onMachine = fromScratch.copy(env = DeviceTarget.machine("bennett#/home/dev/app"))
         val startedAt = System.nanoTime()
         val id = launchAndSettle(onMachine)
 

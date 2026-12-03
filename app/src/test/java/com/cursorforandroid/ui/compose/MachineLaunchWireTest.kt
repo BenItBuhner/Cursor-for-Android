@@ -400,7 +400,7 @@ class MachineFleetServer : Dispatcher() {
                   "workerId": "5f1c9d2a-3b4e-4f60-8a71-92b3c4d5e6f7",
                   "repoOwner": "bennett",
                   "repoName": "codex-poly-bot",
-                  "workspaceRootPath": "/home/bennett/projects/codex-poly-bot",
+                  "workspaceRootPath": "/home/dev/projects/codex-poly-bot",
                   "connectedAtMs": 1737306900000,
                   "userId": 42,
                   "isInUse": false,

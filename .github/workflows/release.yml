@@ -45,9 +45,9 @@ on:
         type: boolean
         default: false
 
+# Read-only by default; each job widens only what it needs.
 permissions:
-  contents: write # create the release and upload its assets
-  actions: read # read ci.yml's runs for the evidence that the tree is proved
+  contents: read
 
 concurrency:
   group: release-${{ inputs.tag || github.ref_name }}
@@ -57,12 +57,10 @@ defaults:
   run:
     shell: bash # -eo pipefail, so a failing command inside a pipeline fails the step
 
+# The signing secrets are not set here: only the jobs that need them read them, and both run in the `release`
+# environment (tag push or workflow_dispatch only; this workflow has no pull_request trigger).
 env:
   TAG: ${{ inputs.tag || github.ref_name }}
-  # Only used by Gradle when RELEASE_KEYSTORE_FILE is set (see the "Prepare signing" step).
-  RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
-  RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
-  RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
 
 jobs:
   # Everything that can be known without a checkout, in seconds: is the tag well-formed, is the release already
@@ -71,6 +69,10 @@ jobs:
     name: Gate ${{ inputs.tag || github.ref_name }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    environment: release
+    permissions:
+      contents: read
+      actions: read # read ci.yml's runs for the evidence that the tree is proved
     outputs:
       proceed: ${{ steps.decide.outputs.proceed }}
       version: ${{ steps.tag.outputs.version }}
@@ -127,6 +129,9 @@ jobs:
         id: secrets
         env:
           HAS_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           missing=()
@@ -211,10 +216,19 @@ jobs:
     if: needs.gate.outputs.proceed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    environment: release
+    permissions:
+      contents: write # create the release and upload its assets
+    # Read by Gradle only when RELEASE_KEYSTORE_FILE is set (see the "Prepare signing" step).
+    env:
+      RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+      RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+      RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
 
       - uses: ./.github/actions/android-toolchain
 
@@ -375,7 +389,7 @@ jobs:
           cat "$RUNNER_TEMP/release-body.md"
 
       - name: Upload artifacts to this run
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cursor-for-android-${{ needs.gate.outputs.version }}
           path: dist/
@@ -423,7 +437,7 @@ jobs:
 
       - name: Publish GitHub Release
         if: ${{ !inputs.dry_run && steps.signing.outputs.configured == 'true' }}
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: ${{ env.TAG }}
           name: ${{ env.TAG }}

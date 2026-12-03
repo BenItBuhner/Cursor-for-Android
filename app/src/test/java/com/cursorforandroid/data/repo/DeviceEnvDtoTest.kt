@@ -22,7 +22,7 @@ class DeviceEnvDtoTest {
 
     @Test
     fun `a machine keeps only the worker name, even when the display string carries a workspace`() {
-        assertThat(DeviceTarget.machine("bennett#/home/bennett/app").toEnvDto())
+        assertThat(DeviceTarget.machine("bennett#/home/dev/app").toEnvDto())
             .isEqualTo(AgentEnvDto(type = "machine", name = "bennett"))
     }
 

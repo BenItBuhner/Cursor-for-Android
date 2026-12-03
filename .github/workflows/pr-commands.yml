@@ -20,14 +20,13 @@ name: PR commands
 # `git pull` before pushing again.
 
 on:
-  issue_comment:
+  # Reviewed (security-baseline/zizmor): jobs run only for OWNER/MEMBER/COLLABORATOR or cursor[bot], the comment body
+  # reaches the shell only through env, and fork branches are refused before any checkout.
+  issue_comment: # zizmor: ignore[dangerous-triggers]
     types: [created]
 
 permissions:
-  actions: write
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
 
 defaults:
   run:
@@ -43,6 +42,11 @@ jobs:
        github.event.comment.user.login == 'cursor[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      actions: write # re-run CI and dispatch ci.yml
+      contents: write # push re-recorded screenshots to the PR branch
+      issues: write # reactions on the command comment
+      pull-requests: write # the reply comment
     concurrency:
       group: pr-command-${{ github.event.issue.number }}
       cancel-in-progress: false
@@ -105,7 +109,7 @@ jobs:
             echo "note=Re-running the failed jobs of [CI]($url) on \`${SHA::8}\`." >> "$GITHUB_ENV"
           fi
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.pr.outputs.command == '/update-screenshots'
         with:
           ref: ${{ steps.pr.outputs.branch }}
@@ -173,6 +177,11 @@ jobs:
        github.event.comment.user.login == 'cursor[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      actions: write # re-run the red main run
+      contents: read
+      issues: write # reactions and the reply comment
+      pull-requests: write # the reply comment when the command was typed on a pull request
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}

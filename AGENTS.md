@@ -36,3 +36,7 @@ These are blocking. CI's aggregate check is the job named `CI` in `.github/workf
 - Payload budget: `app/size-baseline.properties` records `releaseApkBytes` and `releaseAabBytes`. `checkReleasePayloadBudget` fails when either artifact is more than 5% larger. Update the file when a size increase is intentional.
 
 Do not add a `CLAUDE.md`.
+
+## Secret scanning
+
+gitleaks (8.30.1, config `.gitleaks.toml`) runs in the `security-baseline` workflow on the new commits of every pull request and main push, beside a tracked-path guard and zizmor. Locally, either `pre-commit install` (uses `.pre-commit-config.yaml`) or `git config core.hooksPath scripts/hooks` (runs `scripts/hooks/pre-commit`). Before pushing: `gitleaks git --config .gitleaks.toml --redact --log-opts=origin/main..HEAD`. Every action is SHA-pinned; check with `pinact run --check`.

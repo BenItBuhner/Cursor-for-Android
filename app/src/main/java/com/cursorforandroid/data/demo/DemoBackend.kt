@@ -477,7 +477,7 @@ internal class DemoCursorApi(private val store: DemoStore) : CursorApi {
                     repoOwner = "bennett",
                     repoName = "codex-poly-bot",
                     repoUrl = "https://github.com/bennett/codex-poly-bot",
-                    workspaceRootPath = "/home/bennett/projects/codex-poly-bot",
+                    workspaceRootPath = "/home/dev/projects/codex-poly-bot",
                     scope = "personal",
                 ),
             ),

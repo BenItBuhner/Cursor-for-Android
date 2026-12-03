@@ -260,7 +260,7 @@ internal object DemoData {
         Seed(
             id = "bc-demo-0001", name = "Codex-Poly-Bot Scaling", repo = REPO_CODEX, ageMillis = 34 * MIN,
             source = AgentSource.EDITOR,
-            runStatus = "RUNNING", lifecycle = "ACTIVE", env = "machine", envName = "bennett#/home/bennett/projects/codex-poly-bot",
+            runStatus = "RUNNING", lifecycle = "ACTIVE", env = "machine", envName = "bennett#/home/dev/projects/codex-poly-bot",
             prompt = "Record the MM2 pre-registration; then scale the poly-bot fleet to 12 workers and verify the catch-up job drains the backlog under 5 minutes.",
             liveScript = "codex",
         ),

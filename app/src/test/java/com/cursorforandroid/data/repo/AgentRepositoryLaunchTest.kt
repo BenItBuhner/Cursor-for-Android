@@ -580,7 +580,7 @@ class AgentRepositoryLaunchTest {
 
     @Test
     fun `a machine or pool pick is sent as env and stamped on the provisional row`() = runBlocking<Unit> {
-        val machine = request.copy(env = DeviceTarget.machine("bennett#/home/bennett/projects/app"))
+        val machine = request.copy(env = DeviceTarget.machine("bennett#/home/dev/projects/app"))
         val id = LaunchIdempotency.agentId(machine, "nonce")
         val provisional = agents.beginLaunch(machine.copy(agentId = id), "Auto")!!
         assertThat(provisional.envType).isEqualTo(EnvType.MACHINE)
