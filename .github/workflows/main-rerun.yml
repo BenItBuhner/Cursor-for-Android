@@ -8,13 +8,14 @@ name: Main re-run
 # `/rerun-main` (pr-commands.yml) is the hand on the lever for everything else.
 
 on:
-  workflow_run:
+  # Reviewed (security-baseline/zizmor): nothing from the triggering run is checked out or executed; only its id is
+  # read, through env, to re-run its failed jobs.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [CI]
     types: [completed]
     branches: [main]
 
 permissions:
-  actions: write
   contents: read
 
 jobs:
@@ -26,6 +27,9 @@ jobs:
       github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      actions: write # re-run the failed jobs
+      contents: read
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}

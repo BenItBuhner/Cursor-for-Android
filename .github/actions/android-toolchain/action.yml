@@ -16,13 +16,13 @@ runs:
   using: composite
   steps:
     - name: Set up JDK 17
-      uses: actions/setup-java@v6
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         distribution: temurin
         java-version: "17"
 
     - name: Set up Android SDK
-      uses: android-actions/setup-android@v4
+      uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
       with:
         # android-36 is the compileSdk (androidx.core 1.17 / Live Updates); android-35 stays for Robolectric's targetSdk.
         packages: platforms;android-36 platforms;android-35 build-tools;35.0.0 platform-tools
@@ -34,6 +34,6 @@ runs:
     # six unit-test shards with the same dependencies saved six of each per push. Restore keys fall back from the job's
     # own entries to the newest entry of the same job id, so the shards that do not save restore the one that does.
     - name: Set up Gradle
-      uses: gradle/actions/setup-gradle@v6
+      uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
       with:
         cache-read-only: ${{ inputs.cache-read-only == 'true' || github.ref != 'refs/heads/main' }}
