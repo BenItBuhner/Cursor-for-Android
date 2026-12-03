@@ -245,7 +245,7 @@ object PanelFixtures {
 
     /** A Remote Control chat: one that runs on the user's own machine through Cursor's managed worker. */
     fun remoteControl(): PanelState = loaded().copy(
-        agent = agent.copy(id = "bc-machine", envType = EnvType.MACHINE, envName = "studio-mac#/Users/bennett/app", runStatus = RunStatus.RUNNING),
+        agent = agent.copy(id = "bc-machine", envType = EnvType.MACHINE, envName = "studio-mac#/Users/dev/app", runStatus = RunStatus.RUNNING),
         agentId = "bc-machine",
         runStatus = RunStatus.RUNNING,
         machine = RemoteLoad.Loaded(MachineStatus("studio-mac", connected = true, isInUse = true, activeAgentId = "bc-machine")),
