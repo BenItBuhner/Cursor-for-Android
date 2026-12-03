@@ -4134,9 +4134,9 @@
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$?:</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$PoolDto(name = "payments", connectedWorkerCount = 1, inUseWorkerCount = 0, repoOwner = "acme", repoName = "payments-service", repoUrl = "https://github.com/acme/payments-service")</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$Response.error&lt;Unit&gt;("""{"error":{"code":"rate_limited","message":"Slow down."}}""".toResponseBody("application/json".toMediaType()), raw)</ID>
-    <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$WorkerDto(workerId = "5f1c9d2a", name = "bennett", repoOwner = "bennett", repoName = "codex-poly-bot", workspaceRootPath = "/home/bennett/projects/codex-poly-bot", userId = 42, scope = "personal")</ID>
+    <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$WorkerDto(workerId = "5f1c9d2a", name = "bennett", repoOwner = "bennett", repoName = "codex-poly-bot", workspaceRootPath = "/home/dev/projects/codex-poly-bot", userId = 42, scope = "personal")</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$WorkerDto(workerId = "9e8d7c6b", name = "Studio.local", repoOwner = "", repoName = "", userId = 42, labels = listOf(WorkerLabelDto("name", "studio")), scope = "personal")</ID>
-    <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$WorkerDto(workerId = "a8574fe8", name = "bennett", isInUse = true, repoOwner = "bennett", repoName = "codex-poly-bot", repoUrl = "https://github.com/bennett/codex-poly-bot", workspaceRootPath = "/home/bennett/projects/codex-poly-bot", scope = "personal")</ID>
+    <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$WorkerDto(workerId = "a8574fe8", name = "bennett", isInUse = true, repoOwner = "bennett", repoName = "codex-poly-bot", repoUrl = "https://github.com/bennett/codex-poly-bot", workspaceRootPath = "/home/dev/projects/codex-poly-bot", scope = "personal")</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$WorkerDto(workerId = "b1", name = "devbox", isInUse = false, repoOwner = "acme", repoName = "infra", scope = "personal")</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$api.modelItems = listOf(ModelListItemDto(id = "claude", displayName = "Claude"), ModelListItemDto(id = "gpt", displayName = "GPT"))</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$api.workers = listOf(WorkerDto(name = "studio", displayName = "Studio", isInUse = false, repoName = "app", scope = "personal"))</ID>
@@ -6228,7 +6228,7 @@
     <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$.</ID>
     <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$assertThat(encode(request.copy(ref = ""))).contains(""""repos":[{"url":"https://github.com/your-org/your-repo"}]""")</ID>
     <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$private fun encode(request: LaunchRequest): String</ID>
-    <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$val machine = encode(request.copy(env = DeviceTarget.machine("bennett#/home/bennett/app"), repoUrl = null, ref = null))</ID>
+    <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$val machine = encode(request.copy(env = DeviceTarget.machine("bennett#/home/dev/app"), repoUrl = null, ref = null))</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:*</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:/** The on-demand sentence the create endpoint uses for the billing mismatch above, as opposed to a limit that was actually spent. */</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:AuthInterceptor$if (original.header("Authorization") == null &amp;&amp; !key.isNullOrBlank()) header("Authorization", "Bearer $key")</ID>
@@ -14001,7 +14001,7 @@
     <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$private</ID>
     <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$recording.assertHistory(item.id, QueueRecording.Card.QUEUED, QueueRecording.Card.SENDING, QueueRecording.Card.FAILED, QueueRecording.Card.QUEUED, QueueRecording.Card.SENDING)</ID>
     <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$recording.assertHistory(item.id, QueueRecording.Card.QUEUED, QueueRecording.Card.SENDING, QueueRecording.Card.HELD)</ID>
-    <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$server.addIdleAgent("bc-m", "On bennett", "run-m", env = AgentEnvDto(type = "machine", name = "bennett#/home/bennett/projects/app"))</ID>
+    <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$server.addIdleAgent("bc-m", "On bennett", "run-m", env = AgentEnvDto(type = "machine", name = "bennett#/home/dev/projects/app"))</ID>
     <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$server.script(Route.CreateRun, Fault.Status(429, "rate_limited", "Too many requests from this key.", retryAfter = "2"))</ID>
     <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$server.script(Route.CreateRun, Fault.Status(429, "rate_limited", "Too many requests from this key.", retryAfter = "7"))</ID>
     <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$server.script(Route.CreateRun, Fault.Status(429, "rate_limited", "Too many requests.", retryAfter = "1"), Fault.Status(429, "rate_limited", "Too many requests.", retryAfter = "1"))</ID>

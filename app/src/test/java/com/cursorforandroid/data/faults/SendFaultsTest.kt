@@ -296,7 +296,7 @@ class SendFaultsTest {
     // -- a Remote Control chat whose machine is off ---------------------------------------------------------------
 
     private fun addMachineAgent(connected: Boolean) {
-        server.addIdleAgent("bc-m", "On bennett", "run-m", env = AgentEnvDto(type = "machine", name = "bennett#/home/bennett/projects/app"))
+        server.addIdleAgent("bc-m", "On bennett", "run-m", env = AgentEnvDto(type = "machine", name = "bennett#/home/dev/projects/app"))
         server.fleetWorkers = if (connected) listOf(bennett) else emptyList()
     }
 
