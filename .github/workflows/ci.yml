@@ -210,6 +210,7 @@ jobs:
   # On a main push whose tree `proof` found a green run for, the matrix is the first shard alone, and it compiles
   # without testing: the Gradle caches (dependencies, the build cache the next runs' compiles restore from) are
   # written from main only, so a main push that ran nothing would leave them to age.
+          retention-days: 1
   unit-tests:
     name: Unit tests (${{ matrix.shard }})
     needs: proof
@@ -278,6 +279,7 @@ jobs:
           name: unit-test-report-${{ steps.artifacts.outputs.suffix }}
           path: app/build/reports/tests/testDebugUnitTest/
           if-no-files-found: ignore
+          retention-days: 1
 
       - name: Upload test stall reports
         if: failure()
@@ -289,6 +291,7 @@ jobs:
 
   # Default detekt rules, with app/detekt-baseline.xml holding every finding that already exists. A new finding fails
   # this job, and `ci` below requires it. `./gradlew :app:detektBaseline` rewrites the baseline on purpose.
+          retention-days: 1
   detekt:
     name: Detekt
     needs: proof
@@ -351,6 +354,7 @@ jobs:
   # `always()` kept it queued for a runner that the superseding run was waiting on. A job that was skipped counts as
   # a failure, so a job that never ran can never pass the run; the one exception is the main push whose tree `proof`
   # found a green run for, where the skipped jobs are the point and the proving run is named.
+          retention-days: 1
   ci:
     name: CI
     if: ${{ !cancelled() }}
