@@ -159,4 +159,43 @@ class ReleaseNotesFormatTest {
         // A pre-release tag is a version too; its page is titled the way the build names itself.
         assertThat(ReleaseNotesFormat.from(dto.copy(tagName = "v0.4.0-rc.1", prerelease = true))!!.versionName).isEqualTo("0.4.0-rc.1")
     }
+
+    @Test
+    fun `an alpha with nothing curated reads as its generated change list, titles only`() {
+        val body = WhatsNewFixtures.HEADER + "\n\n\n" + """
+            <!-- Release notes generated using configuration in .github/release.yml at v0.5.0-alpha.3 -->
+
+            ## What's Changed
+            ### Other changes
+            * Use the account's own session for thread calls by @BenItBuhner in https://github.com/BenItBuhner/Cursor-for-Android/pull/598
+            * Offer the crash card only for a real crash by @someone-else in https://github.com/BenItBuhner/Cursor-for-Android/pull/589
+
+            ## New Contributors
+            * @someone-else made their first contribution in https://github.com/BenItBuhner/Cursor-for-Android/pull/589
+
+            **Full Changelog**: https://github.com/BenItBuhner/Cursor-for-Android/compare/v0.5.0-alpha.2...v0.5.0-alpha.3
+        """.trimIndent()
+        val dto = GitHubReleaseDto(
+            tagName = "v0.5.0-alpha.3",
+            prerelease = true,
+            publishedAt = WhatsNewFixtures.PUBLISHED_AT,
+            htmlUrl = WhatsNewFixtures.HTML_URL,
+            body = body,
+        )
+
+        val notes = ReleaseNotesFormat.from(dto)!!
+
+        assertThat(notes.versionName).isEqualTo("0.5.0-alpha.3")
+        assertThat(notes.markdown)
+            .isEqualTo("- Use the account's own session for thread calls\n- Offer the crash card only for a real crash")
+        assertThat(notes.lead).isEqualTo("Use the account's own session for thread calls")
+        assertThat(notes.provisional).isTrue()
+        // Curated notes, once pasted in, win and are final.
+        val curated = ReleaseNotesFormat.from(dto.copy(body = WhatsNewFixtures.BODY))!!
+        assertThat(curated.markdown).isEqualTo(WhatsNewFixtures.CURATED)
+        assertThat(curated.provisional).isFalse()
+        // A stable release keeps waiting for its curated notes.
+        assertThat(ReleaseNotesFormat.from(dto.copy(tagName = "v0.5.0", prerelease = false))).isNull()
+        assertThat(ReleaseNotesFormat.changeList(WhatsNewFixtures.HEADER)).isNull()
+    }
 }

@@ -147,6 +147,11 @@ data class ReleaseNotes(
     val markdown: String,
     /** The lead line — the first paragraph of the notes, as plain text — when the notes open with one. */
     val lead: String? = null,
+    /**
+     * [markdown] is a pre-release's generated change list standing in for notes not written yet: shown like any
+     * notes, but GitHub is asked again later in case curated notes have been pasted in since.
+     */
+    val provisional: Boolean = false,
 )
 
 /**
