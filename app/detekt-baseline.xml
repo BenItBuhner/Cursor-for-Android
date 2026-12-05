@@ -6786,8 +6786,8 @@
     <ID>MaxLineLength:DiagnosticsInbox.kt:DiagnosticsInbox$appendLine("Grok Build for Android $appVersion · diagnostics sent from Settings › Debug · ${Instant.ofEpochMilli(nowMillis)}")</ID>
     <ID>MaxLineLength:DiagnosticsInbox.kt:DiagnosticsInbox$appendLine("Two exports follow, redacted as the share sheet gets them: ids are tails, no names, prompts, messages or argument text.")</ID>
     <ID>MaxLineLength:DiagnosticsInbox.kt:DiagnosticsInbox$fun</ID>
-    <ID>MaxLineLength:DiagnosticsInboxTest.kt:DiagnosticsInboxTest$assertThat(text).contains("########## Project diagnostics ##########\nCursor for Android 0.3.40 · Project diagnostics\nroots=1\n")</ID>
-    <ID>MaxLineLength:DiagnosticsInboxTest.kt:DiagnosticsInboxTest$assertThat(text).contains("########## Transcript diagnostics ##########\nCursor for Android 0.3.40 · transcript diagnostics\nmode=extended")</ID>
+    <ID>MaxLineLength:DiagnosticsInboxTest.kt:DiagnosticsInboxTest$assertThat(text).contains("########## Project diagnostics ##########\nGrok Build for Android 0.3.40 · Project diagnostics\nroots=1\n")</ID>
+    <ID>MaxLineLength:DiagnosticsInboxTest.kt:DiagnosticsInboxTest$assertThat(text).contains("########## Transcript diagnostics ##########\nGrok Build for Android 0.3.40 · transcript diagnostics\nmode=extended")</ID>
     <ID>MaxLineLength:DiagnosticsInboxTest.kt:DiagnosticsInboxTest$assertThat(text).startsWith("Grok Build for Android 0.3.40 · diagnostics sent from Settings › Debug · 2026-09-18T18:30:12.345Z")</ID>
     <ID>MaxLineLength:DiagnosticsInboxTest.kt:DiagnosticsInboxTest$val text = DiagnosticsInbox.compose("0.3.40", at, "Grok Build for Android 0.3.40 · Project diagnostics\nroots=1\n", "Grok Build for Android 0.3.40 · transcript diagnostics\nmode=extended\n")</ID>
     <ID>MaxLineLength:DictationEndFrameTest.kt:DictationEndFrameTest$// The words' own box: with no pill or model chip in this footer, nothing that comes in after the status lands here.</ID>

@@ -15,7 +15,7 @@ class DiagnosticsInboxTest {
 
         val text = DiagnosticsInbox.compose("0.3.40", at, "Grok Build for Android 0.3.40 · Project diagnostics\nroots=1\n", "Grok Build for Android 0.3.40 · transcript diagnostics\nmode=extended\n")
         assertThat(text).startsWith("Grok Build for Android 0.3.40 · diagnostics sent from Settings › Debug · 2026-09-18T18:30:12.345Z")
-        assertThat(text).contains("########## Project diagnostics ##########\nCursor for Android 0.3.40 · Project diagnostics\nroots=1\n")
-        assertThat(text).contains("########## Transcript diagnostics ##########\nCursor for Android 0.3.40 · transcript diagnostics\nmode=extended")
+        assertThat(text).contains("########## Project diagnostics ##########\nGrok Build for Android 0.3.40 · Project diagnostics\nroots=1\n")
+        assertThat(text).contains("########## Transcript diagnostics ##########\nGrok Build for Android 0.3.40 · transcript diagnostics\nmode=extended")
     }
 }
