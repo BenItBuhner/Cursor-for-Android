@@ -273,7 +273,7 @@ class SendAnimationFlowTest {
         const val IDLE_CHAT = "Cli exploration"
         const val IDLE_AGENT = "bc-demo-0004"
         const val PICTURES_DRAFT = "draft-pictures"
-        const val CHAT_PROMPT = "Explore how the Cursor CLI resumes cloud agents"
+        const val CHAT_PROMPT = "Explore how the Grok Build CLI resumes cloud agents"
         const val FOLLOW_UP_COMPOSER = "follow-up-composer"
         const val FOLLOW_UP = "Now make resume survive a dropped connection"
         const val NEW_CHAT = "Add a dark mode toggle to the settings page"

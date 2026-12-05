@@ -122,7 +122,7 @@ class VoiceInputScreenshotTest {
             ComposerBox(
                 value = value,
                 onValueChange = {},
-                placeholder = if (running) "Follow up…" else "Ask Cursor to build, fix bugs, explore",
+                placeholder = if (running) "Follow up…" else "Ask Grok Build to build, fix bugs, explore",
                 onSend = {},
                 isRunning = running,
                 onStop = {},

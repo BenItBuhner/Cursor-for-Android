@@ -157,7 +157,7 @@ class ReviewRepository(
             when {
                 created.succeeded -> Result.success(created)
                 !created.hasCommits -> Result.failure(IOException("The branch has no commits yet, so there is nothing to open a pull request from."))
-                else -> Result.failure(IOException(created.error ?: "Cursor opened no pull request."))
+                else -> Result.failure(IOException(created.error ?: "Grok Build opened no pull request."))
             }
         } catch (e: CancellationException) {
             throw e
@@ -200,11 +200,11 @@ class ReviewRepository(
     }
 
     private fun failure(t: Throwable): PullRequestLoad = when (t) {
-        is SessionUnavailableException -> PullRequestLoad.Failed(if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "Cursor couldn't start a session for this key.", notFound = t.isPermanent)
+        is SessionUnavailableException -> PullRequestLoad.Failed(if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "Grok Build couldn't start a session for this key.", notFound = t.isPermanent)
         is ConnectRpcException -> when {
             t.httpCode == 404 || t.code == "unimplemented" -> PullRequestLoad.Failed(ENDPOINT_CHANGED, notFound = true)
-            t.code == "not_found" -> PullRequestLoad.Failed("Cursor has no record of this pull request.", notFound = true)
-            else -> PullRequestLoad.Failed("Cursor refused (${t.message}).")
+            t.code == "not_found" -> PullRequestLoad.Failed("Grok Build has no record of this pull request.", notFound = true)
+            else -> PullRequestLoad.Failed("Grok Build refused (${t.message}).")
         }
         is OriginTokenMissingException -> PullRequestLoad.Unsupported(ScmHost.Origin, "This pull request is on Origin. Reading it needs an Origin access token, which this app cannot mint yet.")
         is OriginApiException -> if (t.isUnauthorized) PullRequestLoad.Unsupported(ScmHost.Origin, "Origin refused the token this app holds.") else PullRequestLoad.Failed(t.message ?: "Origin could not be read.", notFound = t.isNotFound)
@@ -257,8 +257,8 @@ class ReviewRepository(
 
     /** What the message of a failed usage or contents read should say. */
     fun describe(t: Throwable): String = when (t) {
-        is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "Cursor couldn't start a session for this key."
-        is ConnectRpcException -> if (t.httpCode == 404 || t.code == "unimplemented") ENDPOINT_CHANGED else "Cursor refused (${t.message})."
+        is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "Grok Build couldn't start a session for this key."
+        is ConnectRpcException -> if (t.httpCode == 404 || t.code == "unimplemented") ENDPOINT_CHANGED else "Grok Build refused (${t.message})."
         is OriginTokenMissingException -> "Reading Origin needs an access token this app cannot mint yet."
         is GitHubApiException -> when {
             t.isRateLimited -> "GitHub's anonymous rate limit for this network is used up."
@@ -282,8 +282,8 @@ class ReviewRepository(
         /** Long enough that reopening the panel is free, short enough that a pushed commit shows within a minute. */
         const val TTL_MS = 60_000L
 
-        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: reading this pull request goes through Cursor's account service."
-        const val ENDPOINT_CHANGED = "Cursor changed a private endpoint; this pull request cannot be read here until the app is updated."
+        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: reading this pull request goes through Grok Build's account service."
+        const val ENDPOINT_CHANGED = "Grok Build changed a private endpoint; this pull request cannot be read here until the app is updated."
 
         /** The typed usage the documented endpoint's DTOs map to. */
         fun usageOf(dto: com.cursorforandroid.data.api.dto.AgentUsageResponseDto): AgentUsage = AgentUsage(

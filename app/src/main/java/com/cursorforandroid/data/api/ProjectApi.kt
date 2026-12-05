@@ -258,7 +258,7 @@ class ProjectApi(
     override suspend fun startSideChat(parentId: String, name: String?): ComposerSnapshot {
         val request = StartSideChatDto(parentId, name?.trim()?.takeIf { it.isNotEmpty() }, SIDE_CHAT_SOURCE, UUID.randomUUID().toString())
         val response = call("StartSideChatBackgroundComposer", request, StartSideChatDto.serializer(), ComposerResponseDto.serializer())
-        return response.composer?.let { BackgroundComposerApi.snapshot(it) } ?: throw ConnectRpcException(200, null, "Cursor started no side chat.")
+        return response.composer?.let { BackgroundComposerApi.snapshot(it) } ?: throw ConnectRpcException(200, null, "Grok Build started no side chat.")
     }
 
     override suspend fun steer(agentId: String, text: String, expectedRunId: String?): SteerOutcome {

@@ -55,7 +55,7 @@ class SlashCatalogTest {
         val server = SlashCatalog(
             listOf(
                 SlashCommand("review", "", origin = Origin.BuiltIn, sourcePath = "/cursor/skills-cursor/review/SKILL.md"),
-                SlashCommand("goal", "Set a goal that Cursor will pursue", kind = Kind.Command, argumentHint = "<goal>"),
+                SlashCommand("goal", "Set a goal that Grok Build will pursue", kind = Kind.Command, argumentHint = "<goal>"),
                 SlashCommand("deploy", "Deploy the app", origin = Origin.Project, sourcePath = ".cursor/skills/deploy/SKILL.md"),
             ),
             pending = true,
@@ -63,7 +63,7 @@ class SlashCatalogTest {
         val merged = builtIn.mergedWith(server)
         assertThat(merged.pending).isTrue()
         assertThat(merged.byName("review")).isEqualTo(BuiltInSlashCommands.byName("review")!!.copy(sourcePath = "/cursor/skills-cursor/review/SKILL.md"))
-        assertThat(merged.byName("goal")!!.description).isEqualTo("Set a goal that Cursor will pursue")
+        assertThat(merged.byName("goal")!!.description).isEqualTo("Set a goal that Grok Build will pursue")
         assertThat(merged.byName("goal")!!.origin).isEqualTo(Origin.BuiltIn)
         assertThat(merged.entries.last().name).isEqualTo("deploy")
         assertThat(merged.entries.map { it.name }).containsNoDuplicates()

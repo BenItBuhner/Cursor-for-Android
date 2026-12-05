@@ -68,7 +68,7 @@ class SessionTokenProvider(
             // Nothing minted earlier may be handed out either: a session left over from before the mode was turned off
             // would let a call through that the setting says may not be made.
             session = null
-            throw SessionUnavailableException("Extended mode is off, so Cursor's account service isn't used.", SessionUnavailableException.EXTENDED_MODE_OFF)
+            throw SessionUnavailableException("Extended mode is off, so Grok Build's account service isn't used.", SessionUnavailableException.EXTENDED_MODE_OFF)
         }
         val apiKey = apiKeyProvider()?.takeIf { it.isNotBlank() }
             ?: throw SessionUnavailableException("Not signed in.", SessionUnavailableException.KEY_REJECTED)
@@ -98,7 +98,7 @@ class SessionTokenProvider(
         val response = try {
             client.newCall(request).await()
         } catch (e: IOException) {
-            throw SessionUnavailableException("Couldn't reach Cursor to start a session.", cause = e)
+            throw SessionUnavailableException("Couldn't reach Grok Build to start a session.", cause = e)
         }
         response.use { r ->
             val text = r.body?.string().orEmpty()
@@ -110,15 +110,15 @@ class SessionTokenProvider(
                         SessionUnavailableException.SIGN_IN_POLICY_VIOLATION,
                     )
                     r.code == 401 || r.code == 403 -> SessionUnavailableException(
-                        "Cursor won't start a session for this API key (HTTP ${r.code}).",
+                        "Grok Build won't start a session for this API key (HTTP ${r.code}).",
                         SessionUnavailableException.KEY_REJECTED,
                     )
-                    else -> SessionUnavailableException("Cursor couldn't start a session (HTTP ${r.code}).", code)
+                    else -> SessionUnavailableException("Grok Build couldn't start a session (HTTP ${r.code}).", code)
                 }
             }
             val tokens = runCatching { CursorJson.decodeFromString(ExchangeResponseDto.serializer(), text) }.getOrNull()
             val accessToken = tokens?.accessToken?.takeIf { it.isNotBlank() }
-                ?: throw SessionUnavailableException("Cursor started a session but sent no token.")
+                ?: throw SessionUnavailableException("Grok Build started a session but sent no token.")
             Session(apiKey, accessToken, expiresAtMs = jwtExpiryMs(accessToken) ?: (now() + DEFAULT_LIFETIME_MS))
         }
     }

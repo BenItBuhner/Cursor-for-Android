@@ -72,7 +72,7 @@ internal object NewChatHomeFixtures {
         agent("bc-design", "Design system", 3 * 60, repo = "bennett/visual-engine", appearance = ProjectAppearance("logo-figma", "magenta")),
         agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "bennett/visual-engine", parent = worker("bc-design")),
         agent("bc-type", "Type scale audit", 4 * 60, repo = "bennett/visual-engine", parent = worker("bc-design")),
-        agent("bc-android", "Cursor for Android", 5 * 60, repo = "bennett/cursor-for-android", appearance = ProjectAppearance("cursor-logo", "red")),
+        agent("bc-android", "Grok Build for Android", 5 * 60, repo = "bennett/cursor-for-android", appearance = ProjectAppearance("cursor-logo", "red")),
         agent("bc-and-1", "Settings picker", 5 * 60 + 10, repo = "bennett/cursor-for-android", parent = worker("bc-android")),
         agent("bc-and-2", "Tablet rail motion", 5 * 60 + 30, repo = "bennett/cursor-for-android", parent = worker("bc-android")),
         agent("bc-and-3", "Widget refresh", 6 * 60, repo = "bennett/cursor-for-android", parent = worker("bc-android")),

@@ -62,7 +62,7 @@ internal object ProjectsWidgetFixture {
             agent(id, "Worker $id", ageMinutes, null, if (running) RunStatus.RUNNING else RunStatus.FINISHED, if (running) AgentLifecycle.ACTIVE else AgentLifecycle.IDLE, parent = parent)
 
         val agents = listOf(
-            project("p-android", "Cursor for Android", 2, "cursor-for-android", ProjectAppearance("rocket", "purple"), RunStatus.RUNNING, AgentLifecycle.ACTIVE),
+            project("p-android", "Grok Build for Android", 2, "cursor-for-android", ProjectAppearance("rocket", "purple"), RunStatus.RUNNING, AgentLifecycle.ACTIVE),
             worker("w-a1", "p-android", 3, running = true),
             worker("w-a2", "p-android", 20),
             worker("w-a3", "p-android", 60),

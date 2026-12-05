@@ -205,6 +205,6 @@ class UnreadThisPhoneScreenshotTest {
         const val NOW = 1_736_949_600_000L
         /** The dot a folded group's header carries while a row it hides is unread (see `SidebarSectionHeader`). */
         const val YESTERDAY_DOT = "section-unread-date:Yesterday"
-        val USER = CursorUser("Cursor for Android (Pixel 9)", "bennett@example.com", "Bennett", "Buhner", 1L)
+        val USER = CursorUser("Grok Build for Android (Pixel 9)", "bennett@example.com", "Bennett", "Buhner", 1L)
     }
 }

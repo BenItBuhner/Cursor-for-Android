@@ -122,7 +122,7 @@ class ProjectIconsScreenshotTest {
                     project("slack", "Slack digest bot", "logo-slack", "green", workers = 1),
                     project("revenue", "Revenue Scaling Pipeline", "rocket", "brand", indicator = AgentIndicator.Running, workers = 115),
                     project("murmur", "Murmur", "target", "cyan", workers = 6),
-                    project("android", "Cursor for Android", "cursor-logo", "red", workers = 17),
+                    project("android", "Grok Build for Android", "cursor-logo", "red", workers = 17),
                 ),
             ),
             AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("pin", "Codex-Poly-Bot Scaling", branch = "cursor/scaling"), pinned = true))),
@@ -165,7 +165,7 @@ class ProjectIconsScreenshotTest {
                 )
             }
         }
-        compose.waitUntil(10_000) { compose.onAllNodesWithText("Cursor for Android").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Grok Build for Android").fetchSemanticsNodes().isNotEmpty() }
         capture("54_sidebar_project_icons")
     }
 

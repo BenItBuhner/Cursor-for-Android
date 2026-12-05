@@ -92,7 +92,7 @@ class RecordFallbackScreenshotTest {
         captureScreenRoboImage(File(outDir, "$name.png").path, RoborazziOptions())
     }
 
-    private val fallback = RecordFallback("Rate limited by Cursor: Too many requests. Try again in 2 s.", sinceMillis = AppClock.now(), readMillis = 640L, retryAfterMillis = 2_000L, path = "/aiserver.v1.BackgroundComposerService/StreamConversation", httpCode = 429, code = "resource_exhausted")
+    private val fallback = RecordFallback("Rate limited by Grok Build: Too many requests. Try again in 2 s.", sinceMillis = AppClock.now(), readMillis = 640L, retryAfterMillis = 2_000L, path = "/aiserver.v1.BackgroundComposerService/StreamConversation", httpCode = 429, code = "resource_exhausted")
 
     /** The newest runs of the Project bare, and under them the dock: the record's card while [shown], and the composer. */
     @OptIn(ExperimentalMaterial3Api::class)

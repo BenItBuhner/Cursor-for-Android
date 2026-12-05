@@ -58,7 +58,7 @@ class SiderailSearchFlowTest {
                 )
             }
         }
-        compose.waitUntil(30_000) { onScreen("Ask Cursor to build, fix bugs, explore") }
+        compose.waitUntil(30_000) { onScreen("Ask Grok Build to build, fix bugs, explore") }
     }
 
     private fun onScreen(text: String) =

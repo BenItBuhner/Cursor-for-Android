@@ -133,7 +133,7 @@ class NewChatDraftScreenshotTest {
             }
         }
         compose.waitUntil(30_000) { graph.newChatDrafts.state.value.loaded && graph.newChatDrafts.record(DRAFT) != null }
-        waitForText("Ask Cursor to build, fix bugs, explore")
+        waitForText("Ask Grok Build to build, fix bugs, explore")
         compose.waitUntil(30_000) { graph.agents.state.value.let { it.hasLoaded && !it.isRefreshing } }
 
         // The sidebar's row, tapped: the pane opens it.

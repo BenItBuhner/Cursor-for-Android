@@ -130,7 +130,7 @@ class QueuedFollowUpsTest {
         )
         compose.waitForIdle()
         compose.onNodeWithTag("queued-held-reason").assertExists()
-        compose.onNodeWithText("Cursor says: Agent is busy.").assertExists()
+        compose.onNodeWithText("Grok Build says: Agent is busy.").assertExists()
     }
 
     @Test
@@ -154,7 +154,7 @@ class QueuedFollowUpsTest {
             compose.onNodeWithText(QueuedFollowUp.RATE_LIMITED, substring = true).assertExists()
             compose.onNodeWithText("12s", substring = true).assertExists()
             compose.onAllNodesWithText(QueuedFollowUp.WAITING_FOR_AGENT, substring = true).assertCountEquals(0)
-            compose.onNodeWithText("Cursor says: Too many requests from this key.").assertExists()
+            compose.onNodeWithText("Grok Build says: Too many requests from this key.").assertExists()
             // Held, not failed: nothing red, and no "sending" ring for the attempt the pause leads to.
             compose.onAllNodesWithContentDescription("Sending").assertCountEquals(0)
         } finally {

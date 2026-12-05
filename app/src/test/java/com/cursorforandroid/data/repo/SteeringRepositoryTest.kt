@@ -559,7 +559,7 @@ class SteeringRepositoryTest {
         assertThat(steering.steer("bc-1", "go").exceptionOrNull()).hasMessageThat().isEqualTo(SteeringRepository.ENDPOINT_CHANGED)
 
         account.failing = ConnectRpcException(400, "invalid_argument", "followup_id is required")
-        assertThat(steering.deletePending("bc-1", "fu-1").exceptionOrNull()).hasMessageThat().isEqualTo("Cursor refused (followup_id is required).")
+        assertThat(steering.deletePending("bc-1", "fu-1").exceptionOrNull()).hasMessageThat().isEqualTo("Grok Build refused (followup_id is required).")
         // Nothing stays marked in flight after a failure.
         assertThat(steering.state("bc-1").value.inFlight).isEmpty()
     }

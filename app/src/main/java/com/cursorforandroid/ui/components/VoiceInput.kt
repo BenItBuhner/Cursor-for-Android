@@ -304,12 +304,12 @@ class VoiceInput(
 
         /** A failed transcription in the footer's few words; the server's own text only when it names the problem. */
         internal fun messageFor(e: Throwable): String = when {
-            e is SessionUnavailableException -> e.message ?: "Couldn't start a Cursor session."
-            e is ConnectRpcException && e.isUnauthenticated -> "Cursor didn't accept the session. Sign in again."
+            e is SessionUnavailableException -> e.message ?: "Couldn't start a Grok Build session."
+            e is ConnectRpcException && e.isUnauthenticated -> "Grok Build didn't accept the session. Sign in again."
             e is ConnectRpcException && e.isRateLimited -> "Too many transcriptions just now. Try again shortly."
             e is ConnectRpcException && e.httpCode == 413 -> "That recording is too long to transcribe."
-            e is ConnectRpcException -> "Cursor couldn't transcribe that (${e.code ?: "HTTP ${e.httpCode}"})."
-            e is IOException -> "Couldn't reach Cursor. Check the connection and try again."
+            e is ConnectRpcException -> "Grok Build couldn't transcribe that (${e.code ?: "HTTP ${e.httpCode}"})."
+            e is IOException -> "Couldn't reach Grok Build. Check the connection and try again."
             else -> "Transcription failed. Try again."
         }
     }

@@ -139,7 +139,7 @@ class RefreshFaultsTest {
         shown()
         server.outage(Route.ListAgents, Fault.Status(429, "rate_limited", "Too many requests from this key.", retryAfter = "1"))
         rig.agents.refresh()
-        assertListStands("Rate limited by Cursor: Too many requests from this key. Try again in 1 s.")
+        assertListStands("Rate limited by Grok Build: Too many requests from this key. Try again in 1 s.")
     }
 
     @Test
@@ -156,7 +156,7 @@ class RefreshFaultsTest {
         server.outage(Route.ListAgents, Fault.Silence())
         val before = server.requests(Route.ListAgents).size
         rig.agents.refresh()
-        assertListStands("Cursor took too long to respond.")
+        assertListStands("Grok Build took too long to respond.")
         assertThat(server.requests(Route.ListAgents).size - before).isEqualTo(3)
     }
 
@@ -208,7 +208,7 @@ class RefreshFaultsTest {
         val unreachable = FaultRig("http://127.0.0.1:$port/", folder.newFolder("unreachable"))
         try {
             unreachable.agents.refresh()
-            assertThat(unreachable.agents.state.value.error).isEqualTo("Cursor couldn't be reached. Check your connection.")
+            assertThat(unreachable.agents.state.value.error).isEqualTo("Grok Build couldn't be reached. Check your connection.")
         } finally {
             unreachable.close()
         }

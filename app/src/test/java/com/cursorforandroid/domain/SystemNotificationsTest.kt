@@ -70,7 +70,7 @@ class SystemNotificationsTest {
     @Test
     fun `a prompt the user wrote is not a notification`() {
         assertThat(SystemNotifications.parse("m1", "Add a README")).isNull()
-        assertThat(SystemNotifications.parse("m1", "Why does Cursor wrap turns in <system_notification> tags?")).isNull()
+        assertThat(SystemNotifications.parse("m1", "Why does Grok Build wrap turns in <system_notification> tags?")).isNull()
         assertThat(SystemNotifications.isInjected("Add a README")).isFalse()
         assertThat(SystemNotifications.isInjected(goalContinuation)).isTrue()
     }

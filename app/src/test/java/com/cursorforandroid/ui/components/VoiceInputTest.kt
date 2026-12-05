@@ -237,7 +237,7 @@ class VoiceInputTest {
         h.voice.start()
         h.voice.stop()
         runCurrent()
-        assertThat((h.voice.state as VoiceState.Failed).message).isEqualTo("Cursor couldn't transcribe that (unavailable).")
+        assertThat((h.voice.state as VoiceState.Failed).message).isEqualTo("Grok Build couldn't transcribe that (unavailable).")
         assertThat(h.haptics.last()).isEqualTo(Haptic.Reject)
         advanceTimeBy(6_500)
         runCurrent()
@@ -267,13 +267,13 @@ class VoiceInputTest {
 
     @Test
     fun `errors read in the footer's words`() {
-        assertThat(VoiceInput.messageFor(ConnectRpcException(401, "unauthenticated", "no"))).isEqualTo("Cursor didn't accept the session. Sign in again.")
+        assertThat(VoiceInput.messageFor(ConnectRpcException(401, "unauthenticated", "no"))).isEqualTo("Grok Build didn't accept the session. Sign in again.")
         assertThat(VoiceInput.messageFor(ConnectRpcException(429, "resource_exhausted", "slow"))).isEqualTo("Too many transcriptions just now. Try again shortly.")
         assertThat(VoiceInput.messageFor(ConnectRpcException(413, null, "big"))).isEqualTo("That recording is too long to transcribe.")
-        assertThat(VoiceInput.messageFor(ConnectRpcException(500, null, "boom"))).isEqualTo("Cursor couldn't transcribe that (HTTP 500).")
-        assertThat(VoiceInput.messageFor(IOException("reset"))).isEqualTo("Couldn't reach Cursor. Check the connection and try again.")
-        assertThat(VoiceInput.messageFor(SessionUnavailableException("Extended mode is off, so Cursor's account service isn't used.")))
-            .isEqualTo("Extended mode is off, so Cursor's account service isn't used.")
+        assertThat(VoiceInput.messageFor(ConnectRpcException(500, null, "boom"))).isEqualTo("Grok Build couldn't transcribe that (HTTP 500).")
+        assertThat(VoiceInput.messageFor(IOException("reset"))).isEqualTo("Couldn't reach Grok Build. Check the connection and try again.")
+        assertThat(VoiceInput.messageFor(SessionUnavailableException("Extended mode is off, so Grok Build's account service isn't used.")))
+            .isEqualTo("Extended mode is off, so Grok Build's account service isn't used.")
     }
 
     @Test

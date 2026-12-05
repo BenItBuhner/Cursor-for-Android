@@ -372,7 +372,7 @@ class ChatHeaderClearanceTest {
             }
         }
         dispatchStatusBar()
-        compose.waitUntil(30_000) { compose.onAllNodes(hasText("Ask Cursor to build, fix bugs, explore", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(30_000) { compose.onAllNodes(hasText("Ask Grok Build to build, fix bugs, explore", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle()
         deepLink = REVENUE_ID
         compose.waitUntil(30_000) { compose.onAllNodes(hasTestTag("chat-header")).fetchSemanticsNodes().isNotEmpty() }

@@ -965,7 +965,7 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
                     created.url?.let { readPullRequest(it, force = true) }
                     RemoteLoad.Loaded(created.url.orEmpty())
                 },
-                onFailure = { RemoteLoad.Failed(it.message ?: "Cursor could not open the pull request.", retryable = it !is IllegalStateException) },
+                onFailure = { RemoteLoad.Failed(it.message ?: "Grok Build could not open the pull request.", retryable = it !is IllegalStateException) },
             )
         }
     }

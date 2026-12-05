@@ -67,7 +67,7 @@ class SessionManagerRestoreAuthTest {
     @Test
     fun `a 5xx on restore stays signed in and keeps the stored key`() = runTest {
         val api = FakeCursorApi()
-        api.failMe = CursorApiException(500, "internal", "Cursor is down.")
+        api.failMe = CursorApiException(500, "internal", "Grok Build is down.")
         val keyStore = keyStore("restore-500")
         val prefs = prefs("restore-500")
         keyStore.setApiKey("key_stored")

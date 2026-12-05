@@ -115,7 +115,7 @@ class ExtendedModeSettingsTest {
             compose.onAllNodes(isToggleable()).assertCountEquals(1)
             compose.onNodeWithText(ExtendedModeCopy.SETTING_DETAIL).assertIsDisplayed()
             listOf(
-                "Warning acknowledged", "Sync pinned chats", "Last synced", "undocumented Cursor endpoints. They are in effect",
+                "Warning acknowledged", "Sync pinned chats", "Last synced", "undocumented Grok Build endpoints. They are in effect",
                 "Transcript engine", "Full transcript history", "Stable", "Beta", "Off.", "On.",
             ).forEach { removed ->
                 compose.onAllNodes(hasText(removed, substring = true, ignoreCase = true)).assertCountEquals(0)

@@ -102,7 +102,7 @@ class DashboardSlashCommandApiTest {
         server.enqueue(
             MockResponse().setBody(
                 """{"commands":[
-                  {"name":"goal","content":"...","description":"Set a goal that Cursor will pursue to completion","availability":"GLOBAL_COMMAND_AVAILABILITY_ALL_AGENTS","argumentHint":"<objective>","disabledSurfaces":[]},
+                  {"name":"goal","content":"...","description":"Set a goal that Grok Build will pursue to completion","availability":"GLOBAL_COMMAND_AVAILABILITY_ALL_AGENTS","argumentHint":"<objective>","disabledSurfaces":[]},
                   {"name":"standup","content":"...","description":"Team standup notes","availability":"GLOBAL_COMMAND_AVAILABILITY_CLOUD_ONLY"},
                   {"name":"local-fix","content":"...","availability":"GLOBAL_COMMAND_AVAILABILITY_LOCAL_ONLY"},
                   {"name":"hidden","content":"...","availability":1,"disabledSurfaces":["GLOBAL_COMMAND_SURFACE_GLASS"]},
@@ -119,7 +119,7 @@ class DashboardSlashCommandApiTest {
         assertThat(request.path).isEqualTo("/aiserver.v1.DashboardService/GetGlobalCommands")
         assertThat(request.body.readUtf8()).isEqualTo("""{"surface":"GLOBAL_COMMAND_SURFACE_GLASS"}""")
         assertThat(commands).containsExactly(
-            SlashCommand("goal", "Set a goal that Cursor will pursue to completion", Kind.Command, Origin.Unknown, argumentHint = "<objective>"),
+            SlashCommand("goal", "Set a goal that Grok Build will pursue to completion", Kind.Command, Origin.Unknown, argumentHint = "<objective>"),
             SlashCommand("standup", "Team standup notes", Kind.Command, Origin.Unknown),
             SlashCommand("cli-off", "", Kind.Command, Origin.Unknown),
         ).inOrder()

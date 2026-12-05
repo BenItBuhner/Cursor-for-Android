@@ -199,7 +199,7 @@ class PagedLoadingScreenshotTest {
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         LoadErrorRow(
-                            message = "Couldn't refresh the transcript: Cursor took too long to respond.",
+                            message = "Couldn't refresh the transcript: Grok Build took too long to respond.",
                             onRetry = {},
                             onShareDiagnostics = {},
                             onDismiss = {},
@@ -233,7 +233,7 @@ class PagedLoadingScreenshotTest {
             ToolCall(id, name, kind, status, summary, detail = detail)
         val items = listOf(
             UserMessage("u317", "Audit the settings store for a second instance on the same file.", timestampMillis = 1_736_942_400_000),
-            NoticeCard("rec-body-8200", "This turn's activity is no longer available", "Cursor no longer has its log; the reply is shown when the record has it.", NoticeTone.Neutral),
+            NoticeCard("rec-body-8200", "This turn's activity is no longer available", "Grok Build no longer has its log; the reply is shown when the record has it.", NoticeTone.Neutral),
             RunFooter("rec-footer-8200", "run-317", RunStatus.FINISHED, 96_000, emptyList()),
             UserMessage("u318", "Reconcile the run status: stream, then the account's word, then the run record.", timestampMillis = 1_736_946_000_000),
             ActivityGroup(

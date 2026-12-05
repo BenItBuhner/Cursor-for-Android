@@ -299,7 +299,7 @@ class ProjectEditorSheetTest {
         confirmRepositories("web")
         compose.onNodeWithTag("project-model").performScrollTo()
         compose.onNodeWithText("Auto").assertIsDisplayed()
-        compose.onNodeWithText("Cursor picks the model for each task").assertIsDisplayed()
+        compose.onNodeWithText("Grok Build picks the model for each task").assertIsDisplayed()
         create().performClick()
         assertThat(results.single().model).isNull()
         assertThat(results.single().accountModel).isNull()
@@ -309,15 +309,15 @@ class ProjectEditorSheetTest {
     fun `a refusal is shown and the fields kept, in the account's words`() {
         show(ProjectEditorTarget.Edit("bc-p"), name = "Cesium billing", appearance = ProjectAppearance("flag", "green"), error = "Project creation is not available for this workspace.")
         compose.onNodeWithTag("project-editor-error").assertIsDisplayed()
-        compose.onNodeWithText("Cursor didn't save the Project").assertIsDisplayed()
+        compose.onNodeWithText("Grok Build didn't save the Project").assertIsDisplayed()
         compose.onNodeWithText("Project creation is not available for this workspace.").assertIsDisplayed()
         compose.onNodeWithText("Save").assertIsDisplayed()
 
         // The account's refusal, whole, with what it sent besides the words.
-        assertThat(refusalText(ConnectRpcException(400, "invalid_argument", "At least one model details is required"))).isEqualTo("At least one model details is required (Cursor: invalid_argument, HTTP 400)")
-        assertThat(refusalText(ConnectRpcException(200, null, "Cursor started no Project."))).isEqualTo("Cursor started no Project.")
+        assertThat(refusalText(ConnectRpcException(400, "invalid_argument", "At least one model details is required"))).isEqualTo("At least one model details is required (Grok Build: invalid_argument, HTTP 400)")
+        assertThat(refusalText(ConnectRpcException(200, null, "Grok Build started no Project."))).isEqualTo("Grok Build started no Project.")
         assertThat(refusalText(IllegalStateException("This Project isn't loaded."))).isEqualTo("This Project isn't loaded.")
-        assertThat(refusalText(RuntimeException())).isEqualTo("Cursor didn't answer.")
+        assertThat(refusalText(RuntimeException())).isEqualTo("Grok Build didn't answer.")
     }
 
     @Test

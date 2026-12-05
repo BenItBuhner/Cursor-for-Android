@@ -44,7 +44,7 @@ class SlashCommandRepositoryTest {
     private class FakeSlashApi : SlashCommandApi {
         var repoCatalog = SlashCatalog(listOf(SlashCommand("deploy", "Deploy the app", origin = Origin.Project)))
         var agentCatalog = SlashCatalog(listOf(SlashCommand("release", "Cut a release", Kind.Command, Origin.Project)), pending = true)
-        var globals: List<SlashCommand> = listOf(SlashCommand("goal", "Set a goal that Cursor will pursue", Kind.Command), SlashCommand("standup", "Standup notes", Kind.Command))
+        var globals: List<SlashCommand> = listOf(SlashCommand("goal", "Set a goal that Grok Build will pursue", Kind.Command), SlashCommand("standup", "Standup notes", Kind.Command))
         var failScoped: Throwable? = null
         var failGlobal: Throwable? = null
         /** Hold a call open, after it has been recorded, the way a slow account service would. */
@@ -107,7 +107,7 @@ class SlashCommandRepositoryTest {
 
         assertThat(api.repoCalls).containsExactly("https://github.com/acme/web" to "main")
         assertThat(api.globalCalls).isEqualTo(1)
-        assertThat(catalog.byName("goal")!!.description).isEqualTo("Set a goal that Cursor will pursue")
+        assertThat(catalog.byName("goal")!!.description).isEqualTo("Set a goal that Grok Build will pursue")
         assertThat(catalog.byName("goal")!!.origin).isEqualTo(Origin.BuiltIn)
         assertThat(catalog.byName("standup")).isEqualTo(SlashCommand("standup", "Standup notes", Kind.Command))
         assertThat(catalog.entries.last()).isEqualTo(SlashCommand("deploy", "Deploy the app", origin = Origin.Project))
@@ -179,7 +179,7 @@ class SlashCommandRepositoryTest {
 
         val catalog = repo.load(repoScope)
 
-        assertThat(catalog.byName("goal")!!.description).isEqualTo("Set a goal that Cursor will pursue")
+        assertThat(catalog.byName("goal")!!.description).isEqualTo("Set a goal that Grok Build will pursue")
         assertThat(catalog.byName("deploy")).isNull()
         assertThat(catalog.byName("review")).isNotNull()
         assertThat(api.repoCalls).hasSize(1)

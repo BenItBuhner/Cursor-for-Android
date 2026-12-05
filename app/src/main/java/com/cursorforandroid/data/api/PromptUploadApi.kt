@@ -113,7 +113,7 @@ class ConnectPromptUploadApi(
             teamId = teamId,
         )
         val response = call("PresignPromptUpload", request, PresignDto.serializer(), PresignResponseDto.serializer())
-        val uploadId = response.uploadId?.takeIf { it.isNotBlank() } ?: throw ConnectRpcException(200, null, "Cursor answered the upload request without an upload id.")
+        val uploadId = response.uploadId?.takeIf { it.isNotBlank() } ?: throw ConnectRpcException(200, null, "Grok Build answered the upload request without an upload id.")
         val multipart = response.multipart ?: throw ConnectRpcException(200, null, "Prompt upload presign returned no upload instructions.")
         val parts = multipart.parts.mapNotNull { part ->
             val url = part.url?.takeIf { it.isNotBlank() } ?: return@mapNotNull null

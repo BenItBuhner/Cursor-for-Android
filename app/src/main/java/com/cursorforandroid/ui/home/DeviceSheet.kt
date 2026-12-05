@@ -80,7 +80,7 @@ private fun deviceEntries(
     )
     add(PickerDivider("refresh-divider"))
     add(PickerAction("refresh", "Refresh devices", onClick = onRefresh, icon = CursorIcons.Refresh, busy = loading))
-    add(PickerNote("note", "This phone can't run an agent itself. Cloud is Cursor's hosted VM; a machine or team pool is one you've left online."))
+    add(PickerNote("note", "This phone can't run an agent itself. Cloud is Grok Build's hosted VM; a machine or team pool is one you've left online."))
 }
 
 private fun remoteEntries(query: String, devices: List<DeviceOption>, selected: DeviceTarget, onSelect: (DeviceTarget) -> Unit): List<PickerEntry> = buildList {

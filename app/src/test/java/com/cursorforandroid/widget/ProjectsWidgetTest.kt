@@ -65,7 +65,7 @@ class ProjectsWidgetTest {
             listOf("Notes"),
             listOf("Home automation"),
         ).inOrder()
-        assertThat(rows.first().texts()).containsExactly("Cursor for Android", "2m", "4").inOrder()
+        assertThat(rows.first().texts()).containsExactly("Grok Build for Android", "2m", "4").inOrder()
         assertThat(rows[2].texts()).containsExactly("Visual engine", "15m", "3").inOrder()
         // No chats, no count; a stand-in has no age until its row is fetched.
         assertThat(rows[4].texts()).containsExactly("Codex Poly Bot", "3h").inOrder()
@@ -82,7 +82,7 @@ class ProjectsWidgetTest {
         val forced = render(snapshot, projects.copy(layout = WidgetLayout.Large), medium).rowViews()
         assertThat(tall.map { it.texts() }).isEqualTo(short.map { it.texts() })
         assertThat(forced.map { it.texts() }).isEqualTo(short.map { it.texts() })
-        assertThat(tall.first().texts()).containsExactly("Cursor for Android", "2m", "4").inOrder()
+        assertThat(tall.first().texts()).containsExactly("Grok Build for Android", "2m", "4").inOrder()
     }
 
     @Test
@@ -97,7 +97,7 @@ class ProjectsWidgetTest {
         // With Status off, nothing moves.
         val still = render(ProjectsWidgetFixture.snapshot(ThemeMode.Dark, now), projects.copy(elements = projects.elements - RowElement.Status), medium).rowViews()
         assertThat(still.flatMap { it.progressBars() }).isEmpty()
-        assertThat(still.first().iconNames()).containsExactly("Cursor for Android")
+        assertThat(still.first().iconNames()).containsExactly("Grok Build for Android")
     }
 
     @Test
@@ -201,7 +201,7 @@ class ProjectsWidgetTest {
     /** The Project icons: the images described by a name rather than a state. */
     private fun View.iconNames(): List<String> = descendants().filterIsInstance<ImageView>()
         .mapNotNull { it.contentDescription?.toString() }
-        .filter { it !in setOf("Unread", "Failed", "Cursor") && !it.startsWith("Choose") && it != "Refresh" && it != "New chat" }
+        .filter { it !in setOf("Unread", "Failed", "Grok Build") && !it.startsWith("Choose") && it != "Refresh" && it != "New chat" }
 
     private fun View.progressBars(): List<ProgressBar> = descendants().filterIsInstance<ProgressBar>()
 

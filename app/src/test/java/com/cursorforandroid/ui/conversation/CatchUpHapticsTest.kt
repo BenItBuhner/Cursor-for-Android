@@ -133,7 +133,7 @@ class CatchUpHapticsTest {
         compose.waitForIdle()
         status.value = CatchUpStatus.Checking
         compose.waitForIdle()
-        status.value = CatchUpStatus.Failed("Cursor couldn't be reached. Check your connection.")
+        status.value = CatchUpStatus.Failed("Grok Build couldn't be reached. Check your connection.")
         compose.waitForIdle()
         assertThat(recorder.played).containsExactlyElementsIn(felt(Haptic.Subtle, Haptic.Reject)).inOrder()
     }

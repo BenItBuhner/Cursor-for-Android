@@ -253,7 +253,7 @@ class ConfigChangeInPlaceTest {
     }
 
     private companion object {
-        const val HOME_PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+        const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
         const val CHAT_ID = "bc-demo-0017"
         val TITLE = hasText("Weekly dependency bump") and hasAnyAncestor(hasTestTag("chat-header"))
         val REPLY = hasText("Bumped AGP, Kotlin and the Compose BOM; build and tests green.")

@@ -85,7 +85,7 @@ private fun chatsEntries(prefs: ListPreferences, repoSlugs: List<String>, unread
     add(
         filterRow(FilterKind.Source, CursorIcons.Globe, prefs) {
             checklist(SourceFilter.entries, { it.label }, { it in prefs.sources }, viewModel::toggleSource) +
-                PickerNote("source-note", "Where each chat was started, as your Cursor account records it. Chats started from this app count as \"This device\"; the account sees them as API.")
+                PickerNote("source-note", "Where each chat was started, as your Grok Build account records it. Chats started from this app count as \"This device\"; the account sees them as API.")
         },
     )
     add(filterRow(FilterKind.Environment, CursorIcons.Cloud, prefs) { checklist(EnvironmentFilter.entries, { it.label }, { it in prefs.environments }, viewModel::toggleEnvironment) })

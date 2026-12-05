@@ -67,7 +67,8 @@ import kotlinx.coroutines.launch
 
 /** The words that say what this app is, on the first screen a new install shows; one line, quoted by the tests. */
 object SignInCopy {
-    const val UNOFFICIAL = "Unofficial client for Cursor Cloud Agents; not affiliated with Anysphere, Inc."
+    const val UNOFFICIAL =
+        "Unofficial client for Grok Build (formerly Cursor) cloud agents; not affiliated with Anysphere, Inc., xAI or SpaceX."
 }
 
 /**
@@ -104,7 +105,11 @@ fun SignInScreen(graph: AppGraph) {
             Spacer(Modifier.height(22.dp))
             Text("Sign in", style = type.pageTitle, color = colors.textPrimary)
             Spacer(Modifier.height(6.dp))
-            Text("Use your Cursor account to see and run your cloud agents.", style = type.base, color = colors.textSecondary)
+            Text(
+                "Use your Grok Build account (formerly Cursor) to see and run your cloud agents.",
+                style = type.base,
+                color = colors.textSecondary,
+            )
             Spacer(Modifier.height(6.dp))
             Text(SignInCopy.UNOFFICIAL, style = type.small, color = colors.textTertiary)
             signedOutReason?.let {
@@ -122,13 +127,13 @@ fun SignInScreen(graph: AppGraph) {
                 )
                 LoginProgress.Finishing -> LoginInProgress(
                     title = "Setting up this device…",
-                    detail = "Creating an API key for this app and checking it against Cursor.",
+                    detail = "Creating an API key for this app and checking it against Grok Build.",
                     onCancel = graph.session::cancelCursorLogin,
                     onReopen = null,
                 )
                 LoginProgress.Idle, is LoginProgress.Failed -> {
                     CursorButton(
-                        "Continue with Cursor",
+                        "Continue with Grok Build",
                         onClick = ::continueWithCursor,
                         primary = true,
                         icon = CursorIcons.Cube,
@@ -158,8 +163,8 @@ fun SignInScreen(graph: AppGraph) {
             CursorButton("Try the demo", onClick = { scope.launch { graph.session.enterDemo() } }, icon = CursorIcons.Sparkle)
             Spacer(Modifier.height(20.dp))
             Text(
-                "Signing in with Cursor creates an API key for this app, named after this phone, that you can revoke any time at " +
-                    "cursor.com/dashboard/api. Keys are stored encrypted on this device and only sent to Cursor.",
+                "Signing in with Grok Build creates an API key for this app, named after this phone, that you can revoke any time at " +
+                    "cursor.com/dashboard/api. Keys are stored encrypted on this device and only sent to Grok Build.",
                 style = type.small,
                 color = colors.textQuaternary,
             )
@@ -246,7 +251,7 @@ private fun ApiKeySection(graph: AppGraph) {
     }
     AnimatedVisibility(expanded, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
         Column(Modifier.padding(bottom = 10.dp)) {
-            Text("A user API key from the Cursor dashboard, or a service account key.", style = type.small, color = colors.textTertiary)
+            Text("A user API key from the Grok Build dashboard, or a service account key.", style = type.small, color = colors.textTertiary)
             Spacer(Modifier.height(10.dp))
             Row(
                 Modifier

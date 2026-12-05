@@ -28,7 +28,7 @@ object TimelineBuilder {
 
     /** What the row says for a turn whose log the server has let go (about a day after the run) with no record to read it from. */
     const val EXPIRED_TITLE = "Activity for this turn expired on the server"
-    const val EXPIRED_DETAIL = "Cursor keeps a run's log for about a day; the reply is the transcript's."
+    const val EXPIRED_DETAIL = "Grok Build keeps a run's log for about a day; the reply is the transcript's."
     /** The expired rows' dismiss key (see `NoticeCard.dismissKey`): closing one puts every expired row in the chat away. */
     const val EXPIRED_DISMISS_KEY = "expired-activity"
 

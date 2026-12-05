@@ -283,7 +283,7 @@ class NewChatHomeScreenshotTest {
         compose.waitUntil(10_000) { shortcuts() == 5 }
         compose.mainClock.autoAdvance = false
         val start = shortcutCentre(NewChatHomeFixtures.SHIPYARD_NAME)
-        val carried = lerp(start, shortcutCentre("Cursor for Android"), 0.8f)
+        val carried = lerp(start, shortcutCentre("Grok Build for Android"), 0.8f)
         projectList().performTouchInput { down(start) }
         pass(2 * LONG_PRESS + 100)
         projectList().performTouchInput { for (step in 1..8) moveTo(lerp(start, carried, step / 8f)) }

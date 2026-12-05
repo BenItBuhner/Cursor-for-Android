@@ -375,7 +375,7 @@ class AgentsViewModelTest {
         // Work the user did not ask for shows nothing: a poll's round is not the reader's spinner.
         assertThat(sidebarTail(loaded.copy(hasMore = true), quietWork)).isEqualTo(SidebarTail.More)
         assertThat(sidebarTail(loaded, quietWork)).isEqualTo(SidebarTail.None)
-        assertThat(sidebarTail(loaded.copy(hasMore = true, loadMoreError = "Rate limited by Cursor. Try again in 3 s."), idle)).isEqualTo(SidebarTail.Failed("Rate limited by Cursor. Try again in 3 s."))
+        assertThat(sidebarTail(loaded.copy(hasMore = true, loadMoreError = "Rate limited by Grok Build. Try again in 3 s."), idle)).isEqualTo(SidebarTail.Failed("Rate limited by Grok Build. Try again in 3 s."))
         // A page being fetched again outranks the words of the one that failed.
         assertThat(sidebarTail(loaded.copy(isLoadingMore = true, hasMore = true, loadMoreError = "old words"), page)).isEqualTo(SidebarTail.Loading(listOf("list page 2")))
         assertThat(sidebarTail(loaded.copy(hasMore = true), idle)).isEqualTo(SidebarTail.More)

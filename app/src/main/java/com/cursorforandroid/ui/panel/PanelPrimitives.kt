@@ -200,7 +200,7 @@ internal fun RequiresExtendedRow(availability: SectionAvailability.RequiresExten
     StateRow(
         icon = CursorIcons.Shield,
         title = if (!extendedOn) "Needs Extended mode" else if (availability.ready) "Extended mode is on" else "Arrives with a later build",
-        detail = availability.reason + if (!extendedOn) ". Turn Extended mode on in Settings to use Cursor's undocumented endpoints for it." else "",
+        detail = availability.reason + if (!extendedOn) ". Turn Extended mode on in Settings to use Grok Build's undocumented endpoints for it." else "",
         tint = CursorTheme.colors.orange,
         modifier = modifier.testTag("requires-extended"),
     )

@@ -174,7 +174,7 @@ class AgentLinkBackTest {
     }
 
     private companion object {
-        const val COORDINATOR = "Cursor for Android"
+        const val COORDINATOR = "Grok Build for Android"
         const val COORDINATOR_ID = "bc-bae107cb-2562-40b2-b814-4f8eca874668"
         const val BACK_STACK = "Make back navigation follow history"
         const val BACK_STACK_ID = "bc-0cbcf799-5a79-59fd-b8b3-b855a5bba8bf"
@@ -183,6 +183,6 @@ class AgentLinkBackTest {
         const val COORDINATOR_REPLY = "First, [Make back navigation follow history]($BACK_STACK_ID) is on the back stack."
         const val WORKER_REPLY = "Fifth, [Make agent links tappable]($RENDERER_ID) has the renderer.\n\n" +
             "Sixth, [the coordinator]($COORDINATOR_ID) has the plan."
-        const val HOME_PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+        const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
     }
 }

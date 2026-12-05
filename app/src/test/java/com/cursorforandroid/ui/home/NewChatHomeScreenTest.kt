@@ -96,7 +96,7 @@ class NewChatHomeScreenTest {
     fun `Projects pins every Project with what is working in it, and a tap opens that Project`() {
         show(NewChatHome.PROJECTS)
         compose.waitUntil(10_000) { shortcuts() == 5 }
-        listOf(NewChatHomeFixtures.BILLING_NAME, NewChatHomeFixtures.SHIPYARD_NAME, "Design system", "Cursor for Android", NewChatHomeFixtures.PIPELINE_NAME)
+        listOf(NewChatHomeFixtures.BILLING_NAME, NewChatHomeFixtures.SHIPYARD_NAME, "Design system", "Grok Build for Android", NewChatHomeFixtures.PIPELINE_NAME)
             .forEach { compose.onNodeWithText(it).assertExists() }
         compose.onNode(hasText(NewChatHomeFixtures.BILLING_NAME) and hasContentDescription("1 agent working")).assertExists()
         compose.onNode(hasText(NewChatHomeFixtures.SHIPYARD_NAME) and hasContentDescription("2 agents working")).assertExists()

@@ -116,7 +116,7 @@ object KnownDevices {
 
     val cloud: DeviceOption = DeviceOption(
         target = DeviceTarget.Cloud,
-        subtitle = "Cursor-hosted VM",
+        subtitle = "Hosted by Grok Build",
         online = true,
         section = DeviceSection.Cloud,
     )

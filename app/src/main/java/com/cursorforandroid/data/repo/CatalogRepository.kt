@@ -338,7 +338,7 @@ class CatalogRepository(
     private fun rateLimited() = CursorApiException(
         httpCode = 429,
         code = "rate_limited",
-        message = "Cursor allows one repository refresh a minute.",
+        message = "Grok Build allows one repository refresh a minute.",
     )
 
     companion object {

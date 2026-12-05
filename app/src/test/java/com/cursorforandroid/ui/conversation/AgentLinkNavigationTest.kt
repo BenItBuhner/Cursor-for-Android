@@ -76,7 +76,7 @@ class AgentLinkNavigationTest {
 
     @Before
     fun setUp() {
-        api.addFinishedAgent(coordinator, "Cursor for Android", Triple("run-c1", "Who is on Bennett's navigation report?", reply))
+        api.addFinishedAgent(coordinator, "Grok Build for Android", Triple("run-c1", "Who is on Bennett's navigation report?", reply))
         api.addFinishedAgent(listed, "Make back navigation follow history", Triple("run-l1", "Make back follow history.", "On it."))
         val context = ApplicationProvider.getApplicationContext<Context>()
         graph = AppGraph(

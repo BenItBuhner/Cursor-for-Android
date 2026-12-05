@@ -79,7 +79,7 @@ class PullRequestApi(
 
     override suspend fun pullRequest(prUrl: String): PullRequestDetails {
         val response = scm("GetPullRequest", GetPullRequestDto(prUrl, skipCache = false), GetPullRequestDto.serializer(), GetPullRequestResponseDto.serializer())
-        val pr = response.pullRequest ?: throw ConnectRpcException(200, null, "Cursor has no record of this pull request.")
+        val pr = response.pullRequest ?: throw ConnectRpcException(200, null, "Grok Build has no record of this pull request.")
         return detailsOf(prUrl, pr)
     }
 
@@ -150,7 +150,7 @@ class PullRequestApi(
         return CreatedPullRequest(
             url = response.prUrl?.takeIf { it.isNotBlank() },
             branchName = response.branchName?.takeIf { it.isNotBlank() },
-            error = response.error?.takeIf { it.isNotBlank() } ?: if (response.success == false) "Cursor could not open the pull request." else null,
+            error = response.error?.takeIf { it.isNotBlank() } ?: if (response.success == false) "Grok Build could not open the pull request." else null,
         )
     }
 

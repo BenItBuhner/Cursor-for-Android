@@ -95,7 +95,7 @@ class PromptUploader(
         }
         if (presigned.parts.isEmpty()) {
             abortQuietly(presigned)
-            throw PromptUploadException(file.name, "Couldn't upload ${file.name}: Cursor returned no upload instructions.")
+            throw PromptUploadException(file.name, "Couldn't upload ${file.name}: Grok Build returned no upload instructions.")
         }
         progress(0L, total)
         try {

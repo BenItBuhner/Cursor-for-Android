@@ -290,7 +290,7 @@ class SettingsScreenshotTest {
         compose.waitUntil(30_000) { modeReadsOn() }
         scrollToBottom()
         openDebugSheet()
-        compose.onNodeWithText("Cloud Agents v1 · v0 transcript · Cursor account service").assertIsDisplayed()
+        compose.onNodeWithText("Cloud Agents v1 · v0 transcript · Grok Build account service").assertIsDisplayed()
         compose.onNodeWithText(SettingsDebugCopy.TITLE).assertIsDisplayed()
         compose.onNodeWithText(ProjectDiagnosticsCopy.TITLE).assertIsDisplayed()
         compose.onNodeWithTag(SendDiagnosticsCopy.TAG).assertIsEnabled()
@@ -311,6 +311,6 @@ class SettingsScreenshotTest {
 
     private companion object {
         val FIXED_NOW: Long = Instant.parse("2025-01-15T14:00:00Z").toEpochMilli()
-        val USER = CursorUser("Cursor for Android (Pixel 9)", "alex@example.com", "Alex", "Rivera", 7L)
+        val USER = CursorUser("Grok Build for Android (Pixel 9)", "alex@example.com", "Alex", "Rivera", 7L)
     }
 }

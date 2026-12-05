@@ -252,8 +252,9 @@ class NoRepoLaunchWireTest {
         assertThat(failed.agentId).isEqualTo(id)
         // Not a bare "took too long": the chat was looked for by id, is nowhere, and a retry is safe.
         assertThat(failed.reason).isEqualTo(
-            "Cursor didn't answer the request to start this chat, and no chat appeared on your account. " +
-                "Send it again to retry: a chat Cursor did create after all is picked up rather than started twice.",
+            "Grok Build didn't answer the request to start this chat, and no chat appeared on your account. " +
+                "Send it again to retry: a chat Grok Build did create after all is picked up " +
+                "rather than started twice.",
         )
         assertThat(contract.reads).hasSize(AgentRepository.LOST_REPLY_PROBES)
         assertThat(contract.reads.toSet()).containsExactly("/v1/agents/$id")
