@@ -13242,7 +13242,7 @@
     <ID>MaxLineLength:ReleaseNotesFormatTest.kt:ReleaseNotesFormatTest$assertThat(ReleaseNotesFormat.lead("## Projects\n\n- **Projects no longer leak** into the list. Root cause: things.\n- Another."))</ID>
     <ID>MaxLineLength:ReleaseNotesFormatTest.kt:ReleaseNotesFormatTest$assertThat(ReleaseNotesFormat.lead("See [the docs](https://example.com) for `adb install -r` and __more__.")).isEqualTo("See the docs for adb install -r and more.")</ID>
     <ID>MaxLineLength:ReleaseNotesFormatTest.kt:ReleaseNotesFormatTest$fun</ID>
-    <ID>MaxLineLength:ReleaseNotesFormatTest.kt:ReleaseNotesFormatTest$listOf("versionCode", "Signing certificate", "**Install:**", "Upgrading from v0.1.0", "uninstall Grok Build", "Release notes generated", "What's Changed", "Full Changelog", "pull/133")</ID>
+    <ID>MaxLineLength:ReleaseNotesFormatTest.kt:ReleaseNotesFormatTest$listOf("versionCode", "Signing certificate", "**Install:**", "Upgrading from v0.1.0", "uninstall Cursor", "Release notes generated", "What's Changed", "Full Changelog", "pull/133")</ID>
     <ID>MaxLineLength:ReleaseNotesFormatTest.kt:ReleaseNotesFormatTest$val dto = GitHubReleaseDto(tagName = WhatsNewFixtures.TAG, publishedAt = WhatsNewFixtures.PUBLISHED_AT, htmlUrl = WhatsNewFixtures.HTML_URL, body = WhatsNewFixtures.BODY)</ID>
     <ID>MaxLineLength:RemoteDesktop.kt:DesktopEligibility$agent.envType == EnvType.MACHINE -&gt; "This chat runs on your own machine, whose desktop streams through a relay this app doesn't carry."</ID>
     <ID>MaxLineLength:RemoteDesktop.kt:DesktopFailure.NoDesktop$data</ID>
@@ -14906,7 +14906,6 @@
     <ID>MaxLineLength:SignInScreen.kt:Modifier.widthIn(max = CursorDimens.formMaxWidth).fillMaxWidth().fadingVerticalScroll(surface = colors.canvas).padding(horizontal = 24.dp, vertical = 32.dp)</ID>
     <ID>MaxLineLength:SignInScreen.kt:Row</ID>
     <ID>MaxLineLength:SignInScreen.kt:Text("A user API key from the Grok Build dashboard, or a service account key.", style = type.small, color = colors.textTertiary)</ID>
-    <ID>MaxLineLength:SignInScreen.kt:Text("Use your Grok Build account to see and run your cloud agents.", style = type.base, color = colors.textSecondary)</ID>
     <ID>MaxLineLength:SignInScreen.kt:decorationBox = { inner -&gt; Box { if (key.isEmpty()) Text("key_…", style = type.code.copy(fontSize = type.base.fontSize), color = colors.textQuaternary); inner() } }</ID>
     <ID>MaxLineLength:SignInScreen.kt:if (onReopen != null) CursorButton("Open browser again", onClick = onReopen, icon = CursorIcons.ExternalLink)</ID>
     <ID>MaxLineLength:SignInScreen.kt:keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Go, autoCorrectEnabled = false)</ID>
@@ -17706,7 +17705,7 @@
     <ID>MaxLineLength:WhatsNewScreen.kt:WhatsNewCopy$const val UNAVAILABLE_HINT = "The notes are read from the release on GitHub when the app is opened; the release page has everything."</ID>
     <ID>MaxLineLength:WhatsNewScreen.kt:onClick = { uriHandler.openUri(notes?.htmlUrl?.takeIf { it.isNotBlank() } ?: GitHubReleasesClient.releasesPageUrl(BuildConfig.GITHUB_REPO)) }</ID>
     <ID>MaxLineLength:WhatsNewScreenTest.kt:WhatsNewScreenTest$CompositionLocalProvider</ID>
-    <ID>MaxLineLength:WhatsNewScreenTest.kt:WhatsNewScreenTest$assertAbsent("versionCode", "Install:", "Signing certificate", "Upgrading from v0.1.0", "uninstall Grok Build", "What's Changed", "Full Changelog")</ID>
+    <ID>MaxLineLength:WhatsNewScreenTest.kt:WhatsNewScreenTest$assertAbsent("versionCode", "Install:", "Signing certificate", "Upgrading from v0.1.0", "uninstall Cursor", "What's Changed", "Full Changelog")</ID>
     <ID>MaxLineLength:WhatsNewScreenTest.kt:WhatsNewScreenTest$fun</ID>
     <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest$/** A graph on a device running [version], with that version's notes already on its disk, unread; nothing here reaches GitHub. */</ID>
     <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest$// The release date and the updater's status line carry dates; the clock, zone and locale are pinned so they read the same everywhere.</ID>

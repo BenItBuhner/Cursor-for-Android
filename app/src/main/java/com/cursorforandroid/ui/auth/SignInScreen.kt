@@ -105,7 +105,11 @@ fun SignInScreen(graph: AppGraph) {
             Spacer(Modifier.height(22.dp))
             Text("Sign in", style = type.pageTitle, color = colors.textPrimary)
             Spacer(Modifier.height(6.dp))
-            Text("Use your Grok Build account (formerly Cursor) to see and run your cloud agents.", style = type.base, color = colors.textSecondary)
+            Text(
+                "Use your Grok Build account (formerly Cursor) to see and run your cloud agents.",
+                style = type.base,
+                color = colors.textSecondary,
+            )
             Spacer(Modifier.height(6.dp))
             Text(SignInCopy.UNOFFICIAL, style = type.small, color = colors.textTertiary)
             signedOutReason?.let {
