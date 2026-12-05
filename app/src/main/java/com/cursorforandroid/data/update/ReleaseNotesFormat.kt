@@ -26,6 +26,10 @@ object ReleaseNotesFormat {
     private val FULL_CHANGELOG = Regex("""^\*\*Full Changelog\*\*""", RegexOption.IGNORE_CASE)
     private val REINSTALL_NOTICE = Regex("""^Upgrading from v0\.1\.0\b""", RegexOption.IGNORE_CASE)
     private const val INSTALL_LINE = "**Install:**"
+    private val NEW_CONTRIBUTORS = Regex("""^#{1,6}\s+New Contributors\b""", RegexOption.IGNORE_CASE)
+
+    /** ` by @author in https://github.com/…/pull/598`: what GitHub appends to each pull request's title in the list. */
+    private val PR_ATTRIBUTION = Regex("""\s+by\s+@\S+\s+in\s+\S+\s*$""")
 
     /** `- `, `* `, `+ `, `1. `, `1) `: what a list item starts with, so its text can be read without the marker. */
     private val LIST_MARKER = Regex("""^(?:[-*+]|\d{1,3}[.)])\s+""")
@@ -34,11 +38,18 @@ object ReleaseNotesFormat {
     private val INLINE_MARKS = Regex("""\*\*|__|`""")
     private val SPACES = Regex("""\s+""")
 
-    /** The release as the What's new page shows it; null for a draft, a tag that is not a version, or a body with nothing curated in it. */
+    /**
+     * The release as the What's new page shows it; null for a draft, a tag that is not a version, or a stable body
+     * with nothing curated in it. A pre-release is published as the workflow wrote it and often stays that way, so
+     * one with nothing curated reads as its generated change list instead ([changeList]), marked
+     * [ReleaseNotes.provisional] so curated notes pasted in later still replace it.
+     */
     fun from(dto: GitHubReleaseDto): ReleaseNotes? {
         if (dto.draft) return null
         val version = AppVersion.parse(dto.tagName) ?: return null
-        val markdown = curated(dto.body) ?: return null
+        val curated = curated(dto.body)
+        val fallback = if (curated == null && (dto.prerelease || version.isPreRelease)) changeList(dto.body) else null
+        val markdown = curated ?: fallback ?: return null
         return ReleaseNotes(
             tagName = dto.tagName,
             versionName = version.toString(),
@@ -46,7 +57,26 @@ object ReleaseNotesFormat {
             htmlUrl = dto.htmlUrl ?: "",
             markdown = markdown,
             lead = lead(markdown),
+            provisional = curated == null,
         )
+    }
+
+    /**
+     * GitHub's generated "What's Changed" list as plain bullets: each pull request's title, without the ` by @author
+     * in <link>` GitHub appends, and without the category headings, the "New Contributors" section and the "Full
+     * Changelog" line. Null when the body has no such list or it is empty.
+     */
+    fun changeList(body: String?): String? {
+        val lines = body?.lines().orEmpty()
+        val start = lines.indexOfFirst { WHATS_CHANGED.containsMatchIn(it.trim()) }
+        if (start < 0) return null
+        return lines.asSequence().drop(start + 1).map { it.trim() }
+            .takeWhile { !FULL_CHANGELOG.containsMatchIn(it) && !NEW_CONTRIBUTORS.containsMatchIn(it) }
+            .mapNotNull { line -> LIST_MARKER.find(line)?.let { line.substring(it.range.last + 1) } }
+            .map { it.replace(PR_ATTRIBUTION, "").trim() }
+            .filter { it.isNotEmpty() }
+            .joinToString("\n") { "- $it" }
+            .ifBlank { null }
     }
 
     /**

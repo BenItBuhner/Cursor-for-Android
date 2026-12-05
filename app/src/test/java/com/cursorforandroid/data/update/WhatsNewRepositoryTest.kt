@@ -132,6 +132,38 @@ class WhatsNewRepositoryTest {
     }
 
     @Test
+    fun `an alpha with nothing curated shows its change list, and pasted notes replace it`() = runBlocking {
+        val alpha = "0.5.0-alpha.3"
+        val tag = "v$alpha"
+        val withoutNotes = WhatsNewFixtures.releaseJson(tag, WhatsNewFixtures.BODY_WITHOUT_NOTES, prerelease = true)
+        responses[tag] = { MockResponse().setBody(withoutNotes) }
+        val repo = repository(alpha)
+
+        repo.refreshNow()
+        val standIn = repo.notes.value!!
+        assertThat(standIn.provisional).isTrue()
+        assertThat(standIn.versionName).isEqualTo(alpha)
+        assertThat(repo.unread.first()).isEqualTo(standIn)
+
+        // The next start shows it from disk without asking, within the interval.
+        val next = repository(alpha)
+        next.refreshNow()
+        assertThat(next.notes.value).isEqualTo(standIn)
+        assertThat(paths()).hasSize(1)
+
+        // Past it, GitHub is asked again; the curated notes are final from then on.
+        now += WhatsNewRepository.NO_NOTES_RETRY_MS
+        responses[tag] = { MockResponse().setBody(WhatsNewFixtures.releaseJson(tag, prerelease = true)) }
+        val later = repository(alpha)
+        later.refreshNow()
+        assertThat(later.notes.value!!.markdown).isEqualTo(WhatsNewFixtures.CURATED)
+        assertThat(later.notes.value!!.provisional).isFalse()
+        now += WhatsNewRepository.NO_NOTES_RETRY_MS
+        repository(alpha).refreshNow()
+        assertThat(paths()).hasSize(2)
+    }
+
+    @Test
     fun `a failed request leaves the notes as they were and is retried an hour later at the earliest`() = runBlocking {
         responses[WhatsNewFixtures.TAG] = { MockResponse().setResponseCode(500) }
         val repo = repository()
