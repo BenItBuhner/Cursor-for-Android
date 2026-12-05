@@ -38,6 +38,8 @@ data class CachedReleaseNotes(val versionName: String, val fetchedAtMs: Long, va
  * that had nothing curated yet is asked about again after [NO_NOTES_RETRY_MS]; a request that failed (no network,
  * GitHub's rate limit) is retried after [FAILED_RETRY_MS] at the earliest, and never before the next start otherwise.
  * A CI build — a version with build metadata after `+` — is never released as such, so it asks nothing at all.
+ * A pre-release with nothing curated shows its generated change list (see [ReleaseNotesFormat.from]) and is asked
+ * about again after [NO_NOTES_RETRY_MS] like a release with no notes, so notes pasted in later replace it.
  *
  * Whether the notes are *unread* is this device's: the version whose page was last opened is in the preferences,
  * and [unread] carries the notes only while the installed version is not that one. Device-level like the updater,
@@ -80,10 +82,13 @@ class WhatsNewRepository(
         val cached = cache.read(CACHE_KEY, CachedReleaseNotes.serializer(), CACHE_VERSION)?.value?.takeIf { it.versionName == installedVersionName }
         if (cached?.notes != null) {
             _notes.value = cached.notes
-            return@withLock
+            // Curated notes are final; a pre-release's stand-in change list is asked about again,
+            // as "nothing there" is.
+            if (!cached.notes.provisional) return@withLock
         }
         val at = now()
-        // A recent "nothing there" stands; a clock that went backwards does not keep it standing forever.
+        // A recent "nothing there" (or stand-in) stands; a clock that went backwards does not keep it standing
+        // forever.
         if (cached != null && at - cached.fetchedAtMs in 0 until NO_NOTES_RETRY_MS) return@withLock
         lastAttemptMs?.let { if (at - it in 0 until FAILED_RETRY_MS) return@withLock }
         // A `0.3.38-dev` or `0.3.38-dev.42+gabc1234` build has no release to look for; the tag it would ask about never exists.
@@ -96,7 +101,8 @@ class WhatsNewRepository(
         } catch (_: Throwable) {
             return@withLock
         }
-        val notes = dto?.let(ReleaseNotesFormat::from)
+        // A release that has since gone (or lost its list) does not take away a stand-in the device already showed.
+        val notes = dto?.let(ReleaseNotesFormat::from) ?: cached?.notes
         cache.write(CACHE_KEY, CachedReleaseNotes.serializer(), CACHE_VERSION, CachedReleaseNotes(installedVersionName, at, notes))
         _notes.value = notes
     }
