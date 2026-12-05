@@ -326,7 +326,7 @@ class AgentRepositoryTest {
         api.failListAgents = CursorApiException(429, "rate_limited", "Too many requests from this key.")
         assertThat(repo.loadMore()).isEqualTo(RefreshOutcome.Failed)
         val failed = repo.state.value
-        assertThat(failed.loadMoreError).isEqualTo("Rate limited by Cursor: Too many requests from this key. Try again in a moment.")
+        assertThat(failed.loadMoreError).isEqualTo("Rate limited by Grok Build: Too many requests from this key. Try again in a moment.")
         assertThat(failed.error).isNull()
         assertThat(failed.isLoadingMore).isFalse()
         assertThat(failed.hasMore).isTrue()

@@ -207,7 +207,7 @@ class RefreshBenchmarkTest {
         Project("bc-revenue", "Revenue Scaling Pipeline", 115, ProjectAppearance("lightning", "green"), ageHours = 1),
         Project("bc-noetic", "Noetic", 28, null, ageHours = 30),
         Project("bc-murmur", "Murmur", 6, ProjectAppearance("target", "purple"), ageHours = 60),
-        Project("bc-mobile", "Cursor for Android", 17, ProjectAppearance("lightning", "default"), ageHours = 3),
+        Project("bc-mobile", "Grok Build for Android", 17, ProjectAppearance("lightning", "default"), ageHours = 3),
         Project("bc-meter", "Codex Meter", 2, ProjectAppearance("gauge", "cyan"), ageHours = 400),
         Project("bc-retro", "Q2 launch retro", 4, ProjectAppearance("flag", "yellow"), archived = true, ageHours = 900),
     )

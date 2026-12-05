@@ -154,7 +154,7 @@ class CursorLoginTest {
     fun `mints the key over Connect JSON with the session token and the expiry in millis`() = runBlocking<Unit> {
         server.enqueue(MockResponse().setBody("""{"apiKey":"key_minted"}"""))
 
-        val key = login.mintApiKey(accessToken = "session-token", name = "Cursor for Android (Pixel)", expiresAtMs = 1_735_689_600_000L)
+        val key = login.mintApiKey(accessToken = "session-token", name = "Grok Build for Android (Pixel)", expiresAtMs = 1_735_689_600_000L)
 
         assertThat(key).isEqualTo("key_minted")
         val request = server.takeRequest()
@@ -164,7 +164,7 @@ class CursorLoginTest {
         assertThat(request.getHeader("Content-Type")).isEqualTo("application/json")
         assertThat(request.getHeader("Connect-Protocol-Version")).isEqualTo("1")
         val body = Json.parseToJsonElement(request.body.readUtf8()).jsonObject
-        assertThat(body["name"]?.jsonPrimitive?.content).isEqualTo("Cursor for Android (Pixel)")
+        assertThat(body["name"]?.jsonPrimitive?.content).isEqualTo("Grok Build for Android (Pixel)")
         assertThat(body["expiresAt"]?.jsonPrimitive?.content).isEqualTo("1735689600000")
     }
 
@@ -233,7 +233,7 @@ class CursorLoginTest {
     fun `a sign-in already abandoned does not mint a key`() = runBlocking<Unit> {
         val minting = launch(Dispatchers.Unconfined, start = CoroutineStart.UNDISPATCHED) {
             cancel()
-            login.mintApiKey("session-token", "Cursor for Android (Pixel)", expiresAtMs = null)
+            login.mintApiKey("session-token", "Grok Build for Android (Pixel)", expiresAtMs = null)
         }
 
         minting.join()

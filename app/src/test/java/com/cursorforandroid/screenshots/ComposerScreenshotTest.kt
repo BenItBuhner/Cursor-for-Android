@@ -67,7 +67,7 @@ class ComposerScreenshotTest {
         show(
             mode = ThemeMode.Dark,
             value = "",
-            placeholder = "Ask Cursor to build, fix bugs, explore",
+            placeholder = "Ask Grok Build to build, fix bugs, explore",
             minLines = 3,
         )
         capture("29_composer_placeholder")
@@ -78,7 +78,7 @@ class ComposerScreenshotTest {
         show(
             mode = ThemeMode.Dark,
             value = "Fix the composer padding so the placeholder lines up with the plus button.",
-            placeholder = "Ask Cursor to build, fix bugs, explore",
+            placeholder = "Ask Grok Build to build, fix bugs, explore",
             minLines = 3,
         )
         capture("30_composer_typed")
@@ -100,7 +100,7 @@ class ComposerScreenshotTest {
         show(
             mode = ThemeMode.Light,
             value = "",
-            placeholder = "Ask Cursor to build, fix bugs, explore",
+            placeholder = "Ask Grok Build to build, fix bugs, explore",
             minLines = 3,
         )
         capture("32_composer_placeholder_light")

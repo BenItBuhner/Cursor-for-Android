@@ -106,7 +106,7 @@ class SidebarRowRecompositionTest {
     }
 
     private companion object {
-        const val HOME_PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+        const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
         const val UNKNOWN_SECTION = "no-such-section"
         /** Rows the demo's sidebar draws at least once on opening, so that "no row recomposed" means something. */
         const val MIN_ROWS = 10

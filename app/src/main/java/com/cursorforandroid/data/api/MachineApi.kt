@@ -36,7 +36,8 @@ class MachineApi(
             if (!e.rejectsArgument) throw e
             call("GetMachine", BcIdDto(agentId), BcIdDto.serializer(), GetMachineResponseDto.serializer())
         }
-        return referenceOf(response) ?: throw ConnectRpcException(200, null, "Cursor named no machine for this chat.")
+        return referenceOf(response)
+            ?: throw ConnectRpcException(200, null, "Grok Build named no machine for this chat.")
     }
 
     private suspend fun <I, O> call(method: String, body: I, requestSerializer: KSerializer<I>, responseSerializer: KSerializer<O>): O =

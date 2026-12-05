@@ -39,7 +39,7 @@ class TranscriptDiagnosticsTest {
     @Test
     fun `the report carries kinds, names, statuses, payload shapes and argument keys, and none of the text`() {
         val report = render()
-        assertThat(report).contains("Cursor for Android 0.3.7 · transcript diagnostics · 2026-09-14T04:00:00Z")
+        assertThat(report).contains("Grok Build for Android 0.3.7 · transcript diagnostics · 2026-09-14T04:00:00Z")
         // The engine beside the mode: Beta unless Stable was chosen, whatever the mode (see TranscriptEngine).
         assertThat(report).contains("mode=extended engine=beta")
         assertThat(TranscriptDiagnostics.render(TranscriptDiagnostics.Input("0.3.7", "2026-09-14T04:00:00Z", extendedMode = true, engine = TranscriptEngine.STABLE, agentId = null, agent = null, state = null))).contains("mode=extended engine=stable")
@@ -93,7 +93,7 @@ class TranscriptDiagnosticsTest {
             traceQueue = 0, traceInFlight = 1, traceWorkerRunning = true, expiredBeforeIso = "2026-09-07T10:00:00Z", expiredRuns = 7, failedTraces = 1,
             liveRunId = "run-160", following = true,
             liveStream = TranscriptLoadDiagnostics.LiveStreamLine(events = 3, status = "RUNNING", reconnecting = false, expired = false, finished = false, items = 2),
-            lastError = null, transcriptError = "Cursor took too long to respond. https://api.cursor.com/v0/agents/bc-1234/conversation", transcriptUnavailable = false,
+            lastError = null, transcriptError = "Grok Build took too long to respond. https://api.cursor.com/v0/agents/bc-1234/conversation", transcriptUnavailable = false,
             source = "record", record = TranscriptLoadDiagnostics.RecordLine(total = 8_320, firstStep = 8_060, turnsLoaded = 10, turnCount = 320, stateRead = true, empty = false, error = null),
             status = TranscriptLoadDiagnostics.StatusLine(
                 shown = "RUNNING", latestRun = "CANCELLED", streaming = false, rowRunning = false, accountRunning = true, rowNewerThanRecordMs = 600_000L,
@@ -125,7 +125,7 @@ class TranscriptDiagnosticsTest {
         assertThat(report).contains("  run turn@8301/…run161 FINISHED trace=shown(log) items=5 sendMessage: record=none rendered=yes via=log")
         assertThat(report).contains("  run turn@8310 - trace=shown(unpaired) items=2 sendMessage: record=missing result=yes rendered=missing via=record")
         assertThat(report).contains("live: run=…un-160 following=true stream=events:3,status:RUNNING,reconnecting:false,expired:false,finished:false,items:2")
-        assertThat(report).contains("errors: last=- transcript=\"Cursor took too long to respond. <url>\" transcriptUnavailable=false")
+        assertThat(report).contains("errors: last=- transcript=\"Grok Build took too long to respond. <url>\" transcriptUnavailable=false")
         assertThat(report).doesNotContain("bc-1234")
         // The shape dump: the newest turns step by step, then their calls.
         assertThat(report).contains("shapes: newest 1 turns of the record, oldest first (step: index · branch · keys:types; call: id · name · steps · args · result):")

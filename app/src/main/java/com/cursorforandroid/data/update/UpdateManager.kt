@@ -740,6 +740,6 @@ class UpdateManager(
         const val FOREGROUND_CHECK_INTERVAL_MS = 60 * 60 * 1000L
         /** How long a committed session's verdict is still expected; after that the session is treated as orphaned. */
         const val PENDING_INSTALL_TTL_MS = 10 * 60 * 1000L
-        const val SIGNATURE_MISMATCH_MESSAGE = "This release is signed with a different key than the installed build, so Android can't update it in place. Uninstall Cursor, then install the APK from the release page; you'll sign in again afterwards."
+        const val SIGNATURE_MISMATCH_MESSAGE = "This release is signed with a different key than the installed build, so Android can't update it in place. Uninstall Grok Build, then install the APK from the release page; you'll sign in again afterwards."
     }
 }

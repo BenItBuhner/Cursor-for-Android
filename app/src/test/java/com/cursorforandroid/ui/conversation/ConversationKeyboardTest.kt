@@ -302,9 +302,9 @@ class ConversationKeyboardTest {
 
     private companion object {
         const val IDLE_CHAT = "Cli exploration"
-        const val CHAT_PROMPT = "Explore how the Cursor CLI resumes cloud agents"
+        const val CHAT_PROMPT = "Explore how the Grok Build CLI resumes cloud agents"
         const val CHAT_PLACEHOLDER = "Follow up"
-        const val HOME_PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+        const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
         /** 48dp at 420dpi, the gesture navigation bar of the reference device. */
         const val NavigationBar = 126
         /** A keyboard of the reference recording's proportions, and how many frames its slow show and hide are sampled at. */

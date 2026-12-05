@@ -254,12 +254,13 @@ class CatchUpIndicatorTest {
         assertThat(pull.release()).isTrue()
         status.value = CatchUpStatus.Checking
         settle()
-        status.value = CatchUpStatus.Failed("Cursor couldn't be reached. Check your connection.")
+        status.value = CatchUpStatus.Failed("Grok Build couldn't be reached. Check your connection.")
         frame()
         assertThat(settled).isEmpty()
         settle()
         assertThat(pull.lift).isEqualTo(0f)
-        assertThat(settled).containsExactly(CatchUpStatus.Failed("Cursor couldn't be reached. Check your connection."))
+        assertThat(settled)
+            .containsExactly(CatchUpStatus.Failed("Grok Build couldn't be reached. Check your connection."))
     }
 
     @Test

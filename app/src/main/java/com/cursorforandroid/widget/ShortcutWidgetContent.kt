@@ -47,7 +47,7 @@ import com.cursorforandroid.ui.theme.CursorOledColors
 import com.cursorforandroid.ui.theme.ThemeMode
 
 /** The composer's placeholder, as the New Chat pane words it; the compose bar wears the same line. */
-const val COMPOSER_PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+const val COMPOSER_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
 
 /**
  * The shortcut widget, in the shape its cells allow ([ShortcutVariant]): the round button centred in its cell, or

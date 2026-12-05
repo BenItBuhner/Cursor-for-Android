@@ -54,7 +54,7 @@ fun CrashReportCard(graph: AppGraph, modifier: Modifier = Modifier) {
 fun shareCrashReports(context: Context, text: String) {
     val intent = Intent(Intent.ACTION_SEND).apply {
         setType("text/plain")
-        putExtra(Intent.EXTRA_SUBJECT, "Cursor for Android · Crash report")
+        putExtra(Intent.EXTRA_SUBJECT, "Grok Build for Android · Crash report")
         putExtra(Intent.EXTRA_TEXT, text)
     }
     runCatching { context.startActivity(Intent.createChooser(intent, "Share crash report").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }

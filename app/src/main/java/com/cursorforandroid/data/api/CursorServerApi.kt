@@ -85,7 +85,7 @@ class CursorServerApi(
         val host = response.host?.trim().orEmpty()
         val port = response.port ?: 0
         if (host.isEmpty() || port !in 1..65535) {
-            throw ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "Cursor's answer to GetCursorServerUrl named no server.", path = ConnectRpc.path(BackgroundComposerApi.SERVICE, "GetCursorServerUrl"))
+            throw ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "Grok Build's answer to GetCursorServerUrl named no server.", path = ConnectRpc.path(BackgroundComposerApi.SERVICE, "GetCursorServerUrl"))
         }
         return CursorServer(
             host = host,

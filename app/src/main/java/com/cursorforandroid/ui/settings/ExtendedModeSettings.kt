@@ -42,7 +42,7 @@ import kotlinx.coroutines.launch
  */
 object ExtendedModeCopy {
     const val SETTING_TITLE = "Extended mode"
-    const val SETTING_DETAIL = "Also uses Cursor's private API."
+    const val SETTING_DETAIL = "Also uses Grok Build's private API."
     const val INDICATOR = "Extended mode"
 
     /** The reason a row that only does anything in Extended mode gives while the mode is off. */
@@ -50,11 +50,11 @@ object ExtendedModeCopy {
 
     const val DIALOG_TITLE = "Turn on Extended mode?"
     const val DIALOG_INTRO =
-        "Extended mode makes this app call Cursor endpoints that are not part of the documented Cloud Agents API — the private endpoints Cursor's own apps use. It adds syncing pinned chats with your Cursor account, your account's profile picture, account-level slash commands, chat renaming, and pull request states for every repository host."
+        "Extended mode makes this app call Grok Build endpoints that are not part of the documented Cloud Agents API — the private endpoints Grok Build's own apps use. It adds syncing pinned chats with your Grok Build account, your account's profile picture, account-level slash commands, chat renaming, and pull request states for every repository host."
     val DIALOG_POINTS: List<String> = listOf(
-        "Using these endpoints is against Cursor's Terms of Service (Section 1.5).",
-        "Cursor staff have said that accounts doing this can be restricted or banned.",
-        "It can break at any time, without notice, when Cursor changes their service.",
+        "Using these endpoints is against Grok Build's Terms of Service (Section 1.5).",
+        "Grok Build staff have said that accounts doing this can be restricted or banned.",
+        "It can break at any time, without notice, when Grok Build changes their service.",
         "This project provides no support for Extended mode: if it stops working, it may stay that way.",
     )
     const val DIALOG_CLOSING = "The choice is yours. Nothing else in the app needs it: with Extended mode off, the app uses only the documented API."
@@ -64,7 +64,7 @@ object ExtendedModeCopy {
 
     const val NOTICE_TITLE = "Extended mode is off by default"
     const val NOTICE_BODY =
-        "This version uses only Cursor's documented Cloud Agents API unless Extended mode is turned on. Syncing pinned chats with your Cursor account, your account's profile picture, account-level slash commands and chat renaming now need Extended mode. Your pinned chats are kept on this device, and pull request states come from GitHub for GitHub-hosted repositories. You can read what Extended mode involves, and turn it on, under Settings."
+        "This version uses only Grok Build's documented Cloud Agents API unless Extended mode is turned on. Syncing pinned chats with your Grok Build account, your account's profile picture, account-level slash commands and chat renaming now need Extended mode. Your pinned chats are kept on this device, and pull request states come from GitHub for GitHub-hosted repositories. You can read what Extended mode involves, and turn it on, under Settings."
     const val NOTICE_OPEN_SETTINGS = "Open Settings"
     const val NOTICE_DISMISS = "OK"
 

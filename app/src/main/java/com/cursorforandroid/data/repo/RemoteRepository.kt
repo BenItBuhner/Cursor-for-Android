@@ -170,13 +170,13 @@ class RemoteRepository(
             }
         }
         return when (t) {
-            is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) DesktopFailure.NotAvailable(NEEDS_EXTENDED_MODE, trace) else DesktopFailure.Refused(t.message ?: "Cursor couldn't start a session for this key.", trace)
+            is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) DesktopFailure.NotAvailable(NEEDS_EXTENDED_MODE, trace) else DesktopFailure.Refused(t.message ?: "Grok Build couldn't start a session for this key.", trace)
             is ConnectRpcException -> when {
                 t.httpCode == 404 || t.code == "unimplemented" -> DesktopFailure.Refused(ENDPOINT_CHANGED, trace, endpointChanged = true, statusCode = t.httpCode)
                 t.isUnauthenticated || t.code == "permission_denied" || t.httpCode == 403 -> DesktopFailure.Refused("You are not authorized to access this agent's desktop (HTTP ${t.httpCode}).", trace, statusCode = t.httpCode)
-                t.code == "not_found" -> DesktopFailure.Unreachable("Cursor has no machine for this chat right now (not found). A finished chat's VM is hibernated; a follow-up wakes it.", trace)
+                t.code == "not_found" -> DesktopFailure.Unreachable("Grok Build has no machine for this chat right now (not found). A finished chat's VM is hibernated; a follow-up wakes it.", trace)
                 t.code == "failed_precondition" -> DesktopFailure.Unreachable("The agent's VM isn't running right now (${t.message}). A finished chat's VM is hibernated; a follow-up wakes it.", trace)
-                else -> DesktopFailure.Refused("Cursor refused (${t.message}).", trace, statusCode = t.httpCode)
+                else -> DesktopFailure.Refused("Grok Build refused (${t.message}).", trace, statusCode = t.httpCode)
             }
             is IOException -> DesktopFailure.Refused(t.userMessage(), trace)
             else -> DesktopFailure.Refused(t.message ?: "Couldn't find the agent's machine.", trace)
@@ -194,8 +194,8 @@ class RemoteRepository(
         val refused = failures.filterIsInstance<ProbeResult.Refused>()
         val running = agent.isRunning
         return when {
-            refused.any { it.httpCode == 401 || it.httpCode == 403 } -> "The desktop refused this ticket (HTTP ${refused.first { it.httpCode == 401 || it.httpCode == 403 }.httpCode}). Cursor may have changed how desktop sessions are opened; try again, or open the chat on cursor.com."
-            refused.isNotEmpty() -> "The desktop endpoint answered but would not open a session (HTTP ${refused.first().httpCode}) on port ${MachineReference.Pod.DEFAULT_PORT} or ${MachineReference.Pod.FALLBACK_PORT}. Cursor may have moved it."
+            refused.any { it.httpCode == 401 || it.httpCode == 403 } -> "The desktop refused this ticket (HTTP ${refused.first { it.httpCode == 401 || it.httpCode == 403 }.httpCode}). Grok Build may have changed how desktop sessions are opened; try again, or open the chat on cursor.com."
+            refused.isNotEmpty() -> "The desktop endpoint answered but would not open a session (HTTP ${refused.first().httpCode}) on port ${MachineReference.Pod.DEFAULT_PORT} or ${MachineReference.Pod.FALLBACK_PORT}. Grok Build may have moved it."
             running -> "The agent's desktop isn't reachable right now on port ${MachineReference.Pod.DEFAULT_PORT} or ${MachineReference.Pod.FALLBACK_PORT}. The VM may still be starting; try again in a moment."
             else -> "The agent's desktop isn't reachable: a finished chat's VM is hibernated, and a stopped one has no desktop. A follow-up wakes it."
         }
@@ -207,8 +207,8 @@ class RemoteRepository(
         const val STEP_TIMEOUT_MS = 10_000L
         const val NEEDS_EXTENDED_MODE = "Needs Extended mode: the desktop is opened through GetMachine and the VM's own endpoint, neither of them documented."
         const val NOT_IN_DEMO = "The demo has no desktop to show."
-        const val ENDPOINT_CHANGED = "Cursor changed a private endpoint; the desktop is unavailable until the app is updated."
-        const val WORKER_DESKTOP_RELAY = "This chat runs on your own machine. Its desktop streams through a relay this build doesn't carry yet; open it in Cursor on the desktop."
+        const val ENDPOINT_CHANGED = "Grok Build changed a private endpoint; the desktop is unavailable until the app is updated."
+        const val WORKER_DESKTOP_RELAY = "This chat runs on your own machine. Its desktop streams through a relay this build doesn't carry yet; open it in Grok Build on the desktop."
         const val WORKER_NO_DESKTOP = "This chat runs on your own machine, which shares no desktop. Start its worker with --share-desktop to offer one."
     }
 }

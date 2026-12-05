@@ -189,7 +189,7 @@ class WhatsNewScreenshotTest {
     private companion object {
         /** Wednesday 2025-01-15 14:00 UTC, the walkthrough's clock; the release reads "Jan 14" and the rows' ages "15m" against it. */
         val FIXED_NOW: Long = Instant.parse("2025-01-15T14:00:00Z").toEpochMilli()
-        val USER = CursorUser("Cursor for Android (Pixel 9)", "alex@example.com", "Alex", "Rivera", 7L)
+        val USER = CursorUser("Grok Build for Android (Pixel 9)", "alex@example.com", "Alex", "Rivera", 7L)
 
         fun agent(id: String, name: String, ageMinutes: Long, running: Boolean = false, branch: String? = null) = Agent(
             id = id,

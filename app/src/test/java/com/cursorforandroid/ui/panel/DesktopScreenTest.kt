@@ -92,7 +92,7 @@ class DesktopScreenTest {
         assertThat(asked).contains("retry:view")
         compose.onNodeWithTag("desktop-share-diagnostics").performClick()
         val shared = asked.first { it.startsWith("share:") }.removePrefix("share:")
-        assertThat(shared).contains("Cursor for Android desktop diagnostics")
+        assertThat(shared).contains("Grok Build for Android desktop diagnostics")
         assertThat(shared).contains("probe t-pod-1-26058.us-east1.cursorvm.com: HTTP 403 (500 ms) FAILED")
         assertThat(shared).contains("endpoint: t-pod-1-6080.us-east1.cursorvm.com (websockify)")
         assertThat(shared).doesNotContain("network_token")

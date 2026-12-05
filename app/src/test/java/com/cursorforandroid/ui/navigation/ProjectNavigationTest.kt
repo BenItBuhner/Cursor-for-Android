@@ -82,7 +82,7 @@ class ProjectNavigationTest {
         waitForText("Try the demo")
         compose.onNodeWithText("Try the demo").performClick()
         compose.waitUntil(20_000) { graph.session.state.value is SessionState.SignedIn }
-        waitForText("Ask Cursor to build, fix bugs, explore")
+        waitForText("Ask Grok Build to build, fix bugs, explore")
         compose.waitUntil(30_000) { graph.agents.state.value.let { it.hasLoaded && !it.isRefreshing } }
         return graph
     }
@@ -167,7 +167,7 @@ class ProjectNavigationTest {
         compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("conversation-panel")).fetchSemanticsNodes().isEmpty() }
         waitForChat("Cesium billing launch")
         dispatcher.onBackPressed()
-        waitForText("Ask Cursor to build, fix bugs, explore")
+        waitForText("Ask Grok Build to build, fix bugs, explore")
         compose.waitForIdle()
         assertThat(dispatcher.hasEnabledCallbacks()).isFalse()
     }

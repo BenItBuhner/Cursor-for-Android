@@ -1825,7 +1825,7 @@ class ConversationRepositoryTest {
 
     @Test
     fun `a trace saved by a build that did not read SendMessage is shown, replayed from the log and replaced on disk`() = runBlocking<Unit> {
-        api.addFinishedAgent("bc-coord", "Cursor for Android", Triple("run-1", "Start this Project.", "The release worker shipped v0.3.3."))
+        api.addFinishedAgent("bc-coord", "Grok Build for Android", Triple("run-1", "Start this Project.", "The release worker shipped v0.3.3."))
         agents.refresh()
         val createdAt = api.runs.getValue("run-1").createdAt
         traces.put("bc-coord", listOf(staleCoordinatorTrace("run-1", createdAt)))
@@ -1855,7 +1855,7 @@ class ConversationRepositoryTest {
 
     @Test
     fun `a stale trace whose log has expired stays shown, re-read as a coordinator's, and is not asked for again`() = runBlocking<Unit> {
-        api.addFinishedAgent("bc-coord", "Cursor for Android", Triple("run-1", "Start this Project.", "The release worker shipped v0.3.3."))
+        api.addFinishedAgent("bc-coord", "Grok Build for Android", Triple("run-1", "Start this Project.", "The release worker shipped v0.3.3."))
         agents.refresh()
         val createdAt = api.runs.getValue("run-1").createdAt
         traces.put("bc-coord", listOf(staleCoordinatorTrace("run-1", createdAt)))

@@ -224,11 +224,11 @@ fun ProjectEditorHost(graph: AppGraph, target: ProjectEditorTarget, onOpenAgent:
  */
 internal fun refusalText(failure: Throwable): String = when (failure) {
     is ConnectRpcException -> buildString {
-        append(failure.message?.takeIf { it.isNotBlank() } ?: "Cursor refused the request.")
+        append(failure.message?.takeIf { it.isNotBlank() } ?: "Grok Build refused the request.")
         val detail = listOfNotNull(failure.code?.takeIf { it.isNotBlank() }, "HTTP ${failure.httpCode}".takeIf { failure.httpCode != 200 })
-        if (detail.isNotEmpty()) append(" (Cursor: ").append(detail.joinToString(", ")).append(')')
+        if (detail.isNotEmpty()) append(" (Grok Build: ").append(detail.joinToString(", ")).append(')')
     }
-    else -> failure.message?.takeIf { it.isNotBlank() } ?: "Cursor didn't answer."
+    else -> failure.message?.takeIf { it.isNotBlank() } ?: "Grok Build didn't answer."
 }
 
 /**
@@ -351,7 +351,7 @@ fun ProjectEditorSheet(
                     val detail = when {
                         variant != null -> variant
                         modelsUnavailable && model == null -> "Couldn't load the model list"
-                        model?.model?.isAuto != false -> "Cursor picks the model for each task"
+                        model?.model?.isAuto != false -> "Grok Build picks the model for each task"
                         else -> null
                     }
                     CardRow(CursorIcons.Sparkle, label, detail, onClick = { modelSheetOpen = true }, chevron = true, modifier = Modifier.testTag("project-model"))
@@ -367,7 +367,7 @@ fun ProjectEditorSheet(
                 Icon(CursorIcons.Warning, null, tint = colors.red, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(if (creating) "Cursor didn't create the Project" else "Cursor didn't save the Project", style = type.baseMedium, color = colors.textPrimary)
+                    Text(if (creating) "Grok Build didn't create the Project" else "Grok Build didn't save the Project", style = type.baseMedium, color = colors.textPrimary)
                     Text(it, style = type.small, color = colors.textSecondary)
                 }
             }

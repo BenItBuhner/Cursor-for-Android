@@ -93,7 +93,7 @@ class CursorLogin(
                 client.newCall(pollRequest(handshake, useGet)).await()
             } catch (e: IOException) {
                 if (++consecutiveErrors >= POLL_MAX_CONSECUTIVE_ERRORS) {
-                    throw CursorLoginException("Couldn't reach Cursor to finish signing in. Check your connection and try again.", e)
+                    throw CursorLoginException("Couldn't reach Grok Build to finish signing in. Check your connection and try again.", e)
                 }
                 sleep(wait)
                 continue
@@ -110,7 +110,7 @@ class CursorLogin(
                                 return@use
                             }
                             if (useGet && isRouteNotFound(body)) {
-                                throw CursorLoginException("Cursor's sign-in service is unavailable right now. Try again later.")
+                                throw CursorLoginException("Grok Build's sign-in service is unavailable right now. Try again later.")
                             }
                             pendingSeen = true
                         }
@@ -119,7 +119,7 @@ class CursorLogin(
                     }
                     !r.isSuccessful -> {
                         if (++consecutiveErrors >= POLL_MAX_CONSECUTIVE_ERRORS) {
-                            throw CursorLoginException("Cursor rejected this sign-in (HTTP ${r.code}). Start over and try again.")
+                            throw CursorLoginException("Grok Build rejected this sign-in (HTTP ${r.code}). Start over and try again.")
                         }
                         sleep(wait)
                     }
@@ -127,7 +127,7 @@ class CursorLogin(
                         val tokens = runCatching { CursorJson.decodeFromString(PollTokensDto.serializer(), r.body?.string().orEmpty()) }.getOrNull()
                         val access = tokens?.accessToken?.takeIf { it.isNotBlank() }
                         val refresh = tokens?.refreshToken.orEmpty()
-                        if (access == null) throw CursorLoginException("Cursor confirmed the sign-in but sent no session. Try again.")
+                        if (access == null) throw CursorLoginException("Grok Build confirmed the sign-in but sent no session. Try again.")
                         return SessionTokens(accessToken = access, refreshToken = refresh)
                     }
                 }
@@ -154,20 +154,20 @@ class CursorLogin(
         val response = try {
             client.newCall(request).await()
         } catch (e: IOException) {
-            throw CursorLoginException("Signed in, but the connection dropped before Cursor could issue a key for this app. Try again.", e)
+            throw CursorLoginException("Signed in, but the connection dropped before Grok Build could issue a key for this app. Try again.", e)
         }
         response.use { r ->
             val text = r.body?.string().orEmpty()
             if (!r.isSuccessful) {
                 val reason = ConnectRpc.errorReason(text) ?: "HTTP ${r.code}"
                 throw CursorLoginException(
-                    "Signed in, but Cursor wouldn't create an API key for this app ($reason). " +
+                    "Signed in, but Grok Build wouldn't create an API key for this app ($reason). " +
                         "Your team's settings may restrict user API keys; paste a key from the dashboard instead.",
                 )
             }
             val parsed = runCatching { CursorJson.decodeFromString(CreateUserApiKeyResponseDto.serializer(), text) }.getOrNull()
             return parsed?.apiKey?.takeIf { it.isNotBlank() } ?: parsed?.apiKeySnake?.takeIf { it.isNotBlank() }
-                ?: throw CursorLoginException("Signed in, but Cursor returned an empty API key. Try again.")
+                ?: throw CursorLoginException("Signed in, but Grok Build returned an empty API key. Try again.")
         }
     }
 

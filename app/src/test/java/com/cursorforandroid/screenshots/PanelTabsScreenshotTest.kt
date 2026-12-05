@@ -105,14 +105,14 @@ class PanelTabsScreenshotTest {
 
     private val projectStore = AgentStoreRef("st-project", AgentStoreKind.CLOUD, sourceId = "bc-root")
     private val userStore = AgentStoreRef("st-user", AgentStoreKind.USER)
-    private val coordinator = PanelFixtures.agent.copy(id = "bc-root", name = "Cursor for Android", branches = emptyList(), isProject = true, projectAppearance = ProjectAppearance("rocket", "purple"))
+    private val coordinator = PanelFixtures.agent.copy(id = "bc-root", name = "Grok Build for Android", branches = emptyList(), isProject = true, projectAppearance = ProjectAppearance("rocket", "purple"))
 
     private val repo = "https://github.com/BenItBuhner/cursor-for-android"
     private val notes = ContextDocument(
         projectStore,
         "notes.md",
         """
-        # Cursor for Android
+        # Grok Build for Android
 
         ## Shipping
 

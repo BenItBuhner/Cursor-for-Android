@@ -101,7 +101,7 @@ class ShortcutWidgetScreenshotTest {
         captureWidget("329_shortcut_widget_glass", ShortcutWidgetSettings(ShortcutStyle.Glass), ShortcutVariant.Button, CELL)
         captureWidget("330_shortcut_widget_icon_only", ShortcutWidgetSettings(ShortcutStyle.IconOnly), ShortcutVariant.Button, CELL)
         // Pointed at a Project, the button wears the cube.
-        captureWidget("331_shortcut_widget_project", ShortcutWidgetSettings(ShortcutStyle.Solid).withTarget(ShortcutTarget.Project("bc-1", "Cursor for Android")), ShortcutVariant.Button, CELL)
+        captureWidget("331_shortcut_widget_project", ShortcutWidgetSettings(ShortcutStyle.Solid).withTarget(ShortcutTarget.Project("bc-1", "Grok Build for Android")), ShortcutVariant.Button, CELL)
     }
 
     /** The compose bar across four cells, and the composer box it becomes two rows tall. */
@@ -147,7 +147,7 @@ class ShortcutWidgetScreenshotTest {
         capture("335_quick_composer")
         scene.value = drafted to true
         capture("336_quick_composer_drafted")
-        scene.value = drafted.copy(error = "Cannot start Cloud Agent: the repository is not connected to Cursor's GitHub app.") to true
+        scene.value = drafted.copy(error = "Cannot start Cloud Agent: the repository is not connected to Grok Build's GitHub app.") to true
         capture("337_quick_composer_refused")
     }
 

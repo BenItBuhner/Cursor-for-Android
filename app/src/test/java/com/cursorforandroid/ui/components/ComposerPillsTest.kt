@@ -69,7 +69,7 @@ class ComposerPillsTest {
                 ComposerBox(
                     value = value,
                     onValueChange = { value = it },
-                    placeholder = "Ask Cursor to build, fix bugs, explore",
+                    placeholder = "Ask Grok Build to build, fix bugs, explore",
                     onSend = {},
                     plusMenu = ComposerMenuActions(onPickMedia = {}),
                     modelLabel = modelLabel,

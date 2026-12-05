@@ -30,7 +30,7 @@ fun TranscriptDiagnosticsRow(graph: AppGraph, share: ((String) -> Unit)? = null)
     val send = share ?: { report ->
         val intent = Intent(Intent.ACTION_SEND).apply {
             setType("text/plain")
-            putExtra(Intent.EXTRA_SUBJECT, "Cursor for Android · Transcript diagnostics")
+            putExtra(Intent.EXTRA_SUBJECT, "Grok Build for Android · Transcript diagnostics")
             putExtra(Intent.EXTRA_TEXT, report)
         }
         runCatching { context.startActivity(Intent.createChooser(intent, "Share transcript diagnostics")) }

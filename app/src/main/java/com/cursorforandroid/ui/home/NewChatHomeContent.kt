@@ -84,7 +84,7 @@ import kotlinx.coroutines.flow.map
 
 /** The New Chat pane's words that tests and the Settings picker have to agree on. */
 object NewChatHomeCopy {
-    const val PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+    const val PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
     const val NO_CHATS = "No chats yet"
     const val NEEDS_EXTENDED_TITLE = "Projects need Extended mode"
     const val NEEDS_EXTENDED_DETAIL = "Turn it on in Settings to pin your Projects here. Your recent agents are below until then."

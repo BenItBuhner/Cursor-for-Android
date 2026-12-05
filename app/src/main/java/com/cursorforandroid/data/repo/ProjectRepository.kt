@@ -925,14 +925,14 @@ class ProjectRepository(
 
     private fun describeLineageFailure(t: Throwable): String = when (t) {
         is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: NO_SESSION
-        is ConnectRpcException -> if (t.isNotOffered) ENDPOINT_CHANGED else "Cursor refused the Project's memberships (${t.message})."
+        is ConnectRpcException -> if (t.isNotOffered) ENDPOINT_CHANGED else "Grok Build refused the Project's memberships (${t.message})."
         is IOException -> t.userMessage()
         else -> t.message ?: "Couldn't read the Project's memberships."
     }
 
     private fun describeFailure(t: Throwable): String = when (t) {
         is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: NO_SESSION
-        is ConnectRpcException -> if (t.isNotOffered) ENDPOINT_CHANGED else "Cursor refused (${t.message})."
+        is ConnectRpcException -> if (t.isNotOffered) ENDPOINT_CHANGED else "Grok Build refused (${t.message})."
         is IOException -> t.userMessage()
         else -> t.message ?: "Something went wrong."
     }
@@ -968,10 +968,10 @@ class ProjectRepository(
         const val CHILDREN_FRESH_MS = 30_000L
 
         /** Why a Project action or read is refused with Extended mode off; the view names it instead of the action. */
-        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: spawning, adopting, steering, side chats and Context use Cursor's account service."
+        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: spawning, adopting, steering, side chats and Context use Grok Build's account service."
         const val NOT_IN_DEMO = "Not available in the demo."
-        const val ENDPOINT_CHANGED = "Cursor changed a private endpoint; this part of Projects is unavailable until the app is updated."
+        const val ENDPOINT_CHANGED = "Grok Build changed a private endpoint; this part of Projects is unavailable until the app is updated."
         private const val NOT_WIRED = "Projects are not wired to the account service in this build."
-        private const val NO_SESSION = "Cursor couldn't start a session for this key."
+        private const val NO_SESSION = "Grok Build couldn't start a session for this key."
     }
 }

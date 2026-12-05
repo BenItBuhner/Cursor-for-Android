@@ -79,7 +79,8 @@ object SettingsCopy {
     const val DEMO_ACCOUNT = "Demo · sample data"
 
     /** The one sentence the screen explains itself with; everything else about the build is behind the version row. */
-    const val DISCLAIMER = "Unofficial client for Cursor Cloud Agents; not affiliated with Anysphere, Inc."
+    const val DISCLAIMER =
+        "Unofficial client for Grok Build (formerly Cursor) cloud agents; not affiliated with Anysphere, Inc., xAI or SpaceX."
 
     /** The licenses of what the app bundles, in the debug sheet's Credits group. */
     const val CREDITS = "JetBrains Mono is bundled under the SIL Open Font License. Icons are derived from Lucide (ISC); the Project icon " +
@@ -322,7 +323,7 @@ private fun NotificationRows(graph: AppGraph) {
     if (enabled && !notificationsAllowed) {
         HairlineDivider()
         HintRow(
-            title = "Notifications are off for Cursor",
+            title = "Notifications are off for Grok Build",
             description = "Allow them in system settings.",
             onClick = { runCatching { context.startActivity(LiveNotifications.appNotificationSettingsIntent(context)) } },
         )
@@ -434,7 +435,7 @@ private fun UpdateRows(graph: AppGraph, open: (String) -> Unit, onDebug: () -> U
         HintRow(
             title = "Reinstall to move to ${mismatch.release.versionName}",
             description = "This build and the new release are signed with different keys, so Android won't update it in place. " +
-                "Download the APK from the release page, uninstall Cursor, then install it. You'll sign in again afterwards.",
+                "Download the APK from the release page, uninstall Grok Build, then install it. You'll sign in again afterwards.",
             onClick = { open(mismatch.release.htmlUrl) },
         )
     }

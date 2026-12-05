@@ -166,7 +166,7 @@ class ConnectProjectCreationApi(
             SetPersonalEnvironmentDto.serializer(),
             SetPersonalEnvironmentResponseDto.serializer(),
         )
-        return created.environment?.publicId?.takeIf { it.isNotBlank() } ?: throw ConnectRpcException(200, null, "Cursor created no environment for a Project without a repository.")
+        return created.environment?.publicId?.takeIf { it.isNotBlank() } ?: throw ConnectRpcException(200, null, "Grok Build created no environment for a Project without a repository.")
     }
 
     private suspend fun <I, O> call(method: String, body: I, requestSerializer: KSerializer<I>, responseSerializer: KSerializer<O>): O =

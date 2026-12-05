@@ -182,7 +182,7 @@ class LiveResizeRecompositionTest {
             "ui.panel.SidePanel", PANEL_HOST, "ui.components.PaneResizeEdge", "ui.navigation.CursorNavHost", "ui.home.HomeScreen",
         )
         val WIDE_SHELL = arrayOf(APP_SHELL, WIDE_PANES, SIDEBAR, ROW, CHAT, CHAT_HEADER, COMPOSER, TRANSCRIPT_ROW, PANEL_HOST)
-        const val HOME_PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+        const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
         const val CHAT_PLACEHOLDER = "Follow up"
         const val CHAT_ID = "bc-demo-0004"
         const val PANEL = "conversation-panel"

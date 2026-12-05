@@ -82,7 +82,7 @@ class OnboardingScreenshotTest {
         }
 
         // A fresh install: the sign-in screen, which says what the app is in the line under the title.
-        waitFor(hasText("Continue with Cursor"))
+        waitFor(hasText("Continue with Grok Build"))
         compose.onNodeWithText(SignInCopy.UNOFFICIAL).assertIsDisplayed()
         capture("72_onboarding_sign_in")
 

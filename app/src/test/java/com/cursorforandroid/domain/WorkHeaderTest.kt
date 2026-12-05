@@ -145,9 +145,9 @@ class WorkHeaderTest {
         val mcp = ToolOutput.from(
             ToolKind.Mcp,
             """{"a":1}""",
-            Json.parseToJsonElement("""{"resultType":"mcpResult","value":{"selectedTool":"run-info","result":"Cursor Cloud MCP identity"}}"""),
+            Json.parseToJsonElement("""{"resultType":"mcpResult","value":{"selectedTool":"run-info","result":"Grok Build Cloud MCP identity"}}"""),
         )
-        assertThat(mcp).isEqualTo(ToolOutput("""{"a":1}""", "Cursor Cloud MCP identity"))
+        assertThat(mcp).isEqualTo(ToolOutput("""{"a":1}""", "Grok Build Cloud MCP identity"))
         val sdkMcp = ToolOutput.from(ToolKind.Mcp, null, Json.parseToJsonElement("""{"content":[{"text":{"text":"one"}},{"text":{"text":"two"}}]}"""))
         assertThat(sdkMcp.output).isEqualTo("one\ntwo")
 

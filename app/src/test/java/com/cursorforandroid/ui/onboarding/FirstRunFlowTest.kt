@@ -232,8 +232,8 @@ class FirstRunFlowTest {
     }
 
     private companion object {
-        const val HOME_PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
-        const val CONTINUE_WITH_CURSOR = "Continue with Cursor"
-        val USER = CursorUser("Cursor for Android (Pixel 9)", "alex@example.com", "Alex", "Rivera", 7L)
+        const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
+        const val CONTINUE_WITH_CURSOR = "Continue with Grok Build"
+        val USER = CursorUser("Grok Build for Android (Pixel 9)", "alex@example.com", "Alex", "Rivera", 7L)
     }
 }

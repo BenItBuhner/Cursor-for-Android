@@ -381,7 +381,7 @@ private fun HeldNote(item: QueuedFollowUp, refused: Boolean) {
         )
     }
     item.serverReason?.let { reason ->
-        Text("Cursor says: $reason", style = type.small, color = colors.textQuaternary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("queued-held-reason"))
+        Text("Grok Build says: $reason", style = type.small, color = colors.textQuaternary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("queued-held-reason"))
     }
 }
 

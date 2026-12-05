@@ -136,7 +136,7 @@ class TranscriptFaultsTest {
         assertThat(state.isLoading).isTrue()
         rig.awaitUntil { !state.isLoading }
         assertThat(footers()).isEqualTo(WINDOW)
-        assertThat(state.transcriptError).isEqualTo("Cursor took too long to respond.")
+        assertThat(state.transcriptError).isEqualTo("Grok Build took too long to respond.")
     }
 
     @Test

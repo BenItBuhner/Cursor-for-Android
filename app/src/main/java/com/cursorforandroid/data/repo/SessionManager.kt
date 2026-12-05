@@ -78,7 +78,7 @@ class SessionManager(
     /** The browser sign-in; absent in tests that only exercise pasted keys. Deferred: it owns an HTTP client. */
     private val browserLogin: Lazy<CursorLogin?> = lazyOf(null),
     /** Name of the key a browser sign-in mints, as listed on cursor.com/dashboard/api. */
-    private val mintedKeyName: String = "Cursor for Android",
+    private val mintedKeyName: String = "Grok Build for Android",
     private val mintedKeyTtlMs: Long = CursorLogin.API_KEY_TTL_MS,
     /** The account service's view of the user (the profile picture, above all); absent in tests that stop at `/v1/me`. */
     private val profile: Lazy<ProfileApi?> = lazyOf(null),
@@ -224,7 +224,7 @@ class SessionManager(
         credential: CredentialInfo = CredentialInfo(SignInMethod.ApiKey, expiresAtMs = null),
     ): Result<CursorUser> {
         val trimmed = apiKey.trim()
-        if (trimmed.isEmpty()) return Result.failure(IllegalArgumentException("Paste your Cursor API key first."))
+        if (trimmed.isEmpty()) return Result.failure(IllegalArgumentException("Paste your Grok Build API key first."))
         storeKey(trimmed)
         _backend.value = realBackend
         return runCatching { realBackend.api.me().toUser() }
@@ -321,7 +321,7 @@ class SessionManager(
             } catch (e: CancellationException) {
                 throw e
             } catch (t: Throwable) {
-                if (loginJob === me) _loginProgress.value = LoginProgress.Failed(t.message ?: "Couldn't sign in with Cursor.")
+                if (loginJob === me) _loginProgress.value = LoginProgress.Failed(t.message ?: "Couldn't sign in with Grok Build.")
             }
         }
         loginJob = job
@@ -401,7 +401,7 @@ class SessionManager(
     )
 
     /** Offline with no cached account: the key is kept and the UI shows a degraded signed-in state. */
-    private fun placeholderUser() = CursorUser("Cursor", null, null, null, null)
+    private fun placeholderUser() = CursorUser("Grok Build", null, null, null, null)
 
     private companion object {
         const val RESTORE_TIMEOUT_MS = 8_000L

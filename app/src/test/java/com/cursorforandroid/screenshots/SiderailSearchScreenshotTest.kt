@@ -116,7 +116,7 @@ class SiderailSearchScreenshotTest {
                 }
             }
         }
-        compose.waitUntil(30_000) { onScreen("Ask Cursor to build, fix bugs, explore") }
+        compose.waitUntil(30_000) { onScreen("Ask Grok Build to build, fix bugs, explore") }
         compose.waitUntil(30_000) { graph.agents.state.value.let { it.hasLoaded && !it.isRefreshing } }
     }
 

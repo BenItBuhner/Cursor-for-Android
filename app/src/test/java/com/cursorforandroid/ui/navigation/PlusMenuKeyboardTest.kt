@@ -223,7 +223,7 @@ class PlusMenuKeyboardTest {
     }
 
     private companion object {
-        const val PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+        const val PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
         const val Draft = "Half a thought about the"
     }
 }

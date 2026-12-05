@@ -278,6 +278,6 @@ class NewChatHomePickerTest {
     }
 
     private companion object {
-        val USER = CursorUser("Cursor for Android (Pixel 9)", "alex@example.com", "Alex", "Rivera", 7L)
+        val USER = CursorUser("Grok Build for Android (Pixel 9)", "alex@example.com", "Alex", "Rivera", 7L)
     }
 }

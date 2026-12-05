@@ -135,7 +135,7 @@ class TranscriptVerifier(
 
     suspend fun run(): VerifyOutcome {
         val startedAt = now()
-        line("Cursor for Android transcript-verify · app ${BuildConfig.VERSION_NAME} · ${stamp()}")
+        line("Grok Build for Android transcript-verify · app ${BuildConfig.VERSION_NAME} · ${stamp()}")
         line("mode=${if (options.extended) "extended" else "default"} agent=$agentId ${backend.description}")
         line("turns=${options.turns ?: "all"} followSeconds=${options.followSeconds} send=${if (options.send == null) "no" else "yes"} showText=${options.showText}")
 

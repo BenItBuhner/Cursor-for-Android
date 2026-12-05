@@ -312,7 +312,7 @@ class DockDemoFramesTest {
     private fun pull(name: String, mode: ThemeMode, failing: Boolean = false) {
         open(mode, running = false)
         val gate = CompletableDeferred<Unit>()
-        if (failing) api.failListRuns = CursorApiException(503, "unavailable", "Cursor is unavailable right now.") else api.runsGate = gate
+        if (failing) api.failListRuns = CursorApiException(503, "unavailable", "Grok Build is unavailable right now.") else api.runsGate = gate
         begin(name)
         frames(16)
         drag(start = 0.8f, dyDp = -300f, moveFrames = 34, holdFrames = 8)

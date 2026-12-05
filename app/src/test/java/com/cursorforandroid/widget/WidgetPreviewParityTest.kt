@@ -89,7 +89,7 @@ class WidgetPreviewParityTest {
             assertWithMessage("one line: ${texts.map { it.text }}").that(centres.max() - centres.min()).isAtMost(1)
         }
         val first = rows.first().leaves().filter { it.text != null }
-        assertThat(first.map { it.text }).containsExactly("Cursor for Android", "2m", "4").inOrder()
+        assertThat(first.map { it.text }).containsExactly("Grok Build for Android", "2m", "4").inOrder()
         // The age and the count sit at the row's end, after the name's slot, not under it.
         assertThat(first[1].left).isGreaterThan(first[0].left + first[0].width)
     }

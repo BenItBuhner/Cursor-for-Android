@@ -616,7 +616,7 @@ private fun repositoryEntries(
             PickerNote(
                 "device-note",
                 if (deviceRepo != null) {
-                    "${device.label} is checked out at ${deviceRepo.slug}. Cursor runs a machine only in a checkout of the requested repository; pick another only if the worker was started with a root for it."
+                    "${device.label} is checked out at ${deviceRepo.slug}. Grok Build runs a machine only in a checkout of the requested repository; pick another only if the worker was started with a root for it."
                 } else {
                     "${device.label} reports no repository of its own (an any-repo worker): the one picked here is what the chat runs in."
                 },
@@ -635,7 +635,7 @@ private fun repositoryEntries(
         restVisible.forEach { add(row("repo", it)) }
     }
     if (unavailable && repos.isEmpty()) {
-        add(PickerNote("unavailable", "Cursor couldn't list your GitHub repositories right now (the endpoint is heavily rate limited). Refresh later or start without one."))
+        add(PickerNote("unavailable", "Grok Build couldn't list your GitHub repositories right now (the endpoint is heavily rate limited). Refresh later or start without one."))
     }
     if (recentVisible.isEmpty() && restVisible.isEmpty() && repos.isNotEmpty()) {
         add(PickerNote("no-match", "No repositories match \"$filter\""))

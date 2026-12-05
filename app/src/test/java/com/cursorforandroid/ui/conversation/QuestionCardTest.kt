@@ -166,7 +166,7 @@ class QuestionCardTest {
             }
         }
         // Rendered without a media context there is no chat to link to, so the read-only card is its hint alone.
-        assertThat(compose.onAllNodesWithText("Answering needs Cursor's own app or Extended mode", substring = true).fetchSemanticsNodes()).hasSize(1)
+        assertThat(compose.onAllNodesWithText("Answering needs Grok Build's own app or Extended mode", substring = true).fetchSemanticsNodes()).hasSize(1)
         assertThat(compose.onAllNodesWithTag("send-answer").fetchSemanticsNodes()).isEmpty()
 
         controls = TranscriptControls(onAnswer = { id, a -> answers += id to a })

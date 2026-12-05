@@ -212,8 +212,8 @@ class VoiceChat(
                 val mintedPlan = minted.plan
                 when {
                     !minted.websocketUrl.startsWith(RealtimeVoiceSession.ALLOWED_HOST) -> fail("Realtime voice host is not allowed.")
-                    minted.clientSecret.isBlank() || minted.model.isBlank() -> fail("Cursor did not hand out a voice line for this chat.")
-                    mintedPlan == null -> fail("Cursor's voice plan for this call could not be read.")
+                    minted.clientSecret.isBlank() || minted.model.isBlank() -> fail("Grok Build did not hand out a voice line for this chat.")
+                    mintedPlan == null -> fail("Grok Build's voice plan for this call could not be read.")
                     else -> open(call, minted, mintedPlan)
                 }
             } catch (e: CancellationException) {
@@ -222,7 +222,7 @@ class VoiceChat(
                 if (call != generation) return@launch
                 if (e.code == SessionUnavailableException.NO_ACCOUNT_SESSION) {
                     leave()
-                    enter(VoiceChatPhase.Failed(e.message ?: "Connect your Cursor account for calls.", connectsAccount = true))
+                    enter(VoiceChatPhase.Failed(e.message ?: "Connect your Grok Build account for calls.", connectsAccount = true))
                 } else {
                     fail(errorMessage(e))
                 }

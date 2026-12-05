@@ -183,7 +183,7 @@ class MachineLaunchWireTest {
         assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/bennett/codex-poly-bot"}]"""))
         // Cursor's words, then the one line that says what does start a machine on such a repository.
         assertThat(failure()).isEqualTo(
-            "The source control provider for repository bennett/codex-poly-bot is not connected to Cursor. Connect it and try again.\n" +
+            "The source control provider for repository bennett/codex-poly-bot is not connected to Grok Build. Connect it and try again.\n" +
                 AgentRepository.MACHINE_NEEDS_EXTENDED,
         )
     }
@@ -340,7 +340,7 @@ class MachineFleetServer : Dispatcher() {
             if (url != null) {
                 val slug = Agent.repoSlugOf(url).orEmpty()
                 if (!url.startsWith("https://github.com/") || reachable.none { it.equals(slug, ignoreCase = true) }) {
-                    return error(400, "integration_not_connected", "The source control provider for repository $slug is not connected to Cursor. Connect it and try again.")
+                    return error(400, "integration_not_connected", "The source control provider for repository $slug is not connected to Grok Build. Connect it and try again.")
                 }
                 if (!label.equals(slug, ignoreCase = true)) return error(400, "validation_error", OTHER_REPOSITORY)
             }

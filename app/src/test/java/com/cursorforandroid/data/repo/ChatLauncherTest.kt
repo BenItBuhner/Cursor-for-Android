@@ -144,7 +144,7 @@ class ChatLauncherTest {
         assertThat(failed.agentId).isEqualTo(id)
         assertThat(failed.request).isEqualTo(request)
         assertThat(failed.nonce).isEqualTo("nonce-1")
-        assertThat(failed.reason).isEqualTo("Rate limited by Cursor: Slow down. Try again in a moment.")
+        assertThat(failed.reason).isEqualTo("Rate limited by Grok Build: Slow down. Try again in a moment.")
         // Nothing of the chat is left behind.
         assertThat(prompts()).isEmpty()
         assertThat(agents.agent(id)).isNull()
@@ -175,7 +175,7 @@ class ChatLauncherTest {
         val outcome = launcher.launchAndAwait(request, "Auto", "nonce-1")
 
         assertThat(outcome.isFailure).isTrue()
-        assertThat(outcome.exceptionOrNull()?.userMessage()).isEqualTo("Rate limited by Cursor: Slow down. Try again in a moment.")
+        assertThat(outcome.exceptionOrNull()?.userMessage()).isEqualTo("Rate limited by Grok Build: Slow down. Try again in a moment.")
         // The composer that waited still holds the draft; no other composer is told to take it back.
         delay(100)
         assertThat(failures).isEmpty()

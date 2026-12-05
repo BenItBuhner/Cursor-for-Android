@@ -110,7 +110,7 @@ class SendFaultsTest {
         assertThat(result.isFailure).isTrue()
         assertThat(sends()).hasSize(1)
         val words = result.exceptionOrNull()!!.userMessage()
-        assertThat(words).contains("Rate limited by Cursor")
+        assertThat(words).contains("Rate limited by Grok Build")
         assertThat(words).contains("Too many requests from this key.")
         assertThat(words).contains("7 s")
         assertThat(server.sent).isEmpty()
@@ -135,10 +135,10 @@ class SendFaultsTest {
         server.script(Route.CreateRun, Fault.Silence(processed = false), Fault.Silence(processed = false))
         val result = rig.conversations.sendFollowUp("bc-1", "Now the tests")
         assertThat(result.isFailure).isTrue()
-        assertThat(result.exceptionOrNull()!!.userMessage()).isEqualTo("Cursor took too long to respond.")
+        assertThat(result.exceptionOrNull()!!.userMessage()).isEqualTo("Grok Build took too long to respond.")
         assertThat(sends()).hasSize(2)
         assertThat(server.sent).isEmpty()
-        rig.awaitUntil { rig.conversations.state("bc-1").value.error == "Cursor took too long to respond." }
+        rig.awaitUntil { rig.conversations.state("bc-1").value.error == "Grok Build took too long to respond." }
         assertThat(prompts().none { it.text == "Now the tests" }).isTrue()
     }
 
@@ -318,7 +318,7 @@ class SendFaultsTest {
         val item = rig.followUps.enqueue("bc-m", "Now the tests")
         rig.awaitUntil { rig.followUps.state("bc-m").value.queue.singleOrNull()?.isHeld == true }
         val held = rig.followUps.state("bc-m").value.queue.single()
-        assertThat(held.holdReason).isEqualTo("bennett isn't connected to Cursor. Sends when it reconnects")
+        assertThat(held.holdReason).isEqualTo("bennett isn't connected to Grok Build. Sends when it reconnects")
         assertThat(held.holdReason).doesNotContain("ate limit")
         assertThat(held.error).isNull()
         // Nothing was sent to a machine that cannot take it: the fleet listing was read, the run request never made.
@@ -354,7 +354,7 @@ class SendFaultsTest {
         rig.followUps.enqueue("bc-m", "Now the tests")
         rig.awaitUntil { rig.followUps.state("bc-m").value.queue.singleOrNull()?.isHeld == true }
         val held = rig.followUps.state("bc-m").value.queue.single()
-        assertThat(held.holdReason).isEqualTo("bennett isn't connected to Cursor. Sends when it reconnects")
+        assertThat(held.holdReason).isEqualTo("bennett isn't connected to Grok Build. Sends when it reconnects")
         assertThat(held.holdReason).doesNotContain("ate limit")
         assertThat(held.serverReason).isEqualTo("The self-hosted worker is not connected.")
         assertThat(machineSends()).hasSize(1)
@@ -372,7 +372,7 @@ class SendFaultsTest {
         val item = rig.followUps.enqueue("bc-m", "Now the tests")
         rig.awaitUntil(60_000) { rig.followUps.state("bc-m").value.queue.singleOrNull()?.error != null }
         val failed = rig.followUps.state("bc-m").value.queue.single()
-        assertThat(failed.error).isEqualTo("bennett isn't connected to Cursor. Start it, then retry.")
+        assertThat(failed.error).isEqualTo("bennett isn't connected to Grok Build. Start it, then retry.")
         assertThat(failed.isHeld).isFalse()
         assertThat(machineSends()).isEmpty()
         val looks = fleetReads().size
@@ -419,7 +419,8 @@ class SendFaultsTest {
         server.script(Route.CreateRun, Fault.Silence(processed = false), Fault.Silence(processed = false))
         val item = rig.followUps.enqueue("bc-1", "Now the tests")
         rig.awaitUntil { rig.followUps.state("bc-1").value.queue.singleOrNull()?.error != null }
-        assertThat(rig.followUps.state("bc-1").value.queue.single().error).isEqualTo("Cursor took too long to respond.")
+        assertThat(rig.followUps.state("bc-1").value.queue.single().error)
+            .isEqualTo("Grok Build took too long to respond.")
         assertThat(sends()).hasSize(2)
         assertThat(server.sent).isEmpty()
         rig.followUps.retry("bc-1", item.id)

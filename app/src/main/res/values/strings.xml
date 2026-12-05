@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Cursor</string>
+    <string name="app_name">Grok Build</string>
 
     <!-- Live notifications -->
     <string name="channel_live_name">Running agents</string>
@@ -49,7 +49,7 @@
     <string name="widget_description">Recent, running or pinned chats, or your Projects, one tap from the home screen.</string>
     <string name="widget_loading">Loading chats…</string>
     <string name="widget_sign_in">Sign in to see your chats</string>
-    <string name="widget_open_app">Open Cursor to load your chats</string>
+    <string name="widget_open_app">Open Grok Build to load your chats</string>
     <string name="widget_new_chat">New chat</string>
     <string name="widget_refresh">Refresh</string>
     <string name="widget_pick_project">Tap to choose a Project</string>
@@ -98,7 +98,7 @@
     <string name="shortcut_widget_description">A button that opens the composer right on the home screen.</string>
     <string name="compose_bar_widget_label">Compose</string>
     <string name="compose_bar_widget_description">The composer\'s line on the home screen; tap it to start a chat.</string>
-    <string name="composer_placeholder">Ask Cursor to build, fix bugs, explore</string>
+    <string name="composer_placeholder">Ask Grok Build to build, fix bugs, explore</string>
     <string name="shortcut_widget_configure_opens">Opens</string>
     <string name="shortcut_widget_configure_style">Style</string>
     <string name="shortcut_widget_configure_chat">Pinned chat</string>

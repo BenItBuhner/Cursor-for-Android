@@ -47,7 +47,7 @@ class ProjectDiagnosticsRowTest {
         compose.waitUntil(10_000) { shared != null }
 
         val report = shared!!
-        assertThat(report).startsWith("Cursor for Android ")
+        assertThat(report).startsWith("Grok Build for Android ")
         assertThat(report).contains("Project diagnostics")
         assertThat(report).contains("mode=default")
         // The demo's Project, its two workers and its side chat are placed; nothing is named.

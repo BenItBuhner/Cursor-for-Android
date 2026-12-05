@@ -59,7 +59,7 @@ enum class ShortcutStyle(
     @SerialName("White")
     Solid("Solid", "An opaque disc: white in light, grey in dark"),
     /** The app's own surface — Cursor Dark's editor grey or Cursor Light's — with its hairline stroke. */
-    Tinted("App tint", "Cursor's surface colour and stroke"),
+    Tinted("App tint", "Grok Build's surface colour and stroke"),
     /** A translucent disc that lets the wallpaper through: a dark wash in a light theme, a white one in a dark theme. */
     Glass("Glass", "Translucent, the wallpaper showing through"),
     /** The glyph alone, with nothing painted behind it. */

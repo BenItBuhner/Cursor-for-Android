@@ -176,7 +176,7 @@ class CatchUpScreenshotTest {
         status.value = CatchUpStatus.Waiting(now + 7_000L)
         frame()
         capture("443_catch_up_waiting")
-        compose.onNodeWithText("Cursor asked for a pause", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Grok Build asked for a pause", substring = true).assertDoesNotExist()
 
         status.value = CatchUpStatus.Checking
         frame()
@@ -192,9 +192,9 @@ class CatchUpScreenshotTest {
         capture("445_catch_up_up_to_date")
         compose.onNodeWithText("Up to date").assertDoesNotExist()
 
-        status.value = CatchUpStatus.Failed("Cursor couldn't be reached. Check your connection.")
+        status.value = CatchUpStatus.Failed("Grok Build couldn't be reached. Check your connection.")
         frame()
         capture("446_catch_up_failed")
-        compose.onNodeWithText("Cursor couldn't be reached. Check your connection.").assertExists()
+        compose.onNodeWithText("Grok Build couldn't be reached. Check your connection.").assertExists()
     }
 }

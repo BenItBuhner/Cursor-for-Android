@@ -314,7 +314,7 @@ class ModelSheetTest {
     fun `the picker has no Default row and no options of its own until a model opens them`() {
         show(listOf(sonnet))
         assertAbsent("Default")
-        assertAbsent("Your Cursor default model")
+        assertAbsent("Your Grok Build default model")
         assertAbsent("Options")
         assertAbsent("Plan mode")
         assertAbsent("Auto-create PR")

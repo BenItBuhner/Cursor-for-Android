@@ -126,7 +126,7 @@ class HeaderTitleScreenshotTest {
             }
         }
         dispatchStatusBar()
-        compose.waitUntil(30_000) { onScreen("Ask Cursor to build, fix bugs, explore") }
+        compose.waitUntil(30_000) { onScreen("Ask Grok Build to build, fix bugs, explore") }
         compose.waitForIdle()
         deepLink = agentId
         compose.waitUntil(30_000) { compose.onAllNodes(hasTestTag("chat-header")).fetchSemanticsNodes().isNotEmpty() }

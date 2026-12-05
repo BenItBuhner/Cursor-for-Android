@@ -93,7 +93,7 @@ sealed interface MediaProblem {
      */
     data class OutsideWorkspace(override val asked: String? = null) : MediaProblem {
         override val title: String get() = "This picture is outside the agent's workspace"
-        override val detail: String get() = "It was saved outside the agent's workspace, and Cursor only lets apps read files inside it; this chat didn't include a copy."
+        override val detail: String get() = "It was saved outside the agent's workspace, and Grok Build only lets apps read files inside it; this chat didn't include a copy."
         override val openable: Boolean get() = false
         /** Whether to offer "Ask the agent to copy it into the workspace", which drafts a follow-up. */
         val copyable: Boolean get() = true

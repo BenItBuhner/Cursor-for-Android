@@ -79,7 +79,7 @@ class WidgetIndicatorTest {
         assertThat(waiting.texts()).contains("Loading chats…")
 
         val idle = render(snapshot, ChatsWidgetSettings(), refreshing = false)
-        assertThat(idle.texts()).contains("Open Cursor to load your chats")
+        assertThat(idle.texts()).contains("Open Grok Build to load your chats")
     }
 
     /** The corner button stands for its action, so the header drops the flat button for the same one. */
@@ -98,7 +98,7 @@ class WidgetIndicatorTest {
 
         // The cube is off by default; turned on, it leads the header.
         val withLogo = render(sample, ChatsWidgetSettings(cornerAction = CornerAction.None).toggled(HeaderElement.Logo), refreshing = false)
-        assertThat(withLogo.descriptions()).containsExactly("Cursor", "Choose what the widget lists", "Refresh", "New chat").inOrder()
+        assertThat(withLogo.descriptions()).containsExactly("Grok Build", "Choose what the widget lists", "Refresh", "New chat").inOrder()
     }
 
     /** A refresh asked for from the corner button turns that button, not the header, into the spinner. */

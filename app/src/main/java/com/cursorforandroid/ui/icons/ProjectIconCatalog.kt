@@ -150,7 +150,7 @@ internal object ProjectIconCatalog {
     val LABELS: Map<String, String> = mapOf(
         "at" to "At sign", "bugbot" to "Bugbot", "cd" to "CD", "chatBubble" to "Chat bubble",
         "chatBubble-question" to "Chat bubble question", "currency-btc" to "Bitcoin", "currency-dollar" to "Dollar", "currency-eth" to "Ether",
-        "cursor-logo" to "Cursor", "file-pdf" to "PDF file", "file-type-adobe-illustrator" to "Adobe Illustrator", "file-type-adobe-photoshop" to "Adobe Photoshop",
+        "cursor-logo" to "Grok Build", "file-pdf" to "PDF file", "file-type-adobe-illustrator" to "Adobe Illustrator", "file-type-adobe-photoshop" to "Adobe Photoshop",
         "file-type-babel" to "Babel", "file-type-bazel" to "Bazel", "file-type-bevy" to "Bevy", "file-type-bicep" to "Bicep",
         "file-type-biomejs" to "Biome", "file-type-bower" to "Bower", "file-type-bun" to "Bun", "file-type-c-plus-plus" to "C++",
         "file-type-c-sharp" to "C#", "file-type-clojure" to "Clojure", "file-type-crystal" to "Crystal", "file-type-cuda" to "CUDA",

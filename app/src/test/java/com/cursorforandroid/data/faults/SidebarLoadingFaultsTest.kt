@@ -259,7 +259,7 @@ class SidebarLoadingFaultsTest {
         assertThat(outcome).isEqualTo(RefreshOutcome.Failed)
         val failed = tail()
         assertThat(failed).isInstanceOf(SidebarTail.Failed::class.java)
-        assertThat((failed as SidebarTail.Failed).message).isEqualTo("Rate limited by Cursor: Too many requests from this key. Try again in 1 s.")
+        assertThat((failed as SidebarTail.Failed).message).isEqualTo("Rate limited by Grok Build: Too many requests from this key. Try again in 1 s.")
         assertThat(list.isLoadingMore).isFalse()
         assertThat(list.hasMore).isTrue()
         // The retry interceptor's attempts, and then nothing: no page asked for behind the failed one.

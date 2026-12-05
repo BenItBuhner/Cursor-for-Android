@@ -111,7 +111,7 @@ class SidebarShowMoreScreenshotTest {
                 project("shopify", "Shopify Competitor", "shopping-basket", "blue", 15, AgentIndicator.Unread),
                 project("noetic", "Noetic", null, "default", 79, AgentIndicator.Running),
                 project("sshit", "SSHit", "terminal", "default", 35, AgentIndicator.Unread),
-                project("android", "Cursor for Android", "cube", "default", 62, AgentIndicator.Unread),
+                project("android", "Grok Build for Android", "cube", "default", 62, AgentIndicator.Unread),
                 project("murmur", "Murmur", "target", "magenta", 18, AgentIndicator.Unread),
                 project("shipyard", "Shipyard", "logo-github", "blue", 42),
                 project("cesium", "Cesium", "robot", "purple", 5),

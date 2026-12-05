@@ -42,7 +42,7 @@ class ComposerSlashKeysTest {
     // "/go" lists these three, in this order: two names that start with it, then a description that holds it.
     private val catalog = SlashCatalog(
         listOf(
-            SlashCommand("goal", "Set a goal that Cursor will pursue", kind = SlashCommand.Kind.Command, origin = SlashCommand.Origin.BuiltIn),
+            SlashCommand("goal", "Set a goal that Grok Build will pursue", kind = SlashCommand.Kind.Command, origin = SlashCommand.Origin.BuiltIn),
             SlashCommand("go-live", "Ship the branch to production", origin = SlashCommand.Origin.Project),
             SlashCommand("chat-sdk", "Bots for Slack, Telegram and Google Chat", origin = SlashCommand.Origin.Plugin),
         ),
@@ -72,7 +72,7 @@ class ComposerSlashKeysTest {
     private fun shown(text: String) = compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty()
 
     /** A row of the popover is on screen: the field itself never carries a description. */
-    private fun popoverOpen() = compose.onAllNodes(hasClickAction() and hasText("Set a goal that Cursor will pursue", substring = true)).fetchSemanticsNodes().isNotEmpty()
+    private fun popoverOpen() = compose.onAllNodes(hasClickAction() and hasText("Set a goal that Grok Build will pursue", substring = true)).fetchSemanticsNodes().isNotEmpty()
 
     private fun highlighted(): List<String> = compose.onAllNodes(isSelected()).fetchSemanticsNodes()
         .mapNotNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text }

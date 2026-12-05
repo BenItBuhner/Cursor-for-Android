@@ -350,9 +350,9 @@ class ConnectJsonClient(private val client: OkHttpClient, private val baseUrl: S
                 // The server answered; this build could not read the answer. Said as that — the call and the
                 // reason — rather than as the serializer's own words about a field, which is what a composer
                 // showed when the account's environment list carried a shape the DTO refused.
-                throw ConnectRpcException(response.code, ConnectRpcException.UNREADABLE_ANSWER, "Cursor's answer to $method could not be read: ${e.message ?: e.javaClass.simpleName}", cause = e, path = path)
+                throw ConnectRpcException(response.code, ConnectRpcException.UNREADABLE_ANSWER, "Grok Build's answer to $method could not be read: ${e.message ?: e.javaClass.simpleName}", cause = e, path = path)
             } catch (e: IllegalArgumentException) {
-                throw ConnectRpcException(response.code, ConnectRpcException.UNREADABLE_ANSWER, "Cursor's answer to $method could not be read: ${e.message ?: e.javaClass.simpleName}", cause = e, path = path)
+                throw ConnectRpcException(response.code, ConnectRpcException.UNREADABLE_ANSWER, "Grok Build's answer to $method could not be read: ${e.message ?: e.javaClass.simpleName}", cause = e, path = path)
             }
         }
     }
@@ -399,7 +399,7 @@ class ConnectJsonClient(private val client: OkHttpClient, private val baseUrl: S
                 // A unary-shaped answer to a streaming call: an error body the server wrote plainly, or a shape this build does not read.
                 val text = responseBody.string()
                 val code = ConnectRpc.errorCode(text)
-                throw ConnectRpcException(response.code, code ?: ConnectRpcException.UNREADABLE_ANSWER, ConnectRpc.errorReason(text) ?: "Cursor answered $path with '$contentType', not a Connect stream.", path = path)
+                throw ConnectRpcException(response.code, code ?: ConnectRpcException.UNREADABLE_ANSWER, ConnectRpc.errorReason(text) ?: "Grok Build answered $path with '$contentType', not a Connect stream.", path = path)
             }
             val source = responseBody.source()
             var messages = 0
