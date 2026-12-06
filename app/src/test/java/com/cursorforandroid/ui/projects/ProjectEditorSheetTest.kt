@@ -171,7 +171,7 @@ class ProjectEditorSheetTest {
         create().performClick()
         assertThat(results.single().repoUrls).containsExactly("https://github.com/acme/web", "https://github.com/acme/billing").inOrder()
 
-        // Reopened from the Workspace row, the picker starts on what was confirmed; it searches, refreshes, and unpicks.
+        // Reopened from the Workspace row, the picker starts on what was confirmed.
         compose.onNodeWithTag("project-repos").performClick()
         waitFor("Search repositories")
         choice("web").assertIsSelected()
