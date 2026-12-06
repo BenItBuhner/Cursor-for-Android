@@ -117,7 +117,7 @@ class ProjectEditorSheetTest {
 
     /** Opens the repository picker, taps [names] in order and confirms them with Done. */
     private fun confirmRepositories(vararg names: String) {
-        compose.onNode(hasText("Choose repositories") and hasClickAction()).performScrollTo().performClick()
+        compose.onNode(hasText("Choose repositories") and hasClickAction()).performClick()
         waitFor("Search repositories")
         names.forEach { choice(it).performClick() }
         compose.onNodeWithTag("repo-picker-done").performClick()
@@ -152,7 +152,7 @@ class ProjectEditorSheetTest {
         show(ProjectEditorTarget.Create, name = "Billing launch")
 
         // Picked, then cancelled: nothing is kept, and Create stays off.
-        compose.onNode(hasText("Choose repositories") and hasClickAction()).performScrollTo().performClick()
+        compose.onNode(hasText("Choose repositories") and hasClickAction()).performClick()
         waitFor("Search repositories")
         compose.onNodeWithText("Pick at least one").assertIsDisplayed()
         compose.onNodeWithTag("repo-picker-done").assertIsNotEnabled()
@@ -261,7 +261,7 @@ class ProjectEditorSheetTest {
     fun `the Model row opens on the composer's default and the picker changes it, Auto included`() {
         show(ProjectEditorTarget.Create, name = "Billing launch", models = catalog, defaultModel = ModelChoice(sonnet, sonnet.variants.first()))
         confirmRepositories("web")
-        compose.onNodeWithTag("project-model").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("project-model").assertIsDisplayed()
         compose.onNodeWithText("Claude 4.5 Sonnet").assertIsDisplayed()
 
         compose.onNodeWithTag("project-model").performClick()
@@ -287,7 +287,6 @@ class ProjectEditorSheetTest {
     fun `with no model list the row says Auto and the Project is created with none named, which the account reads as Auto`() {
         show(ProjectEditorTarget.Create, name = "Billing launch")
         confirmRepositories("web")
-        compose.onNodeWithTag("project-model").performScrollTo()
         compose.onNodeWithText("Auto").assertIsDisplayed()
         create().performClick()
         assertThat(results.single().model).isNull()
