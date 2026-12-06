@@ -48,6 +48,7 @@ import com.cursorforandroid.domain.DesktopFailure
 import com.cursorforandroid.domain.DesktopSession
 import com.cursorforandroid.domain.DesktopTrace
 import com.cursorforandroid.domain.RepoFile
+import com.cursorforandroid.domain.RunStatus
 import com.cursorforandroid.ui.components.LocalMarkdownMedia
 import com.cursorforandroid.ui.components.MarkdownMediaContext
 import com.cursorforandroid.ui.panel.ConversationPanel
@@ -57,6 +58,9 @@ import com.cursorforandroid.ui.panel.FileView
 import com.cursorforandroid.ui.panel.PanelActions
 import com.cursorforandroid.ui.panel.PanelFixtures
 import com.cursorforandroid.ui.panel.PanelSectionId
+import com.cursorforandroid.ui.panel.PanelTab
+import com.cursorforandroid.ui.panel.PanelTabsState
+import com.cursorforandroid.ui.panel.PullRequestPane
 import com.cursorforandroid.ui.panel.PanelState
 import com.cursorforandroid.ui.panel.RemoteLoad
 import com.cursorforandroid.ui.panel.WorkspaceBrowserState
@@ -172,8 +176,16 @@ class PanelScreenshotTest {
     }
 
     private fun toggle(section: PanelSectionId) {
+        // Changes, the pull request and Files are tabs of their own now, not folds of the Overview.
+        if (section in TabbedSections) return
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("section-${section.name}"))
         compose.onNodeWithTag("section-${section.name}").performClick()
+        compose.waitForIdle()
+    }
+
+    /** Picks a tab on the strip and waits for its body to settle. */
+    private fun selectTab(tab: PanelTab) {
+        compose.onNodeWithTag("panel-tab-${tab.key}").performClick()
         compose.waitForIdle()
     }
 
@@ -196,7 +208,7 @@ class PanelScreenshotTest {
     fun underTheSystemBars() {
         compose.setContent { Panel(PanelFixtures.loaded(), systemBars = true) }
         dispatchSystemBars()
-        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("changed-file")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("details-glance")).fetchSemanticsNodes().isNotEmpty() }
         scrollToTop()
         capture("87_panel_under_system_bars")
     }
@@ -205,57 +217,69 @@ class PanelScreenshotTest {
     @Test
     fun decluttered() {
         compose.setContent { Panel(PanelFixtures.loaded()) }
-        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("changed-file")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("details-glance")).fetchSemanticsNodes().isNotEmpty() }
         scrollToTop()
         capture("62_panel_decluttered")
     }
 
+    /** The Changes tab: "3 Files Changed +61 -12" over a card per file, each open onto its patch with line numbers. */
     @Test
     fun changes() {
         compose.setContent { Panel(PanelFixtures.loaded()) }
-        toggle(PanelSectionId.Header)
-        // The first file open onto its patch.
-        compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("changed-file"))
-        compose.onAllNodesWithTag("changed-file")[0].performClick()
+        selectTab(PanelTab.Changes)
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("diff-block")).fetchSemanticsNodes().isNotEmpty() }
-        scrollToTop()
         capture("39_panel_changes")
     }
 
     @Test
     fun files() {
         compose.setContent { Panel(PanelFixtures.loaded()) }
-        toggle(PanelSectionId.Header)
-        toggle(PanelSectionId.Changes)
-        toggle(PanelSectionId.Files)
-        compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("files-tab-Repository"))
+        selectTab(PanelTab.Files)
         compose.onNodeWithTag("files-tab-Repository").performClick()
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("repo-file")).fetchSemanticsNodes().isNotEmpty() }
-        scrollToTop()
         capture("40_panel_files")
     }
 
+    /** The pull request tab on its Description: state, number, title, head into base, who and when, the counts. */
     @Test
     fun pullRequest() {
         compose.setContent { Panel(PanelFixtures.loaded()) }
-        toggle(PanelSectionId.Header)
-        toggle(PanelSectionId.Changes)
-        toggle(PanelSectionId.PullRequest)
+        selectTab(PanelTab.PullRequest)
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("pull-request")).fetchSemanticsNodes().isNotEmpty() }
-        scrollToTop()
         capture("41_panel_pull_request")
+    }
+
+    /** The pull request's other views: its files with their patches, its checks over their bar, its reviews and threads. */
+    @Test
+    fun pullRequestPanes() {
+        compose.setContent { Panel(PanelFixtures.loaded().copy(capabilities = Capabilities.EXTENDED)) }
+        selectTab(PanelTab.PullRequest)
+        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("pull-request")).fetchSemanticsNodes().isNotEmpty() }
+        listOf(PullRequestPane.Changes to "1177_panel_pr_changes", PullRequestPane.Checks to "1178_panel_pr_checks", PullRequestPane.Reviews to "1179_panel_pr_reviews").forEach { (pane, name) ->
+            compose.onNodeWithTag("pr-pane-${pane.name}").performClick()
+            compose.waitForIdle()
+            capture(name)
+        }
+    }
+
+    /** Another chat in its tab, with its own composer along the bottom: a working one offers Stop until something is typed. */
+    @Test
+    fun agentTabComposer() {
+        val side = PanelFixtures.sideChats.first().copy(runStatus = RunStatus.RUNNING)
+        val tab = PanelTab.Agent(side.id)
+        val state = PanelFixtures.loaded().copy(tabs = PanelTabsState(open = listOf(tab), selectedKey = tab.key), tabAgents = mapOf(side.id to side))
+        compose.setContent { Panel(state) }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("agent-composer-stop")).fetchSemanticsNodes().isNotEmpty() }
+        capture("1180_panel_agent_composer")
     }
 
     /** Extended mode: the pull request's primary button (Merge here) beside Open in browser. */
     @Test
     fun pullRequestMergeButton() {
         compose.setContent { Panel(PanelFixtures.loaded().copy(capabilities = Capabilities.EXTENDED)) }
-        toggle(PanelSectionId.Header)
-        toggle(PanelSectionId.Changes)
-        toggle(PanelSectionId.PullRequest)
+        selectTab(PanelTab.PullRequest)
         val button = hasTestTag("pull-request-action")
         compose.waitUntil(10_000) { compose.onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag("panel-sections").performScrollToNode(button)
         capture("1173_panel_pull_request_merge")
     }
 
@@ -296,13 +320,9 @@ class PanelScreenshotTest {
     fun workspaceFiles() {
         val state = PanelFixtures.extended().copy(workspace = WorkspaceBrowserState(path = "app", tree = RemoteLoad.Loaded(PanelFixtures.workspaceTree)))
         compose.setContent { Panel(state) }
-        toggle(PanelSectionId.Header)
-        toggle(PanelSectionId.Changes)
-        toggle(PanelSectionId.Files)
-        compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("files-tab-Workspace"))
+        selectTab(PanelTab.Files)
         compose.onNodeWithTag("files-tab-Workspace").performClick()
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("workspace-dir")).fetchSemanticsNodes().isNotEmpty() }
-        scrollToTop()
         capture("49_panel_workspace_files")
     }
 
@@ -319,9 +339,8 @@ class PanelScreenshotTest {
     @Test
     fun branchDiff() {
         compose.setContent { Panel(PanelFixtures.extended()) }
-        toggle(PanelSectionId.Header)
+        selectTab(PanelTab.Changes)
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("branch-diff-file")).fetchSemanticsNodes().isNotEmpty() }
-        scrollToTop()
         capture("52_panel_branch_diff")
     }
 
@@ -426,6 +445,8 @@ class PanelScreenshotTest {
     }
 
     private companion object {
+        val TabbedSections = setOf(PanelSectionId.Changes, PanelSectionId.PullRequest, PanelSectionId.Files)
+
         /** The status bar and the gesture navigation bar of the reference device, in dp. */
         const val SystemBarDp = 24
     }

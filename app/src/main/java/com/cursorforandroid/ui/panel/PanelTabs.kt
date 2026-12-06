@@ -1,5 +1,6 @@
 package com.cursorforandroid.ui.panel
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -52,6 +53,8 @@ import com.cursorforandroid.ui.components.HairlineDivider
 import com.cursorforandroid.ui.components.TouchTarget
 import com.cursorforandroid.ui.components.horizontalScrollEdgeFade
 import com.cursorforandroid.ui.theme.CursorTheme
+import com.cursorforandroid.ui.theme.Motion
+import com.cursorforandroid.ui.theme.pressBounce
 
 /**
  * The panel's tabs, as cursor.com's right panel keeps them: two that are always there — the Project ([Project], a
@@ -70,9 +73,33 @@ sealed interface PanelTab {
         override val closable: Boolean get() = false
     }
 
-    /** The chat's own sections: Overview, Changes, Pull request, Files, Artifacts, Side chats, Project, Usage. */
+    /** The chat at a glance, as the strip names it "Overview": its facts, a card each for its changes and pull request, then Artifacts, Side chats, Project, Usage. */
     data object Details : PanelTab {
         override val key: String get() = "details"
+        override val closable: Boolean get() = false
+    }
+
+    /**
+     * The chat's changes, the way the desktop's diff tab lays them out: "N Files Changed +a −d" over a card per file
+     * that unfolds onto its patch. On the strip while the chat has changes or a pull request.
+     */
+    data object Changes : PanelTab {
+        override val key: String get() = "changes"
+        override val closable: Boolean get() = false
+    }
+
+    /**
+     * The pull request as the desktop's review pane shows it: its state, title and branches over Description, Changes,
+     * Checks and Reviews, the primary button pinned under them. On the strip while the chat has one, or can open one.
+     */
+    data object PullRequest : PanelTab {
+        override val key: String get() = "pull-request"
+        override val closable: Boolean get() = false
+    }
+
+    /** The files the agent touched, the repository at the branch and (Extended) the live workspace. */
+    data object Files : PanelTab {
+        override val key: String get() = "files"
         override val closable: Boolean get() = false
     }
 
@@ -133,6 +160,7 @@ internal fun PanelTabStrip(
     menu: List<StripAction>,
     onClosePanel: () -> Unit,
     modifier: Modifier = Modifier,
+    badge: (PanelTab) -> String? = { null },
 ) {
     val colors = CursorTheme.colors
     val expand = LocalPanelExpand.current
@@ -153,6 +181,7 @@ internal fun PanelTabStrip(
                         val isSelected = tab.key == selected.key
                         TabChip(
                             label = label(tab),
+                            badge = badge(tab),
                             selected = isSelected,
                             closable = tab.closable,
                             italic = tab is PanelTab.Agent,
@@ -201,6 +230,7 @@ internal fun PanelTabStrip(
 @Composable
 private fun TabChip(
     label: String,
+    badge: String?,
     selected: Boolean,
     closable: Boolean,
     italic: Boolean,
@@ -220,6 +250,8 @@ private fun TabChip(
         withFrameNanos { }
         requester.bringIntoView()
     }
+    // The chip's fill eases in as the tab is picked, and the chip gives a little under the finger.
+    val fill by animateColorAsState(if (selected) colors.fillSoft else colors.fillSoft.copy(alpha = 0f), Motion.snappy(), label = "tab-fill")
     Box(
         modifier
             .bringIntoViewRequester(requester)
@@ -229,9 +261,10 @@ private fun TabChip(
     ) {
         Row(
             Modifier
+                .pressBounce(interaction, Motion.PRESS_BUTTON)
                 .height(ChipHeight)
                 .clip(shape)
-                .background(if (selected) colors.fillSoft else Color.Transparent)
+                .background(fill)
                 .indication(interaction, ripple(color = colors.base, bounded = true))
                 .padding(start = 8.dp, end = if (closable && selected) 3.dp else 9.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -246,6 +279,10 @@ private fun TabChip(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = TabLabelMaxWidth),
             )
+            if (badge != null) {
+                Spacer(Modifier.width(5.dp))
+                Text(badge, style = type.small.copy(fontFeatureSettings = "tnum"), color = if (selected) colors.textTertiary else colors.textQuaternary, maxLines = 1)
+            }
             if (closable && selected) {
                 Spacer(Modifier.width(2.dp))
                 TouchTarget(size = 20.dp, touchSize = 36.dp, shape = CircleShape, onClick = onClose, contentDescription = "Close $label") {

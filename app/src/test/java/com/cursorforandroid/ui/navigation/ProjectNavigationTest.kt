@@ -122,8 +122,8 @@ class ProjectNavigationTest {
         compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("section-Project")).fetchSemanticsNodes().isNotEmpty() }
         waitForText("Stripe webhook handler")
         assertThat(compose.onAllNodesWithTag("project-primary").fetchSemanticsNodes()).hasSize(2)
-        val sections = compose.onAllNodes(hasTestTag("section-Header") or hasTestTag("section-Project") or hasTestTag("section-Changes")).fetchSemanticsNodes().sortedBy { it.boundsInRoot.top }
-        assertThat(sections.map { it.config[SemanticsProperties.TestTag] }).containsExactly("section-Header", "section-Project", "section-Changes").inOrder()
+        val sections = compose.onAllNodes(hasTestTag("section-Header") or hasTestTag("section-Project")).fetchSemanticsNodes().sortedBy { it.boundsInRoot.top }
+        assertThat(sections.map { it.config[SemanticsProperties.TestTag] }).containsExactly("section-Header", "section-Project").inOrder()
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("project-new-primary"))
         assertThat(onScreen("New agent")).isTrue()
         assertThat(onScreen("Add a chat")).isTrue()

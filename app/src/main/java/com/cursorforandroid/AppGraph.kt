@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Build
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
-import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.ui.voice.VoiceCallService
 import com.cursorforandroid.ui.voice.VoiceCalls
 import com.cursorforandroid.crash.Breadcrumbs
@@ -1154,8 +1153,6 @@ class AppGraph(
      */
     fun warmUp() {
         startupScope.launch(Dispatchers.IO) { runCatching { keyStore.apiKey() } }
-        // The name the copy gives the service follows Settings › Appearance › Cursor naming for the process's life.
-        startupScope.launch { runCatching { prefs.cursorNaming.collect { Brand.cursorNaming = it } } }
         caches.newChatPage.warm()
     }
 

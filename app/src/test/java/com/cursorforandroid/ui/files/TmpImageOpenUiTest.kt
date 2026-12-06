@@ -52,7 +52,6 @@ import com.cursorforandroid.ui.media.ViewerScene
 import com.cursorforandroid.ui.panel.ConversationPanel
 import com.cursorforandroid.ui.panel.PanelActions
 import com.cursorforandroid.ui.panel.PanelFixtures
-import com.cursorforandroid.ui.panel.PanelSectionId
 import com.cursorforandroid.ui.panel.PanelTab
 import com.cursorforandroid.ui.panel.PanelTabsState
 import com.google.common.truth.Truth.assertThat
@@ -252,8 +251,7 @@ class TmpImageOpenUiTest {
         compose.setContent {
             ViewerScene(viewer, loader(machine), entries = emptyList()) { ConversationPanel(state, actions, onClose = {}) }
         }
-        compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("section-${PanelSectionId.Files.name}"))
-        compose.onNodeWithTag("section-${PanelSectionId.Files.name}").performClick()
+        compose.onNodeWithTag("panel-tab-${PanelTab.Files.key}").performClick()
         settle { exists("touched-file") }
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("touched-file"))
         compose.onNodeWithTag("touched-file").performClick()

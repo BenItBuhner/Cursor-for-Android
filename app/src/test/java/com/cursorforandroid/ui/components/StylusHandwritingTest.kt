@@ -400,7 +400,9 @@ class StylusHandwritingTest {
     @Test
     fun `a pen stroke down the Project name writes into it rather than scrolling or dragging the sheet`() {
         var dismissed = false
+        var focusManager: androidx.compose.ui.focus.FocusManager? = null
         compose.setContent {
+            focusManager = androidx.compose.ui.platform.LocalFocusManager.current
             CursorTheme(mode = ThemeMode.Dark) {
                 ProjectEditorSheet(
                     target = ProjectEditorTarget.Create,
@@ -421,6 +423,10 @@ class StylusHandwritingTest {
         compose.waitForIdle()
         val name = compose.onNodeWithTag("project-name")
         val box = bounds(name)
+        // The New Project page hands the name the keyboard as it opens; let it go, so the pen is what takes it back.
+        name.assertIsFocused()
+        compose.runOnIdle { focusManager?.clearFocus(force = true) }
+        compose.waitForIdle()
         name.assertIsNotFocused()
 
         // Downward, the way a sheet is dragged shut and its steps scrolled.

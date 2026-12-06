@@ -15,6 +15,8 @@ import com.cursorforandroid.data.repo.VmRead
 import com.cursorforandroid.domain.Agent
 import com.cursorforandroid.domain.AgentDiff
 import com.cursorforandroid.domain.AgentDiffFile
+import com.cursorforandroid.domain.ChangedFile
+import com.cursorforandroid.ui.conversation.OutgoingMessages
 import com.cursorforandroid.domain.AgentStoreKind
 import com.cursorforandroid.domain.AgentStoreRef
 import com.cursorforandroid.domain.AgentUsage
@@ -238,7 +240,28 @@ data class PanelState(
     /** The tab the panel opens on and back returns to: the Project in a Project, the chat's sections anywhere else. */
     val homeTab: PanelTab get() = if (hasProjectTab) PanelTab.Project else PanelTab.Details
     /** The strip, left to right: the pinned tabs, then the rest in the order they were opened. */
-    val stripTabs: List<PanelTab> get() = listOfNotNull(PanelTab.Project.takeIf { hasProjectTab }, PanelTab.Details) + tabs.open
+    val stripTabs: List<PanelTab>
+        get() = listOfNotNull(
+            PanelTab.Project.takeIf { hasProjectTab },
+            PanelTab.Details,
+            PanelTab.Changes.takeIf { hasChangesTab },
+            PanelTab.PullRequest.takeIf { hasPullRequestTab },
+            PanelTab.Files.takeIf { hasFilesTab },
+        ) + tabs.open
+    /** The Changes tab is on the strip once there is something to show in it: a change, or a pull request's files to read. */
+    val hasChangesTab: Boolean get() = hasPullRequest || changeCount > 0
+    /** The pull request's tab: while the chat has one, or Extended mode can open one from here. */
+    val hasPullRequestTab: Boolean get() = hasPullRequest || DefaultPanelSections.canCreatePullRequest(capabilities, this)
+    /** The Files tab: while one of its views has something (see [filesTabs]). */
+    val hasFilesTab: Boolean get() = filesTabs(capabilities, this).isNotEmpty()
+    /**
+     * The files the Changes tab lists, one shape for all three sources: the pull request's when it has them, else the
+     * branch's diff against its base (Extended); empty when only the stream's own edits are known (see [TranscriptContent.changes]).
+     */
+    val changedFiles: List<ChangedFile>
+        get() = pullRequest.valueOrNull?.files?.takeIf { it.isNotEmpty() } ?: branchDiffFiles.map { it.asChangedFile() }
+    /** How many files changed, whichever source knows. */
+    val changeCount: Int get() = changedFiles.size.takeIf { it > 0 } ?: content.changes.size
     /** The tab showing: the one the reader picked while it is on the strip, else the home tab. */
     val currentTab: PanelTab get() = tabs.selectedKey?.let { key -> stripTabs.firstOrNull { it.key == key } } ?: homeTab
     fun file(tab: PanelTab.File): FileView? = files[tab.key]
@@ -713,6 +736,26 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
     suspend fun pauseRun(): Result<String?> = graph.steering.pause(agentId).map { "Paused; resume when you're ready." }
     suspend fun resumeRun(): Result<String?> = graph.steering.resume(agentId).map { "Resumed." }
     suspend fun stopRun(): Result<String?> = graph.conversations.cancelActiveRun(agentId).map { null }
+
+    /**
+     * Another chat's tab sends a message, as that chat's own composer sends a plain one: mid-turn into the account's
+     * queue (Extended) or this device's, otherwise the documented run request at once. Its bubble and where the send
+     * stands show in the tab's transcript, which reads the same conversation.
+     */
+    fun sendToAgent(target: String, text: String) {
+        val message = text.trim().takeIf { it.isNotEmpty() } ?: return
+        val busy = graph.agents.agent(target)?.isRunning == true || graph.conversations.state(target).value.let { it.runStatus?.isActive == true || it.isStreaming }
+        val accountQueue = state.value.capabilities.accountQueue && !graph.session.isDemo
+        val draft = OutgoingMessages.Draft(text = message, typed = message, images = emptyList(), files = emptyList(), mode = null, planMode = null, override = null)
+        val waiting = graph.followUps.state(target).value.queue.isNotEmpty()
+        when {
+            busy && accountQueue -> graph.outgoing.forAgent(target).send(draft, graph.outgoing.accountRoute(target, draft, queued = true))
+            busy || waiting -> graph.followUps.enqueue(target, message)
+            else -> graph.outgoing.forAgent(target).send(draft, graph.outgoing.documentedRoute())
+        }
+    }
+
+    suspend fun stopAgent(target: String): Result<String?> = graph.conversations.cancelActiveRun(target).map { null }
     suspend fun wake(): Result<String?> = graph.steering.wake(agentId).map { if (it) "Waking the agent's machine." else "The machine was already awake." }
 
     // -- side chats ----------------------------------------------------------------------------------------------------

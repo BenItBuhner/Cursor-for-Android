@@ -23,6 +23,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -200,7 +201,7 @@ class PanelTabsTest {
         compose.onNode(hasText("cursor-for-android · cursor/theme-toggle-4f2a") and hasAnyAncestor(hasTestTag("details-title"))).assertIsDisplayed()
         compose.onNodeWithTag("panel-sections").assertIsDisplayed()
         // The pinned tabs carry no cross, and without Extended mode the strip has nothing to open from its plus.
-        assertThat(compose.onAllNodesWithContentDescription("Close Details").fetchSemanticsNodes()).isEmpty()
+        assertThat(compose.onAllNodesWithContentDescription("Close Overview").fetchSemanticsNodes()).isEmpty()
         assertThat(compose.onAllNodesWithTag("panel-tab-add").fetchSemanticsNodes()).isEmpty()
         // At home back is the host's, which shuts the panel; so does the strip's own control.
         assertThat(dispatcher.hasEnabledCallbacks()).isFalse()
@@ -208,11 +209,13 @@ class PanelTabsTest {
         assertThat(closes).isEqualTo(1)
 
         assertThat(state.homeTab).isEqualTo(PanelTab.Details)
-        assertThat(state.stripTabs).containsExactly(PanelTab.Details)
+        // The chat's changes, its pull request and its files follow the Overview, each a tab of its own.
+        assertThat(state.stripTabs).containsExactly(PanelTab.Details, PanelTab.Changes, PanelTab.PullRequest, PanelTab.Files).inOrder()
+        assertThat(PanelFixtures.empty().stripTabs).containsExactly(PanelTab.Details)
         val root = PanelFixtures.loaded().copy(agentId = coordinator.id, agent = coordinator)
         assertThat(root.projectRootId).isEqualTo("bc-root")
         assertThat(root.homeTab).isEqualTo(PanelTab.Project)
-        assertThat(root.stripTabs).containsExactly(PanelTab.Project, PanelTab.Details).inOrder()
+        assertThat(root.stripTabs.take(2)).containsExactly(PanelTab.Project, PanelTab.Details).inOrder()
         val worker = PanelFixtures.loaded().copy(agent = PanelFixtures.agent.copy(parent = AgentParent("bc-root", AgentParentKind.PROJECT_WORKER)), parentAgent = coordinator)
         assertThat(worker.projectRootId).isEqualTo("bc-root")
         assertThat(worker.projectRoot).isEqualTo(coordinator)
@@ -227,7 +230,7 @@ class PanelTabsTest {
         state = projectPanel(open = listOf(specTab, agentTab)).copy(tabAgents = mapOf(sideChat.id to sideChat))
         show()
         compose.onNodeWithTag("panel-tab-project").assertIsSelected()
-        assertThat(state.stripTabs.map { it.key }).containsExactly("project", "details", specTab.key, agentTab.key).inOrder()
+        assertThat(state.stripTabs.map { it.key }).containsExactly("project", "details", "changes", "pull-request", "files", specTab.key, agentTab.key).inOrder()
         val lefts = state.stripTabs.map { tab -> compose.onNodeWithTag("panel-tab-${tab.key}").fetchSemanticsNode().positionInRoot.x }
         assertThat(lefts).isInStrictOrder()
         // Another chat's tab goes by the chat's name; only the tab showing carries its cross.
@@ -235,7 +238,7 @@ class PanelTabsTest {
         compose.onNodeWithTag("panel-tab-${agentTab.key}").assertTextContains(sideChat.name)
         assertThat(compose.onAllNodesWithContentDescription("Close ${sideChat.name}").fetchSemanticsNodes()).isEmpty()
 
-        compose.onNodeWithTag("panel-tab-${agentTab.key}").performClick()
+        compose.onNodeWithTag("panel-tab-${agentTab.key}").performScrollTo().performClick()
         assertThat(asked).contains("select:${agentTab.key}")
         compose.onNodeWithTag("agent-tab").assertIsDisplayed()
         compose.onNodeWithTag("panel-tab-${agentTab.key}").assertIsSelected()
@@ -510,7 +513,11 @@ class PanelTabsTest {
 
         val plain = PanelFixtures.loaded()
         assertThat(tabLabel(PanelTab.Project, plain)).isEqualTo("Project")
-        assertThat(tabLabel(PanelTab.Details, plain)).isEqualTo("Details")
+        assertThat(tabLabel(PanelTab.Details, plain)).isEqualTo("Overview")
+        assertThat(tabLabel(PanelTab.Changes, plain)).isEqualTo("Changes")
+        assertThat(tabBadge(PanelTab.Changes, plain)).isEqualTo("3")
+        assertThat(tabLabel(PanelTab.PullRequest, plain)).isEqualTo("PR #97")
+        assertThat(PanelTab.Changes.closable).isFalse()
         assertThat(tabLabel(PanelTab.Agent("bc-unknown"), plain)).isEqualTo("Agent")
         assertThat(tabLabel(specTab, plain)).isEqualTo("spec.md")
         assertThat(tabLabel(PanelTab.File(PanelFixtures.toggleWrite.path), plain)).isEqualTo("ThemeToggle.kt")

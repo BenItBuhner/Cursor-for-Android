@@ -278,7 +278,7 @@ internal fun ChangesSection(state: PanelState, actions: PanelActions) {
 
 /** Under the stream's own changes: the account's diff of the branch on its way, or why it could not be read. */
 @Composable
-private fun BranchDiffNote(state: PanelState) {
+internal fun BranchDiffNote(state: PanelState) {
     when (val branch = state.diff) {
         RemoteLoad.Loading -> LoadingRow("Reading the branch's diff…")
         is RemoteLoad.Failed -> PanelNote("The branch's own diff could not be read: ${branch.message}")
@@ -463,7 +463,7 @@ private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct
  * [DefaultPanelSections.canCreatePullRequest]); a chat with no branch has nothing to open one from.
  */
 @Composable
-private fun CreatePullRequestRow(state: PanelState, actions: PanelActions) {
+internal fun CreatePullRequestRow(state: PanelState, actions: PanelActions) {
     val agent = state.agent ?: return
     if (!state.capabilities.scmPullRequests || state.isDemo) return
     if (!agent.hasBranch || agent.repoUrl == null) {
@@ -509,7 +509,7 @@ private fun PullRequestDescription(body: String) {
 private const val DESCRIPTION_FOLD_LINES = 12
 
 @Composable
-private fun CheckRow(check: CheckRun, onOpen: (() -> Unit)?) {
+internal fun CheckRow(check: CheckRun, onOpen: (() -> Unit)?) {
     val colors = CursorTheme.colors
     val (icon, tint) = when {
         check.isPending -> CursorIcons.Clock to colors.orange
@@ -581,7 +581,7 @@ private fun TabChip(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun TouchedFiles(state: PanelState, actions: PanelActions) {
+internal fun TouchedFiles(state: PanelState, actions: PanelActions) {
     val touched = state.content.touched
     if (touched.isEmpty()) {
         EmptyRow("Nothing touched yet")
@@ -619,7 +619,7 @@ private fun TouchedFiles(state: PanelState, actions: PanelActions) {
 }
 
 @Composable
-private fun RepositoryBrowser(state: PanelState, actions: PanelActions) {
+internal fun RepositoryBrowser(state: PanelState, actions: PanelActions) {
     val browser = state.browser
     val agent = state.agent
     val colors = CursorTheme.colors

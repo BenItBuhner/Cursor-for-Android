@@ -251,8 +251,8 @@ class DockedJumpButtonTest {
         const val DOCK = "dock"
         const val COMPOSER = "composer"
 
-        /** The composer's radius less a strip's corner: how far in from the composer's sides every docked strip stands. */
-        const val DockInset = 12f
+        /** The composer's radius less a strip's corner: how far in from the composer's sides every docked strip stands: 28dp less 20dp. */
+        const val DockInset = 8f
 
         /** The share of itself the button grows from as it fades in. */
         const val AsideEnterScale = 0.8f

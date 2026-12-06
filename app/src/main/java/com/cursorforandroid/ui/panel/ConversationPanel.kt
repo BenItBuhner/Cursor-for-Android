@@ -4,6 +4,22 @@ import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
+import com.cursorforandroid.ui.components.HairlineDivider
+import com.cursorforandroid.ui.components.cursorSurface
+import com.cursorforandroid.ui.components.pressable
+import com.cursorforandroid.ui.conversation.LineCounts
+import com.cursorforandroid.ui.theme.Motion
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -87,6 +103,11 @@ fun ConversationPanel(
     // Whether the chat has artifacts decides whether the Artifacts section is there at all, so the list is asked for
     // as the panel opens rather than when a section is; the view model asks once.
     LaunchedEffect(state.agentId) { actions.loadArtifacts() }
+    // The strip's Changes and pull request tabs, and the Overview's cards for them, count what those reads bring.
+    LaunchedEffect(state.agentId, state.prUrl, state.capabilities) {
+        actions.loadPullRequest()
+        actions.loadDiff()
+    }
     val colors = CursorTheme.colors
     val strip = state.stripTabs
     val current = state.currentTab
@@ -120,6 +141,7 @@ fun ConversationPanel(
             tabs = strip,
             selected = current,
             label = { tabLabel(it, state) },
+            badge = { tabBadge(it, state) },
             leading = { tab, selected -> TabGlyph(tab, selected, state) },
             onSelect = actions::selectTab,
             onClose = actions::closeTab,
@@ -127,15 +149,31 @@ fun ConversationPanel(
             onClosePanel = onClose,
         )
         CompositionLocalProvider(LocalMarkdownMedia provides rememberPanelMedia(state.agentId, actions)) {
-            Box(Modifier.fillMaxSize()) {
-                tabStates.holder.SaveableStateProvider(current.key) {
-                    when (current) {
+            // A tab slides in from the side it sits on along the strip, over a quick fade, and settles with a spring.
+            AnimatedContent(
+                targetState = current,
+                contentKey = { it.key },
+                transitionSpec = {
+                    val from = strip.indexOfFirst { it.key == initialState.key }
+                    val to = strip.indexOfFirst { it.key == targetState.key }
+                    val direction = if (to >= from) 1 else -1
+                    (fadeIn(tween(TAB_FADE_IN_MS, delayMillis = TAB_FADE_DELAY_MS)) + slideInHorizontally(Motion.gentle()) { direction * it / TAB_SLIDE_FRACTION }) togetherWith
+                        (fadeOut(tween(TAB_FADE_OUT_MS)) + slideOutHorizontally(Motion.snappy()) { -direction * it / TAB_SLIDE_FRACTION })
+                },
+                modifier = Modifier.fillMaxSize(),
+                label = "panel-tab",
+            ) { tab ->
+                tabStates.holder.SaveableStateProvider(tab.key) {
+                    when (tab) {
                         PanelTab.Project -> ProjectTabContent(state, actions)
                         PanelTab.Details -> DetailsTab(state, actions, registry)
-                        is PanelTab.Agent -> AgentTab(current, state, actions)
-                        is PanelTab.Document -> DocumentTab(current, state, actions)
-                        is PanelTab.File -> FileTab(current, state, actions)
-                        is PanelTab.Media -> MediaTab(current, actions)
+                        PanelTab.Changes -> ChangesTab(state, actions)
+                        PanelTab.PullRequest -> PullRequestTab(state, actions)
+                        PanelTab.Files -> FilesTabContent(state, actions)
+                        is PanelTab.Agent -> AgentTab(tab, state, actions)
+                        is PanelTab.Document -> DocumentTab(tab, state, actions)
+                        is PanelTab.File -> FileTab(tab, state, actions)
+                        is PanelTab.Media -> MediaTab(tab, actions)
                     }
                 }
             }
@@ -196,7 +234,10 @@ private fun rememberPanelMedia(agentId: String, actions: PanelActions): Markdown
 /** The tab's name on the strip: "Project", "Details", another chat's name as the list has it, a file's name. */
 internal fun tabLabel(tab: PanelTab, state: PanelState): String = when (tab) {
     PanelTab.Project -> "Project"
-    PanelTab.Details -> "Details"
+    PanelTab.Details -> "Overview"
+    PanelTab.Changes -> "Changes"
+    PanelTab.PullRequest -> state.pullRequest.valueOrNull?.details?.number?.let { "PR #$it" } ?: "Pull request"
+    PanelTab.Files -> "Files"
     is PanelTab.Agent -> state.tabAgents[tab.agentId]?.name ?: "Agent"
     is PanelTab.Document -> tab.name
     is PanelTab.File -> tab.name
@@ -207,6 +248,9 @@ internal fun tabLabel(tab: PanelTab, state: PanelState): String = when (tab) {
 internal fun tabIcon(tab: PanelTab): androidx.compose.ui.graphics.vector.ImageVector? = when (tab) {
     PanelTab.Project -> PanelIcons.Kanban
     PanelTab.Details -> PanelIcons.Details
+    PanelTab.Changes -> CursorIcons.Code
+    PanelTab.PullRequest -> CursorIcons.GitPullRequest
+    PanelTab.Files -> CursorIcons.Folder
     is PanelTab.Agent -> null
     is PanelTab.Document -> if (isMarkdownName(tab.name)) PanelIcons.Markdown else iconForExtension(extensionOf(tab.name))
     is PanelTab.File -> iconForExtension(extensionOf(tab.name))
@@ -217,10 +261,18 @@ private fun extensionOf(name: String): String = name.substringAfterLast('.', "")
 
 private fun isMarkdownName(name: String): Boolean = extensionOf(name) in setOf("md", "markdown")
 
+/** The count a tab carries after its name: the files changed, the files touched. */
+internal fun tabBadge(tab: PanelTab, state: PanelState): String? = when (tab) {
+    PanelTab.Changes -> state.changeCount.takeIf { it > 0 }?.toString()
+    PanelTab.Files -> state.content.touched.size.takeIf { it > 0 }?.toString()
+    else -> null
+}
+
 @Composable
 private fun TabGlyph(tab: PanelTab, selected: Boolean, state: PanelState) {
     val icon = tabIcon(tab)
-    if (icon != null) TabIcon(icon, selected) else AgentDot((tab as? PanelTab.Agent)?.let { state.tabAgents[it.agentId] })
+    if (tab == PanelTab.PullRequest && state.pullRequest.valueOrNull != null) TabIcon(CursorIcons.GitPullRequest, selected, tint = pullRequestGlyphTint(state))
+    else if (icon != null) TabIcon(icon, selected) else AgentDot((tab as? PanelTab.Agent)?.let { state.tabAgents[it.agentId] })
 }
 
 /** Another chat's mark on the strip, as the web's: a small dot — a spinner while it runs, red when its run failed. */
@@ -242,7 +294,9 @@ private fun AgentDot(agent: Agent?) {
  */
 @Composable
 private fun DetailsTab(state: PanelState, actions: PanelActions, registry: PanelRegistry) {
-    val sections = registry.shown(state.capabilities, state)
+    // Changes, the pull request and Files are tabs of their own now (see ReviewTabs); the Overview carries a card for
+    // the first two instead, a tap from them.
+    val sections = registry.shown(state.capabilities, state).filterNot { it.id in PromotedSections }
     // A section whose rows are the list's own items (PanelSection.items) is composed beside the list and laid out
     // by it as its rows come on screen; the rest draw as one item each.
     val lazySections = sections.mapNotNull { section ->
@@ -251,6 +305,7 @@ private fun DetailsTab(state: PanelState, actions: PanelActions, registry: Panel
     }.toMap()
     FadingLazyColumn(Modifier.fillMaxSize().testTag("panel-sections"), contentPadding = PaddingValues(bottom = 16.dp)) {
         item(key = "details-title") { DetailsTitle(state.agent) }
+        if (state.hasChangesTab || state.hasPullRequestTab) item(key = "details-glance") { GlanceCards(state, actions) }
         for (section in sections) {
             val rows = lazySections[section.id]
             if (rows != null) rows() else item(key = section.id.name) { PanelSectionView(section, state, actions) }
@@ -315,6 +370,91 @@ private fun lazySection(
             sectionRow("${section.id.name}-unavailable") { EmptyRow(availability.reason, modifier = Modifier.padding(bottom = 4.dp)) }
         }
         if (expanded) item(key = "${section.id.name}-end") { Spacer(Modifier.height(SectionEndGap)) }
+    }
+}
+
+/** The sections the strip shows as tabs of their own, left out of the Overview's list. */
+private val PromotedSections = setOf(PanelSectionId.Changes, PanelSectionId.PullRequest, PanelSectionId.Files)
+
+private const val TAB_FADE_IN_MS = 180
+private const val TAB_FADE_DELAY_MS = 40
+private const val TAB_FADE_OUT_MS = 110
+private const val TAB_SLIDE_FRACTION = 12
+
+/**
+ * The Overview's way into the review tabs, as one grouped card: the changes ("3 files · +61 −12") and the pull request
+ * (its state, number and title, where its checks stand), each row opening its tab.
+ */
+@Composable
+private fun GlanceCards(state: PanelState, actions: PanelActions) {
+    val colors = CursorTheme.colors
+    val type = CursorTheme.typography
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .cursorSurface(colors.fillFaint, colors.strokeSubtle, CursorTheme.shapes.xl)
+            .testTag("details-glance"),
+    ) {
+        if (state.hasChangesTab) {
+            val files = state.changedFiles
+            val added = files.sumOf { it.additions }.takeIf { files.isNotEmpty() } ?: state.content.changes.sumOf { it.linesAdded ?: 0 }
+            val removed = files.sumOf { it.deletions }.takeIf { files.isNotEmpty() } ?: state.content.changes.sumOf { it.linesRemoved ?: 0 }
+            val count = state.changeCount
+            GlanceRow(
+                icon = CursorIcons.Code,
+                tint = colors.iconSecondary,
+                title = if (count > 0) "$count ${if (count == 1) "file" else "files"} changed" else "Changes",
+                detail = null,
+                trailing = { LineCounts(added, removed) },
+                onClick = { actions.selectTab(PanelTab.Changes) },
+                modifier = Modifier.testTag("glance-changes"),
+            )
+        }
+        if (state.hasChangesTab && state.hasPullRequestTab) HairlineDivider(Modifier.padding(start = 40.dp))
+        if (state.hasPullRequestTab) {
+            val pr = state.pullRequest.valueOrNull
+            GlanceRow(
+                icon = CursorIcons.GitPullRequest,
+                tint = pullRequestGlyphTint(state),
+                title = pr?.details?.let { "#${it.number} ${it.title}" } ?: if (state.hasPullRequest) "Pull request" else "No pull request yet",
+                detail = pr?.let { listOfNotNull(it.details.state.label, it.checksSummary.takeIf { s -> s.total > 0 }?.label).joinToString(" · ") },
+                trailing = null,
+                onClick = { actions.selectTab(PanelTab.PullRequest) },
+                modifier = Modifier.testTag("glance-pull-request"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun GlanceRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    tint: androidx.compose.ui.graphics.Color,
+    title: String,
+    detail: String?,
+    trailing: (@Composable () -> Unit)?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = CursorTheme.colors
+    val type = CursorTheme.typography
+    Row(
+        modifier.fillMaxWidth().pressable(onClick, CursorTheme.shapes.xl).heightIn(min = 48.dp).padding(start = 14.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, tint = tint, modifier = Modifier.size(15.dp))
+        Spacer(Modifier.width(11.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, style = type.base, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (!detail.isNullOrEmpty()) Text(detail, style = type.small, color = colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        if (trailing != null) {
+            Spacer(Modifier.width(8.dp))
+            trailing()
+        }
+        Spacer(Modifier.width(4.dp))
+        Icon(CursorIcons.ChevronRight, null, tint = colors.iconQuaternary, modifier = Modifier.size(14.dp))
     }
 }
 
@@ -431,6 +571,8 @@ fun rememberPanelActions(
             override fun pullRequestAction(action: PullRequestAction) = control { viewModel.pullRequestAction(action) }
             override fun resumeRun() = control { viewModel.resumeRun() }
             override fun stopRun() = control { viewModel.stopRun() }
+            override fun sendToAgent(agentId: String, text: String) = viewModel.sendToAgent(agentId, text)
+            override fun stopAgent(agentId: String) = control { viewModel.stopAgent(agentId) }
             override fun wake() = control { viewModel.wake() }
 
             override fun selectTab(tab: PanelTab) = viewModel.selectTab(tab)

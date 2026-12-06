@@ -144,6 +144,13 @@ interface PanelActions {
     fun loadDocument(tab: PanelTab.Document, force: Boolean = false) = Unit
     fun setDocumentSource(tab: PanelTab.Document, source: Boolean) = Unit
 
+    // -- another chat in its tab (see AgentTab) ---------------------------------------------------------------------
+
+    /** Sends [text] to the chat [agentId] as its composer would: now, or behind the turn under way. */
+    fun sendToAgent(agentId: String, text: String) = Unit
+    /** Stops the run the chat [agentId] is on. */
+    fun stopAgent(agentId: String) = Unit
+
     companion object {
         /** Does nothing; for previews and tests of the sections' rendering. */
         val None: PanelActions = object : PanelActions {
