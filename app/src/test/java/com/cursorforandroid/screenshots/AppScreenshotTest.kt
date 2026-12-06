@@ -630,9 +630,13 @@ class AppScreenshotTest {
         compose.waitUntil(20_000) { compose.onAllNodesWithTag("agent-composer").fetchSemanticsNodes().isNotEmpty() }
         val transcript = hasTestTag("agent-transcript") or hasTestTag("agent-transcript-empty")
         compose.waitUntil(20_000) { compose.onAllNodes(transcript).fetchSemanticsNodes().isNotEmpty() }
-        // The first message in view, so the frame does not depend on where the list settled.
-        val firstMessage = hasText("Roll the usage events", substring = true)
-        compose.onNodeWithTag("agent-transcript").performScrollToNode(firstMessage)
+        // Once the transcript has loaded, the newest message in view, so the frame does not depend on where the list
+        // settled.
+        val lastMessage = hasText("idempotent backfill", substring = true)
+        compose.waitUntil(20_000) {
+            compose.onAllNodes(lastMessage, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("agent-transcript").performScrollToIndex(0)
         compose.waitForIdle()
         capture("1181_panel_agent_tab_app")
         Espresso.pressBack()
