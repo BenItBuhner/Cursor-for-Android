@@ -456,7 +456,7 @@ class AppScreenshotTest {
         capture("69_composer_device_repo")
 
         compose.onNodeWithText("codex-poly-bot").performClick()
-        waitForText("bennett is checked out at bennett/codex-poly-bot", 20_000)
+        waitForText("Search repositories\u2026", 20_000)
         capture("70_composer_device_repo_sheet")
         Espresso.pressBack()
         compose.waitForIdle()

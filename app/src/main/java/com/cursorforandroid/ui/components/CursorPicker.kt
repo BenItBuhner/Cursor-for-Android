@@ -1094,13 +1094,27 @@ private fun Modifier.pickerRowShell(highlighted: Boolean, sheet: Boolean, enable
     val colors = CursorTheme.colors
     val shape = if (sheet) CursorTheme.shapes.base else CursorTheme.shapes.menuItem
     val interaction = remember { MutableInteractionSource() }
+    val rowRipple = ripple(color = colors.base, bounded = true)
     return this
         .fillMaxWidth()
         .padding(horizontal = if (sheet) 8.dp else CursorDimens.menuInset)
         .then(if (highlighted) Modifier.background(colors.fill, shape) else Modifier)
         .semantics { pickerHighlighted = highlighted }
         .clip(shape)
-        .combinedClickable(interactionSource = interaction, indication = ripple(color = colors.base, bounded = true), enabled = enabled, role = role, onLongClick = onLongClick, onClick = onClick)
+        .then(
+            // Only a row with a long press (a model's pin) takes the combined gesture;
+            // every other row keeps the plain tap.
+            if (onLongClick != null) {
+                Modifier.combinedClickable(
+                    interaction, rowRipple, enabled = enabled, role = role,
+                    onLongClick = onLongClick, onClick = onClick,
+                )
+            } else {
+                Modifier.clickable(
+                    interaction, rowRipple, enabled = enabled, role = role, onClick = onClick,
+                )
+            },
+        )
 }
 
 @Composable

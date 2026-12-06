@@ -309,7 +309,7 @@ class ConversationPanelTest {
         compose.waitForIdle()
         scrollTo("section-unsupported")
         compose.onNodeWithTag("section-unsupported").assertIsDisplayed()
-        assertThat(shown("Origin access token")).isTrue()
+        assertThat(shown("This pull request opens in the browser.")).isTrue()
 
         state = state.copy(pullRequest = RemoteLoad.Failed("Too many requests right now. Try again in a few minutes."))
         compose.waitForIdle()
