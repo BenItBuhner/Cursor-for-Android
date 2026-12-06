@@ -92,8 +92,12 @@ data class AgentRowActions(
     val onEditProject: ((AgentRow) -> Unit)? = null,
     /** Puts the row in the Spotlight, or takes it out when it is [spotlightedId]; null hides the item. */
     val onSpotlight: ((AgentRow) -> Unit)? = null,
-    /** The chat or Project in the Spotlight right now, whose menu offers "Stop Spotlight" instead. */
+    /** The chat or Project being followed live right now, whose menu offers "Stop following" instead. */
     val spotlightedId: String? = null,
+    /** Marks the row read or unread on this phone, as the web's "Mark as Read/Unread"; null hides the item. */
+    val onToggleRead: ((AgentRow) -> Unit)? = null,
+    /** Deletes the chat on the server, after the menu's confirmation; null hides "Delete". */
+    val onDelete: ((AgentRow) -> Unit)? = null,
 )
 
 /**
@@ -214,15 +218,24 @@ fun AgentRowItem(
 fun ChatRowMenu(row: AgentRow, expanded: Boolean, onDismiss: () -> Unit, actions: AgentRowActions, at: IntOffset? = null) {
     var renameOpen by rememberSaveable { mutableStateOf(false) }
     var snoozeOpen by rememberSaveable { mutableStateOf(false) }
+    var deleteOpen by rememberSaveable { mutableStateOf(false) }
     ChatOverflowMenu(
         row = row,
-        expanded = expanded && !renameOpen && !snoozeOpen,
+        expanded = expanded && !renameOpen && !snoozeOpen && !deleteOpen,
         onDismiss = onDismiss,
         onRename = { renameOpen = true },
         onSnooze = { snoozeOpen = true },
+        onDelete = { deleteOpen = true },
         actions = actions,
         at = at,
     )
+    if (deleteOpen) {
+        DeleteChatDialog(
+            name = row.agent.name,
+            onConfirm = { deleteOpen = false; actions.onDelete?.invoke(row); onDismiss() },
+            onDismiss = { deleteOpen = false; onDismiss() },
+        )
+    }
     if (renameOpen) {
         RenameChatDialog(
             initialName = row.agent.name,
@@ -324,6 +337,7 @@ fun ChatOverflowMenu(
     onSnooze: () -> Unit,
     actions: AgentRowActions,
     at: IntOffset? = null,
+    onDelete: () -> Unit = {},
 ) {
     val clipboard = LocalClipboardManager.current
     val uriHandler = LocalUriHandler.current
@@ -343,6 +357,9 @@ fun ChatOverflowMenu(
         if (actions.onRename != null && editProject == null) CursorMenuItem("Rename", CursorIcons.Pencil) { onRename() }
         CursorMenuItem("Open on the web", CursorIcons.ExternalLink) { onDismiss(); uriHandler.openUri(agent.url) }
         CursorMenuItem("Copy link", CursorIcons.Copy) { onDismiss(); clipboard.setText(AnnotatedString(agent.url)) }
+        actions.onToggleRead?.takeIf { !agent.isArchived && !agent.isRunning }?.let { toggle ->
+            CursorMenuItem(if (row.isUnread) "Mark as read" else "Mark as unread", CursorIcons.Eye) { onDismiss(); toggle(row) }
+        }
         if (!agent.isArchived) {
             if (row.isSnoozed) {
                 CursorMenuItem("Unsnooze", CursorIcons.Clock) { onDismiss(); actions.onUnsnooze(row) }
@@ -355,7 +372,30 @@ fun ChatOverflowMenu(
         } else {
             CursorMenuItem("Archive", CursorIcons.Archive) { onDismiss(); actions.onArchive(row) }
         }
+        // A Project's coordinator is deleted with its Project, from the Project's own editor.
+        if (actions.onDelete != null && !agent.isProjectRoot) CursorMenuItem("Delete", CursorIcons.Trash, tint = CursorTheme.colors.red, iconTint = CursorTheme.colors.red) { onDelete() }
     }
+}
+
+/** Delete asks once: it removes the chat from the account, which no undo brings back. */
+@Composable
+fun DeleteChatDialog(name: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    val colors = CursorTheme.colors
+    val type = CursorTheme.typography
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = colors.elevated,
+        titleContentColor = colors.textPrimary,
+        textContentColor = colors.textSecondary,
+        shape = CursorTheme.shapes.xl,
+        title = { Text("Delete \u201C${name.ifBlank { "this chat" }}\u201D?", style = type.sectionTitle, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        confirmButton = {
+            TextButton(onClick = onConfirm, modifier = Modifier.testTag("delete-chat-confirm")) {
+                Text("Delete", style = type.baseMedium, color = colors.red)
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel", style = type.baseMedium, color = colors.textSecondary) } },
+    )
 }
 
 /** Rename field as the official apps expose it: one line, 100 characters, same cap as create. */

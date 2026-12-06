@@ -31,6 +31,7 @@ import com.cursorforandroid.domain.EnvType
 import com.cursorforandroid.domain.MachineStatus
 import com.cursorforandroid.domain.ConversationControls
 import com.cursorforandroid.domain.MessageAttachment
+import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.PullRequestView
 import com.cursorforandroid.domain.RepoContents
 import com.cursorforandroid.domain.RepoFile
@@ -967,6 +968,16 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
                 },
                 onFailure = { RemoteLoad.Failed(it.message ?: "Grok Build could not open the pull request.", retryable = it !is IllegalStateException) },
             )
+        }
+    }
+
+    /** The pull request's primary button; the section reads the pull request again once the host has answered. */
+    suspend fun pullRequestAction(action: PullRequestAction): Result<String?> {
+        val url = graph.agents.agent(agentId)?.prUrl ?: return Result.failure(IllegalStateException("This chat has no pull request."))
+        return graph.reviews.act(agentId, url, action).map {
+            graph.agents.loadDetail(agentId)
+            readPullRequest(url, force = true)
+            null
         }
     }
 

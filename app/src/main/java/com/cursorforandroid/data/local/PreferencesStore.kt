@@ -721,6 +721,15 @@ class PreferencesStore(
         return pinned.takeIf { written }
     }
 
+    /**
+     * Sets [agentId]'s read marker just under [listedAtMillis], so the chat reads as unread again until it is
+     * opened or a newer turn is marked read (the web's "Mark as Unread").
+     */
+    suspend fun markUnread(agentId: String, listedAtMillis: Long) = edit { p ->
+        val markers = p[Keys.readMarkers]?.let { decodeMarkers(it) } ?: emptyMap()
+        p[Keys.readMarkers] = encodeMarkers(markers + (agentId to (listedAtMillis - 1).coerceAtLeast(0L)))
+    }
+
     suspend fun markRead(agentId: String, updatedAtMillis: Long) = edit { p ->
         val markers = p[Keys.readMarkers]?.let { decodeMarkers(it) } ?: emptyMap()
         val existing = markers[agentId] ?: 0L

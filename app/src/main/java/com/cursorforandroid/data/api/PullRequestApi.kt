@@ -1,6 +1,7 @@
 package com.cursorforandroid.data.api
 
 import com.cursorforandroid.data.auth.SessionTokenProvider
+import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.ChangedFile
 import com.cursorforandroid.domain.ChangedFileStatus
 import com.cursorforandroid.domain.CheckConclusion
@@ -64,6 +65,14 @@ interface PullRequestCreationApi {
 
     /** `OpenPRBackgroundComposer {bcId, title?, body?, baseBranch?, draft?}`: the same with words chosen here. */
     suspend fun openPullRequest(agentId: String, title: String?, body: String?, baseBranch: String?, draft: Boolean): CreatedPullRequest
+
+    /**
+     * The pull request's own button: `MergePullRequest {prUrl}`, `EnablePullRequestAutoMerge {prUrl}` or
+     * `ConvertPullRequestFromDraft {bcId, prUrl}`, each answering `{success, error}`. The merge method is left to the
+     * repository's default, as the Agents Window does when none was picked. Returns the host's refusal, or null.
+     */
+    suspend fun act(agentId: String, prUrl: String, action: PullRequestAction): String? =
+        throw UnsupportedOperationException("Pull request actions are not wired in this build.")
 }
 
 /**
@@ -152,6 +161,15 @@ class PullRequestApi(
             branchName = response.branchName?.takeIf { it.isNotBlank() },
             error = response.error?.takeIf { it.isNotBlank() } ?: if (response.success == false) "Grok Build could not open the pull request." else null,
         )
+    }
+
+    override suspend fun act(agentId: String, prUrl: String, action: PullRequestAction): String? {
+        val response = when (action) {
+            PullRequestAction.Merge -> composer("MergePullRequest", MergeDto(prUrl, useMergeQueue = false), MergeDto.serializer(), ActionResponseDto.serializer())
+            PullRequestAction.MergeWhenReady -> composer("EnablePullRequestAutoMerge", PrUrlDto(prUrl), PrUrlDto.serializer(), ActionResponseDto.serializer())
+            PullRequestAction.MarkReady -> composer("ConvertPullRequestFromDraft", ReadyDto(agentId, prUrl), ReadyDto.serializer(), ActionResponseDto.serializer())
+        }
+        return if (response.success == true) null else response.error?.takeIf { it.isNotBlank() } ?: "Grok Build couldn't ${action.label.lowercase()} this pull request."
     }
 
     private suspend fun <I, O> scm(method: String, body: I, requestSerializer: KSerializer<I>, responseSerializer: KSerializer<O>): O =
@@ -295,6 +313,16 @@ class PullRequestApi(
         val createdAt: String? = null,
         val diffHunk: String? = null,
     )
+
+    /** [useMergeQueue] has no default so `false` is encoded, as the Agents Window sends it. */
+    @Serializable
+    private data class MergeDto(val prUrl: String, val useMergeQueue: Boolean)
+
+    @Serializable
+    private data class ReadyDto(val bcId: String, val prUrl: String)
+
+    @Serializable
+    private data class ActionResponseDto(val success: Boolean? = null, val error: String? = null)
 
     @Serializable
     private data class MakePrDto(val bcId: String, val branchName: String? = null)

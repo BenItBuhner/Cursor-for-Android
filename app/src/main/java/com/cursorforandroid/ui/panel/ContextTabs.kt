@@ -143,7 +143,7 @@ private fun LazyListScope.notesItems(state: PanelState, actions: PanelActions, i
         is RemoteLoad.Unsupported -> item("notes") { ContextUnavailable(notes.reason, state, actions, edge) }
         is RemoteLoad.Failed -> item("notes") { FailedRow(notes.message, onRetry = if (notes.retryable) ({ actions.loadContext(force = true) }) else null, modifier = edge) }
         is RemoteLoad.Loaded -> when {
-            notes.value == null -> item("notes") { EmptyRow("No notes yet", "The coordinator writes the Project's notes to notes.md in its Context as the work moves.", edge) }
+            notes.value == null -> item("notes") { EmptyRow("No notes yet", modifier = edge) }
             blocks == null -> item("notes") { LoadingRow("Reading the Project's notes…", edge) }
             else -> panelMarkdownItems(
                 blocks,
@@ -172,7 +172,7 @@ private fun LazyListScope.allFilesItems(state: PanelState, actions: PanelActions
         is RemoteLoad.Failed -> item("failed") { FailedRow(stores.message, onRetry = if (stores.retryable) ({ actions.loadContext(force = true) }) else null, modifier = edge) }
         is RemoteLoad.Loaded -> {
             val roots = stores.value
-            if (roots.isEmpty) item("empty") { EmptyRow("No Context yet", "A Project's Context and your own files show here once the account lists a store.", edge) }
+            if (roots.isEmpty) item("empty") { EmptyRow("No Context yet", modifier = edge) }
             roots.project?.let { store -> storeTree(store, if (state.projectRoot != null) "Project" else "This chat", state, actions, inset) }
             roots.user?.let { store -> storeTree(store, "User", state, actions, inset) }
         }

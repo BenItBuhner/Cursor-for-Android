@@ -127,6 +127,7 @@
     <ID>CyclomaticComplexMethod:AgentRepository.kt:AgentRepository$suspend fun materializeRoots(startedIn: Int = token(), budget: Int = MAX_MATERIALIZED_ROOTS): Int</ID>
     <ID>CyclomaticComplexMethod:AgentRepository.kt:AgentRepository$suspend fun restoreFromCache()</ID>
     <ID>CyclomaticComplexMethod:AgentRepository.kt:AgentRepository.LaunchTrace$fun failed(t: Throwable?)</ID>
+    <ID>CyclomaticComplexMethod:AgentRowItem.kt:@Composable fun ChatOverflowMenu( row: AgentRow, expanded: Boolean, onDismiss: () -&gt; Unit, onRename: () -&gt; Unit, onSnooze: () -&gt; Unit, actions: AgentRowActions, at: IntOffset? = null, onDelete: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:AgentRowItem.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun AgentRowItem( row: AgentRow, selected: Boolean, prefs: ListPreferences, actions: AgentRowActions, haptics: Haptics = rememberHaptics(), modifier: Modifier = Modifier, nowMillis: Long = AppClock.now(), /** The share picker only opens a chat; the pin / archive / delete menu stays on the sidebar. */ showMenu: Boolean = true, /** How many parents the row sits under in the sidebar's tree; 0 for a chat of its own. */ depth: Int = 0, /** Whether the row's children are listed beneath it; null for a row without children, which has no toggle. */ childrenExpanded: Boolean? = null, onToggleChildren: () -&gt; Unit = {}, /** The digit Ctrl+digit opens this row with, shown in place of its glyph while Ctrl is held; null shows the glyph. */ shortcutNumber: Int? = null, )</ID>
     <ID>CyclomaticComplexMethod:AgentStartApi.kt:ConnectAgentStartApi$override suspend fun start(request: StartRequest): ComposerSnapshot</ID>
     <ID>CyclomaticComplexMethod:AgentTab.kt:@Composable private fun AgentTranscript(graph: AppGraph, agentId: String, agent: Agent?, actions: PanelActions)</ID>
@@ -359,7 +360,7 @@
     <ID>CyclomaticComplexMethod:ScrollUpThroughFiguresTest.kt:ScrollUpThroughFiguresTest$private fun flingUp(durationMillis: Long, releasing: Boolean): Pass</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable internal fun ChangesSection(state: PanelState, actions: PanelActions)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable internal fun OverviewSection(state: PanelState, actions: PanelActions)</ID>
-    <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions)</ID>
+    <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable private fun RepositoryBrowser(state: PanelState, actions: PanelActions)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable private fun TouchedFiles(state: PanelState, actions: PanelActions)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class) @Composable internal fun ArtifactsSection(state: PanelState, actions: PanelActions)</ID>
@@ -466,8 +467,9 @@
     <ID>FunctionNaming:AgentLinks.kt:@Composable private fun FailedDialog(state: AgentLinkState.Failed, onOpenOnWeb: () -&gt; Unit, onClose: () -&gt; Unit)</ID>
     <ID>FunctionNaming:AgentLinks.kt:@Composable private fun OpeningDialog(link: AgentLink, onCancel: () -&gt; Unit)</ID>
     <ID>FunctionNaming:AgentRowItem.kt:@Composable fun AgentRowGlyph(row: AgentRow)</ID>
-    <ID>FunctionNaming:AgentRowItem.kt:@Composable fun ChatOverflowMenu( row: AgentRow, expanded: Boolean, onDismiss: () -&gt; Unit, onRename: () -&gt; Unit, onSnooze: () -&gt; Unit, actions: AgentRowActions, at: IntOffset? = null, )</ID>
+    <ID>FunctionNaming:AgentRowItem.kt:@Composable fun ChatOverflowMenu( row: AgentRow, expanded: Boolean, onDismiss: () -&gt; Unit, onRename: () -&gt; Unit, onSnooze: () -&gt; Unit, actions: AgentRowActions, at: IntOffset? = null, onDelete: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:AgentRowItem.kt:@Composable fun ChatRowMenu(row: AgentRow, expanded: Boolean, onDismiss: () -&gt; Unit, actions: AgentRowActions, at: IntOffset? = null)</ID>
+    <ID>FunctionNaming:AgentRowItem.kt:@Composable fun DeleteChatDialog(name: String, onConfirm: () -&gt; Unit, onDismiss: () -&gt; Unit)</ID>
     <ID>FunctionNaming:AgentRowItem.kt:@Composable fun RenameChatDialog( initialName: String, onConfirm: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:AgentRowItem.kt:@Composable private fun ChildrenToggle(row: AgentRow, expanded: Boolean, onToggle: () -&gt; Unit)</ID>
     <ID>FunctionNaming:AgentRowItem.kt:@Composable private fun ShortcutKeycap(number: Int)</ID>
@@ -849,7 +851,7 @@
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun CreatePullRequestRow(state: PanelState, actions: PanelActions)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun FileChangeRow(change: TranscriptContent.FileChange, onOpen: () -&gt; Unit)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun MachineFact(state: PanelState, actions: PanelActions)</ID>
-    <ID>FunctionNaming:SectionViews.kt:@Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions)</ID>
+    <ID>FunctionNaming:SectionViews.kt:@Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun PullRequestDescription(body: String)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun RepoEntryRow(entry: RepoEntry, onClick: () -&gt; Unit)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun RepositoryBrowser(state: PanelState, actions: PanelActions)</ID>
@@ -1151,7 +1153,7 @@
     <ID>LongMethod:ReplayServer.kt:ReplayServer$private fun serve(request: RecordedRequest): MockResponse</ID>
     <ID>LongMethod:RichContent.kt:@Composable fun QuestionCard( question: ToolPayload.Question, pending: Boolean, modifier: Modifier = Modifier, onOpenInBrowser: (() -&gt; Unit)? = null, onAnswer: ((List&lt;ToolPayload.Question.Answer&gt;) -&gt; Unit)? = null, answered: Boolean = false, answering: Boolean = false, )</ID>
     <ID>LongMethod:RunStreamMultiplexBenchmarkTest.kt:RunStreamMultiplexBenchmarkTest$private fun measure(workers: Int)</ID>
-    <ID>LongMethod:SectionViews.kt:@Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions)</ID>
+    <ID>LongMethod:SectionViews.kt:@Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false)</ID>
     <ID>LongMethod:SettingsScreen.kt:@Composable fun SettingsScreen( graph: AppGraph, user: CursorUser, isDemo: Boolean, onOpenSidebar: (() -&gt; Unit)?, onBack: (() -&gt; Unit)?, modifier: Modifier = Modifier, /** Opens the What's new page, from the row beneath the version while the installed version's notes are unread. */ onOpenWhatsNew: () -&gt; Unit = {}, /** The chats list the New Chat pane draws from, for the New chat page picker's miniatures of it. */ newChatList: AgentListUiState = AgentListUiState(), /** Opens the Keyboard shortcuts page. */ onOpenKeyboardShortcuts: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:SettingsScreen.kt:@Composable private fun UpdateRows(graph: AppGraph, open: (String) -&gt; Unit, onDebug: () -&gt; Unit, onOpenWhatsNew: () -&gt; Unit)</ID>
     <ID>LongMethod:SevenRunCoordinator.kt:SevenRunCoordinator$fun runs(firstAt: Long, leak: Boolean = true): List&lt;Run&gt;</ID>
@@ -3059,6 +3061,7 @@
     <ID>MaxLineLength:AgentRowItem.kt:/** Pin / rename / link / snooze / archive — the long-press menu on a sidebar or recent-chat row; a Project's has no pin. */</ID>
     <ID>MaxLineLength:AgentRowItem.kt:/** The digit Ctrl+digit opens this row with, shown in place of its glyph while Ctrl is held; null shows the glyph. */</ID>
     <ID>MaxLineLength:AgentRowItem.kt:Box</ID>
+    <ID>MaxLineLength:AgentRowItem.kt:CursorMenuItem(if (row.isUnread) "Mark as read" else "Mark as unread", CursorIcons.Eye) { onDismiss(); toggle(row) }</ID>
     <ID>MaxLineLength:AgentRowItem.kt:Icon(CursorIcons.Desktop, "Self-hosted machine", tint = colors.iconTertiary, modifier = Modifier.size(16.dp))</ID>
     <ID>MaxLineLength:AgentRowItem.kt:Icon(if (expanded) CursorIcons.ChevronDown else CursorIcons.ChevronRight, null, tint = colors.iconQuaternary, modifier = Modifier.size(14.dp))</ID>
     <ID>MaxLineLength:AgentRowItem.kt:Text("Rename", style = type.baseMedium, color = if (canSave) colors.textPrimary else colors.textQuaternary)</ID>
@@ -3069,10 +3072,12 @@
     <ID>MaxLineLength:AgentRowItem.kt:field = if (incoming.text.length &lt;= NAME_MAX) incoming else incoming.copy(text = incoming.text.take(NAME_MAX))</ID>
     <ID>MaxLineLength:AgentRowItem.kt:fun</ID>
     <ID>MaxLineLength:AgentRowItem.kt:if (AgentListOrganizer.canPin(agent)) CursorMenuItem(if (row.isPinned) "Unpin" else "Pin", CursorIcons.Pin) { onDismiss(); actions.onTogglePin(row) }</ID>
+    <ID>MaxLineLength:AgentRowItem.kt:if (actions.onDelete != null &amp;&amp; !agent.isProjectRoot) CursorMenuItem("Delete", CursorIcons.Trash, tint = CursorTheme.colors.red, iconTint = CursorTheme.colors.red) { onDelete() }</ID>
     <ID>MaxLineLength:AgentRowItem.kt:if (field.text.isEmpty()) Text("Chat name", style = type.base, color = colors.textQuaternary)</ID>
     <ID>MaxLineLength:AgentRowItem.kt:if (prefs.showRuntime &amp;&amp; !placeholder &amp;&amp; !row.isStandIn) add(TimeFormat.relativeShort(agent.listedAtMillis, nowMillis))</ID>
     <ID>MaxLineLength:AgentRowItem.kt:project &amp;&amp; row.indicator == AgentIndicator.Running</ID>
     <ID>MaxLineLength:AgentRowItem.kt:project &amp;&amp; row.indicator == AgentIndicator.Unread -&gt; ProjectGlyph(agent.projectAppearance, badge = colors.unreadDot)</ID>
+    <ID>MaxLineLength:AgentRowItem.kt:title = { Text("Delete \u201C${name.ifBlank { "this chat" }}\u201D?", style = type.sectionTitle, maxLines = 2, overflow = TextOverflow.Ellipsis) }</ID>
     <ID>MaxLineLength:AgentSchemas.kt:AgentSchemas$"communicate_update" to call("communicate_update", msg("agent.v1.CommunicateUpdateArgs", str(1, "currentStep")), opaque("agent.v1.CommunicateUpdateResult"))</ID>
     <ID>MaxLineLength:AgentSchemas.kt:AgentSchemas$"create_goal" to call("create_goal", msg("agent.v1.CreateGoalArgs", str(1, "toolCallId"), str(2, "objective")), outcome("CreateGoal", msg("agent.v1.CreateGoalSuccess", str(1, "goalId"), str(2, "message")), 2 to ("error" to error("CreateGoalError"))))</ID>
     <ID>MaxLineLength:AgentSchemas.kt:AgentSchemas$"get_mcp_tools" to call("get_mcp_tools", opaque("agent.v1.GetMcpToolsArgs"), opaque("agent.v1.GetMcpToolsAgentResult"))</ID>
@@ -3511,6 +3516,7 @@
     <ID>MaxLineLength:AppNavHost.kt:onEditProject = if (isDemo || extendedMode) ({ row -&gt; projectEditor = ProjectEditorTarget.Edit(row.agent.id) }) else null</ID>
     <ID>MaxLineLength:AppNavHost.kt:onNewProject = if (isDemo || extendedMode) ({ closeDrawer(); projectEditor = ProjectEditorTarget.Create }) else null</ID>
     <ID>MaxLineLength:AppNavHost.kt:onRename = if (isDemo || extendedMode) ({ row, name -&gt; agentsViewModel.rename(row.agent.id, name) }) else null</ID>
+    <ID>MaxLineLength:AppNavHost.kt:onToggleRead = { row -&gt; if (row.isUnread) agentsViewModel.markRead(row.agent) else agentsViewModel.markUnread(row.agent) }</ID>
     <ID>MaxLineLength:AppNavHost.kt:val draftRows = remember(draftsState, openDraftId, topScreen) { DraftRow.listed(draftsState.drafts, open = openDraftId.takeIf { topScreen == Screen.Home }) }</ID>
     <ID>MaxLineLength:AppNavHost.kt:val extendedMode by graph.extendedMode.enabled.collectAsStateWithLifecycle(initialValue = pageSeed?.extendedMode ?: false)</ID>
     <ID>MaxLineLength:AppNavHost.kt:val extendedModeRead by graph.extendedMode.enabled.collectAsStateWithLifecycle(initialValue = pageSeed?.extendedMode)</ID>
@@ -4761,7 +4767,6 @@
     <ID>MaxLineLength:ContextTabs.kt:Text(recent.entry.name, style = type.base, color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 8.dp))</ID>
     <ID>MaxLineLength:ContextTabs.kt:canReadStores &amp;&amp; (path.isImage || path.isVideo) -&gt; actions.openMedia(path.text, entry.name, isVideo = path.isVideo)</ID>
     <ID>MaxLineLength:ContextTabs.kt:if (allFiles) allFilesItems(state, actions, inset) else notesItems(state, actions, inset, notesBlocks, open)</ID>
-    <ID>MaxLineLength:ContextTabs.kt:if (roots.isEmpty) item("empty") { EmptyRow("No Context yet", "A Project's Context and your own files show here once the account lists a store.", edge) }</ID>
     <ID>MaxLineLength:ContextTabs.kt:internal</ID>
     <ID>MaxLineLength:ContextTabs.kt:is RemoteLoad.Failed -&gt; FailedRow(load.message, onRetry = if (load.retryable) ({ actions.loadDocument(tab, force = true) }) else null, modifier = edge)</ID>
     <ID>MaxLineLength:ContextTabs.kt:is RemoteLoad.Failed -&gt; FailedRow(recents.message, onRetry = if (recents.retryable) ({ actions.loadContext(force = true) }) else null, modifier = edge)</ID>
@@ -4771,7 +4776,6 @@
     <ID>MaxLineLength:ContextTabs.kt:is RemoteLoad.Loaded -&gt; if (recents.value.isEmpty()) PanelNote("Nothing written yet.", edge) else RecentsRow(recents.value, actions, inset)</ID>
     <ID>MaxLineLength:ContextTabs.kt:item("header") { ProjectHeader(name, root, allFiles, inset, onToggle = { actions.openProject(allFiles = !allFiles) }) }</ID>
     <ID>MaxLineLength:ContextTabs.kt:modifier = Modifier.fillMaxWidth().padding(start = inset, end = inset, top = top, bottom = 16.dp).semantics { heading() }</ID>
-    <ID>MaxLineLength:ContextTabs.kt:notes.value == null -&gt; item("notes") { EmptyRow("No notes yet", "The coordinator writes the Project's notes to notes.md in its Context as the work moves.", edge) }</ID>
     <ID>MaxLineLength:ContextTabs.kt:private</ID>
     <ID>MaxLineLength:ContextTabs.kt:roots.project?.let { store -&gt; storeTree(store, if (state.projectRoot != null) "Project" else "This chat", state, actions, inset) }</ID>
     <ID>MaxLineLength:ContextTabs.kt:val markdown = load.valueOrNull?.isMarkdown ?: (tab.name.substringAfterLast('.', "").lowercase() in setOf("md", "markdown"))</ID>
@@ -8194,6 +8198,7 @@
     <ID>MaxLineLength:HomeScreen.kt:val plusMenu = rememberComposerMenuActions(graph, onPickMedia = pickMedia, onPickFiles = if (canAttachFiles) pickFiles else null)</ID>
     <ID>MaxLineLength:HomeScreen.kt:val unlisted = listOfNotNull(deviceRepo, selected?.takeIf { !noRepo }).distinctBy { it.url }.filter { it.url !in listedUrls &amp;&amp; matches(it) }</ID>
     <ID>MaxLineLength:HomeScreen.kt:workspace?.let { Text(it, style = type.small, color = colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false)) }</ID>
+    <ID>MaxLineLength:HomeScreen.kt:{ NoticeAction("Connect GitHub", { uriHandler.openUri(ComposerErrorCopy.INTEGRATIONS_URL) }, Modifier.testTag("composer-connect-github")) }</ID>
     <ID>MaxLineLength:HomeScreenHost.kt:HomeScreenHost$DpSize(options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH).dp, options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT).dp)</ID>
     <ID>MaxLineLength:HomeScreenHost.kt:HomeScreenHost$DpSize(options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).dp, options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT).dp)</ID>
     <ID>MaxLineLength:HomeScreenHost.kt:HomeScreenHost$arrayListOf(SizeF(portrait.width.value, portrait.height.value), SizeF(landscape.width.value, landscape.height.value))</ID>
@@ -10908,6 +10913,7 @@
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$suspend fun wake(): Result&lt;String?&gt;</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$val opened = graph.remote.openDesktop(current, viewOnly, progress = { trace -&gt; desktop.update { if (it is DesktopState.Opening) it.copy(trace = trace) else it } })</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$val store = context.value.stores.valueOrNull?.all?.firstOrNull { it.storeId == tab.storeId } ?: AgentStoreRef(tab.storeId)</ID>
+    <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$val url = graph.agents.agent(agentId)?.prUrl ?: return Result.failure(IllegalStateException("This chat has no pull request."))</ID>
     <ID>MaxLineLength:PanelViewModel.kt:RemoteLoad.Unsupported$/** Nothing this app can read from here (Origin without a token, an SCM it has no client for): offer [url] in the browser instead. */</ID>
     <ID>MaxLineLength:PanelViewModel.kt:RepoBrowserState$/** Where the Files › Repository tab stands: the directory on screen. A file opened from it opens as a tab ([PanelTab.File]). */</ID>
     <ID>MaxLineLength:PendingMessageFadeScreenshotTest.kt:PendingMessageFadeScreenshotTest$/** Filed as [confirmed] with the flight in the air, then held exactly [into] its way (see QueueMotionScreenshotTest). */</ID>
@@ -12239,12 +12245,23 @@
     <ID>MaxLineLength:PullRefreshHaptics.kt:PullThreshold$/** The indicator is moving by itself (refreshing, springing back, hiding): the next pull starts from nothing, silently. */</ID>
     <ID>MaxLineLength:PullRefreshHapticsTest.kt:PullRefreshHapticsTest$/** A list under the sidebar's pull, whose refresh is under way [startMs] after it is asked for and lasts [lastsMs]. */</ID>
     <ID>MaxLineLength:PullRefreshHapticsTest.kt:PullRefreshHapticsTest$compose.onNodeWithTag("list").performTouchInput { swipeDown(startY = top + 4f, endY = bottom - 4f, durationMillis = 900) }</ID>
+    <ID>MaxLineLength:PullRequest.kt:PullRequestAction.Companion$fun</ID>
+    <ID>MaxLineLength:PullRequestActionTest.kt:PullRequestActionTest$assertThat(PullRequestAction.of(PullRequestState.Draft, "blocked", checksPending = true)).isEqualTo(PullRequestAction.MarkReady)</ID>
+    <ID>MaxLineLength:PullRequestActionTest.kt:PullRequestActionTest$assertThat(PullRequestAction.of(PullRequestState.Open, "UNSTABLE", checksPending = false)).isEqualTo(PullRequestAction.MergeWhenReady)</ID>
+    <ID>MaxLineLength:PullRequestActionTest.kt:PullRequestActionTest$assertThat(PullRequestAction.of(PullRequestState.Open, "blocked", checksPending = false)).isEqualTo(PullRequestAction.MergeWhenReady)</ID>
+    <ID>MaxLineLength:PullRequestActionTest.kt:PullRequestActionTest$assertThat(PullRequestAction.of(PullRequestState.Open, "clean", checksPending = false)).isEqualTo(PullRequestAction.Merge)</ID>
+    <ID>MaxLineLength:PullRequestActionTest.kt:PullRequestActionTest$assertThat(PullRequestAction.of(PullRequestState.Open, "clean", checksPending = true)).isEqualTo(PullRequestAction.MergeWhenReady)</ID>
+    <ID>MaxLineLength:PullRequestActionTest.kt:PullRequestActionTest$assertThat(PullRequestAction.of(PullRequestState.Open, null, checksPending = false)).isEqualTo(PullRequestAction.Merge)</ID>
     <ID>MaxLineLength:PullRequestApi.kt:CreatedPullRequest$data</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$// ---- BackgroundComposerService ------------------------------------------------------------------------------------</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$// ---- SCMService ---------------------------------------------------------------------------------------------------</ID>
+    <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$PullRequestAction.MarkReady -&gt; composer("ConvertPullRequestFromDraft", ReadyDto(agentId, prUrl), ReadyDto.serializer(), ActionResponseDto.serializer())</ID>
+    <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$PullRequestAction.Merge -&gt; composer("MergePullRequest", MergeDto(prUrl, useMergeQueue = false), MergeDto.serializer(), ActionResponseDto.serializer())</ID>
+    <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$PullRequestAction.MergeWhenReady -&gt; composer("EnablePullRequestAutoMerge", PrUrlDto(prUrl), PrUrlDto.serializer(), ActionResponseDto.serializer())</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$error = response.error?.takeIf { it.isNotBlank() } ?: if (response.success == false) "Grok Build could not open the pull request." else null</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$override suspend</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$private suspend</ID>
+    <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$return if (response.success == true) null else response.error?.takeIf { it.isNotBlank() } ?: "Grok Build couldn't ${action.label.lowercase()} this pull request."</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$return if (topLevel.isEmpty()) threads else threads + ReviewThread(path = null, line = null, comments = topLevel)</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$val pr = response.pullRequest ?: throw ConnectRpcException(200, null, "Grok Build has no record of this pull request.")</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$val response = composer("GetDetailedPullRequestStatus", DetailedStatusDto(prUrl), DetailedStatusDto.serializer(), DetailedStatusResponseDto.serializer())</ID>
@@ -13367,6 +13384,7 @@
     <ID>MaxLineLength:ReviewRepository.kt:PullRequestLoad.Failed$data</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$!created.hasCommits -&gt; Result.failure(IOException("The branch has no commits yet, so there is nothing to open a pull request from."))</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$/** Origin's documented reads: the record and its files. Checks and threads have endpoints too; they follow once a token exists to test them with. */</ID>
+    <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$/** The pull request's primary button (see [PullRequestAction]); the cached read is dropped so the next one is fresh. */</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$if (isDemo()) return demo?.pullRequest(url)?.let { PullRequestLoad.Loaded(it) } ?: PullRequestLoad.Unsupported(ScmHost.of(url), "The demo has no record of this pull request.")</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$if (load !is PullRequestLoad.Failed || load.notFound) synchronized(pullRequests) { pullRequests[key] = Cached(load, now()) }</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is ConnectRpcException -&gt; if (t.httpCode == 404 || t.code == "unimplemented") ENDPOINT_CHANGED else "Grok Build refused (${t.message})."</ID>
@@ -13842,6 +13860,7 @@
     <ID>MaxLineLength:SectionViews.kt:CursorButton("Refresh", { actions.loadArtifacts(force = true) }, icon = CursorIcons.Refresh, height = 28.dp)</ID>
     <ID>MaxLineLength:SectionViews.kt:CursorButton("Refresh", { actions.loadDiff(force = true) }, icon = CursorIcons.Refresh, height = 28.dp)</ID>
     <ID>MaxLineLength:SectionViews.kt:CursorButton("Refresh", { actions.loadPullRequest(force = true) }, icon = CursorIcons.Refresh, height = 30.dp)</ID>
+    <ID>MaxLineLength:SectionViews.kt:CursorButton(action.label, { actions.pullRequestAction(action) }, primary = true, icon = CursorIcons.GitPullRequest, height = 30.dp, modifier = Modifier.testTag("pull-request-action"))</ID>
     <ID>MaxLineLength:SectionViews.kt:CursorButton(if (busy) "$label…" else label, onClick, icon = icon, enabled = enabled &amp;&amp; !busy, height = 28.dp, modifier = Modifier.testTag("control-$label"))</ID>
     <ID>MaxLineLength:SectionViews.kt:DiffBlock(ToolPayload.FileDiff(file.path, file.patch.orEmpty(), file.additions, file.deletions), Modifier.padding(horizontal = PanelGutter, vertical = 4.dp), showHeader = false)</ID>
     <ID>MaxLineLength:SectionViews.kt:EnvType.MACHINE -&gt; listOfNotNull("Remote Control", agent.envName?.substringBefore('#')?.trim()?.takeIf { it.isNotEmpty() }).joinToString(" · ")</ID>
@@ -13867,7 +13886,6 @@
     <ID>MaxLineLength:SectionViews.kt:if (change.diffs.isEmpty()) Text(change.touch.name, style = CursorTheme.typography.small, color = colors.textQuaternary) else LineCounts(change.linesAdded, change.linesRemoved)</ID>
     <ID>MaxLineLength:SectionViews.kt:if (file.patch == null) PanelNote("${file.status.label}; ${if (file.status == ChangedFileStatus.Removed) "nothing to show" else "binary or too large to show inline"}.")</ID>
     <ID>MaxLineLength:SectionViews.kt:if (running) ControlButton("Stop", CursorIcons.Stop, onClick = { confirmation.askOrRun(RunInterruption.Stop, state.agentId, actions::stopRun) })</ID>
-    <ID>MaxLineLength:SectionViews.kt:if (tiles.isEmpty() &amp;&amp; files.isEmpty()) EmptyRow("Nothing published yet", "Files the agent saves under /opt/cursor/artifacts appear here.")</ID>
     <ID>MaxLineLength:SectionViews.kt:if (view.missing.isNotEmpty()) PanelNote("Could not read the ${view.missing.sorted().joinToString(", ")} from ${details.host.label}.")</ID>
     <ID>MaxLineLength:SectionViews.kt:if (where.isNotEmpty()) Text(where, style = type.code, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:SectionViews.kt:is MediaTile.Audio -&gt; AudioChip(tile.src, tile.caption, subtitle = null, modifier = Modifier.fillMaxWidth())</ID>
@@ -13876,6 +13894,7 @@
     <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Failed -&gt; FailedRow(pr.message, onRetry = if (pr.retryable) ({ actions.loadPullRequest(force = true) }) else null, secondaryLabel = "Open in browser", onSecondary = { actions.openUrl(url) })</ID>
     <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Failed -&gt; FailedRow(pr.message, onRetry = if (pr.retryable) ({ actions.loadPullRequest(force = true) }) else null, secondaryLabel = "Open in browser", onSecondary = { state.prUrl?.let(actions::openUrl) })</ID>
     <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Loaded -&gt; PanelRow("Pull request opened", icon = CursorIcons.Check, iconTint = CursorTheme.colors.green, subtitle = creation.value.ifBlank { "Grok Build is opening it; the chat row follows." }, onClick = creation.value.takeIf { it.isNotBlank() }?.let { url -&gt; { actions.openUrl(url) } })</ID>
+    <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Loaded -&gt; PullRequestBody(pr.value, actions, canAct = state.capabilities.scmPullRequests &amp;&amp; !state.isDemo)</ID>
     <ID>MaxLineLength:SectionViews.kt:is TranscriptContent.MediaItem.Image -&gt; item.image.src?.let { src -&gt; if (seen.add(src)) tiles += MediaTile.Image(src, item.image.description ?: item.image.path?.let(ToolNames::basename) ?: "Generated image", "Generated") }</ID>
     <ID>MaxLineLength:SectionViews.kt:is TranscriptContent.MediaItem.Recording -&gt; if (seen.add(item.recording.path)) tiles += MediaTile.Video(item.recording.path, ToolNames.basename(item.recording.path), "Recording")</ID>
     <ID>MaxLineLength:SectionViews.kt:listing.value.entries.forEach { entry -&gt; RepoEntryRow(entry, onClick = { if (entry.isDirectory) actions.browse(entry.path) else actions.openRepoFile(entry.path) }) }</ID>
@@ -13890,6 +13909,7 @@
     <ID>MaxLineLength:SectionViews.kt:trailing = review.submittedAtMillis?.let { at -&gt; { Text(TimeFormat.relativeShort(at), style = type.small, color = colors.textQuaternary) } }</ID>
     <ID>MaxLineLength:SectionViews.kt:trailing = { Icon(CursorIcons.ExternalLink, null, tint = colors.iconQuaternary, modifier = Modifier.size(13.dp)) }</ID>
     <ID>MaxLineLength:SectionViews.kt:trailing = { Text(if (entry.isDirectory) "" else formatBytes(entry.sizeBytes).orEmpty(), style = CursorTheme.typography.small, color = colors.textQuaternary) }</ID>
+    <ID>MaxLineLength:SectionViews.kt:val action = PullRequestAction.of(details.state, details.mergeableState, checksPending = view.checksSummary.pending &gt; 0).takeIf { canAct }</ID>
     <ID>MaxLineLength:SectionViews.kt:val against = listOfNotNull(diff?.branchName, diff?.baseBranch).takeIf { it.size == 2 }?.joinToString(" → ")</ID>
     <ID>MaxLineLength:SectionViews.kt:view.checks.forEach { check -&gt; CheckRow(check, onOpen = check.detailsUrl?.let { url -&gt; { actions.openUrl(url) } }) }</ID>
     <ID>MaxLineLength:SectionViews.kt:visual -&gt; ({ actions.openMedia(file.carried ?: file.path, file.name, isVideo = format?.isVideo == true) })</ID>

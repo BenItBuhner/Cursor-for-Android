@@ -357,7 +357,7 @@ class ConversationPanelTest {
         // The recording from the stream and the artifact of the same path show once; the generated image without kept pixels is not a tile.
         assertThat(shown("theme-toggle.mp4")).isTrue()
         assertThat(shown("settings-dark.png")).isTrue()
-        assertThat(compose.onAllNodesWithText("Recording").fetchSemanticsNodes()).hasSize(1)
+        assertThat(compose.onAllNodesWithText("theme-toggle.mp4").fetchSemanticsNodes()).hasSize(1)
         // The artifacts that are not pictures follow the gallery as rows; the pictures are tiles, not rows too.
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasText("notes.md"))
         assertThat(compose.onAllNodesWithTag("artifact").fetchSemanticsNodes()).hasSize(1)

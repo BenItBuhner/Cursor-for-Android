@@ -48,6 +48,7 @@ import com.cursorforandroid.domain.CheckConclusion
 import com.cursorforandroid.domain.CheckRun
 import com.cursorforandroid.domain.EnvType
 import com.cursorforandroid.domain.FileFormat
+import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.PullRequestView
 import com.cursorforandroid.domain.RepoEntry
 import com.cursorforandroid.domain.ReviewVerdict
@@ -347,7 +348,7 @@ internal fun PullRequestSection(state: PanelState, actions: PanelActions) {
     val url = state.prUrl
     Column(Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
         if (url == null) {
-            EmptyRow("No pull request yet", "The agent opens one when it pushes with auto-create on, or when asked to.")
+            EmptyRow("No pull request yet")
             CreatePullRequestRow(state, actions)
             return@Column
         }
@@ -355,13 +356,13 @@ internal fun PullRequestSection(state: PanelState, actions: PanelActions) {
             RemoteLoad.Idle, RemoteLoad.Loading -> LoadingRow("Reading the pull request…")
             is RemoteLoad.Unsupported -> UnsupportedRow(pr.reason, pr.url ?: url, actions::openUrl)
             is RemoteLoad.Failed -> FailedRow(pr.message, onRetry = if (pr.retryable) ({ actions.loadPullRequest(force = true) }) else null, secondaryLabel = "Open in browser", onSecondary = { actions.openUrl(url) })
-            is RemoteLoad.Loaded -> PullRequestBody(pr.value, actions)
+            is RemoteLoad.Loaded -> PullRequestBody(pr.value, actions, canAct = state.capabilities.scmPullRequests && !state.isDemo)
         }
     }
 }
 
 @Composable
-private fun PullRequestBody(view: PullRequestView, actions: PanelActions) {
+private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
     val details = view.details
@@ -438,6 +439,11 @@ private fun PullRequestBody(view: PullRequestView, actions: PanelActions) {
         }
         if (view.missing.isNotEmpty()) PanelNote("Could not read the ${view.missing.sorted().joinToString(", ")} from ${details.host.label}.")
         Row(Modifier.padding(horizontal = PanelGutter, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // The Agents Window's primary button: merge, merge when ready, or mark a draft ready.
+            val action = PullRequestAction.of(details.state, details.mergeableState, checksPending = view.checksSummary.pending > 0).takeIf { canAct }
+            if (action != null) {
+                CursorButton(action.label, { actions.pullRequestAction(action) }, primary = true, icon = CursorIcons.GitPullRequest, height = 30.dp, modifier = Modifier.testTag("pull-request-action"))
+            }
             CursorButton("Open in browser", { actions.openUrl(details.url) }, icon = CursorIcons.ExternalLink, height = 30.dp)
             CursorButton("Refresh", { actions.loadPullRequest(force = true) }, icon = CursorIcons.Refresh, height = 30.dp)
         }
@@ -571,7 +577,7 @@ private fun TabChip(label: String, selected: Boolean, onClick: () -> Unit) {
 private fun TouchedFiles(state: PanelState, actions: PanelActions) {
     val touched = state.content.touched
     if (touched.isEmpty()) {
-        EmptyRow("Nothing touched yet", "Files the agent reads, writes, edits or deletes are listed here as it goes.")
+        EmptyRow("Nothing touched yet")
         return
     }
     val colors = CursorTheme.colors
@@ -613,7 +619,7 @@ private fun RepositoryBrowser(state: PanelState, actions: PanelActions) {
     val type = CursorTheme.typography
     val host = browser.host
     if (agent?.repoUrl == null || host == null) {
-        EmptyRow("No repository to browse", "This chat runs without one this app can read.")
+        EmptyRow("No repository to browse")
         return
     }
     if (state.isDemo) {
@@ -747,7 +753,6 @@ internal fun ArtifactsSection(state: PanelState, actions: PanelActions) {
                                 is MediaTile.Audio -> AudioChip(tile.src, tile.caption, subtitle = null, modifier = Modifier.fillMaxWidth())
                             }
                             Text(tile.caption, style = type.small, color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
-                            Text(tile.kind, style = type.tiny, color = colors.textQuaternary, maxLines = 1)
                         }
                     }
                 }
@@ -762,7 +767,7 @@ internal fun ArtifactsSection(state: PanelState, actions: PanelActions) {
                     if (tiles.isNotEmpty()) PanelCaption("Files")
                     files.forEach { artifact -> ArtifactRow(artifact, onOpen = { actions.openArtifact(artifact) }) }
                 }
-                if (tiles.isEmpty() && files.isEmpty()) EmptyRow("Nothing published yet", "Files the agent saves under /opt/cursor/artifacts appear here.")
+                if (tiles.isEmpty() && files.isEmpty()) EmptyRow("No artifacts yet")
                 Row(Modifier.padding(horizontal = PanelGutter, vertical = 6.dp)) {
                     CursorButton("Refresh", { actions.loadArtifacts(force = true) }, icon = CursorIcons.Refresh, height = 28.dp)
                 }
@@ -807,7 +812,7 @@ internal fun UsageSection(state: PanelState, actions: PanelActions) {
 @Composable
 private fun UsageBody(usage: AgentUsage) {
     if (usage.isEmpty) {
-        EmptyRow("No usage reported yet", "Token counts arrive once a run has finished.")
+        EmptyRow("No usage yet")
         return
     }
     val total = usage.total

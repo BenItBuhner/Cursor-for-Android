@@ -15,6 +15,7 @@ import com.cursorforandroid.data.api.PullRequestCreationApi
 import com.cursorforandroid.data.api.ScmPullRequestApi
 import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.data.auth.SessionUnavailableException
+import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.AgentUsage
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.PullRequestView
@@ -163,6 +164,30 @@ class ReviewRepository(
             throw e
         } catch (t: Throwable) {
             Result.failure(IOException(describe(t), t))
+        }
+    }
+
+    /** The pull request's primary button (see [PullRequestAction]); the cached read is dropped so the next one is fresh. */
+    suspend fun act(agentId: String, prUrl: String, action: PullRequestAction): Result<Unit> {
+        val api = creation?.invoke()
+        val unavailable = when {
+            isDemo() -> "The demo can't change a pull request."
+            !capabilities().scmPullRequests -> NEEDS_EXTENDED_MODE
+            api == null -> "Pull request actions are not available in this build."
+            else -> null
+        }
+        return if (unavailable != null || api == null) {
+            Result.failure(IllegalStateException(unavailable))
+        } else {
+            try {
+                val refusal = api.act(agentId, prUrl, action)
+                synchronized(pullRequests) { pullRequests.clear() }
+                if (refusal == null) Result.success(Unit) else Result.failure(IOException(refusal))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Result.failure(IOException(describe(t), t))
+            }
         }
     }
 

@@ -492,6 +492,8 @@ private fun AppShell(
             onEditProject = if (isDemo || extendedMode) ({ row -> projectEditor = ProjectEditorTarget.Edit(row.agent.id) }) else null,
             onSpotlight = { row -> SpotlightService.toggle(context, graph.spotlight, row.agent) },
             spotlightedId = spotlightedId,
+            onToggleRead = { row -> if (row.isUnread) agentsViewModel.markRead(row.agent) else agentsViewModel.markUnread(row.agent) },
+            onDelete = { row -> agentsViewModel.delete(row.agent.id) },
         )
     }
     val destination = when (topScreen) {
