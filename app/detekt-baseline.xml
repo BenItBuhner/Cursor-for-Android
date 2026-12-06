@@ -10066,15 +10066,6 @@
     <ID>MaxLineLength:ModelSlugsTest.kt:ModelSlugsTest$fun</ID>
     <ID>MaxLineLength:ModelSlugsTest.kt:ModelSlugsTest$val canonical = ModelSlugs.resolve(catalog, "claude-opus-5.5[effort=max,fast=true]", listOf(ModelParam("fast", "false")))!!</ID>
     <ID>MaxLineLength:ModelSlugsTest.kt:ModelSlugsTest$val switches = axes.filter { it.isSwitch }.map { it.id }.toSet() + parameters.filter { d -&gt; d.values.map { it.value }.toSet() == setOf("false", "true") }.map { it.id }</ID>
-    <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest$Box(Modifier.fillMaxSize().background(CursorTheme.colors.canvas)) { ConversationPanel(state, actions, onClose = {}) }</ID>
-    <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest$Column</ID>
-    <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest$CursorButton("Open menu", { menu = true }, icon = CursorIcons.More, modifier = Modifier.testTag("demo-menu"))</ID>
-    <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest$File(dir, "frame-%03d.png".format(kept++)).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }</ID>
-    <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest$SegmentedSwitch(listOf("System", "Light", "Dark"), segment, { it }, { segment = it }, optionTag = { "demo-seg-$it" })</ID>
-    <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest$Text("OLED black", style = CursorTheme.typography.base, color = CursorTheme.colors.textPrimary, modifier = Modifier.weight(1f))</ID>
-    <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest$Text("Springier controls", style = CursorTheme.typography.title, color = CursorTheme.colors.textPrimary)</ID>
-    <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest$showPanel(PanelFixtures.loaded().copy(tabs = PanelTabsState(open = listOf(tab), selectedKey = tab.key), tabAgents = mapOf(side.id to side)))</ID>
-    <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest.&lt;no name provided&gt;$state = state.copy(tabs = PanelTabsState(tabs.open.filterNot { it.key == tab.key }, tabs.selectedKey.takeUnless { it == tab.key }))</ID>
     <ID>MaxLineLength:NavStack.kt:NavStack$*</ID>
     <ID>MaxLineLength:NavStack.kt:NavStack.Companion$return if (distinct.size &lt;= MAX_DEPTH) distinct else listOf(distinct.first()) + distinct.takeLast(MAX_DEPTH - 1)</ID>
     <ID>MaxLineLength:NavStack.kt:NavStack.Companion$val distinct = rooted.filterIndexed { index, entry -&gt; index == 0 || rooted[index - 1].screen != entry.screen }</ID>
@@ -10364,7 +10355,6 @@
     <ID>MaxLineLength:NewChatPageMemory.kt:val</ID>
     <ID>MaxLineLength:NewChatPageMemory.kt:val block = homeBlocks(NewChatHome.PROJECTS, list, projectsAvailable).firstNotNullOfOrNull { it as? HomeBlock.Projects }</ID>
     <ID>MaxLineLength:NewProjectDialog.kt:.</ID>
-    <ID>MaxLineLength:NewProjectDialog.kt:CursorButton(NewProjectCopy.CREATE, onClick = { onConfirm(ProjectEditorResult(name, look, repos, model)) }, enabled = ready, primary = true)</ID>
     <ID>MaxLineLength:NewProjectDialog.kt:Row</ID>
     <ID>MaxLineLength:NewProjectDialog.kt:Text("Couldn't load models. Close and try again.", style = type.small, color = colors.red, modifier = Modifier.padding(horizontal = Gutter, vertical = 4.dp))</ID>
     <ID>MaxLineLength:NewProjectDialog.kt:Text(NewProjectCopy.TITLE, style = type.title, color = colors.textPrimary, modifier = Modifier.weight(1f))</ID>
@@ -10374,7 +10364,6 @@
     <ID>MaxLineLength:NewProjectDialog.kt:keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done)</ID>
     <ID>MaxLineLength:NewProjectDialog.kt:model != null -&gt; listOfNotNull(model.label, model.variant?.takeIf { !it.isDefault &amp;&amp; model.model.variants.size &gt; 1 }?.displayName).joinToString(" · ")</ID>
     <ID>MaxLineLength:NewProjectDialog.kt:modifier = Modifier.fillMaxWidth().focusRequester(focus).semantics { contentDescription = "Project name" }.testTag("project-name")</ID>
-    <ID>MaxLineLength:NewProjectDialog.kt:properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = !busy, dismissOnClickOutside = !busy)</ID>
     <ID>MaxLineLength:NewProjectDialog.kt:val startIcon = ProjectIcons.canonical(initialAppearance?.icon) ?: initialAppearance?.icon ?: ProjectIcons.DEFAULT_ICON</ID>
     <ID>MaxLineLength:NewProjectFirstOpenTest.kt:NewProjectFirstOpenTest$*</ID>
     <ID>MaxLineLength:NewProjectFirstOpenTest.kt:NewProjectFirstOpenTest$/** The server's own trouble naming a wait (#545) is said as what it is, if it is said at all — never as a rate limit. */</ID>
