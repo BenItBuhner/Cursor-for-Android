@@ -304,6 +304,7 @@
     <ID>CyclomaticComplexMethod:NewAgentViewModel.kt:NewAgentViewModel$fun launch(onOpen: (agentId: String) -&gt; Unit, awaitServer: Boolean = false): Boolean</ID>
     <ID>CyclomaticComplexMethod:NewAgentViewModel.kt:NewAgentViewModel$private suspend fun handle(request: NewChatDrafts.Request)</ID>
     <ID>CyclomaticComplexMethod:NewChatHomeContent.kt:internal fun homeBlocks(home: NewChatHome?, list: AgentListUiState, projectsAvailable: Boolean): List&lt;HomeBlock&gt;</ID>
+    <ID>CyclomaticComplexMethod:NewProjectPage.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun NewProjectForm( initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:NoRepoLaunchWireTest.kt:DocumentedCloudAgentsServer$private fun create(request: RecordedRequest): MockResponse</ID>
     <ID>CyclomaticComplexMethod:PaletteSearch.kt:PaletteSearch$fun search( query: String, entries: List&lt;PaletteEntry&gt;, transcripts: Map&lt;String, List&lt;TranscriptPassage&gt;&gt;, limit: Int = DEFAULT_LIMIT, ): List&lt;PaletteResult&gt;</ID>
     <ID>CyclomaticComplexMethod:PaneWidths.kt:PaneWidths.Companion$fun of(window: Dp, railExpanded: Boolean, railWidth: Dp, panelOpen: Boolean, panelFraction: Float?, hinge: Hinge? = null): PaneWidths</ID>
@@ -312,7 +313,7 @@
     <ID>CyclomaticComplexMethod:ProjectDiagnostics.kt:ProjectDiagnostics$fun render(input: Input): String</ID>
     <ID>CyclomaticComplexMethod:ProjectEditor.kt:ProjectEditor$suspend fun update(projectId: String, name: String, appearance: ProjectAppearance?): Result&lt;Unit&gt;</ID>
     <ID>CyclomaticComplexMethod:ProjectEditorSheet.kt:@Composable fun ProjectEditorHost(graph: AppGraph, target: ProjectEditorTarget, onOpenAgent: (String) -&gt; Unit, onDismiss: () -&gt; Unit)</ID>
-    <ID>CyclomaticComplexMethod:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProjectEditorSheet( target: ProjectEditorTarget, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, ownedRepoUrls: List&lt;String&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, /** The catalog for the Model step of a new Project, and the model it opens on (see [ProjectEditorHost]). */ models: List&lt;ModelOption&gt; = emptyList(), defaultModel: ModelChoice? = null, modelsLoading: Boolean = false, modelsUnavailable: Boolean = false, pinnedModelIds: List&lt;String&gt; = emptyList(), onTogglePinnedModel: (String) -&gt; Unit = {}, onRefreshModels: () -&gt; Unit = {}, )</ID>
+    <ID>CyclomaticComplexMethod:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProjectEditorSheet( target: ProjectEditorTarget, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, ownedRepoUrls: List&lt;String&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, /** The catalog for the Model step of a new Project, and the model it opens on (see [ProjectEditorHost]). */ models: List&lt;ModelOption&gt; = emptyList(), defaultModel: ModelChoice? = null, modelsLoading: Boolean = false, modelsUnavailable: Boolean = false, pinnedModelIds: List&lt;String&gt; = emptyList(), onTogglePinnedModel: (String) -&gt; Unit = {}, onRefreshModels: () -&gt; Unit = {}, /** A new Project's page opens on the desktop's pitch first (see [NewProjectPage]); off, straight on the form. */ showIntro: Boolean = false, onIntroSeen: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:ProjectRepository.kt:ProjectRepository$private suspend fun readLineageMarked(rootId: String, token: Int, flow: MutableStateFlow&lt;Extras&gt;): Boolean</ID>
     <ID>CyclomaticComplexMethod:ProjectRepository.kt:ProjectRepository$private suspend fun scan(token: Int, attempt: Int, deep: Boolean, firstPage: AccountList?)</ID>
     <ID>CyclomaticComplexMethod:ProjectShortcutGrid.kt:@Composable internal fun ProjectShortcutGrid( rows: List&lt;AgentRow&gt;, modifier: Modifier = Modifier, hidden: Set&lt;String&gt; = emptySet(), onOpen: ((AgentRow) -&gt; Unit)? = null, actions: AgentRowActions? = null, state: ProjectGridState? = null, onArrange: ((ProjectArrangement) -&gt; Unit)? = null, )</ID>
@@ -702,6 +703,15 @@
     <ID>FunctionNaming:NewChatHomePicker.kt:@Composable private fun OptionRow(pageSize: DpSize, modifier: Modifier = Modifier, options: @Composable RowScope.(miniature: DpSize) -&gt; Unit)</ID>
     <ID>FunctionNaming:NewChatHomePicker.kt:@Composable private fun PickerOption( label: String, selected: Boolean, onClick: () -&gt; Unit, size: DpSize, modifier: Modifier = Modifier, miniature: @Composable (Modifier) -&gt; Unit, )</ID>
     <ID>FunctionNaming:NewChatPageMemory.kt:@Composable internal fun RememberNewChatPage( cache: NewChatPageCache, user: CursorUser, choice: NewChatHomeChoice?, extendedMode: Boolean?, list: AgentListUiState, projectsAvailable: Boolean, )</ID>
+    <ID>FunctionNaming:NewProjectPage.kt:@Composable internal fun NewProjectPage( showIntro: Boolean, onIntroSeen: () -&gt; Unit, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun FieldLabel(text: String, status: String? = null)</ID>
+    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun FormField(modifier: Modifier = Modifier, content: @Composable () -&gt; Unit)</ID>
+    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun LargeNameField(value: String, onValueChange: (String) -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun NewProjectIntro(onStart: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun OrchestratorStory(modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun PopIn(visible: Boolean, content: @Composable () -&gt; Unit)</ID>
+    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun PrimaryAction(text: String, onClick: () -&gt; Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true, busy: Boolean = false)</ID>
+    <ID>FunctionNaming:NewProjectPage.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun NewProjectForm( initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:OlderPaging.kt:@Composable internal fun OlderPagingEffect( key: Any, list: LazyListState, rows: List&lt;TranscriptRow&gt;, canPage: Boolean, areaHeight: IntState? = null, loadOlder: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:OpenStretches.kt:@Composable internal fun StepRow(step: TranscriptRow.Step, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:PageCentring.kt:PageCentring$@Composable fun Lead()</ID>
@@ -752,21 +762,21 @@
     <ID>FunctionNaming:ProjectDiagnosticsRow.kt:@Composable fun DeepRefreshRow(graph: AppGraph)</ID>
     <ID>FunctionNaming:ProjectDiagnosticsRow.kt:@Composable fun ProjectDiagnosticsRow(graph: AppGraph, share: ((String) -&gt; Unit)? = null)</ID>
     <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable fun ProjectEditorHost(graph: AppGraph, target: ProjectEditorTarget, onOpenAgent: (String) -&gt; Unit, onDismiss: () -&gt; Unit)</ID>
-    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun CardLabel(text: String)</ID>
-    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun CardRow( icon: ImageVector, title: String, subtitle: String?, onClick: (() -&gt; Unit)?, modifier: Modifier = Modifier, chevron: Boolean = false, trailing: (@Composable RowScope.() -&gt; Unit)? = null, )</ID>
-    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun ColourSwatches(colorId: String, onPick: (String) -&gt; Unit)</ID>
-    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun IconSuggestions(selected: String, tone: Color, onPick: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable internal fun CardLabel(text: String)</ID>
+    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable internal fun CardRow( icon: ImageVector, title: String, subtitle: String?, onClick: (() -&gt; Unit)?, modifier: Modifier = Modifier, chevron: Boolean = false, trailing: (@Composable RowScope.() -&gt; Unit)? = null, )</ID>
+    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable internal fun ColourSwatches(colorId: String, onPick: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable internal fun IconSuggestions(selected: String, tone: Color, onPick: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable internal fun ProjectRowPreview(name: String, look: ProjectAppearance, repo: String?)</ID>
+    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable internal fun RepositoryLine(repo: Repository, confirmed: Boolean)</ID>
+    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable internal fun StepCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -&gt; Unit)</ID>
     <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun LookIconCell(candidate: String, selected: Boolean, tone: Color, onPick: () -&gt; Unit)</ID>
     <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun NameField(value: String, onValueChange: (String) -&gt; Unit)</ID>
-    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun ProjectRowPreview(name: String, look: ProjectAppearance, repo: String?)</ID>
     <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun RepositoryChoice(repo: Repository, on: Boolean, onToggle: () -&gt; Unit)</ID>
-    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun RepositoryLine(repo: Repository, confirmed: Boolean)</ID>
     <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun SearchField(value: String, onValueChange: (String) -&gt; Unit, placeholder: String)</ID>
-    <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun StepCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -&gt; Unit)</ID>
     <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun StepHeader(title: String, helper: String? = null, status: String? = null)</ID>
-    <ID>FunctionNaming:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProjectEditorSheet( target: ProjectEditorTarget, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, ownedRepoUrls: List&lt;String&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, /** The catalog for the Model step of a new Project, and the model it opens on (see [ProjectEditorHost]). */ models: List&lt;ModelOption&gt; = emptyList(), defaultModel: ModelChoice? = null, modelsLoading: Boolean = false, modelsUnavailable: Boolean = false, pinnedModelIds: List&lt;String&gt; = emptyList(), onTogglePinnedModel: (String) -&gt; Unit = {}, onRefreshModels: () -&gt; Unit = {}, )</ID>
-    <ID>FunctionNaming:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun IconCatalogSheet(selected: String, tone: Color, onPick: (String) -&gt; Unit, onDismiss: () -&gt; Unit)</ID>
-    <ID>FunctionNaming:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun RepositoryPickerSheet( repositories: List&lt;Repository&gt;, chosen: List&lt;String&gt;, loading: Boolean, onRefresh: () -&gt; Unit, onConfirm: (List&lt;String&gt;) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProjectEditorSheet( target: ProjectEditorTarget, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, ownedRepoUrls: List&lt;String&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, /** The catalog for the Model step of a new Project, and the model it opens on (see [ProjectEditorHost]). */ models: List&lt;ModelOption&gt; = emptyList(), defaultModel: ModelChoice? = null, modelsLoading: Boolean = false, modelsUnavailable: Boolean = false, pinnedModelIds: List&lt;String&gt; = emptyList(), onTogglePinnedModel: (String) -&gt; Unit = {}, onRefreshModels: () -&gt; Unit = {}, /** A new Project's page opens on the desktop's pitch first (see [NewProjectPage]); off, straight on the form. */ showIntro: Boolean = false, onIntroSeen: () -&gt; Unit = {}, )</ID>
+    <ID>FunctionNaming:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun IconCatalogSheet(selected: String, tone: Color, onPick: (String) -&gt; Unit, onDismiss: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun RepositoryPickerSheet( repositories: List&lt;Repository&gt;, chosen: List&lt;String&gt;, loading: Boolean, onRefresh: () -&gt; Unit, onConfirm: (List&lt;String&gt;) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ProjectSection.kt:@Composable internal fun ActionRow(icon: ImageVector, title: String, subtitle: String?, enabled: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ProjectSection.kt:@Composable internal fun AgentLine(agent: Agent, local: LocalAgentState, nowMillis: Long, clock: State&lt;Long&gt;?, subtitle: String, onOpen: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ProjectSection.kt:@Composable internal fun NoticeRow(text: String, icon: ImageVector = CursorIcons.Warning)</ID>
@@ -880,6 +890,7 @@
     <ID>FunctionNaming:SettingsRows.kt:@Composable internal fun SettingsToggleRow( title: String, checked: Boolean, onCheckedChange: (Boolean) -&gt; Unit, modifier: Modifier = Modifier, description: String? = null, enabled: Boolean = true, toggleModifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:SettingsScreen.kt:@Composable fun SettingsScreen( graph: AppGraph, user: CursorUser, isDemo: Boolean, onOpenSidebar: (() -&gt; Unit)?, onBack: (() -&gt; Unit)?, modifier: Modifier = Modifier, /** Opens the What's new page, from the row beneath the version while the installed version's notes are unread. */ onOpenWhatsNew: () -&gt; Unit = {}, /** The chats list the New Chat pane draws from, for the New chat page picker's miniatures of it. */ newChatList: AgentListUiState = AgentListUiState(), /** Opens the Keyboard shortcuts page. */ onOpenKeyboardShortcuts: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:SettingsScreen.kt:@Composable private fun AccountRow(user: CursorUser, subtitle: String, signOutLabel: String, onSignOut: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:SettingsScreen.kt:@Composable private fun CursorNamingRow(graph: AppGraph)</ID>
     <ID>FunctionNaming:SettingsScreen.kt:@Composable private fun NotificationRows(graph: AppGraph)</ID>
     <ID>FunctionNaming:SettingsScreen.kt:@Composable private fun ShortenProjectsRow(graph: AppGraph)</ID>
     <ID>FunctionNaming:SettingsScreen.kt:@Composable private fun UnreadThisPhoneRow(graph: AppGraph)</ID>
@@ -1127,11 +1138,12 @@
     <ID>LongMethod:ModeChoiceScreen.kt:@Composable fun ModeChoiceScreen(graph: AppGraph)</ID>
     <ID>LongMethod:NetworkFanoutScaleBenchmarkTest.kt:NetworkFanoutScaleBenchmarkTest$private suspend fun runExtendedOpenBackstackAndBackground(fixture: ScaleFleetServer)</ID>
     <ID>LongMethod:NewAgentViewModel.kt:NewAgentViewModel$fun launch(onOpen: (agentId: String) -&gt; Unit, awaitServer: Boolean = false): Boolean</ID>
+    <ID>LongMethod:NewProjectPage.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun NewProjectForm( initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
     <ID>LongMethod:OutgoingMessages.kt:OutgoingMessages$private suspend fun run(message: Outgoing, ticket: Ticket)</ID>
     <ID>LongMethod:PaneResizeEdge.kt:@Composable fun PaneResizeEdge( side: PaneSide, paneWidth: () -&gt; Dp, onResize: (Dp) -&gt; Unit, onResizeDone: () -&gt; Unit, contentDescription: String, edges: BackGestureEdges?, modifier: Modifier = Modifier, onResizeCancelled: (from: Dp) -&gt; Unit = onResize, )</ID>
     <ID>LongMethod:ProjectDiagnostics.kt:ProjectDiagnostics$fun render(input: Input): String</ID>
     <ID>LongMethod:ProjectEditorSheet.kt:@Composable fun ProjectEditorHost(graph: AppGraph, target: ProjectEditorTarget, onOpenAgent: (String) -&gt; Unit, onDismiss: () -&gt; Unit)</ID>
-    <ID>LongMethod:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProjectEditorSheet( target: ProjectEditorTarget, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, ownedRepoUrls: List&lt;String&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, /** The catalog for the Model step of a new Project, and the model it opens on (see [ProjectEditorHost]). */ models: List&lt;ModelOption&gt; = emptyList(), defaultModel: ModelChoice? = null, modelsLoading: Boolean = false, modelsUnavailable: Boolean = false, pinnedModelIds: List&lt;String&gt; = emptyList(), onTogglePinnedModel: (String) -&gt; Unit = {}, onRefreshModels: () -&gt; Unit = {}, )</ID>
+    <ID>LongMethod:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProjectEditorSheet( target: ProjectEditorTarget, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, ownedRepoUrls: List&lt;String&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, /** The catalog for the Model step of a new Project, and the model it opens on (see [ProjectEditorHost]). */ models: List&lt;ModelOption&gt; = emptyList(), defaultModel: ModelChoice? = null, modelsLoading: Boolean = false, modelsUnavailable: Boolean = false, pinnedModelIds: List&lt;String&gt; = emptyList(), onTogglePinnedModel: (String) -&gt; Unit = {}, onRefreshModels: () -&gt; Unit = {}, /** A new Project's page opens on the desktop's pitch first (see [NewProjectPage]); off, straight on the form. */ showIntro: Boolean = false, onIntroSeen: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:ProjectPanelSection.kt:@Composable private fun projectBodyItems(graph: AppGraph, projectId: String, onOpenAgent: (String) -&gt; Unit, onNotify: (String) -&gt; Unit): LazyListScope.() -&gt; Unit</ID>
     <ID>LongMethod:ProjectSheets.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun AppearanceSheet(current: ProjectAppearance?, onPick: (ProjectAppearance) -&gt; Unit, onDismiss: () -&gt; Unit)</ID>
     <ID>LongMethod:ProjectShortcutGrid.kt:@Composable internal fun ProjectShortcutGrid( rows: List&lt;AgentRow&gt;, modifier: Modifier = Modifier, hidden: Set&lt;String&gt; = emptySet(), onOpen: ((AgentRow) -&gt; Unit)? = null, actions: AgentRowActions? = null, state: ProjectGridState? = null, onArrange: ((ProjectArrangement) -&gt; Unit)? = null, )</ID>
@@ -1852,6 +1864,11 @@
     <ID>MagicNumber:NewChatHomePicker.kt:0.9f</ID>
     <ID>MagicNumber:NewChatHomePicker.kt:1.75f</ID>
     <ID>MagicNumber:NewChatHomePicker.kt:160</ID>
+    <ID>MagicNumber:NewProjectPage.kt:0.4f</ID>
+    <ID>MagicNumber:NewProjectPage.kt:0.6f</ID>
+    <ID>MagicNumber:NewProjectPage.kt:12</ID>
+    <ID>MagicNumber:NewProjectPage.kt:120</ID>
+    <ID>MagicNumber:NewProjectPage.kt:220</ID>
     <ID>MagicNumber:OriginApi.kt:OriginApi$413</ID>
     <ID>MagicNumber:OriginApi.kt:OriginApiException$401</ID>
     <ID>MagicNumber:OriginApi.kt:OriginApiException$403</ID>
@@ -2953,9 +2970,9 @@
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository.Companion$/** The longest one account record asked for by id may take (see [recordById]): a few round trips, a short pause and its retry. */</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository.Companion$/** Why [rename] refuses with Extended mode off; the screens hide the action, this is for whatever still asks. */</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository.Companion$/** `/v0/agents` pages the running scan reads on a refresh: the newest five hundred agents by the list's order. */</ID>
-    <ID>MaxLineLength:AgentRepository.kt:AgentRepository.Companion$const val FILES_NEED_CLOUD = "Files can go on a new chat that runs on Grok Build's cloud only. Start it on Cloud, or attach them in a follow-up once it is running."</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository.Companion$const val FILES_NEED_EXTENDED = "Attaching files needs Extended mode; turn it on in Settings, or take the files off."</ID>
-    <ID>MaxLineLength:AgentRepository.kt:AgentRepository.Companion$const val MACHINE_NEEDS_EXTENDED = "A machine's repository that isn't on a GitHub owner with Grok Build's GitHub app starts only in Extended mode (Settings › Advanced)."</ID>
+    <ID>MaxLineLength:AgentRepository.kt:AgentRepository.Companion$val FILES_NEED_CLOUD: String get() = "Files can go on a new chat that runs on ${Brand.name}'s cloud only. Start it on Cloud, or attach them in a follow-up once it is running."</ID>
+    <ID>MaxLineLength:AgentRepository.kt:AgentRepository.Companion$val MACHINE_NEEDS_EXTENDED: String get() = "A machine's repository that isn't on a GitHub owner with ${Brand.name}'s GitHub app starts only in Extended mode (Settings › Advanced)."</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository.EndedRun$*</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository.EndedRun$private</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository.LaunchTrace$*</ID>
@@ -2968,7 +2985,7 @@
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository.LaunchTrace.Companion$text.replace(Regex("""bc-[A-Za-z0-9-]+"""), "bc-…").replace(Regex("""https?://[^\s)"]+"""), "&lt;url&gt;").replace(Regex("\"[^\"]*\""), "\"…\"").take(160)</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository.PublishBatch$private</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository.RunStarts$/** The starts of one agent's newest runs, by id; its own monitor, as [known] is called under and outside [publishLock]. */</ID>
-    <ID>MaxLineLength:AgentRepository.kt:IncludedUsageStartUnreachableException$"Grok Build's API refused this chat before checking your included usage, and starting it the way the desktop does didn't get through: ${cause.userMessage().trimEnd('.')}."</ID>
+    <ID>MaxLineLength:AgentRepository.kt:IncludedUsageStartUnreachableException$"${Brand.name}'s API refused this chat before checking your included usage, and starting it the way the desktop does didn't get through: ${cause.userMessage().trimEnd('.')}."</ID>
     <ID>MaxLineLength:AgentRepository.kt:LaunchRequest$*</ID>
     <ID>MaxLineLength:AgentRepository.kt:LaunchRequest$val line = SlashCommands.strip(prompt).lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() } ?: return "New chat"</ID>
     <ID>MaxLineLength:AgentRepository.kt:Launched$/** What a launch created: the list row, and the first run as the server reported it (null when adopting an agent whose run could not be read). */</ID>
@@ -3224,7 +3241,8 @@
     <ID>MaxLineLength:AgentStoreRepository.kt:AgentStoreRepository$suspend</ID>
     <ID>MaxLineLength:AgentStoreRepository.kt:AgentStoreRepository$val notes = root.firstOrNull { !it.isDirectory &amp;&amp; it.name.equals(NOTES_FILE, ignoreCase = true) } ?: return VmRead.Loaded(null)</ID>
     <ID>MaxLineLength:AgentStoreRepository.kt:AgentStoreRepository.Companion$/** The words a failed store read shows; a method Cursor no longer offers is named as such rather than as an error. */</ID>
-    <ID>MaxLineLength:AgentStoreRepository.kt:AgentStoreRepository.Companion$is SessionUnavailableException -&gt; if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) VmRead.Failed(NEEDS_EXTENDED_MODE) else VmRead.Failed(t.message ?: "Grok Build couldn't start a session for this key.")</ID>
+    <ID>MaxLineLength:AgentStoreRepository.kt:AgentStoreRepository.Companion$is SessionUnavailableException -&gt; if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) VmRead.Failed(NEEDS_EXTENDED_MODE) else VmRead.Failed(t.message ?: "${Brand.name} couldn't start a session for this key.")</ID>
+    <ID>MaxLineLength:AgentStoreRepository.kt:AgentStoreRepository.Companion$t.code == "permission_denied" -&gt; VmRead.Failed("${Brand.name} would not open this store for this account.")</ID>
     <ID>MaxLineLength:AgentStoreRepository.kt:AgentStoreRepository.Companion$t.httpCode == 404 || t.code == "unimplemented" -&gt; VmRead.Failed(ENDPOINT_CHANGED, endpointChanged = true)</ID>
     <ID>MaxLineLength:AgentStoreRepositoryTest.kt:AgentStoreRepositoryTest$assertThat(recents.map { it.entry.relativePath }).containsExactly("media/shot.png", "notes.md", "docs/spec.md", "preferences.md").inOrder()</ID>
     <ID>MaxLineLength:AgentStoreRepositoryTest.kt:AgentStoreRepositoryTest$assertThat(repo.recents("bc-root", listOf(project))).isEqualTo(VmRead.NotAvailable(AgentStoreRepository.NEEDS_EXTENDED_MODE))</ID>
@@ -4075,7 +4093,7 @@
     <ID>MaxLineLength:BlobRecord.kt:BlobRecord$val stepIds = (agent["steps"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull?.takeIf { id -&gt; id.isNotBlank() } } ?: emptyList()</ID>
     <ID>MaxLineLength:BlobRecord.kt:BlobRecord$val variant = AgentSchemas.TOOL_VARIANTS.entries.firstOrNull { (_, name) -&gt; call[AgentSchemas.variantKey(name)] is JsonObject }</ID>
     <ID>MaxLineLength:BlobRecord.kt:BlobRecord.Source$/** The blob [id] was read as a turn's structure or its prompt: a partial copy of it is whole (see [BlobCache.confirm]). */</ID>
-    <ID>MaxLineLength:BlobRecord.kt:BlobRecord.Tally$last = ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "A blob Grok Build's GetBlobForAgentKV gave could not be read as $what.", path = ConnectRpc.path(HeadlessConversationApi.SERVICE, HeadlessConversationApi.BLOB_METHOD))</ID>
+    <ID>MaxLineLength:BlobRecord.kt:BlobRecord.Tally$last = ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "A blob ${Brand.name}'s GetBlobForAgentKV gave could not be read as $what.", path = ConnectRpc.path(HeadlessConversationApi.SERVICE, HeadlessConversationApi.BLOB_METHOD))</ID>
     <ID>MaxLineLength:BlobRecordTest.kt:BlobRecordTest$BlobRecord.turn(index, record.turnIds[index], read = { id -&gt; record.blobs[id] ?: throw IllegalStateException("no blob $id") })</ID>
     <ID>MaxLineLength:BlobRecordTest.kt:BlobRecordTest$assertThat(calls.map { it.name }).containsExactly("send_message", "send_to_agent", "edit_file", "get_agent_status").inOrder()</ID>
     <ID>MaxLineLength:BlobRecordTest.kt:BlobRecordTest$assertThat(message.args!!.jsonObject["text"]!!.jsonObject["content"]!!.jsonPrimitive.content).isEqualTo(SevenRunCoordinator.M2)</ID>
@@ -4716,9 +4734,9 @@
     <ID>MaxLineLength:ConnectRpc.kt:ConnectJsonClient$caller.newCall(ConnectRpc.streamRequest(baseUrl, service, method, accessToken, json))</ID>
     <ID>MaxLineLength:ConnectRpc.kt:ConnectJsonClient$class</ID>
     <ID>MaxLineLength:ConnectRpc.kt:ConnectJsonClient$if (frame.isCompressed) throw ConnectRpcException(response.code, ConnectRpcException.UNREADABLE_ANSWER, "A frame of $path came compressed, which was not offered.", path = path)</ID>
+    <ID>MaxLineLength:ConnectRpc.kt:ConnectJsonClient$throw ConnectRpcException(response.code, ConnectRpcException.UNREADABLE_ANSWER, "${Brand.name}'s answer to $method could not be read: ${e.message ?: e.javaClass.simpleName}", cause = e, path = path)</ID>
     <ID>MaxLineLength:ConnectRpc.kt:ConnectJsonClient$throw ConnectRpcException(response.code, ConnectRpcException.UNREADABLE_ANSWER, "A message of $path could not be read: ${e.message ?: e.javaClass.simpleName}", cause = e, path = path)</ID>
-    <ID>MaxLineLength:ConnectRpc.kt:ConnectJsonClient$throw ConnectRpcException(response.code, ConnectRpcException.UNREADABLE_ANSWER, "Grok Build's answer to $method could not be read: ${e.message ?: e.javaClass.simpleName}", cause = e, path = path)</ID>
-    <ID>MaxLineLength:ConnectRpc.kt:ConnectJsonClient$throw ConnectRpcException(response.code, code ?: ConnectRpcException.UNREADABLE_ANSWER, ConnectRpc.errorReason(text) ?: "Grok Build answered $path with '$contentType', not a Connect stream.", path = path)</ID>
+    <ID>MaxLineLength:ConnectRpc.kt:ConnectJsonClient$throw ConnectRpcException(response.code, code ?: ConnectRpcException.UNREADABLE_ANSWER, ConnectRpc.errorReason(text) ?: "${Brand.name} answered $path with '$contentType', not a Connect stream.", path = path)</ID>
     <ID>MaxLineLength:ConnectRpc.kt:ConnectJsonClient$val at = runCatching { java.time.ZonedDateTime.parse(header, java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli() }.getOrNull() ?: return null</ID>
     <ID>MaxLineLength:ConnectRpc.kt:ConnectJsonClient$val caller = silenceMs?.let { ms -&gt; openClients.getOrPut(ms) { client.newBuilder().readTimeout(ms, TimeUnit.MILLISECONDS).callTimeout(0, TimeUnit.MILLISECONDS).build() } } ?: client</ID>
     <ID>MaxLineLength:ConnectRpc.kt:ConnectRpc$/** The next frame of [source], or null at a clean end of the body. Throws [ConnectRpcException] for a frame cut short. */</ID>
@@ -4913,7 +4931,7 @@
     <ID>MaxLineLength:ConversationRecordApi.kt:HeadlessConversationApi$return HeadlessPage(response.responses.mapIndexed { i, json -&gt; parseStep(json, from + i) }, from, response.totalResponses ?: response.responses.size)</ID>
     <ID>MaxLineLength:ConversationRecordApi.kt:HeadlessConversationApi$shape = "conversationState=$source turns=${conversation?.turns?.size ?: 0} messages=${initial.kinds.joinToString(",")} cloudAgentState=${cloud?.keys?.sorted()?.joinToString(",", "[", "]") ?: "absent"}"</ID>
     <ID>MaxLineLength:ConversationRecordApi.kt:HeadlessConversationApi$subagents = conversation?.let { RecordSubagents.of(it.subagentRunsByParentToolCallId, it.communicateUpdateStatesByParentToolCallId) } ?: emptyMap()</ID>
-    <ID>MaxLineLength:ConversationRecordApi.kt:HeadlessConversationApi$throw ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "Grok Build's answer to GetBlobForAgentKV carried no blob.", path = ConnectRpc.path(SERVICE, BLOB_METHOD))</ID>
+    <ID>MaxLineLength:ConversationRecordApi.kt:HeadlessConversationApi$throw ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "${Brand.name}'s answer to GetBlobForAgentKV carried no blob.", path = ConnectRpc.path(SERVICE, BLOB_METHOD))</ID>
     <ID>MaxLineLength:ConversationRecordApi.kt:HeadlessConversationApi$timings = conversation?.turnTimings?.map { TurnTiming(it.durationMs?.toLongLenient(), it.timestampMs?.toLongLenient()) } ?: emptyList()</ID>
     <ID>MaxLineLength:ConversationRecordApi.kt:HeadlessConversationApi$turnBlobIds = conversation?.turns?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull?.takeIf { id -&gt; id.isNotBlank() } } ?: emptyList()</ID>
     <ID>MaxLineLength:ConversationRecordApi.kt:HeadlessConversationApi$unavailable = read.unavailable</ID>
@@ -5247,7 +5265,7 @@
     <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository$val run = named?.takeIf { e.statusOf(it).isActive &amp;&amp; !synchronized(e) { e.toStart(it) } } ?: runOutlivingEnd(e, endedRunId) ?: return false</ID>
     <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository$val run = runCatching { net(agentId, "run"); agents.runRecord(agentId, candidate.id, session.current.api) }.getOrElse { t -&gt; if (t is CancellationException) throw t; null } ?: return null</ID>
     <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository$val runPage = async { handedRuns ?: run { net(agentId, "runs"); runCatching { firstRunPage(api, agentId) } } }</ID>
-    <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository$val shape = ConnectRpcException(200, SHAPE_MISMATCH, "Grok Build's account named no turns for this chat (${state?.shape?.ifBlank { null } ?: "no state"})", path = ConnectRpc.path(HeadlessConversationApi.SERVICE, ConversationStateReader.METHOD))</ID>
+    <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository$val shape = ConnectRpcException(200, SHAPE_MISMATCH, "${Brand.name}'s account named no turns for this chat (${state?.shape?.ifBlank { null } ?: "no state"})", path = ConnectRpc.path(HeadlessConversationApi.SERVICE, ConversationStateReader.METHOD))</ID>
     <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository$val source = (if (snapshot?.finished == true &amp;&amp; snapshot.streamed) "stream" else "run-record") + (if (reasonFromRecord) "+account-record" else "")</ID>
     <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository$val stage = CoordinatorTranscript.messageStage(drawn).substringBefore(' ').let { if (it == "body") "yes" else it }</ID>
     <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository$val staged = StagedFollowUp(c.localId, c.text, attachments.staged(c.attachments), c.stagedAtMillis, shown = false, message = V0ConversationMessageDto(c.localId, USER_MESSAGE, c.text), placeholder = c.placeholder)</ID>
@@ -5407,7 +5425,7 @@
     <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository.Entry$return Layout(turns = if (firstShown == 0) turns else turns.subList(firstShown, turns.size), olderCount = firstShown, total = turns.size)</ID>
     <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository.Entry$return streamJob?.isActive == true &amp;&amp; state.value.isStreaming &amp;&amp; agents.endedStatus(agentId, current.runId) == null</ID>
     <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository.Entry$return window.turns.filter { turn -&gt; turn.messageId != null &amp;&amp; turn.images.isNotEmpty() &amp;&amp; PromptAttachments.messageKey(turn.messageId) !in promptImages }</ID>
-    <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository.Entry$run.id in expiredRuns || parseIsoMillis(run.createdAt) &lt; expiredBefore -&gt; NoticeCard(id, "This turn's activity is no longer available", "Grok Build no longer has its log; $replyWord", NoticeTone.Neutral, dismissKey = TimelineBuilder.EXPIRED_DISMISS_KEY)</ID>
+    <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository.Entry$run.id in expiredRuns || parseIsoMillis(run.createdAt) &lt; expiredBefore -&gt; NoticeCard(id, "This turn's activity is no longer available", "${Brand.name} no longer has its log; $replyWord", NoticeTone.Neutral, dismissKey = TimelineBuilder.EXPIRED_DISMISS_KEY)</ID>
     <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository.Entry$run.id in failedTraces -&gt; NoticeCard(id, "This turn's activity couldn't be loaded", "Retry from the line above the transcript.", NoticeTone.Warning)</ID>
     <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository.Entry$runs.filter { it.statusEnum().isActive &amp;&amp; it.id != cancelledRunId &amp;&amp; it.id != cancelledAs &amp;&amp; agents.endedStatus(agentId, it.id) == null &amp;&amp; !toStart(it) }</ID>
     <ID>MaxLineLength:ConversationRepository.kt:ConversationRepository.Entry$takenInto(a.staged.message, wanted, null, minCopies = a.priorTranscriptCopies + 1)?.takeIf { it.run.id == into.id }</ID>
@@ -5642,7 +5660,7 @@
     <ID>MaxLineLength:ConversationScreen.kt:Snackbar(snackbarData = data, containerColor = colors.elevated, contentColor = colors.textPrimary, shape = CursorTheme.shapes.lg)</ID>
     <ID>MaxLineLength:ConversationScreen.kt:SnackbarHost</ID>
     <ID>MaxLineLength:ConversationScreen.kt:TRACES_KEY -&gt; TraceStatusRow(conversation.traceStatus, onRetry = viewModel::retryTraces, modifier = paneWidth)</ID>
-    <ID>MaxLineLength:ConversationScreen.kt:Text("Grok Build no longer has the activity of ${turns(status.expired)}; their replies are shown.", style = type.small, color = colors.textQuaternary, modifier = Modifier.padding(top = if (status.pending &gt; 0) 4.dp else 0.dp))</ID>
+    <ID>MaxLineLength:ConversationScreen.kt:Text("${Brand.name} no longer has the activity of ${turns(status.expired)}; their replies are shown.", style = type.small, color = colors.textQuaternary, modifier = Modifier.padding(top = if (status.pending &gt; 0) 4.dp else 0.dp))</ID>
     <ID>MaxLineLength:ConversationScreen.kt:Text("Loading the activity of ${turns(status.pending)}…", style = type.small, color = colors.textQuaternary)</ID>
     <ID>MaxLineLength:ConversationScreen.kt:TranscriptRowView(row, paneWidth.then(rowMotion(row, openStretches)).then(captionHandoff.hold(row.key)).absorbingGrowth(transcriptScroll, row.key, growth))</ID>
     <ID>MaxLineLength:ConversationScreen.kt:VoiceCallReturnTray(voiceCalls, onReturn = { id -&gt; onOpenAgent?.invoke(id) }, modifier = trayModifier)</ID>
@@ -6182,7 +6200,7 @@
     <ID>MaxLineLength:CrashContext.kt:CrashContext$all.groupingBy { pool(it.name) }.eachCount().entries.sortedByDescending { it.value }.take(MAX_POOLS)</ID>
     <ID>MaxLineLength:CrashContext.kt:CrashContext$appendLine("device: available=${mb(info.availMem)} MB of ${mb(info.totalMem)} MB lowMemory=${info.lowMemory} memoryClass=${am.memoryClass} MB largeMemoryClass=${am.largeMemoryClass} MB")</ID>
     <ID>MaxLineLength:CrashLog.kt:CrashLog$// The report is best effort; the process is going either way, and the handler after this one must run.</ID>
-    <ID>MaxLineLength:CrashLog.kt:CrashLog$appendLine("Grok Build for Android ended at ${Instant.ofEpochMilli(exit.timestamp)}: ${reasonName(exit.reason)}")</ID>
+    <ID>MaxLineLength:CrashLog.kt:CrashLog$appendLine("${Brand.name} for Android ended at ${Instant.ofEpochMilli(exit.timestamp)}: ${reasonName(exit.reason)}")</ID>
     <ID>MaxLineLength:CrashLog.kt:CrashLog$appendLine("reason=${reasonName(exit.reason)} status=${exit.status} importance=${importanceName(exit.importance)}")</ID>
     <ID>MaxLineLength:CrashLog.kt:CrashLog$exit.reason == ApplicationExitInfo.REASON_CRASH_NATIVE -&gt; appendLine("tombstone: ${trace.length} bytes (binary, not included)")</ID>
     <ID>MaxLineLength:CrashLog.kt:CrashLog$fun</ID>
@@ -6227,7 +6245,7 @@
     <ID>MaxLineLength:CursorApiFactory.kt:CursorApiFactory$networkInterceptors().filterIsInstance&lt;ConnectGate&gt;().firstOrNull()?.let { if (it !in interceptors()) addInterceptor(it) }</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:CursorApiFactory$private</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:OneShotWritesInterceptor$if (body == null || request.method == "GET" || request.method == "HEAD" || body.isOneShot()) return chain.proceed(request)</ID>
-    <ID>MaxLineLength:CursorApiFactory.kt:e.code == "usage_limit_exceeded" -&gt; if (e.message.isOnDemandBillingMismatch()) ON_DEMAND_BILLING_MISMATCH else "Your Grok Build usage limit has been reached."</ID>
+    <ID>MaxLineLength:CursorApiFactory.kt:e.code == "usage_limit_exceeded" -&gt; if (e.message.isOnDemandBillingMismatch()) ON_DEMAND_BILLING_MISMATCH else "Your ${Brand.name} usage limit has been reached."</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:else -&gt; if (message?.startsWith("unexpected end of stream") == true || message == "Socket closed" || message == "Canceled") CONNECTION_DROPPED else null</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:fun</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:http.response()?.errorBody()?.let { it.source().peek().readString(it.contentType()?.charset() ?: Charsets.UTF_8) }</ID>
@@ -6236,7 +6254,7 @@
     <ID>MaxLineLength:CursorApiFactory.kt:private</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:private fun JsonObject.string(key: String): String?</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:return ApiErrorDto(code = code, message = root.string("message").orEmpty(), helpUrl = root.string("helpUrl"))</ID>
-    <ID>MaxLineLength:CursorApiFactory.kt:return if (words == null) "Rate limited by Grok Build. Try again $wait." else "Rate limited by Grok Build: ${words.trimEnd('.')}. Try again $wait."</ID>
+    <ID>MaxLineLength:CursorApiFactory.kt:return if (words == null) "Rate limited by ${Brand.name}. Try again $wait." else "Rate limited by ${Brand.name}: ${words.trimEnd('.')}. Try again $wait."</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:val words = e.message.trim().takeIf { it.isNotBlank() &amp;&amp; !it.startsWith("Request failed") &amp;&amp; !it.equals("Too Many Requests", ignoreCase = true) }</ID>
     <ID>MaxLineLength:CursorApp.kt:CursorApp$graph.crashLog.snapshot("trim memory $level", force = level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL)</ID>
     <ID>MaxLineLength:CursorApp.kt:CursorApp$if</ID>
@@ -6289,11 +6307,11 @@
     <ID>MaxLineLength:CursorIcons.kt:CursorIcons$path("M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z")</ID>
     <ID>MaxLineLength:CursorIcons.kt:CursorIcons$path("M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5")</ID>
     <ID>MaxLineLength:CursorIcons.kt:CursorIcons$private</ID>
-    <ID>MaxLineLength:CursorLogin.kt:CursorLogin$if (access == null) throw CursorLoginException("Grok Build confirmed the sign-in but sent no session. Try again.")</ID>
-    <ID>MaxLineLength:CursorLogin.kt:CursorLogin$throw CursorLoginException("Couldn't reach Grok Build to finish signing in. Check your connection and try again.", e)</ID>
-    <ID>MaxLineLength:CursorLogin.kt:CursorLogin$throw CursorLoginException("Grok Build rejected this sign-in (HTTP ${r.code}). Start over and try again.")</ID>
-    <ID>MaxLineLength:CursorLogin.kt:CursorLogin$throw CursorLoginException("Grok Build's sign-in service is unavailable right now. Try again later.")</ID>
-    <ID>MaxLineLength:CursorLogin.kt:CursorLogin$throw CursorLoginException("Signed in, but the connection dropped before Grok Build could issue a key for this app. Try again.", e)</ID>
+    <ID>MaxLineLength:CursorLogin.kt:CursorLogin$if (access == null) throw CursorLoginException("${Brand.name} confirmed the sign-in but sent no session. Try again.")</ID>
+    <ID>MaxLineLength:CursorLogin.kt:CursorLogin$throw CursorLoginException("${Brand.name} rejected this sign-in (HTTP ${r.code}). Start over and try again.")</ID>
+    <ID>MaxLineLength:CursorLogin.kt:CursorLogin$throw CursorLoginException("${Brand.name}'s sign-in service is unavailable right now. Try again later.")</ID>
+    <ID>MaxLineLength:CursorLogin.kt:CursorLogin$throw CursorLoginException("Couldn't reach ${Brand.name} to finish signing in. Check your connection and try again.", e)</ID>
+    <ID>MaxLineLength:CursorLogin.kt:CursorLogin$throw CursorLoginException("Signed in, but the connection dropped before ${Brand.name} could issue a key for this app. Try again.", e)</ID>
     <ID>MaxLineLength:CursorLogin.kt:CursorLogin$val</ID>
     <ID>MaxLineLength:CursorLogin.kt:CursorLogin$val json = CursorJson.encodeToString(PollRequestDto.serializer(), PollRequestDto(handshake.uuid, handshake.verifier))</ID>
     <ID>MaxLineLength:CursorLogin.kt:CursorLogin$val parsed = runCatching { CursorJson.decodeFromString(CreateUserApiKeyResponseDto.serializer(), text) }.getOrNull()</ID>
@@ -6315,7 +6333,6 @@
     <ID>MaxLineLength:CursorMenu.kt:Text(label, style = metrics.label, color = labelColor, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))</ID>
     <ID>MaxLineLength:CursorMenu.kt:Text(subtitle, style = type.small, color = if (enabled) colors.textTertiary else colors.textQuaternary, maxLines = subtitleMaxLines, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:CursorMenu.kt:if (at.x &lt; inset || at.y &lt; inset || at.x &gt; size.width - inset || at.y &gt; size.height - inset) onDismissRequest()</ID>
-    <ID>MaxLineLength:CursorMenu.kt:transitionSpec = { if (targetState) tween(MENU_ENTER_MILLIS, easing = MenuEnterEasing) else tween(MENU_EXIT_MILLIS, easing = MenuExitEasing) }</ID>
     <ID>MaxLineLength:CursorMenuPlacementTest.kt:CursorMenuPlacementTest$private</ID>
     <ID>MaxLineLength:CursorMenuPlacementTest.kt:CursorMenuPlacementTest$val at = place(IntRect(200, 100, 300, 140), IntSize(180, 100), offset = DpOffset(8.dp, 0.dp), direction = LayoutDirection.Rtl)</ID>
     <ID>MaxLineLength:CursorMenuPlacementTest.kt:CursorMenuPlacementTest$val provider = MenuPositionProvider(Density(1f), offset, area = { area }, onPlaced = { placed = it }, at = pointer)</ID>
@@ -6371,7 +6388,6 @@
     <ID>MaxLineLength:CursorPicker.kt:return</ID>
     <ID>MaxLineLength:CursorPicker.kt:snapshotFlow { state.submenuVisible.isIdle &amp;&amp; !state.submenuVisible.currentState }.collect { if (it &amp;&amp; state.cascade) state.submenu = null }</ID>
     <ID>MaxLineLength:CursorPicker.kt:snapshotFlow { state.visible.isIdle &amp;&amp; !state.visible.currentState &amp;&amp; state.closing }.collect { if (it) state.finished() }</ID>
-    <ID>MaxLineLength:CursorPicker.kt:transitionSpec = { if (targetState) tween(MENU_ENTER_MILLIS, easing = MenuEnterEasing) else tween(MENU_EXIT_MILLIS, easing = MenuExitEasing) }</ID>
     <ID>MaxLineLength:CursorPicker.kt:val</ID>
     <ID>MaxLineLength:CursorPicker.kt:val detailKept = if (room == Constraints.Infinity) detailWants else minOf(detailWants, (room * DetailShare).roundToInt())</ID>
     <ID>MaxLineLength:CursorPicker.kt:val detailMax = if (room == Constraints.Infinity) detailWants - gapPx else max(0, room - labelPlaceable.width - gapPx)</ID>
@@ -6399,7 +6415,7 @@
     <ID>MaxLineLength:CursorServerApi.kt:CursorServerApi$headers = response.headers.mapNotNull { h -&gt; h.key?.takeIf { it.isNotBlank() }?.let { it to h.value.orEmpty() } }</ID>
     <ID>MaxLineLength:CursorServerApi.kt:CursorServerApi$if (length &gt; MAX_BYTES) throw CursorServerReadException(response.code, "$asked → HTTP ${response.code} ($length bytes)", "The file is larger than this app reads.")</ID>
     <ID>MaxLineLength:CursorServerApi.kt:CursorServerApi$if (source.buffer.size &gt; MAX_BYTES) throw CursorServerReadException(response.code, "$asked → HTTP ${response.code} (over ${MAX_BYTES shr 20} MB)", "The file is larger than this app reads.")</ID>
-    <ID>MaxLineLength:CursorServerApi.kt:CursorServerApi$throw ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "Grok Build's answer to GetCursorServerUrl named no server.", path = ConnectRpc.path(BackgroundComposerApi.SERVICE, "GetCursorServerUrl"))</ID>
+    <ID>MaxLineLength:CursorServerApi.kt:CursorServerApi$throw ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "${Brand.name}'s answer to GetCursorServerUrl named no server.", path = ConnectRpc.path(BackgroundComposerApi.SERVICE, "GetCursorServerUrl"))</ID>
     <ID>MaxLineLength:CursorServerApi.kt:CursorServerApi$throw CursorServerReadException(response.code, "$asked → HTTP ${response.code}" + (said?.trim()?.takeIf { it.isNotEmpty() }?.let { " \"${it.take(120)}\"" } ?: ""), "The agent's machine answered HTTP ${response.code}.")</ID>
     <ID>MaxLineLength:CursorServerApi.kt:CursorServerApi$val body = response.body ?: throw CursorServerReadException(response.code, "$asked → HTTP ${response.code} (no body)", "The agent's machine sent nothing.")</ID>
     <ID>MaxLineLength:CursorServerApi.kt:CursorServerApi$val said = response.body?.let { body -&gt; runCatching { body.source().readUtf8(minOf(body.contentLength().takeIf { it &gt;= 0 } ?: 200L, 200L)) }.getOrNull() }</ID>
@@ -6424,7 +6440,7 @@
     <ID>MaxLineLength:CustomizeSheet.kt:/** An account can have hundreds of repositories: the submenu's list composes only what is on screen, and is searched. */</ID>
     <ID>MaxLineLength:CustomizeSheet.kt:PickerItem("check-$index", label(value), selected = checked(value), dismiss = PickerDismiss.None, onPick = { onToggle(value) })</ID>
     <ID>MaxLineLength:CustomizeSheet.kt:PickerItem("sort-${order.name}", order.label, selected = prefs.sortOrder == order, dismiss = PickerDismiss.Submenu, onPick = { viewModel.setSortOrder(order) })</ID>
-    <ID>MaxLineLength:CustomizeSheet.kt:PickerNote("source-note", "Where each chat was started, as your Grok Build account records it. Chats started from this app count as \"This device\"; the account sees them as API.")</ID>
+    <ID>MaxLineLength:CustomizeSheet.kt:PickerNote("source-note", "Where each chat was started, as your ${Brand.name} account records it. Chats started from this app count as \"This device\"; the account sees them as API.")</ID>
     <ID>MaxLineLength:CustomizeSheet.kt:add(PickerItem("all-repos", "All repositories", selected = selected == null, dismiss = PickerDismiss.None, onPick = { viewModel.setRepos(null) }))</ID>
     <ID>MaxLineLength:CustomizeSheet.kt:add(PickerItem("group-${group.name}", label, selected = prefs.groupBy == group, dismiss = PickerDismiss.None, onPick = { viewModel.setGroupBy(group) }))</ID>
     <ID>MaxLineLength:CustomizeSheet.kt:add(PickerToggle("branch-status", "Branch status", prefs.showBranchStatus, viewModel::setShowBranchStatus, icon = CursorIcons.GitPullRequest))</ID>
@@ -6581,7 +6597,7 @@
     <ID>MaxLineLength:DemoData.kt:DemoData$private</ID>
     <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Build the best, most physically accurate procedural human limbs for the Verity photoreal engine — hands, arms, legs and feet — with a proper rig, hyper-real skin shading and contact deformation against the scene objects. Iterate on renders until they read as real, then publish stills and clips into demo/ and open a PR."</ID>
     <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Draft the pricing page copy for the three tiers from the marketing brief, in the product's voice."</ID>
-    <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Explore how the Grok Build CLI resumes cloud agents and summarize the flags worth mirroring in the app."</ID>
+    <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Explore how the ${Brand.name} CLI resumes cloud agents and summarize the flags worth mirroring in the app."</ID>
     <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Handle Stripe's checkout.session.completed and invoice.paid webhooks, verify the signatures and record each payment against the account."</ID>
     <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Overhaul the house environment: modular rooms, baked lighting, and a day/night cycle. Open a PR when done."</ID>
     <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Record the MM2 pre-registration; then scale the poly-bot fleet to 12 workers and verify the catch-up job drains the backlog under 5 minutes."</ID>
@@ -6763,7 +6779,7 @@
     <ID>MaxLineLength:DeviceSheetTest.kt:DeviceSheetTest$compose.waitUntil(10_000) { compose.onAllNodes(hasText("2 connected \u00b7 1 in use")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:DeviceSheetTest.kt:DeviceSheetTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Search remote machines…").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:DiagnosticsInbox.kt:DiagnosticsInbox$/** The file's text: a header, then the two exports as Settings shares them, and the crash reports kept, when there are any. */</ID>
-    <ID>MaxLineLength:DiagnosticsInbox.kt:DiagnosticsInbox$appendLine("Grok Build for Android $appVersion · diagnostics sent from Settings › Debug · ${Instant.ofEpochMilli(nowMillis)}")</ID>
+    <ID>MaxLineLength:DiagnosticsInbox.kt:DiagnosticsInbox$appendLine("${Brand.name} for Android $appVersion · diagnostics sent from Settings › Debug · ${Instant.ofEpochMilli(nowMillis)}")</ID>
     <ID>MaxLineLength:DiagnosticsInbox.kt:DiagnosticsInbox$appendLine("Two exports follow, redacted as the share sheet gets them: ids are tails, no names, prompts, messages or argument text.")</ID>
     <ID>MaxLineLength:DiagnosticsInbox.kt:DiagnosticsInbox$fun</ID>
     <ID>MaxLineLength:DiagnosticsInboxTest.kt:DiagnosticsInboxTest$assertThat(text).contains("########## Project diagnostics ##########\nGrok Build for Android 0.3.40 · Project diagnostics\nroots=1\n")</ID>
@@ -7895,12 +7911,11 @@
     <ID>MaxLineLength:GoalRecordShapesTest.kt:GoalRecordShapesTest$val doneCall = second.filterIsInstance&lt;ActivityGroup&gt;().flatMap { it.calls }.single { GoalTranscript.isGoalCall(it) }</ID>
     <ID>MaxLineLength:GoalRecordShapesTest.kt:GoalRecordShapesTest$val setCall = first.filterIsInstance&lt;ActivityGroup&gt;().flatMap { it.calls }.single { GoalTranscript.isGoalCall(it) }</ID>
     <ID>MaxLineLength:GoalStrip.kt:*</ID>
-    <ID>MaxLineLength:GoalStrip.kt:.</ID>
     <ID>MaxLineLength:GoalStrip.kt:/** The jump button coming and going beside the cards, and their end edge with it: settling with no bounce past either end. */</ID>
     <ID>MaxLineLength:GoalStrip.kt:Column(Modifier.layoutId(DockSlot.Below), horizontalAlignment = Alignment.CenterHorizontally, content = below)</ID>
     <ID>MaxLineLength:GoalStrip.kt:GoalStrip(goal = goal, expanded = expanded, onExpandedChange = { expanded = it }, modifier = modifier, clock = clock)</ID>
     <ID>MaxLineLength:GoalStrip.kt:Icon(CursorIcons.ChevronDown, null, tint = colors.iconQuaternary, modifier = Modifier.padding(top = if (expanded) 1.dp else 0.dp).size(14.dp).rotate(chevron))</ID>
-    <ID>MaxLineLength:GoalStrip.kt:Modifier.padding(start = CursorDimens.composerPadding + CursorDimens.composerTextInset, end = CursorDimens.composerPadding, top = 8.dp, bottom = 10.dp).testTag("goal-details")</ID>
+    <ID>MaxLineLength:GoalStrip.kt:Modifier.padding(start = CursorDimens.dockedCardStart, end = CursorDimens.dockedCardStart, top = 8.dp, bottom = 10.dp).testTag("goal-details")</ID>
     <ID>MaxLineLength:GoalStrip.kt:Text(" · $elapsed", style = type.small, color = colors.textQuaternary, maxLines = 1, modifier = Modifier.testTag("goal-elapsed"))</ID>
     <ID>MaxLineLength:GoalStrip.kt:Text(goal.label, style = type.small, color = colors.textTertiary, maxLines = 1, modifier = Modifier.testTag("goal-label"))</ID>
     <ID>MaxLineLength:GoalStrip.kt:asidePlaceable</ID>
@@ -10331,6 +10346,30 @@
     <ID>MaxLineLength:NewProjectFirstOpenTest.kt:NewProjectFirstOpenTest$private suspend</ID>
     <ID>MaxLineLength:NewProjectFirstOpenTest.kt:NewProjectFirstOpenTest$val (errors, _) = rig.createAndOpen { id -&gt; conversations.state(id).value.error != null || said(id).contains(reply) }</ID>
     <ID>MaxLineLength:NewProjectFirstOpenTest.kt:NewProjectFirstOpenTest$val runsInside = seen.count { it.route == Route.ListRuns &amp;&amp; it.atMillis in (refusedAt + 1) until (refusedAt + 11_000) }</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:(fadeIn(tween(220, delayMillis = 60)) + slideInVertically(Motion.gentle()) { it / 12 }) togetherWith fadeOut(tween(120))</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:.</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:Box</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:CardRow(CursorIcons.Search, "Search all ${ProjectIcons.ids.size} icons", null, onClick = { browsingIcons = true }, chevron = true, modifier = Modifier.testTag("browse-icons"))</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:CardRow(CursorIcons.Sparkle, label, detail, onClick = onOpenModels, chevron = true, modifier = Modifier.testTag("project-model"))</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:Column(modifier.fillMaxWidth().cursorSurface(CursorTheme.colors.elevated, CursorTheme.colors.strokeSubtle, CursorTheme.shapes.xl).padding(4.dp)) { content() }</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:FieldLabel(NewProjectCopy.STARTING_REPOSITORY, status = if (repos.size &gt; 1) "${repos.size} selected" else null)</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:Modifier.cursorSurface(colors.fillFaint, colors.strokeSubtle, CircleShape).padding(horizontal = 10.dp, vertical = 5.dp)</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:Modifier.fillMaxSize().fadingVerticalScroll(rememberScrollState(), surface = colors.canvas).padding(horizontal = PageGutter).testTag(NewProjectTags.INTRO)</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:Modifier.fillMaxWidth().background(colors.red.copy(alpha = 0.1f), CursorTheme.shapes.xl).padding(12.dp).testTag("project-editor-error")</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:NewProjectCopy$const</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:PrimaryAction(NewProjectCopy.NEW_PROJECT, icon = CursorIcons.Plus, onClick = onStart, modifier = Modifier.testTag(NewProjectTags.START))</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:ProjectRowPreview(name = trimmed, look = look, repo = repos.firstOrNull()?.let { Repository(it).shortName })</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:Row</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:Text("${Brand.name} didn't create the Project", style = type.baseMedium, color = colors.textPrimary)</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:Text(text, style = type.title, color = if (enabled || busy) colors.onAccent else colors.onAccent.copy(alpha = 0.7f), maxLines = 1)</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:Text(text, style = type.title.copy(fontWeight = FontWeight.Normal), color = colors.textSecondary, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:if (status != null) Text(status, style = type.small, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done)</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:modifier = Modifier.fillMaxWidth().focusRequester(focus).semantics { contentDescription = "Project name" }.testTag("project-name")</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:modifier = Modifier.widthIn(max = 260.dp).background(colors.fillFaint, CursorTheme.shapes.xl).padding(horizontal = 12.dp, vertical = 8.dp)</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:private</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:private val HeadingStyle = androidx.compose.ui.text.TextStyle(fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.Medium, letterSpacing = (-0.3).sp)</ID>
+    <ID>MaxLineLength:NewProjectPage.kt:val startIcon = ProjectIcons.canonical(initialAppearance?.icon) ?: initialAppearance?.icon ?: ProjectIcons.DEFAULT_ICON</ID>
     <ID>MaxLineLength:NoRepoFilesLaunchWireTest.kt:AccountServer$"ListEnvironments" -&gt; environmentsBody?.let { json(200, it) } ?: json(200, buildJsonObject { put("environments", buildJsonArray { environments.forEach { add(it) } }) }.toString())</ID>
     <ID>MaxLineLength:NoRepoFilesLaunchWireTest.kt:AccountServer$if (path == "/auth/exchange_user_api_key") return json(200, """{"accessToken":"session-token","refreshToken":"rt"}""")</ID>
     <ID>MaxLineLength:NoRepoFilesLaunchWireTest.kt:AccountServer$json(200, buildJsonObject { putJsonObject("composer") { put("bcId", bcId); put("name", RECORD_NAME); put("status", "BACKGROUND_COMPOSER_STATUS_CREATING") } }.toString())</ID>
@@ -10739,7 +10778,7 @@
     <ID>MaxLineLength:PanelPrimitives.kt:Text(text, style = CursorTheme.typography.small, color = CursorTheme.colors.textTertiary, modifier = modifier.fillMaxWidth().padding(horizontal = PanelGutter, vertical = 4.dp).semantics { heading() })</ID>
     <ID>MaxLineLength:PanelPrimitives.kt:Text(title, style = type.base, color = colors.textPrimary, maxLines = titleMaxLines, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:PanelPrimitives.kt:Text(value, style = type.base.copy(fontFeatureSettings = "tnum"), color = if (onClick != null) colors.link else colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))</ID>
-    <ID>MaxLineLength:PanelPrimitives.kt:detail = availability.reason + if (!extendedOn) ". Turn Extended mode on in Settings to use Grok Build's undocumented endpoints for it." else ""</ID>
+    <ID>MaxLineLength:PanelPrimitives.kt:detail = availability.reason + if (!extendedOn) ". Turn Extended mode on in Settings to use ${Brand.name}'s undocumented endpoints for it." else ""</ID>
     <ID>MaxLineLength:PanelPrimitives.kt:if (secondaryLabel != null &amp;&amp; onSecondary != null) CursorButton(secondaryLabel, onSecondary, height = 28.dp)</ID>
     <ID>MaxLineLength:PanelPrimitives.kt:if (subtitle != null) Text(subtitle, style = type.small, color = colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:PanelPrimitives.kt:internal</ID>
@@ -10902,7 +10941,7 @@
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$is FileRead.Loaded -&gt; if (read.source == FileRead.Source.Repository) FileView.Repository(read.file) else FileView.Workspace(read.file)</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$launch { context.update { it.copy(recents = graph.agentStores.recents(agentId, stores.all, force = force).toLoad()) } }</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$list.childrenOf[agentId].orEmpty().filter { it.parent?.kind == AgentParentKind.SIDE_CHAT }.sortedByDescending { it.listedAtMillis }</ID>
-    <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$onFailure = { RemoteLoad.Failed(it.message ?: "Grok Build could not open the pull request.", retryable = it !is IllegalStateException) }</ID>
+    <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$onFailure = { RemoteLoad.Failed(it.message ?: "${Brand.name} could not open the pull request.", retryable = it !is IllegalStateException) }</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$onSuccess = { contents -&gt; if (contents is RepoContents.File) FileView.Repository(contents.file) else FileView.Failed(path, "$path is a directory.") }</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$private</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$private fun promptImagesOf(items: List&lt;TimelineItem&gt;): List&lt;MessageAttachment&gt;</ID>
@@ -11049,6 +11088,7 @@
     <ID>MaxLineLength:PreferencesStore.kt:PreferencesStore$/** The sidebar rail's width on a wide window, in dp, as last dragged; null until it has been. The device's, like [panelWidthFraction]. */</ID>
     <ID>MaxLineLength:PreferencesStore.kt:PreferencesStore$/** True once a build with the Extended mode setting has run on this install, so the one-time upgrade steps run once. */</ID>
     <ID>MaxLineLength:PreferencesStore.kt:PreferencesStore$/** When the user acknowledged what Extended mode involves (epoch millis); null until they have, which is what keeps it off. */</ID>
+    <ID>MaxLineLength:PreferencesStore.kt:PreferencesStore$/** Whether the app's copy names the service Cursor, as before the Grok Build rename (see [com.cursorforandroid.domain.Brand]). Off by default. */</ID>
     <ID>MaxLineLength:PreferencesStore.kt:PreferencesStore$/** agentId -&gt; pinned, for pin changes made here that the server has not acknowledged yet (offline, or a failed call). */</ID>
     <ID>MaxLineLength:PreferencesStore.kt:PreferencesStore$// A launch on a machine or pool ran in that device's checkout; only a launch on Cloud names the Cloud repository.</ID>
     <ID>MaxLineLength:PreferencesStore.kt:PreferencesStore$CachedUser(user.apiKeyName, user.email, user.firstName, user.lastName, user.userId, user.profilePictureUrl)</ID>
@@ -11200,7 +11240,7 @@
     <ID>MaxLineLength:ProjectApi.kt:ProjectApi$requestedModels = listOf(RequestedModelDto(launch.modelId?.trim()?.takeIf { it.isNotEmpty() } ?: "default"))</ID>
     <ID>MaxLineLength:ProjectApi.kt:ProjectApi$response.stores.firstOrNull { it.source?.sourceId == sourceId || it.sourceId == sourceId }?.storeId?.takeIf { it.isNotBlank() }?.let { return it }</ID>
     <ID>MaxLineLength:ProjectApi.kt:ProjectApi$return PresignedStoreWrite(instruction.relPath ?: relativePath, url, instruction.headers, instruction.expiresAtMs?.let { it.longOrNull ?: it.contentOrNull?.toLongOrNull() }, instruction.primaryPreconditionFailed == true)</ID>
-    <ID>MaxLineLength:ProjectApi.kt:ProjectApi$return response.composer?.let { BackgroundComposerApi.snapshot(it) } ?: throw ConnectRpcException(200, null, "Grok Build started no side chat.")</ID>
+    <ID>MaxLineLength:ProjectApi.kt:ProjectApi$return response.composer?.let { BackgroundComposerApi.snapshot(it) } ?: throw ConnectRpcException(200, null, "${Brand.name} started no side chat.")</ID>
     <ID>MaxLineLength:ProjectApi.kt:ProjectApi$return response.projectMetadata?.appearance?.takeIf { it.icon.isNotBlank() &amp;&amp; it.colorId.isNotBlank() }?.let { ProjectAppearance(it.icon, it.colorId) }</ID>
     <ID>MaxLineLength:ProjectApi.kt:ProjectApi$val instruction = response.instructions.firstOrNull { it.relPath == relativePath } ?: response.instructions.firstOrNull() ?: return null</ID>
     <ID>MaxLineLength:ProjectApi.kt:ProjectApi$val path = entry.relativePath?.takeIf { it.isNotBlank() } ?: entry.name?.takeIf { it.isNotBlank() } ?: return@mapNotNull null</ID>
@@ -11289,7 +11329,7 @@
     <ID>MaxLineLength:ProjectCreationApi.kt:ConnectProjectCreationApi$parameters = chosen.params.filter { it.id.isNotBlank() }.map { ModelParameterDto(it.id, it.value) }.takeIf { it.isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectCreationApi.kt:ConnectProjectCreationApi$private suspend</ID>
     <ID>MaxLineLength:ProjectCreationApi.kt:ConnectProjectCreationApi$projectMetadata = ProjectMetadataDto(BackgroundComposerApi.ProjectAppearanceDto(draft.appearance.icon, draft.appearance.colorId))</ID>
-    <ID>MaxLineLength:ProjectCreationApi.kt:ConnectProjectCreationApi$return created.environment?.publicId?.takeIf { it.isNotBlank() } ?: throw ConnectRpcException(200, null, "Grok Build created no environment for a Project without a repository.")</ID>
+    <ID>MaxLineLength:ProjectCreationApi.kt:ConnectProjectCreationApi$return created.environment?.publicId?.takeIf { it.isNotBlank() } ?: throw ConnectRpcException(200, null, "${Brand.name} created no environment for a Project without a repository.")</ID>
     <ID>MaxLineLength:ProjectCreationApi.kt:ConnectProjectCreationApi$return record ?: ComposerSnapshot(draft.projectId, name = name, archived = false, isProject = true, projectAppearance = draft.appearance, record = RecordFields(projectMetadata = "{}"))</ID>
     <ID>MaxLineLength:ProjectCreationApi.kt:ConnectProjectCreationApi$snapshotNameOrId = primary?.let(::snapshotName) ?: "$ENVIRONMENT_SNAPSHOT_PREFIX${startingPoint.environmentPublicId}"</ID>
     <ID>MaxLineLength:ProjectCreationApi.kt:ConnectProjectCreationApi$val listed = call("ListEnvironments", ListEnvironmentsDto(includeEnvironmentJson = true, repositoryScopeRepoUrls = emptyList(), pageToken = pageToken), ListEnvironmentsDto.serializer(), ListEnvironmentsResponseDto.serializer())</ID>
@@ -11444,6 +11484,8 @@
     <ID>MaxLineLength:ProjectEditorSheet.kt:.</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:/** A repository the Project has: its name and owner, with the accent check while it is a new Project's confirmed pick. */</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:/** A step's surface: a soft lift off the sheet, no stroke, its rows inset so their corners are concentric with its own. */</ID>
+    <ID>MaxLineLength:ProjectEditorSheet.kt:// A new Project waits for the pitch's flag, so the page opens on the right step rather than switching under the reader.</ID>
+    <ID>MaxLineLength:ProjectEditorSheet.kt:// Read once as the page opens: the pitch shows until it has been passed once, and passing it doesn't close it under the reader.</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:// The look the desktop would give a new Project at random, drawn up front so the preview shows it and it can be changed.</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:// The model: the picker's choice once one is made, else what the sheet opened on (which can settle late, as the list loads).</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:Box { if (value.isEmpty()) Text(NAME_PLACEHOLDER, style = type.base, color = colors.textQuaternary); inner() }</ID>
@@ -11465,7 +11507,7 @@
     <ID>MaxLineLength:ProjectEditorSheet.kt:SearchField(value = query, onValueChange = { query = it }, placeholder = "Search ${ProjectIcons.ids.size} icons")</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:Text("No icons match \u201C${query.trim()}\u201D", style = type.small, color = colors.textQuaternary, modifier = Modifier.padding(horizontal = 4.dp, vertical = 12.dp))</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:Text("Pick every repository this Project should work on.", style = type.small, color = colors.textTertiary, modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 10.dp))</ID>
-    <ID>MaxLineLength:ProjectEditorSheet.kt:Text(if (creating) "Grok Build didn't create the Project" else "Grok Build didn't save the Project", style = type.baseMedium, color = colors.textPrimary)</ID>
+    <ID>MaxLineLength:ProjectEditorSheet.kt:Text(if (creating) "${Brand.name} didn't create the Project" else "${Brand.name} didn't save the Project", style = type.baseMedium, color = colors.textPrimary)</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:Text(repo.shortName, style = type.base, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:Text(section.label, style = type.small, color = colors.textTertiary, modifier = Modifier.padding(start = 4.dp, top = 10.dp, bottom = 2.dp))</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:Text(text, style = CursorTheme.typography.small, color = CursorTheme.colors.textTertiary, modifier = Modifier.padding(start = 10.dp, bottom = 8.dp))</ID>
@@ -11744,7 +11786,7 @@
     <ID>MaxLineLength:ProjectRepository.kt:ProjectRepository$get() = httpCode == 404 || code == "unimplemented" || code == "failed_precondition" || code == "permission_denied"</ID>
     <ID>MaxLineLength:ProjectRepository.kt:ProjectRepository$if (childrenReadAt[parentId]?.let { now() - it &lt; CHILDREN_FRESH_MS } == true) return VmRead.Loaded(listedSideChats(parentId))</ID>
     <ID>MaxLineLength:ProjectRepository.kt:ProjectRepository$if (scan.failure == null &amp;&amp; (scan.complete || scan.truncated) &amp;&amp; agents.token() == token) agents.markRegistryComplete(now())</ID>
-    <ID>MaxLineLength:ProjectRepository.kt:ProjectRepository$is ConnectRpcException -&gt; if (t.isNotOffered) ENDPOINT_CHANGED else "Grok Build refused the Project's memberships (${t.message})."</ID>
+    <ID>MaxLineLength:ProjectRepository.kt:ProjectRepository$is ConnectRpcException -&gt; if (t.isNotOffered) ENDPOINT_CHANGED else "${Brand.name} refused the Project's memberships (${t.message})."</ID>
     <ID>MaxLineLength:ProjectRepository.kt:ProjectRepository$is SessionUnavailableException -&gt; if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: NO_SESSION</ID>
     <ID>MaxLineLength:ProjectRepository.kt:ProjectRepository$lastSync = LineageSyncRecord(lineage.workersRead, lineage.childrenRead, notice, lineage.workers.size, lineage.children.size)</ID>
     <ID>MaxLineLength:ProjectRepository.kt:ProjectRepository$memberships = if (lineage.workersRead) lineage.workers.associateBy { m -&gt; m.workerId } else it.memberships</ID>
@@ -12112,7 +12154,7 @@
     <ID>MaxLineLength:PromptUploadApi.kt:ConnectPromptUploadApi$private suspend</ID>
     <ID>MaxLineLength:PromptUploadApi.kt:ConnectPromptUploadApi$val multipart = response.multipart ?: throw ConnectRpcException(200, null, "Prompt upload presign returned no upload instructions.")</ID>
     <ID>MaxLineLength:PromptUploadApi.kt:ConnectPromptUploadApi$val response = call("CompletePromptUpload", UploadIdsDto(uploadId, s3UploadId), UploadIdsDto.serializer(), CompleteResponseDto.serializer())</ID>
-    <ID>MaxLineLength:PromptUploadApi.kt:ConnectPromptUploadApi$val uploadId = response.uploadId?.takeIf { it.isNotBlank() } ?: throw ConnectRpcException(200, null, "Grok Build answered the upload request without an upload id.")</ID>
+    <ID>MaxLineLength:PromptUploadApi.kt:ConnectPromptUploadApi$val uploadId = response.uploadId?.takeIf { it.isNotBlank() } ?: throw ConnectRpcException(200, null, "${Brand.name} answered the upload request without an upload id.")</ID>
     <ID>MaxLineLength:PromptUploadApi.kt:ConnectPromptUploadApi.MultipartDto$private</ID>
     <ID>MaxLineLength:PromptUploadApi.kt:ConnectPromptUploadApi.PartDto$private</ID>
     <ID>MaxLineLength:PromptUploadApi.kt:ConnectPromptUploadApi.PresignDto$private</ID>
@@ -12137,8 +12179,8 @@
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$file.upload?.let { ref -&gt; UploadedFile.of(file, ref) } ?: upload(file) { done, total -&gt; progress.onProgress(index, done, total) }</ID>
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$if (partTimeoutMs &gt; 0) withTimeout(partTimeoutMs + 1_000) { client.newCall(request).await() } else client.newCall(request).await()</ID>
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$suspend</ID>
+    <ID>MaxLineLength:PromptUploader.kt:PromptUploader$throw PromptUploadException(file.name, "Couldn't upload ${file.name}: ${Brand.name} returned no upload instructions.")</ID>
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$throw PromptUploadException(file.name, "Couldn't upload ${file.name}: ${e.message ?: "the connection failed"}", e)</ID>
-    <ID>MaxLineLength:PromptUploader.kt:PromptUploader$throw PromptUploadException(file.name, "Couldn't upload ${file.name}: Grok Build returned no upload instructions.")</ID>
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$throw PromptUploadException(file.name, "Couldn't upload ${file.name}: the storage answered ${it.code}${code?.let { c -&gt; " ($c)" }.orEmpty()}.")</ID>
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$throw PromptUploadException(file.name, "Couldn't upload ${file.name}: the upload did not complete (${status.name.lowercase().replace('_', ' ')}).")</ID>
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$val client = if (partTimeoutMs &gt; 0) http.newBuilder().callTimeout(partTimeoutMs, TimeUnit.MILLISECONDS).build() else http</ID>
@@ -12258,12 +12300,12 @@
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$PullRequestAction.MarkReady -&gt; composer("ConvertPullRequestFromDraft", ReadyDto(agentId, prUrl), ReadyDto.serializer(), ActionResponseDto.serializer())</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$PullRequestAction.Merge -&gt; composer("MergePullRequest", MergeDto(prUrl, useMergeQueue = false), MergeDto.serializer(), ActionResponseDto.serializer())</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$PullRequestAction.MergeWhenReady -&gt; composer("EnablePullRequestAutoMerge", PrUrlDto(prUrl), PrUrlDto.serializer(), ActionResponseDto.serializer())</ID>
-    <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$error = response.error?.takeIf { it.isNotBlank() } ?: if (response.success == false) "Grok Build could not open the pull request." else null</ID>
+    <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$error = response.error?.takeIf { it.isNotBlank() } ?: if (response.success == false) "${Brand.name} could not open the pull request." else null</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$override suspend</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$private suspend</ID>
-    <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$return if (response.success == true) null else response.error?.takeIf { it.isNotBlank() } ?: "Grok Build couldn't ${action.label.lowercase()} this pull request."</ID>
+    <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$return if (response.success == true) null else response.error?.takeIf { it.isNotBlank() } ?: "${Brand.name} couldn't ${action.label.lowercase()} this pull request."</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$return if (topLevel.isEmpty()) threads else threads + ReviewThread(path = null, line = null, comments = topLevel)</ID>
-    <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$val pr = response.pullRequest ?: throw ConnectRpcException(200, null, "Grok Build has no record of this pull request.")</ID>
+    <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$val pr = response.pullRequest ?: throw ConnectRpcException(200, null, "${Brand.name} has no record of this pull request.")</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$val response = composer("GetDetailedPullRequestStatus", DetailedStatusDto(prUrl), DetailedStatusDto.serializer(), DetailedStatusResponseDto.serializer())</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$val response = composer("GetPullRequestDiscussions", DiscussionsDto(prUrl), DiscussionsDto.serializer(), DiscussionsResponseDto.serializer())</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$val response = composer("MakePRBackgroundComposer", MakePrDto(agentId, branchName?.takeIf { it.isNotBlank() }), MakePrDto.serializer(), MakePrResponseDto.serializer())</ID>
@@ -12798,12 +12840,12 @@
     <ID>MaxLineLength:QuickComposerScreen.kt:.</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:Box(Modifier.fillMaxWidth().height(96.dp), contentAlignment = Alignment.Center) { SpinnerRing(size = 16.dp, strokeWidth = 1.5.dp) }</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:DeviceSheet(devices = state.devices, selected = state.selectedDevice, loading = state.isLoadingDevices, onSelect = viewModel::selectDevice, onRefresh = viewModel::refreshDevices, onDismiss = { deviceSheet = false }, anchor = pickerAnchors.device)</ID>
-    <ID>MaxLineLength:QuickComposerScreen.kt:Icon(CursorIcons.Cube, "Grok Build", tint = colors.iconPrimary, modifier = Modifier.padding(start = 2.dp).size(CursorDimens.logo))</ID>
+    <ID>MaxLineLength:QuickComposerScreen.kt:Icon(CursorIcons.Cube, Brand.name, tint = colors.iconPrimary, modifier = Modifier.padding(start = 2.dp).size(CursorDimens.logo))</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:Row</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:SelectorChip(state.deviceLabel, onClick = onDevice, icon = deviceIcon(state.selectedDevice), anchor = anchors?.device)</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:SelectorChip(state.repoLabel, onClick = onRepo, icon = if (state.noRepo) CursorIcons.Cloud else CursorIcons.Repo, modifier = Modifier.weight(1f, fill = false), anchor = anchors?.repository)</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:SelectorChip(summary, onClick = onExpandContext, icon = if (state.noRepo) CursorIcons.Cloud else CursorIcons.Repo, modifier = Modifier.weight(1f, fill = false).testTag(QuickComposerTags.CONTEXT))</ID>
-    <ID>MaxLineLength:QuickComposerScreen.kt:Text("Sign in to Grok Build to start a chat.", style = CursorTheme.typography.base, color = CursorTheme.colors.textSecondary, modifier = Modifier.padding(start = 2.dp, top = 4.dp, bottom = 14.dp))</ID>
+    <ID>MaxLineLength:QuickComposerScreen.kt:Text("Sign in to ${Brand.name} to start a chat.", style = CursorTheme.typography.base, color = CursorTheme.colors.textSecondary, modifier = Modifier.padding(start = 2.dp, top = 4.dp, bottom = 14.dp))</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:if (!state.noRepo) SelectorChip(state.branchLabel, onClick = onBranch, icon = CursorIcons.GitBranch, anchor = anchors?.branch)</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:val pickFiles = rememberFilePicker(counts = counts, onPickedFiles = viewModel::addFiles, onError = viewModel::reportError)</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:val plusMenu = rememberComposerMenuActions(graph, onPickMedia = pickMedia, onPickFiles = if (state.canAttachFiles) pickFiles else null)</ID>
@@ -13244,13 +13286,14 @@
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$/** What `GetMachine`'s refusal says, in the Agents Window's terms first (`cursorServerUrlReason`), then Connect's. */</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$DesktopOpen.Failed(DesktopFailure.Unreachable(describeProbe(failures, agent), trace.withEndpoint(reference.host(MachineReference.Pod.DEFAULT_PORT), null)))</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$else</ID>
+    <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$else -&gt; DesktopFailure.Refused("${Brand.name} couldn't open the desktop.", trace, statusCode = t.httpCode)</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$if (!capabilities().remoteDesktop) return DesktopOpen.Failed(DesktopFailure.NotAvailable(NEEDS_EXTENDED_MODE, trace))</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$if (!force) workerList?.takeIf { now() - it.at &lt; WORKERS_TTL_MS }?.let { return@withLock Result.success(it.value) }</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$if (agent.isRunning) "The chat's machine is still starting. Try again in a moment." else "This chat has no machine, so there's no desktop to show."</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$if (isDemo()) return Result.success(MachineStatus(name, connected = true, isInUse = agent.isRunning, activeAgentId = agent.id.takeIf { agent.isRunning }))</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$is ProbeResult.Refused -&gt; update(trace.end("${DesktopTrace.PROBE} $host", now(), "HTTP ${result.httpCode}", failed = true))</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$is ProbeResult.Unreachable -&gt; update(trace.end("${DesktopTrace.PROBE} $host", now(), result.message, failed = true))</ID>
-    <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$is SessionUnavailableException -&gt; if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) DesktopFailure.NotAvailable(NEEDS_EXTENDED_MODE, trace) else DesktopFailure.Refused(t.message ?: "Grok Build couldn't start a session for this key.", trace)</ID>
+    <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$is SessionUnavailableException -&gt; if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) DesktopFailure.NotAvailable(NEEDS_EXTENDED_MODE, trace) else DesktopFailure.Refused(t.message ?: "${Brand.name} couldn't start a session for this key.", trace)</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$reason == MachineUnavailableReason.WORKSPACE_ON_COORDINATOR -&gt; DesktopFailure.NoDesktop("This worker runs on its coordinator's machine. Open the coordinator's workspace instead.", trace, reason)</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$reason.isExpired -&gt; DesktopFailure.NoDesktop("This chat's machine has expired, so it has no desktop.", trace, reason)</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$refused.any { it.httpCode == 401 || it.httpCode == 403 } -&gt; "The desktop refused the connection. Try again, or open the chat on the web."</ID>
@@ -13266,7 +13309,7 @@
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$update(trace.end(DesktopTrace.GET_MACHINE, now(), "timed out after ${STEP_TIMEOUT_MS / 1000} s", failed = true))</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository$val name = DeviceTarget.machine(agent.envName.orEmpty()).apiName ?: agent.envName?.trim()?.takeIf { it.isNotEmpty() } ?: "this machine"</ID>
     <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository.Companion$/** What each step gets before it is called out as the one that hung: the Agents Window's own connect timeout. */</ID>
-    <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository.Companion$const val WORKER_DESKTOP_RELAY = "This chat runs on your own machine. Open its desktop from Grok Build on that computer."</ID>
+    <ID>MaxLineLength:RemoteRepository.kt:RemoteRepository.Companion$val WORKER_DESKTOP_RELAY: String get() = "This chat runs on your own machine. Open its desktop from ${Brand.name} on that computer."</ID>
     <ID>MaxLineLength:RemoteRepositoryTest.kt:RemoteRepositoryTest$/** A pod whose desktop URLs point at the fake server: the port sits in the path so the dispatcher can tell them apart. */</ID>
     <ID>MaxLineLength:RemoteRepositoryTest.kt:RemoteRepositoryTest$/** The Remote section's two halves: the machine's state from the fleet endpoint, and the gated desktop with its probe. */</ID>
     <ID>MaxLineLength:RemoteRepositoryTest.kt:RemoteRepositoryTest$assertThat((archived.failure as DesktopFailure.NoDesktop).reason).isEqualTo(MachineUnavailableReason.AGENT_ARCHIVED)</ID>
@@ -13387,14 +13430,14 @@
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$/** The pull request's primary button (see [PullRequestAction]); the cached read is dropped so the next one is fresh. */</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$if (isDemo()) return demo?.pullRequest(url)?.let { PullRequestLoad.Loaded(it) } ?: PullRequestLoad.Unsupported(ScmHost.of(url), "The demo has no record of this pull request.")</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$if (load !is PullRequestLoad.Failed || load.notFound) synchronized(pullRequests) { pullRequests[key] = Cached(load, now()) }</ID>
-    <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is ConnectRpcException -&gt; if (t.httpCode == 404 || t.code == "unimplemented") ENDPOINT_CHANGED else "Grok Build refused (${t.message})."</ID>
+    <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is ConnectRpcException -&gt; if (t.httpCode == 404 || t.code == "unimplemented") ENDPOINT_CHANGED else "${Brand.name} refused (${t.message})."</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is OriginApiException -&gt; if (t.isUnauthorized) PullRequestLoad.Unsupported(ScmHost.Origin, "Origin refused the token this app holds.") else PullRequestLoad.Failed(t.message ?: "Origin could not be read.", notFound = t.isNotFound)</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is OriginTokenMissingException -&gt; PullRequestLoad.Unsupported(ScmHost.Origin, "Origin pull requests open in the browser.")</ID>
-    <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is SessionUnavailableException -&gt; PullRequestLoad.Failed(if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "Grok Build couldn't start a session for this key.", notFound = t.isPermanent)</ID>
-    <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is SessionUnavailableException -&gt; if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "Grok Build couldn't start a session for this key."</ID>
+    <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is SessionUnavailableException -&gt; PullRequestLoad.Failed(if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "${Brand.name} couldn't start a session for this key.", notFound = t.isPermanent)</ID>
+    <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is SessionUnavailableException -&gt; if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "${Brand.name} couldn't start a session for this key."</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$return PullRequestLoad.Unsupported(ScmHost.of(url), "This pull request is on ${ScmHost.of(url).label}, which this app cannot read without Extended mode.")</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$return PullRequestView(details = details, files = files.getOrElse { emptyList() }, missing = if (files.isFailure) setOf("files") else emptySet())</ID>
-    <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$t.code == "not_found" -&gt; PullRequestLoad.Failed("Grok Build has no record of this pull request.", notFound = true)</ID>
+    <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$t.code == "not_found" -&gt; PullRequestLoad.Failed("${Brand.name} has no record of this pull request.", notFound = true)</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$t.isNotFound -&gt; PullRequestLoad.Failed("GitHub would not show this pull request anonymously; a private repository needs its page in the browser.", notFound = true)</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$t.isRateLimited -&gt; PullRequestLoad.Failed("Too many requests right now. Try again in a few minutes.", rateLimitedUntilMillis = t.rateLimitResetAtMs)</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$val api = creation?.invoke() ?: return Result.failure(IllegalStateException("Opening pull requests is not wired to the account service in this build."))</ID>
@@ -13430,7 +13473,7 @@
     <ID>MaxLineLength:RichContent.kt:PayloadHeader</ID>
     <ID>MaxLineLength:RichContent.kt:Row</ID>
     <ID>MaxLineLength:RichContent.kt:Text("$verb · $count ${if (count == 1) "line" else "lines"}", style = type.small, color = colors.textQuaternary, maxLines = 1)</ID>
-    <ID>MaxLineLength:RichContent.kt:Text("Answering needs Grok Build's own app or Extended mode; the run waits until then.", style = type.small, color = colors.textQuaternary)</ID>
+    <ID>MaxLineLength:RichContent.kt:Text("Answering needs ${Brand.name}'s own app or Extended mode; the run waits until then.", style = type.small, color = colors.textQuaternary)</ID>
     <ID>MaxLineLength:RichContent.kt:Text("Open agent", style = type.small, color = colors.link, modifier = Modifier.pressable({ onOpenAgent(agentId) }, CursorTheme.shapes.base).padding(vertical = 2.dp))</ID>
     <ID>MaxLineLength:RichContent.kt:Text("Transcript: $path", style = type.code, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:RichContent.kt:Text("… file cut short by the stream", style = type.small, color = colors.textQuaternary, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))</ID>
@@ -13893,7 +13936,7 @@
     <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Failed -&gt; FailedRow(listing.message, onRetry = if (listing.retryable) ({ actions.browse(browser.path, force = true) }) else null)</ID>
     <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Failed -&gt; FailedRow(pr.message, onRetry = if (pr.retryable) ({ actions.loadPullRequest(force = true) }) else null, secondaryLabel = "Open in browser", onSecondary = { actions.openUrl(url) })</ID>
     <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Failed -&gt; FailedRow(pr.message, onRetry = if (pr.retryable) ({ actions.loadPullRequest(force = true) }) else null, secondaryLabel = "Open in browser", onSecondary = { state.prUrl?.let(actions::openUrl) })</ID>
-    <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Loaded -&gt; PanelRow("Pull request opened", icon = CursorIcons.Check, iconTint = CursorTheme.colors.green, subtitle = creation.value.ifBlank { "Grok Build is opening it; the chat row follows." }, onClick = creation.value.takeIf { it.isNotBlank() }?.let { url -&gt; { actions.openUrl(url) } })</ID>
+    <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Loaded -&gt; PanelRow("Pull request opened", icon = CursorIcons.Check, iconTint = CursorTheme.colors.green, subtitle = creation.value.ifBlank { "${Brand.name} is opening it; the chat row follows." }, onClick = creation.value.takeIf { it.isNotBlank() }?.let { url -&gt; { actions.openUrl(url) } })</ID>
     <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Loaded -&gt; PullRequestBody(pr.value, actions, canAct = state.capabilities.scmPullRequests &amp;&amp; !state.isDemo)</ID>
     <ID>MaxLineLength:SectionViews.kt:is TranscriptContent.MediaItem.Image -&gt; item.image.src?.let { src -&gt; if (seen.add(src)) tiles += MediaTile.Image(src, item.image.description ?: item.image.path?.let(ToolNames::basename) ?: "Generated image", "Generated") }</ID>
     <ID>MaxLineLength:SectionViews.kt:is TranscriptContent.MediaItem.Recording -&gt; if (seen.add(item.recording.path)) tiles += MediaTile.Video(item.recording.path, ToolNames.basename(item.recording.path), "Recording")</ID>
@@ -14110,7 +14153,8 @@
     <ID>MaxLineLength:SessionManager.kt:SessionManager$/** The account service's view of the user (the profile picture, above all); absent in tests that stop at `/v1/me`. */</ID>
     <ID>MaxLineLength:SessionManager.kt:SessionManager$if (_backend.value === realBackend) _state.value = SessionState.SignedIn(user, isDemo = false, credential = credential)</ID>
     <ID>MaxLineLength:SessionManager.kt:SessionManager$if (_state.value is SessionState.Loading) _state.value = SessionState.SignedIn(placeholderUser(), isDemo = false, credential = credential)</ID>
-    <ID>MaxLineLength:SessionManager.kt:SessionManager$if (loginJob === me) _loginProgress.value = LoginProgress.Failed(t.message ?: "Couldn't sign in with Grok Build.")</ID>
+    <ID>MaxLineLength:SessionManager.kt:SessionManager$if (loginJob === me) _loginProgress.value = LoginProgress.Failed(t.message ?: "Couldn't sign in with ${Brand.name}.")</ID>
+    <ID>MaxLineLength:SessionManager.kt:SessionManager$if (trimmed.isEmpty()) return Result.failure(IllegalArgumentException("Paste your ${Brand.name} API key first."))</ID>
     <ID>MaxLineLength:SessionManager.kt:SessionManager$private suspend</ID>
     <ID>MaxLineLength:SessionManager.kt:SessionManager$runCatching { realBackend.api.me().toUser().copy(profilePictureUrl = cached?.profilePictureUrl?.takeIf { keepPicture }) }</ID>
     <ID>MaxLineLength:SessionManager.kt:SessionManager.Companion$const val KEY_STORE_RESET_MESSAGE = "This device's secure storage had to be reset, so the saved key was cleared. Sign in again."</ID>
@@ -14136,7 +14180,8 @@
     <ID>MaxLineLength:SessionRpc.kt:serverStream(service, method, tokens.accessToken(), body, requestSerializer, retryRefusals, lane, silenceMs, onMessage)</ID>
     <ID>MaxLineLength:SessionTokenProvider.kt:SessionTokenProvider$/** A session token good for at least [EXPIRY_MARGIN_MS] more, exchanging the stored key for a new one when needed. */</ID>
     <ID>MaxLineLength:SessionTokenProvider.kt:SessionTokenProvider$/** Whether the account session may be started or handed out at all: Extended mode. Always, for tests of the exchange itself. */</ID>
-    <ID>MaxLineLength:SessionTokenProvider.kt:SessionTokenProvider$throw SessionUnavailableException("Extended mode is off, so Grok Build's account service isn't used.", SessionUnavailableException.EXTENDED_MODE_OFF)</ID>
+    <ID>MaxLineLength:SessionTokenProvider.kt:SessionTokenProvider$else -&gt; SessionUnavailableException("${Brand.name} couldn't start a session (HTTP ${r.code}).", code)</ID>
+    <ID>MaxLineLength:SessionTokenProvider.kt:SessionTokenProvider$throw SessionUnavailableException("Extended mode is off, so ${Brand.name}'s account service isn't used.", SessionUnavailableException.EXTENDED_MODE_OFF)</ID>
     <ID>MaxLineLength:SessionTokenProvider.kt:SessionTokenProvider$val code = runCatching { CursorJson.parseToJsonElement(text).jsonObject["error"]?.jsonPrimitive?.content }.getOrNull()</ID>
     <ID>MaxLineLength:SessionTokenProvider.kt:SessionTokenProvider.Companion$val exp = runCatching { CursorJson.parseToJsonElement(json).jsonObject["exp"]?.jsonPrimitive?.longOrNull }.getOrNull()</ID>
     <ID>MaxLineLength:SessionTokenProvider.kt:SessionTokenProvider.Companion$val json = runCatching { String(Base64.getUrlDecoder().decode(payload), Charsets.UTF_8) }.getOrNull() ?: return null</ID>
@@ -14154,7 +14199,7 @@
     <ID>MaxLineLength:SettingsAdaptiveWidthTest.kt:SettingsAdaptiveWidthTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag(SettingsTags.ACCOUNT_ROW)).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:SettingsDebugSheet.kt:Column</ID>
     <ID>MaxLineLength:SettingsDebugSheet.kt:Text(SettingsCopy.CREDITS, style = type.small, color = colors.textTertiary, modifier = Modifier.padding(start = 2.dp))</ID>
-    <ID>MaxLineLength:SettingsDebugSheet.kt:description = if (extendedMode &amp;&amp; !isDemo) "Cloud Agents v1 · v0 transcript · Grok Build account service" else "Cloud Agents v1 · v0 transcript"</ID>
+    <ID>MaxLineLength:SettingsDebugSheet.kt:description = if (extendedMode &amp;&amp; !isDemo) "Cloud Agents v1 · v0 transcript · ${Brand.name} account service" else "Cloud Agents v1 · v0 transcript"</ID>
     <ID>MaxLineLength:SettingsDebugSheet.kt:fun</ID>
     <ID>MaxLineLength:SettingsGroupScroll.kt:val list = onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and hasAnyDescendant(hasText(group)))</ID>
     <ID>MaxLineLength:SettingsRows.kt:/** A card of [SettingsRow]s: the elevated surface, as wide as the column it sits in (`Modifier.contentColumn` on the list's). */</ID>
@@ -14166,7 +14211,7 @@
     <ID>MaxLineLength:SettingsRows.kt:trailing = { CursorToggle(checked = checked, onCheckedChange = onCheckedChange, modifier = toggleModifier, enabled = enabled) }</ID>
     <ID>MaxLineLength:SettingsRows.kt:trailing = { Text(value, style = CursorTheme.typography.base, color = CursorTheme.colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis) }</ID>
     <ID>MaxLineLength:SettingsRows.kt:val press = if (onClick != null) Modifier.pressable(onClick, RectangleShape, enabled = enabled, role = role) else Modifier</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:"Download the APK from the release page, uninstall Grok Build, then install it. You'll sign in again afterwards."</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:"Download the APK from the release page, uninstall ${Brand.name}, then install it. You'll sign in again afterwards."</ID>
     <ID>MaxLineLength:SettingsScreen.kt:// Collected once for the screen: the Extended mode row, the New chat page and the debug sheet read this one value, so each says what the switch says from its first frame rather than starting a collector of its own.</ID>
     <ID>MaxLineLength:SettingsScreen.kt:Column</ID>
     <ID>MaxLineLength:SettingsScreen.kt:CursorButton("Confirm", onClick = updates::resumePendingInstall, primary = true, height = ControlHeight)</ID>
@@ -14192,6 +14237,7 @@
     <ID>MaxLineLength:SettingsScreen.kt:onClick = { runCatching { context.startActivity(LiveNotifications.appNotificationSettingsIntent(context)) } }</ID>
     <ID>MaxLineLength:SettingsScreen.kt:onOpenSidebar != null -&gt; FlatIconButton(CursorIcons.Sidebar, "Open sidebar", onClick = onOpenSidebar)</ID>
     <ID>MaxLineLength:SettingsScreen.kt:trailing = { ThemeSwitch(themeMode, onSelect = { mode -&gt; scope.launch { graph.prefs.setThemeMode(mode) } }) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:val enabled by graph.prefs.cursorNaming.collectAsStateWithLifecycle(initialValue = Brand.cursorNaming, context = Dispatchers.Main.immediate)</ID>
     <ID>MaxLineLength:SettingsScreen.kt:val enabled by graph.prefs.liveNotifications.collectAsStateWithLifecycle(initialValue = true, context = Dispatchers.Main.immediate)</ID>
     <ID>MaxLineLength:SettingsScreen.kt:val enabled by graph.prefs.shortenSidebarLists.collectAsStateWithLifecycle(initialValue = true, context = Dispatchers.Main.immediate)</ID>
     <ID>MaxLineLength:SettingsScreen.kt:val enabled by graph.prefs.unreadOnlyTouchedHere.collectAsStateWithLifecycle(initialValue = true, context = Dispatchers.Main.immediate)</ID>
@@ -14858,8 +14904,8 @@
     <ID>MaxLineLength:SignInScreen.kt:Modifier.widthIn(max = CursorDimens.formMaxWidth).fillMaxWidth().fadingVerticalScroll(surface = colors.canvas).padding(horizontal = 24.dp, vertical = 32.dp)</ID>
     <ID>MaxLineLength:SignInScreen.kt:Row</ID>
     <ID>MaxLineLength:SignInScreen.kt:SignInCopy$/** The one line under the sign-in title, quoted by the tests. The unofficial-client notice lives at the foot of Settings. */</ID>
-    <ID>MaxLineLength:SignInScreen.kt:Text("A user API key from the Grok Build dashboard, or a service account key.", style = type.small, color = colors.textTertiary)</ID>
-    <ID>MaxLineLength:SignInScreen.kt:Text("Signing in adds an API key for this phone. Revoke it any time from the Grok Build dashboard.", style = type.small, color = colors.textQuaternary)</ID>
+    <ID>MaxLineLength:SignInScreen.kt:Text("A user API key from the ${Brand.name} dashboard, or a service account key.", style = type.small, color = colors.textTertiary)</ID>
+    <ID>MaxLineLength:SignInScreen.kt:Text("Signing in adds an API key for this phone. Revoke it any time from the ${Brand.name} dashboard.", style = type.small, color = colors.textQuaternary)</ID>
     <ID>MaxLineLength:SignInScreen.kt:decorationBox = { inner -&gt; Box { if (key.isEmpty()) Text("key_…", style = type.code.copy(fontSize = type.base.fontSize), color = colors.textQuaternary); inner() } }</ID>
     <ID>MaxLineLength:SignInScreen.kt:if (onReopen != null) CursorButton("Open browser again", onClick = onReopen, icon = CursorIcons.ExternalLink)</ID>
     <ID>MaxLineLength:SignInScreen.kt:keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Go, autoCorrectEnabled = false)</ID>
@@ -15215,7 +15261,7 @@
     <ID>MaxLineLength:SteeringApi.kt:SteeringApi$call("UpdatePendingFollowup", request, UpdatePendingDto.serializer(), OutcomeDto.serializer()).require("UpdatePendingFollowup")</ID>
     <ID>MaxLineLength:SteeringApi.kt:SteeringApi$files = context?.selectedDocuments.orEmpty().map { PendingAttachment(it.filename?.takeIf { n -&gt; n.isNotBlank() } ?: "Document", it.mimeType.orEmpty()) }</ID>
     <ID>MaxLineLength:SteeringApi.kt:SteeringApi$followupMessage = ConversationMessageDto(text = text, agentMode = mode, sentByVoiceCall = followup.sentByVoiceCall.takeIf { it })</ID>
-    <ID>MaxLineLength:SteeringApi.kt:SteeringApi$if (refused) throw ConnectRpcException(200, null, errorMessage?.takeIf { it.isNotBlank() } ?: "Grok Build refused $method.")</ID>
+    <ID>MaxLineLength:SteeringApi.kt:SteeringApi$if (refused) throw ConnectRpcException(200, null, errorMessage?.takeIf { it.isNotBlank() } ?: "${Brand.name} refused $method.")</ID>
     <ID>MaxLineLength:SteeringApi.kt:SteeringApi$injectContextAction = InjectContextActionDto(injectionId = "inj-${UUID.randomUUID()}", expectedRunId = expectedRunId)</ID>
     <ID>MaxLineLength:SteeringApi.kt:SteeringApi$override suspend</ID>
     <ID>MaxLineLength:SteeringApi.kt:SteeringApi$private suspend</ID>
@@ -17274,7 +17320,7 @@
     <ID>MaxLineLength:UpdateManager.kt:UpdateManager$throw IOException("${release.versionName} is built as ${info.packageName}; this build is ${platform.applicationId} and can't be updated with it.")</ID>
     <ID>MaxLineLength:UpdateManager.kt:UpdateManager$throw IOException("The APK in release ${release.tagName} is build ${info.versionCode}, not the ${release.versionCode} that tag stands for.")</ID>
     <ID>MaxLineLength:UpdateManager.kt:UpdateManager$val offered = candidate?.takeIf { it.versionCode &gt; platform.installedVersionCode &amp;&amp; (channel.includesPreReleases || !it.isPreRelease) }</ID>
-    <ID>MaxLineLength:UpdateManager.kt:UpdateManager.Companion$const val SIGNATURE_MISMATCH_MESSAGE = "This release is signed with a different key than the installed build, so Android can't update it in place. Uninstall Grok Build, then install the APK from the release page; you'll sign in again afterwards."</ID>
+    <ID>MaxLineLength:UpdateManager.kt:UpdateManager.Companion$val SIGNATURE_MISMATCH_MESSAGE: String get() = "This release is signed with a different key than the installed build, so Android can't update it in place. Uninstall ${Brand.name}, then install the APK from the release page; you'll sign in again afterwards."</ID>
     <ID>MaxLineLength:UpdateManagerTest.kt:UpdateManagerTest$/** Whether the release list carries the stable APK's GitHub asset digest; without it, its `SHA256SUMS.txt` is the proof. */</ID>
     <ID>MaxLineLength:UpdateManagerTest.kt:UpdateManagerTest$after.onInstallStatus(release.versionCode, session, PackageInstaller.STATUS_PENDING_USER_ACTION, null, Intent("confirm"))</ID>
     <ID>MaxLineLength:UpdateManagerTest.kt:UpdateManagerTest$assertThat(downloadRequests).containsExactly("/download/v0.2.0/SHA256SUMS.txt", "/download/v0.2.0/cursor-for-android-0.2.0.apk").inOrder()</ID>
@@ -17297,8 +17343,9 @@
     <ID>MaxLineLength:Usage.kt:TokenUsage$val</ID>
     <ID>MaxLineLength:Usage.kt:TokenUsage$val isEmpty: Boolean get() = totalTokens == 0L &amp;&amp; inputTokens == 0L &amp;&amp; outputTokens == 0L &amp;&amp; cacheReadTokens == 0L &amp;&amp; cacheWriteTokens == 0L</ID>
     <ID>MaxLineLength:Usage.kt:TokenUsage.Companion$private fun trimmed(value: Double): String</ID>
+    <ID>MaxLineLength:UserSessionProvider.kt:UserSessionProvider$?:</ID>
     <ID>MaxLineLength:UserSessionProvider.kt:UserSessionProvider$runCatching { CursorJson.decodeFromString(Stored.serializer(), json) }.getOrNull()?.takeIf { it.accessToken.isNotBlank() }</ID>
-    <ID>MaxLineLength:UserSessionProvider.kt:UserSessionProvider$throw SessionUnavailableException("Extended mode is off, so Grok Build's account service isn't used.", SessionUnavailableException.EXTENDED_MODE_OFF)</ID>
+    <ID>MaxLineLength:UserSessionProvider.kt:UserSessionProvider$throw SessionUnavailableException("Extended mode is off, so ${Brand.name}'s account service isn't used.", SessionUnavailableException.EXTENDED_MODE_OFF)</ID>
     <ID>MaxLineLength:UserSessionProvider.kt:UserSessionProvider$val body = CursorJson.encodeToString(RefreshRequestDto.serializer(), RefreshRequestDto(grantType = "refresh_token", clientId = clientId, refreshToken = current.refreshToken))</ID>
     <ID>MaxLineLength:UserSessionProvider.kt:UserSessionProvider.Companion$/** The refresh was refused for good (bad request, unauthenticated, forbidden): the account must connect again. */</ID>
     <ID>MaxLineLength:UserSessionProviderTest.kt:UserSessionProviderTest$/** The browser sign-in's account session for calls: kept as released, renewed the desktop's way, dropped when refused. */</ID>
@@ -17471,7 +17518,6 @@
     <ID>MaxLineLength:VoiceCallService.kt:VoiceCallService$runCatching { getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification(l, calls.state.value)) }</ID>
     <ID>MaxLineLength:VoiceCallSettings.kt:VoiceCallSettings.Companion$val</ID>
     <ID>MaxLineLength:VoiceCallSettings.kt:VoiceSettingsStore.Prefs$language = prefs.getString("language", null)?.takeIf { t -&gt; VoiceCallSettings.Languages.any { it.tag == t } } ?: VoiceCallSettings.AutoLanguage</ID>
-    <ID>MaxLineLength:VoiceCallViews.kt:.</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:/** Cursor's settings menu on the call tray: Voice, Speed and Language, each opening onto its choices with the current one ticked. */</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:Choice(VoiceChatCopy.DefaultVoice, settings.voice == null) { onChange(settings.copy(voice = null)); onDismiss() }</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:Choice(speed.label, settings.speed == speed.value) { onChange(settings.copy(speed = speed.value)); onDismiss() }</ID>
@@ -17479,7 +17525,8 @@
     <ID>MaxLineLength:VoiceCallViews.kt:CursorMenu</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:FlatIconButton(CursorIcons.CallClose, VoiceChatCopy.Dismiss, onClick = onHangUp, modifier = Modifier.testTag(VoiceChatTags.End))</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:Icon(CursorIcons.ChevronRight, null, tint = CursorTheme.colors.iconQuaternary, modifier = Modifier.size(CursorDimens.menuIcon))</ID>
-    <ID>MaxLineLength:VoiceCallViews.kt:Modifier.fillMaxWidth().heightIn(min = DockedRowHeight).padding(start = start, end = 6.dp).padding(vertical = 8.dp)</ID>
+    <ID>MaxLineLength:VoiceCallViews.kt:Modifier.fillMaxWidth().heightIn(min = DockedRowHeight).padding(start = start, end = CursorDimens.dockedCardEnd).padding(vertical = 6.dp)</ID>
+    <ID>MaxLineLength:VoiceCallViews.kt:Modifier.fillMaxWidth().padding(start = start, end = CursorDimens.dockedCardEnd + 2.dp, top = 2.dp, bottom = 6.dp)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:MuteButton(muted = state.muted, enabled = VoiceChatCopy.canMute(state), onMute = onMute, size = ReturnButton)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:MuteButton(muted = state.muted, enabled = VoiceChatCopy.canMute(state), onMute = onMute, size = TrayButton)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:SettingsRow(VoiceChatCopy.Language, VoiceCallSettings.languageLabel(settings.language)) { page = SettingsPage.Language }</ID>
@@ -17494,6 +17541,7 @@
     <ID>MaxLineLength:VoiceCallViews.kt:VoiceChatCopy$fun</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:VoiceChatCopy$return if (h &gt; 0) String.format(Locale.US, "%d:%02d:%02d", h, m, s) else String.format(Locale.US, "%d:%02d", m, s)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:VoiceLine(phase = phase, level = state.level, muted = state.muted, modifier = Modifier.fillMaxWidth().testTag(VoiceChatTags.Line))</ID>
+    <ID>MaxLineLength:VoiceCallViews.kt:check(openLoginPage(context, url, canvas)) { "No browser is set up to open ${Brand.name}'s sign-in." }</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:if</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:if (phase != VoiceChatPhase.Connecting) Text(" · $elapsed", style = type.small, color = colors.textQuaternary, maxLines = 1)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:if (selected) Icon(CursorIcons.Check, "Selected", tint = CursorTheme.colors.iconSecondary, modifier = Modifier.size(CursorDimens.menuIcon))</ID>
@@ -17513,11 +17561,11 @@
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$_state.update { it.copy(turns = it.turns + VoiceTurn(event.fromUser, text), lastSaid = if (event.fromUser) text else it.lastSaid) }</ID>
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$answer(call.callId, receipt.outputJson.ifBlank { "{\"receipt\":\"sent\"}" }, respond = true, instructions = receipt.instructions.takeIf { it.isNotBlank() })</ID>
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$else -&gt; answer(call.callId, error(plan.lines.unknownToolErrorTemplate.ifBlank { "There is no tool called {name}." }.replace("{name}", call.name)), respond = true)</ID>
-    <ID>MaxLineLength:VoiceChat.kt:VoiceChat$enter(VoiceChatPhase.Failed(e.message ?: "Connect your Grok Build account for calls.", connectsAccount = true))</ID>
+    <ID>MaxLineLength:VoiceChat.kt:VoiceChat$enter(VoiceChatPhase.Failed(e.message ?: "Connect your ${Brand.name} account for calls.", connectsAccount = true))</ID>
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$if (minted?.useServerVoiceTools != true) return answer(call.callId, error(plan.lines.toolFailedError.ifBlank { "That lookup is not available on this call." }), respond = true)</ID>
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$if (permanently) "Microphone access is off. Tap to open Settings." else "Voice chat needs microphone access."</ID>
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$is VoiceChatPhase.Speaking -&gt; speaker?.interrupt()?.let { heard -&gt; send(RealtimeWire.truncate(heard.itemId, heard.contentIndex, heard.audioEndMs)) }</ID>
-    <ID>MaxLineLength:VoiceChat.kt:VoiceChat$minted.clientSecret.isBlank() || minted.model.isBlank() -&gt; fail("Grok Build did not hand out a voice line for this chat.")</ID>
+    <ID>MaxLineLength:VoiceChat.kt:VoiceChat$minted.clientSecret.isBlank() || minted.model.isBlank() -&gt; fail("${Brand.name} did not hand out a voice line for this chat.")</ID>
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$private fun decode(base64: String): ByteArray</ID>
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$private fun speed(plan: RealtimeVoicePlan): Double</ID>
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$put("text", SpokenText.of(line.text, RealtimeWire.LANDED_CHAR_LIMIT).ifBlank { line.text.take(RealtimeWire.LANDED_CHAR_LIMIT) })</ID>
@@ -17935,7 +17983,7 @@
     <ID>MaxLineLength:WorkspaceRepository.kt:WorkspaceRepository.Companion$"POST ${t.path ?: "(no request)"} → HTTP ${t.httpCode}" + (t.code?.let { " $it" } ?: "") + (t.message?.takeIf { it.isNotBlank() }?.let { " \"${it.take(120)}\"" } ?: "")</ID>
     <ID>MaxLineLength:WorkspaceRepository.kt:WorkspaceRepository.Companion$const val MACHINE_GONE = "The agent's machine is gone: the chat expired or was archived, and its VM went with it."</ID>
     <ID>MaxLineLength:WorkspaceRepository.kt:WorkspaceRepository.Companion$get() = code == "unimplemented" || (httpCode == 404 &amp;&amp; code == null) || message?.contains("has been removed", ignoreCase = true) == true</ID>
-    <ID>MaxLineLength:WorkspaceRepository.kt:WorkspaceRepository.Companion$is SessionUnavailableException -&gt; if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) VmRead.Failed(NEEDS_EXTENDED_MODE, kind = VmRead.FailureKind.NeedsExtendedMode) else VmRead.Failed(t.message ?: "Grok Build couldn't start a session for this key.")</ID>
+    <ID>MaxLineLength:WorkspaceRepository.kt:WorkspaceRepository.Companion$is SessionUnavailableException -&gt; if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) VmRead.Failed(NEEDS_EXTENDED_MODE, kind = VmRead.FailureKind.NeedsExtendedMode) else VmRead.Failed(t.message ?: "${Brand.name} couldn't start a session for this key.")</ID>
     <ID>MaxLineLength:WorkspaceRepository.kt:WorkspaceRepository.Companion$reason?.isExpired == true -&gt; VmRead.Failed(MACHINE_GONE, kind = VmRead.FailureKind.MachineGone, asked = asked)</ID>
     <ID>MaxLineLength:WorkspaceRepository.kt:WorkspaceRepository.Companion$reason?.isPreparing == true || reason == MachineUnavailableReason.MACHINE_NOT_PROVISIONED -&gt; VmRead.Failed(MACHINE_ASLEEP, kind = VmRead.FailureKind.MachineAsleep, asked = asked)</ID>
     <ID>MaxLineLength:WorkspaceRepository.kt:WorkspaceRepository.Companion$t.code == "not_found" -&gt; VmRead.Failed(NO_SUCH_FILE, kind = VmRead.FailureKind.NotFound, asked = asked)</ID>
@@ -18771,6 +18819,9 @@
     <ID>TopLevelPropertyNaming:ModePills.kt:/** How much of its tint a pill's wash carries over the surface, dark or light: the desktop's `color-mix(… 12%, transparent)`. */ private const val PillWashAlpha = 0.12f</ID>
     <ID>TopLevelPropertyNaming:NewChatHomeContent.kt:private const val MiniatureBlocks = 12</ID>
     <ID>TopLevelPropertyNaming:NewChatHomeContent.kt:private const val MiniatureShortcuts = 12</ID>
+    <ID>TopLevelPropertyNaming:NewProjectPage.kt:private const val StoryBeatMs = 260L</ID>
+    <ID>TopLevelPropertyNaming:NewProjectPage.kt:private const val StoryStartMs = 350L</ID>
+    <ID>TopLevelPropertyNaming:NewProjectPage.kt:private const val StoryTypeMs = 28L</ID>
     <ID>TopLevelPropertyNaming:PaneResizeEdge.kt:/** How much of touch slop a mouse has to clear: it holds still where a finger wobbles. */ private const val MouseSlopRatio = 0.125f / 18f</ID>
     <ID>TopLevelPropertyNaming:PaneResizeEdge.kt:private const val DimMillis = 180</ID>
     <ID>TopLevelPropertyNaming:PaneResizeEdge.kt:private const val HighlightAlpha = 0.6f</ID>

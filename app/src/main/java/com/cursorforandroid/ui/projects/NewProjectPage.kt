@@ -462,7 +462,12 @@ private fun LargeNameField(value: String, onValueChange: (String) -> Unit, modif
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
                 modifier = Modifier.fillMaxWidth().focusRequester(focus).semantics { contentDescription = "Project name" }.testTag("project-name"),
                 decorationBox = { inner ->
-                    Box { if (value.isEmpty()) Text(NewProjectCopy.NAME_PLACEHOLDER, style = HeadingStyle, color = colors.textQuaternary); inner() }
+                    Box {
+                        if (value.isEmpty()) {
+                            Text(NewProjectCopy.NAME_PLACEHOLDER, style = HeadingStyle, color = colors.textQuaternary)
+                        }
+                        inner()
+                    }
                 },
             )
         }
