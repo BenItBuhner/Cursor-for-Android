@@ -10,39 +10,26 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import com.cursorforandroid.ui.components.CursorIcons
-import com.cursorforandroid.ui.components.cursorSurface
-import com.cursorforandroid.ui.theme.Motion
-import com.cursorforandroid.ui.theme.pressBounce
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -52,12 +39,21 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -68,11 +64,15 @@ import com.cursorforandroid.domain.RunStatus
 import com.cursorforandroid.domain.StorePath
 import com.cursorforandroid.domain.SubagentPlacement
 import com.cursorforandroid.domain.TranscriptPresenter
+import com.cursorforandroid.ui.components.CursorIcons
 import com.cursorforandroid.ui.components.FlatIconButton
 import com.cursorforandroid.ui.components.LocalMarkdownMedia
 import com.cursorforandroid.ui.components.MarkdownMediaContext
 import com.cursorforandroid.ui.components.ShimmerText
+import com.cursorforandroid.ui.components.StylusTextInput
+import com.cursorforandroid.ui.components.cursorSurface
 import com.cursorforandroid.ui.components.scrollEdgeFade
+import com.cursorforandroid.ui.components.stylusWriting
 import com.cursorforandroid.ui.conversation.LocalTranscriptControls
 import com.cursorforandroid.ui.conversation.OlderPagingEffect
 import com.cursorforandroid.ui.conversation.OlderTurnsRow
@@ -82,6 +82,8 @@ import com.cursorforandroid.ui.conversation.TranscriptRowView
 import com.cursorforandroid.ui.conversation.workingCaption
 import com.cursorforandroid.ui.media.ConversationMedia
 import com.cursorforandroid.ui.theme.CursorTheme
+import com.cursorforandroid.ui.theme.Motion
+import com.cursorforandroid.ui.theme.pressBounce
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -137,30 +139,32 @@ private fun AgentComposer(agentId: String, name: String?, running: Boolean, onSe
             Modifier.fillMaxWidth().heightIn(min = ComposerHeight).cursorSurface(colors.elevated, colors.strokeSubtle, shape),
             verticalAlignment = Alignment.Bottom,
         ) {
-            Box(Modifier.weight(1f).heightIn(min = ComposerHeight).padding(start = 16.dp, end = 8.dp, top = 11.dp, bottom = 11.dp)) {
-                BasicTextField(
-                    value = text,
-                    onValueChange = { text = it },
-                    textStyle = type.base.copy(color = colors.textPrimary),
-                    cursorBrush = SolidColor(colors.textPrimary),
-                    maxLines = 5,
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Message ${name ?: "agent"}" }.testTag("agent-composer-field"),
-                    decorationBox = { field ->
-                        Box {
-                            if (text.isEmpty()) {
-                                Text(
-                                    if (running) "Queue a message for ${name ?: "the agent"}" else "Message ${name ?: "the agent"}",
-                                    style = type.base,
-                                    color = colors.textQuaternary,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
+            Box(Modifier.weight(1f).heightIn(min = ComposerHeight).stylusWriting().padding(start = 16.dp, end = 8.dp, top = 11.dp, bottom = 11.dp)) {
+                StylusTextInput {
+                    BasicTextField(
+                        value = text,
+                        onValueChange = { text = it },
+                        textStyle = type.base.copy(color = colors.textPrimary),
+                        cursorBrush = SolidColor(colors.textPrimary),
+                        maxLines = 5,
+                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Message ${name ?: "agent"}" }.testTag("agent-composer-field"),
+                        decorationBox = { field ->
+                            Box {
+                                if (text.isEmpty()) {
+                                    Text(
+                                        if (running) "Queue a message for ${name ?: "the agent"}" else "Message ${name ?: "the agent"}",
+                                        style = type.base,
+                                        color = colors.textQuaternary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                                field()
                             }
-                            field()
-                        }
-                    },
-                )
+                        },
+                    )
+                }
             }
             val stop = running && !canSend
             val fill by animateColorAsState(

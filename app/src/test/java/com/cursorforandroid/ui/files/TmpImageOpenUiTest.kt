@@ -247,6 +247,7 @@ class TmpImageOpenUiTest {
                 val tab = PanelTab.Media(src, name, isVideo)
                 state = state.copy(tabs = PanelTabsState(open = listOf(tab), selectedKey = tab.key))
             }
+            override fun selectTab(tab: PanelTab) { state = state.copy(tabs = state.tabs.copy(selectedKey = tab.key)) }
         }
         compose.setContent {
             ViewerScene(viewer, loader(machine), entries = emptyList()) { ConversationPanel(state, actions, onClose = {}) }

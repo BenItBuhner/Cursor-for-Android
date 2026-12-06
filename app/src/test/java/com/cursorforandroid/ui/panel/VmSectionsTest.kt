@@ -53,6 +53,7 @@ class VmSectionsTest {
         override fun openWorkspaceFile(path: String) { asked += "open:$path" }
         override fun createPullRequest() { asked += "create-pr" }
         override fun openUrl(url: String) { asked += "url:$url" }
+        override fun selectTab(tab: PanelTab) { state = state.copy(tabs = state.tabs.copy(selectedKey = tab.key)) }
     }
 
     private fun show() {

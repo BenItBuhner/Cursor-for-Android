@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.cursorforandroid.domain.Capabilities
@@ -58,7 +60,9 @@ class SectionHeaderAlignmentTest {
         // Extended, with side chats: every section is there and every one has a hint, of a different length each.
         val state = PanelFixtures.withSideChats().copy(expandedSections = PanelSectionId.entries.associateWith { false })
         show(state)
-        val shown = PanelRegistry.default().shown(Capabilities.EXTENDED, state)
+        // Changes, the pull request and Files are tabs of the strip, not folds of the Overview.
+        val tabbed = setOf(PanelSectionId.Changes, PanelSectionId.PullRequest, PanelSectionId.Files)
+        val shown = PanelRegistry.default().shown(Capabilities.EXTENDED, state).filterNot { it.id in tabbed }
         assertThat(shown.map { it.hint(state) }).doesNotContain(null)
         // The header's node is the tappable row, padding included: the hint stops one gap, one chevron and the row's
         // end padding short of its end edge — and the row spans the panel.
@@ -90,8 +94,11 @@ class SectionHeaderAlignmentTest {
         val hint = bounds("section-hint-Header")
         assertThat(hint.width).isWithin(1.5f).of(px(HintMaxWidth.value))
         assertThat(header.right - hint.right).isWithin(1.5f).of(px((HeaderEndPadding + HintChevronGap + ChevronSize).value))
-        compose.onNodeWithText("Overview", useUnmergedTree = true).assertIsDisplayed()
-        val title = compose.onNodeWithText("Overview", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        // The section's own title, not the strip's Overview tab.
+        val sectionTitle = hasText("Overview") and hasAnyAncestor(hasTestTag("section-Header"))
+        val titleNode = compose.onNode(sectionTitle, useUnmergedTree = true)
+        titleNode.assertIsDisplayed()
+        val title = titleNode.fetchSemanticsNode().boundsInRoot
         assertThat(title.width).isGreaterThan(px(60f))
         assertThat(title.right).isAtMost(hint.left)
     }

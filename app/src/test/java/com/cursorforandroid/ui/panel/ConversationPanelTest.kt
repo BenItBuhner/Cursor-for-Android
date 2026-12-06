@@ -65,6 +65,7 @@ class ConversationPanelTest {
         override fun openArtifact(artifact: Artifact) { asked += "artifact:${artifact.path}" }
         override fun openChange(change: TranscriptContent.FileChange) { asked += "change:${change.path}" }
         override fun openTouched(path: String) { asked += "touched:$path" }
+        override fun selectTab(tab: PanelTab) { state = state.copy(tabs = state.tabs.copy(selectedKey = tab.key)) }
     }
 
     private fun show() {
@@ -111,9 +112,20 @@ class ConversationPanelTest {
         // No question waiting, no side chats known with the mode off, not part of a Project: those three are not drawn.
         assertThat(titles(PanelFixtures.loaded())).isEqualTo(listOf("Overview", "Changes", "Pull request", "Files", "Artifacts", "Usage"))
         show()
-        titles(state).forEach { title ->
-            compose.onNodeWithTag("panel-sections").performScrollToNode(hasText(title))
-            compose.onNodeWithText(title).assertIsDisplayed()
+        // Changes, the pull request and Files are tabs of the strip; the Overview folds the rest, in the same order.
+        val tabbed = mapOf(
+            PanelSectionId.Changes to PanelTab.Changes,
+            PanelSectionId.PullRequest to PanelTab.PullRequest,
+            PanelSectionId.Files to PanelTab.Files,
+        )
+        PanelRegistry.default().shown(state.capabilities, state).forEach { section ->
+            val tab = tabbed[section.id]
+            if (tab != null) {
+                assertThat(hasTab(tab)).isTrue()
+            } else {
+                scrollTo("section-${section.id.name}")
+                compose.onNodeWithTag("section-${section.id.name}").assertIsDisplayed()
+            }
         }
         // The list asks for the artifacts as the panel opens, so the section can know whether it belongs.
         assertThat(asked).contains("artifacts")

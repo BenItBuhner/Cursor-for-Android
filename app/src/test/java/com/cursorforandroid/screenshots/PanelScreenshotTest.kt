@@ -20,7 +20,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -137,6 +140,15 @@ class PanelScreenshotTest {
     @Composable
     private fun Panel(state: PanelState, systemBars: Boolean = false) {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        // The strip's tabs switch as the view model would switch them; everything else is the fixture as given.
+        var shown by remember(state) { mutableStateOf(state) }
+        val actions = remember(state) {
+            object : PanelActions by PanelActions.None {
+                override fun selectTab(tab: PanelTab) {
+                    shown = shown.copy(tabs = shown.tabs.copy(selectedKey = tab.key))
+                }
+            }
+        }
         val loader = remember { MediaLoader(context, OkHttpClient(), ArtifactRepository(api = { AssetApi() })) }
         val media = remember(loader) { MarkdownMediaContext("bc-demo", loader) }
         CursorTheme(mode = ThemeMode.Dark) {
@@ -144,7 +156,7 @@ class PanelScreenshotTest {
                 // The panel as it sits on a phone: over the chat's canvas, the width the host gives it, on the same canvas.
                 Box(Modifier.fillMaxSize().background(CursorTheme.colors.canvas).testTag("scene")) {
                     Box(Modifier.align(Alignment.CenterEnd).width(363.dp).fillMaxHeight().background(CursorTheme.colors.canvas)) {
-                        ConversationPanel(state, PanelActions.None, onClose = {})
+                        ConversationPanel(shown, actions, onClose = {})
                     }
                     if (systemBars) {
                         // Where the window's bars are, as translucent bands, so the picture shows the chrome clearing them.

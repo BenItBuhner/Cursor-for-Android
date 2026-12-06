@@ -34,7 +34,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -75,6 +74,7 @@ import com.cursorforandroid.ui.components.MarkdownText
 import com.cursorforandroid.ui.components.Pill
 import com.cursorforandroid.ui.components.PullRequestPill
 import com.cursorforandroid.ui.components.cursorSurface
+import com.cursorforandroid.ui.components.fadingVerticalScroll
 import com.cursorforandroid.ui.components.pressable
 import com.cursorforandroid.ui.components.pullRequestTint
 import com.cursorforandroid.ui.conversation.LineCounts
@@ -449,7 +449,7 @@ internal fun PullRequestTab(state: PanelState, actions: PanelActions, modifier: 
     val url = state.prUrl
     Column(modifier.fillMaxSize().testTag("pull-request-tab")) {
         if (url == null) {
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).testTag(PanelBodyTag)) {
+            Column(Modifier.fillMaxSize().fadingVerticalScroll().testTag(PanelBodyTag)) {
                 EmptyState(CursorIcons.GitPullRequest, "No pull request yet", "Open one from the chat's branch to review it here.")
                 CreatePullRequestRow(state, actions)
             }
@@ -460,7 +460,7 @@ internal fun PullRequestTab(state: PanelState, actions: PanelActions, modifier: 
             PullRequestPaneView(pr.value, actions, canAct = state.capabilities.scmPullRequests && !state.isDemo)
             return@Column
         }
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 10.dp).testTag(PanelBodyTag)) {
+        Column(Modifier.fillMaxSize().fadingVerticalScroll().padding(top = 10.dp).testTag(PanelBodyTag)) {
             when (pr) {
                 is RemoteLoad.Unsupported -> UnsupportedRow(pr.reason, pr.url ?: url, actions::openUrl)
                 is RemoteLoad.Failed -> FailedRow(
@@ -726,7 +726,7 @@ internal fun FilesTabContent(state: PanelState, actions: PanelActions, modifier:
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
             )
         }
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = if (tabs.size > 1) 0.dp else 8.dp, bottom = 16.dp).testTag(PanelBodyTag)) {
+        Column(Modifier.weight(1f).fillMaxWidth().fadingVerticalScroll().padding(top = if (tabs.size > 1) 0.dp else 8.dp, bottom = 16.dp).testTag(PanelBodyTag)) {
             when (tab) {
                 FilesTab.Touched -> TouchedFiles(state, actions)
                 FilesTab.Repository -> RepositoryBrowser(state, actions)
