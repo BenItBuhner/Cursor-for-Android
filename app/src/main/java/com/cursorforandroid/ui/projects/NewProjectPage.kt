@@ -29,6 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -48,6 +49,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -452,6 +454,7 @@ private fun NewProjectForm(
 private fun LargeNameField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier) {
     val colors = CursorTheme.colors
     val focus = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     Box(modifier.stylusWriting(), contentAlignment = Alignment.CenterStart) {
         StylusTextInput {
@@ -463,6 +466,8 @@ private fun LargeNameField(value: String, onValueChange: (String) -> Unit, modif
                 textStyle = HeadingStyle.copy(color = colors.textPrimary),
                 cursorBrush = SolidColor(colors.textPrimary),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+                // Done puts the keyboard away and lets the name go, so the rest of the form is in view.
+                keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
                 modifier = Modifier.fillMaxWidth().focusRequester(focus).semantics { contentDescription = "Project name" }.testTag("project-name"),
                 decorationBox = { inner ->
                     Box {

@@ -33,6 +33,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.cursorforandroid.domain.Agent
@@ -400,9 +401,7 @@ class StylusHandwritingTest {
     @Test
     fun `a pen stroke down the Project name writes into it rather than scrolling or dragging the sheet`() {
         var dismissed = false
-        var focusManager: androidx.compose.ui.focus.FocusManager? = null
         compose.setContent {
-            focusManager = androidx.compose.ui.platform.LocalFocusManager.current
             CursorTheme(mode = ThemeMode.Dark) {
                 ProjectEditorSheet(
                     target = ProjectEditorTarget.Create,
@@ -423,9 +422,9 @@ class StylusHandwritingTest {
         compose.waitForIdle()
         val name = compose.onNodeWithTag("project-name")
         val box = bounds(name)
-        // The New Project page hands the name the keyboard as it opens; let it go, so the pen is what takes it back.
+        // The New Project page hands the name the keyboard as it opens; Done lets it go, so the pen takes it back.
         name.assertIsFocused()
-        compose.runOnIdle { focusManager?.clearFocus(force = true) }
+        name.performImeAction()
         compose.waitForIdle()
         name.assertIsNotFocused()
 

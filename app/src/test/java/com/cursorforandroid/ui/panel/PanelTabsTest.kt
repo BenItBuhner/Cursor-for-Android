@@ -396,17 +396,17 @@ class PanelTabsTest {
     fun `the strip's plus opens All Files in a Project and starts a side chat`() {
         state = projectPanel()
         show()
-        compose.onNodeWithTag("panel-tab-add").performClick()
+        compose.onNodeWithTag("panel-tab-add").performScrollTo().performClick()
         compose.onNodeWithText("All files").performClick()
         assertThat(asked).contains("project:true")
         compose.onNodeWithTag("all-files-tab").assertIsDisplayed()
-        compose.onNodeWithTag("panel-tab-add").performClick()
+        compose.onNodeWithTag("panel-tab-add").performScrollTo().performClick()
         compose.onNodeWithText("New side chat").performClick()
         assertThat(asked).contains("start-side-chat")
 
         // A chat of its own has no Project's files to list: its plus only starts a side chat.
         state = PanelFixtures.withSideChats()
-        compose.onNodeWithTag("panel-tab-add").performClick()
+        compose.onNodeWithTag("panel-tab-add").performScrollTo().performClick()
         compose.onNodeWithText("New side chat").assertIsDisplayed()
         assertThat(compose.onAllNodesWithText("All files").fetchSemanticsNodes()).isEmpty()
     }

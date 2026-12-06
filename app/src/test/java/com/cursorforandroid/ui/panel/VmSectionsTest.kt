@@ -203,7 +203,12 @@ class VmSectionsTest {
         assertThat(compose.onAllNodesWithTag("branch-diff-file").fetchSemanticsNodes()).isEmpty()
 
         // Extended off, no pull request: the stream's edits, with no note about what the mode would add.
-        state = PanelFixtures.extended().copy(capabilities = Capabilities.DOCUMENTED, diff = RemoteLoad.Unsupported("Needs Extended mode"))
+        // A new chat state keeps the strip on the Changes tab, as the view model does.
+        state = PanelFixtures.extended().copy(
+            capabilities = Capabilities.DOCUMENTED,
+            diff = RemoteLoad.Unsupported("Needs Extended mode"),
+            tabs = state.tabs,
+        )
         compose.waitForIdle()
         assertThat(compose.onAllNodesWithTag("file-change").fetchSemanticsNodes()).isNotEmpty()
         assertThat(shown("GetBackgroundComposerDiffDetails")).isFalse()
