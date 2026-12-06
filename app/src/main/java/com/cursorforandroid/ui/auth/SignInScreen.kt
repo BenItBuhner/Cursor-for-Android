@@ -65,16 +65,14 @@ import com.cursorforandroid.ui.theme.CursorDimens
 import com.cursorforandroid.ui.theme.CursorTheme
 import kotlinx.coroutines.launch
 
-/** The words that say what this app is, on the first screen a new install shows; one line, quoted by the tests. */
+/** The one line under the sign-in title, quoted by the tests. The unofficial-client notice lives at the foot of Settings. */
 object SignInCopy {
-    const val UNOFFICIAL =
-        "Unofficial client for Grok Build (formerly Cursor) cloud agents; not affiliated with Anysphere, Inc., xAI or SpaceX."
+    const val LEAD = "Use your Grok Build account (formerly Cursor)."
 }
 
 /**
  * Sign-in: the Cursor account is the default — one tap opens cursor.com to approve, and the app comes back signed
- * in — with a pasted API key folded away underneath for service accounts and teams that restrict user keys. It says
- * what the app is before it asks for anything: an unofficial client, in the one line under the title.
+ * in — with a pasted API key folded away underneath for service accounts and teams that restrict user keys.
  */
 @Composable
 fun SignInScreen(graph: AppGraph) {
@@ -105,13 +103,7 @@ fun SignInScreen(graph: AppGraph) {
             Spacer(Modifier.height(22.dp))
             Text("Sign in", style = type.pageTitle, color = colors.textPrimary)
             Spacer(Modifier.height(6.dp))
-            Text(
-                "Use your Grok Build account (formerly Cursor) to see and run your cloud agents.",
-                style = type.base,
-                color = colors.textSecondary,
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(SignInCopy.UNOFFICIAL, style = type.small, color = colors.textTertiary)
+            Text(SignInCopy.LEAD, style = type.base, color = colors.textSecondary)
             signedOutReason?.let {
                 Spacer(Modifier.height(14.dp))
                 ErrorLine(it)
@@ -120,7 +112,7 @@ fun SignInScreen(graph: AppGraph) {
 
             when (val progress = login) {
                 is LoginProgress.WaitingForBrowser -> LoginInProgress(
-                    title = "Waiting for cursor.com…",
+                    title = "Waiting for your browser…",
                     detail = "Approve the sign-in in your browser, then come back here.",
                     onCancel = graph.session::cancelCursorLogin,
                     onReopen = { openBrowser(progress.loginUrl) },
@@ -157,17 +149,10 @@ fun SignInScreen(graph: AppGraph) {
             Spacer(Modifier.height(4.dp))
             HairlineDivider()
             Spacer(Modifier.height(20.dp))
-            Text("No account handy?", style = type.small, color = colors.textTertiary)
-            Spacer(Modifier.height(8.dp))
             val scope = rememberCoroutineScope()
             CursorButton("Try the demo", onClick = { scope.launch { graph.session.enterDemo() } }, icon = CursorIcons.Sparkle)
             Spacer(Modifier.height(20.dp))
-            Text(
-                "Signing in with Grok Build creates an API key for this app, named after this phone, that you can revoke any time at " +
-                    "cursor.com/dashboard/api. Keys are stored encrypted on this device and only sent to Grok Build.",
-                style = type.small,
-                color = colors.textQuaternary,
-            )
+            Text("Signing in adds an API key for this phone. Revoke it any time from the Grok Build dashboard.", style = type.small, color = colors.textQuaternary)
         }
     }
 }

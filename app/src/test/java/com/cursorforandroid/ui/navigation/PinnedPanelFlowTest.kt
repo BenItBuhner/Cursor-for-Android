@@ -832,7 +832,7 @@ class PinnedPanelFlowTest {
 
     private companion object {
         const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
-        const val CHAT_PLACEHOLDER = "Follow up"
+        const val CHAT_PLACEHOLDER = "Add a follow-up"
         const val CLI = "Cli exploration"
         const val HOUSE = "House environment overhaul"
         const val PANEL = "conversation-panel"

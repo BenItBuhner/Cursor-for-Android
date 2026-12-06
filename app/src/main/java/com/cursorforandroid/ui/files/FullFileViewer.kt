@@ -184,10 +184,10 @@ class FullFileResolver(
     }
 
     private fun failedOf(read: FileRead.Failed): FullFile.Failed = when (read.reason) {
-        FileRead.Reason.MachineAsleep -> FullFile.Failed("The agent's machine is asleep", retryable = true, detail = "Wake it and the file is read again.", asked = read.asked, wakeable = true)
-        FileRead.Reason.MachineGone -> FullFile.Failed("The agent's machine is gone", retryable = false, detail = "The chat expired or was archived, and its VM went with it; only what the transcript carried can be shown.", asked = read.asked)
-        FileRead.Reason.NotFound -> FullFile.Failed("The agent's machine has no such file", retryable = true, detail = "It was moved or deleted, or went with a machine that was replaced.", asked = read.asked)
-        FileRead.Reason.OutsideWorkspace -> FullFile.Failed("This file is outside the agent's workspace", retryable = false, detail = "It was saved outside the agent's workspace, and Grok Build only lets apps read files inside it; this chat didn't include a copy.", asked = read.asked, copyable = true)
+        FileRead.Reason.MachineAsleep -> FullFile.Failed("The agent's machine is asleep", retryable = true, detail = "Wake it to read the file.", asked = read.asked, wakeable = true)
+        FileRead.Reason.MachineGone -> FullFile.Failed("The agent's machine is gone", retryable = false, detail = "The chat's machine was removed.", asked = read.asked)
+        FileRead.Reason.NotFound -> FullFile.Failed("The agent's machine has no such file", retryable = true, detail = "It may have been moved or deleted.", asked = read.asked)
+        FileRead.Reason.OutsideWorkspace -> FullFile.Failed("This file is outside the agent's workspace", retryable = false, detail = "It was saved outside the agent's workspace, so it can't be opened here.", asked = read.asked, copyable = true)
         FileRead.Reason.Other -> FullFile.Failed("Couldn't read this file", retryable = true, detail = read.message, asked = read.asked)
     }
 
@@ -306,7 +306,7 @@ fun FullFileScreen(
             }
             is FullFile.Failed -> {
                 val uriHandler = LocalUriHandler.current
-                val detail = listOfNotNull(shown.detail, shown.asked?.let { "Asked: $it" }).joinToString("\n").ifEmpty { null }
+                val detail = shown.detail?.ifEmpty { null }
                 LoadNoticeCard(
                     title = shown.title,
                     detail = detail,

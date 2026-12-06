@@ -87,10 +87,8 @@ object NewChatHomeCopy {
     const val PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
     const val NO_CHATS = "No chats yet"
     const val NEEDS_EXTENDED_TITLE = "Projects need Extended mode"
-    const val NEEDS_EXTENDED_DETAIL = "Turn it on in Settings to pin your Projects here. Your recent agents are below until then."
     const val OPEN_SETTINGS = "Open Settings"
     const val NO_PROJECTS_TITLE = "No Projects yet"
-    const val NO_PROJECTS_DETAIL = "A Project you create is pinned here. Your recent agents are below until then."
     const val NEW_PROJECT = "New Project"
 
     /** The count beside a shortcut's working glyph: from two on, as the glyph alone already says one. */
@@ -291,9 +289,9 @@ private fun WorkingCount(working: Int, tone: Color) {
 private fun ProjectsNoteCard(note: ProjectsNote, onAction: (() -> Unit)?, modifier: Modifier = Modifier) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
-    val (title, detail, action) = when (note) {
-        ProjectsNote.NeedsExtendedMode -> Triple(NewChatHomeCopy.NEEDS_EXTENDED_TITLE, NewChatHomeCopy.NEEDS_EXTENDED_DETAIL, NewChatHomeCopy.OPEN_SETTINGS)
-        ProjectsNote.NoProjects -> Triple(NewChatHomeCopy.NO_PROJECTS_TITLE, NewChatHomeCopy.NO_PROJECTS_DETAIL, NewChatHomeCopy.NEW_PROJECT)
+    val (title, action) = when (note) {
+        ProjectsNote.NeedsExtendedMode -> NewChatHomeCopy.NEEDS_EXTENDED_TITLE to NewChatHomeCopy.OPEN_SETTINGS
+        ProjectsNote.NoProjects -> NewChatHomeCopy.NO_PROJECTS_TITLE to NewChatHomeCopy.NEW_PROJECT
     }
     CursorCard(modifier.testTag(NewChatHomeTags.PROJECTS_NOTE), shape = CursorTheme.shapes.xl, contentPadding = PaddingValues(14.dp)) {
         Row {
@@ -303,8 +301,6 @@ private fun ProjectsNoteCard(note: ProjectsNote, onAction: (() -> Unit)?, modifi
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(title, style = type.rowMedium, color = colors.textPrimary)
-                Spacer(Modifier.height(2.dp))
-                Text(detail, style = type.small, color = colors.textTertiary)
                 if (onAction != null) {
                     Spacer(Modifier.height(10.dp))
                     CursorButton(action, onClick = onAction, icon = if (note == ProjectsNote.NoProjects) CursorIcons.Plus else null)

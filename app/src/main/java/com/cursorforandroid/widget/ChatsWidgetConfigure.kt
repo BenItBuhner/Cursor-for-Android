@@ -61,7 +61,6 @@ import kotlinx.coroutines.launch
 object ChatsWidgetKind : WidgetKind {
     override val receiver: Class<out GlanceAppWidgetReceiver> = ChatsWidgetReceiver::class.java
     override val title: String get() = "Chats widget"
-    override val subtitle: String get() = "What it shows and how it looks"
 
     @OptIn(FlowPreview::class)
     @Composable
@@ -151,7 +150,7 @@ fun ChatsWidgetOptions(
         OptionGroup(stringResource(R.string.widget_configure_header), modifier = Modifier.testTag("option-header")) {
             // A button the corner button already stands for is not drawn twice, so it is not offered either.
             HeaderElement.entries.filterNot { settings.cornerStandsFor(it) }.forEach { element ->
-                OptionToggle(element.label, checked = settings.shows(element), onChange = { onChange(settings.toggled(element)) }, detail = element.detail)
+                OptionToggle(element.label, checked = settings.shows(element), onChange = { onChange(settings.toggled(element)) })
             }
             OptionToggle(
                 stringResource(R.string.widget_configure_header_auto_hide),

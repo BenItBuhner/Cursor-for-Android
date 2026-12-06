@@ -146,7 +146,7 @@ class CatchUpScreenshotTest {
                             ComposerBox(
                                 value = "",
                                 onValueChange = {},
-                                placeholder = "Follow up…",
+                                placeholder = "Add a follow-up",
                                 onSend = {},
                                 modelLabel = "Claude Fable 5.1",
                                 onModel = {},

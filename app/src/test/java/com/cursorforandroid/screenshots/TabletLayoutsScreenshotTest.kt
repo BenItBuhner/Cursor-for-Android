@@ -225,7 +225,7 @@ class TabletLayoutsScreenshotTest {
         val snapshot = runBlocking { WidgetData.snapshot(graph) }.copy(theme = ThemeMode.Dark)
         compose.setContent {
             CursorTheme(mode = ThemeMode.Dark) {
-                WidgetConfigureScreen(title = "Chats widget", subtitle = "What it shows and how it looks", onDone = {}, onClose = {}) {
+                WidgetConfigureScreen(title = "Chats widget", onDone = {}, onClose = {}) {
                     ChatsWidgetOptions(settings = ChatsWidgetSettings(), snapshot = snapshot, onChange = {})
                 }
             }
@@ -254,7 +254,7 @@ class TabletLayoutsScreenshotTest {
     }
 
     private fun fullFileFailed(frame: String) {
-        val failed = FullFile.Failed("The agent's machine is asleep", retryable = true, detail = "Wake it and the file is read again.", wakeable = true)
+        val failed = FullFile.Failed("The agent's machine is asleep", retryable = true, detail = "Wake it to read the file.", wakeable = true)
         compose.setContent { Scene { FullFileScreen(FileOpenRequest("web/lib/session.ts"), load = { failed }, onClose = {}) } }
         compose.waitUntil(30_000) { tagged("full-file-failed") }
         capture(frame)

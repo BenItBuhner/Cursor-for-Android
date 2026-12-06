@@ -84,7 +84,7 @@ class DockedCardsTest {
                     ComposerBox(
                         value = "",
                         onValueChange = {},
-                        placeholder = "Follow up…",
+                        placeholder = "Add a follow-up",
                         onSend = {},
                         isRunning = true,
                         onStop = {},

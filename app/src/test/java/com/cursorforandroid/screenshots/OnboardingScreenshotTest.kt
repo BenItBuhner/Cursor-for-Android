@@ -81,9 +81,9 @@ class OnboardingScreenshotTest {
             }
         }
 
-        // A fresh install: the sign-in screen, which says what the app is in the line under the title.
+        // A fresh install: the sign-in screen.
         waitFor(hasText("Continue with Grok Build"))
-        compose.onNodeWithText(SignInCopy.UNOFFICIAL).assertIsDisplayed()
+        compose.onNodeWithText(SignInCopy.LEAD).assertIsDisplayed()
         capture("72_onboarding_sign_in")
 
         // Signed in with a pasted key: the choice, SDK only selected, before anything of the app.
@@ -95,14 +95,13 @@ class OnboardingScreenshotTest {
         compose.onNodeWithText(ModeChoiceCopy.EXTENDED_BODY).assertIsDisplayed()
         capture("73_onboarding_mode_choice")
 
-        // Extended mode asked for and its warning declined: SDK only again, and the note under the options.
+        // Extended mode asked for and its warning declined: SDK only again.
         compose.onNodeWithTag(ModeChoiceTags.EXTENDED).performClick()
         compose.onNodeWithTag(ModeChoiceTags.CONTINUE).performClick()
         waitFor(hasTestTag(ExtendedModeTags.DIALOG))
         compose.onNodeWithText(ExtendedModeCopy.DIALOG_CANCEL).performClick()
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag(ExtendedModeTags.DIALOG)).fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithTag(ModeChoiceTags.SDK_ONLY).assertIsSelected()
-        compose.onNodeWithText(ModeChoiceCopy.DECLINED_NOTE).assertIsDisplayed()
         capture("74_onboarding_mode_choice_declined")
     }
 }

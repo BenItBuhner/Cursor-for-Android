@@ -15,6 +15,7 @@ import com.cursorforandroid.data.api.PullRequestCreationApi
 import com.cursorforandroid.data.api.ScmPullRequestApi
 import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.data.auth.SessionUnavailableException
+import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.AgentUsage
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.PullRequestView
@@ -166,6 +167,30 @@ class ReviewRepository(
         }
     }
 
+    /** The pull request's primary button (see [PullRequestAction]); the cached read is dropped so the next one is fresh. */
+    suspend fun act(agentId: String, prUrl: String, action: PullRequestAction): Result<Unit> {
+        val api = creation?.invoke()
+        val unavailable = when {
+            isDemo() -> "The demo can't change a pull request."
+            !capabilities().scmPullRequests -> NEEDS_EXTENDED_MODE
+            api == null -> "Pull request actions are not available in this build."
+            else -> null
+        }
+        return if (unavailable != null || api == null) {
+            Result.failure(IllegalStateException(unavailable))
+        } else {
+            try {
+                val refusal = api.act(agentId, prUrl, action)
+                synchronized(pullRequests) { pullRequests.clear() }
+                if (refusal == null) Result.success(Unit) else Result.failure(IOException(refusal))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Result.failure(IOException(describe(t), t))
+            }
+        }
+    }
+
     /**
      * Five reads, in parallel after the first: the record, then its files, the checks on its head commit, the review
      * threads and the reviews. The record is required; a secondary read that fails is left out and named in
@@ -206,10 +231,10 @@ class ReviewRepository(
             t.code == "not_found" -> PullRequestLoad.Failed("Grok Build has no record of this pull request.", notFound = true)
             else -> PullRequestLoad.Failed("Grok Build refused (${t.message}).")
         }
-        is OriginTokenMissingException -> PullRequestLoad.Unsupported(ScmHost.Origin, "This pull request is on Origin. Reading it needs an Origin access token, which this app cannot mint yet.")
+        is OriginTokenMissingException -> PullRequestLoad.Unsupported(ScmHost.Origin, "Origin pull requests open in the browser.")
         is OriginApiException -> if (t.isUnauthorized) PullRequestLoad.Unsupported(ScmHost.Origin, "Origin refused the token this app holds.") else PullRequestLoad.Failed(t.message ?: "Origin could not be read.", notFound = t.isNotFound)
         is GitHubApiException -> when {
-            t.isRateLimited -> PullRequestLoad.Failed("GitHub's anonymous rate limit for this network is used up.", rateLimitedUntilMillis = t.rateLimitResetAtMs)
+            t.isRateLimited -> PullRequestLoad.Failed("Too many requests right now. Try again in a few minutes.", rateLimitedUntilMillis = t.rateLimitResetAtMs)
             t.isNotFound -> PullRequestLoad.Failed("GitHub would not show this pull request anonymously; a private repository needs its page in the browser.", notFound = true)
             else -> PullRequestLoad.Failed(t.message ?: "GitHub could not be read.")
         }
@@ -259,9 +284,9 @@ class ReviewRepository(
     fun describe(t: Throwable): String = when (t) {
         is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "Grok Build couldn't start a session for this key."
         is ConnectRpcException -> if (t.httpCode == 404 || t.code == "unimplemented") ENDPOINT_CHANGED else "Grok Build refused (${t.message})."
-        is OriginTokenMissingException -> "Reading Origin needs an access token this app cannot mint yet."
+        is OriginTokenMissingException -> "Origin repositories open in the browser."
         is GitHubApiException -> when {
-            t.isRateLimited -> "GitHub's anonymous rate limit for this network is used up."
+            t.isRateLimited -> "Too many requests right now. Try again in a few minutes."
             t.isNotFound -> "GitHub would not show this anonymously."
             else -> t.message ?: "GitHub could not be read."
         }
@@ -282,8 +307,8 @@ class ReviewRepository(
         /** Long enough that reopening the panel is free, short enough that a pushed commit shows within a minute. */
         const val TTL_MS = 60_000L
 
-        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: reading this pull request goes through Grok Build's account service."
-        const val ENDPOINT_CHANGED = "Grok Build changed a private endpoint; this pull request cannot be read here until the app is updated."
+        const val NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to see this pull request."
+        const val ENDPOINT_CHANGED = "This pull request can't be shown until the app is updated."
 
         /** The typed usage the documented endpoint's DTOs map to. */
         fun usageOf(dto: com.cursorforandroid.data.api.dto.AgentUsageResponseDto): AgentUsage = AgentUsage(

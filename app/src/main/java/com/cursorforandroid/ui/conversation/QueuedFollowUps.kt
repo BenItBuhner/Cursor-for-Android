@@ -380,8 +380,9 @@ private fun HeldNote(item: QueuedFollowUp, refused: Boolean) {
             modifier = Modifier.testTag("queued-held").then(faded),
         )
     }
-    item.serverReason?.let { reason ->
-        Text("Grok Build says: $reason", style = type.small, color = colors.textQuaternary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("queued-held-reason"))
+    // The server's own words for a busy agent; a rate limit already reads as one in the line above.
+    item.serverReason?.takeIf { item.holdReason != QueuedFollowUp.RATE_LIMITED }?.let { reason ->
+        Text(reason, style = type.small, color = colors.textQuaternary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("queued-held-reason"))
     }
 }
 

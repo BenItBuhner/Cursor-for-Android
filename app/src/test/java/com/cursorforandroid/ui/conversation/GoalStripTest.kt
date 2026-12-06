@@ -108,18 +108,16 @@ class GoalStripTest {
         compose.mainClock.advanceTimeBy(1_000L)
         compose.waitForIdle()
         compose.onNodeWithTag("goal-details", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithText("Grok Build keeps working toward this goal between turns until it is complete.", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithText("3 turns started by Grok Build for it.", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithText("From the goal Grok Build keeps on the chat.", useUnmergedTree = true)
-            .assertIsDisplayed()
+        compose.onNodeWithText("Keeps working between turns until it is complete.", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("3 turns so far.", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag("goal-strip").performClick()
         compose.mainClock.advanceTimeBy(1_000L)
         compose.waitForIdle()
         compose.onNodeWithTag("goal-details", useUnmergedTree = true).assertDoesNotExist()
         // The details name what the status means, in every state.
-        assertThat(details(Goal("x", GoalStatus.PAUSED), null)).containsExactly("Held: Grok Build starts no new turn for this goal until it is resumed.", "From the goal calls and continuations in this chat's transcript.").inOrder()
+        assertThat(details(Goal("x", GoalStatus.PAUSED), null)).containsExactly("Paused until you resume it.")
         assertThat(details(Goal("x", GoalStatus.COMPLETE, activeDurationMs = 60_000L, continuationCount = 1), "1m 0s").first()).isEqualTo("Complete after 1m 0s of work.")
-        assertThat(details(Goal("x", GoalStatus.COMPLETE, continuationCount = 1), null)).contains("1 turn started by Grok Build for it.")
+        assertThat(details(Goal("x", GoalStatus.COMPLETE, continuationCount = 1), null)).contains("1 turn so far.")
     }
 
     @OptIn(ExperimentalMaterial3Api::class)
@@ -138,14 +136,14 @@ class GoalStripTest {
                         onEditing = { _, _ -> },
                         modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
                     )
-                    ComposerBox(value = "", onValueChange = {}, placeholder = "Follow up…", onSend = {}, isRunning = true, onStop = {}, plusMenu = ComposerMenuActions(onPickMedia = {}), modifier = Modifier.fillMaxWidth())
+                    ComposerBox(value = "", onValueChange = {}, placeholder = "Add a follow-up", onSend = {}, isRunning = true, onStop = {}, plusMenu = ComposerMenuActions(onPickMedia = {}), modifier = Modifier.fillMaxWidth())
                 }
             }
         }
         compose.waitForIdle()
         val strip = compose.onNodeWithTag("goal-strip").fetchSemanticsNode().boundsInRoot
         val queue = compose.onNodeWithTag("account-queue").fetchSemanticsNode().boundsInRoot
-        val composer = compose.onNodeWithText("Follow up…").fetchSemanticsNode().boundsInRoot
+        val composer = compose.onNodeWithText("Add a follow-up").fetchSemanticsNode().boundsInRoot
         assertThat(strip.bottom).isAtMost(queue.top)
         assertThat(queue.bottom).isAtMost(composer.top)
         // The strip's surface and the queue's row share their edges: both are docked cards, inset alike (DockedCardsTest).

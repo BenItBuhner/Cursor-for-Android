@@ -968,9 +968,9 @@ class ProjectRepository(
         const val CHILDREN_FRESH_MS = 30_000L
 
         /** Why a Project action or read is refused with Extended mode off; the view names it instead of the action. */
-        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: spawning, adopting, steering, side chats and Context use Grok Build's account service."
+        const val NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to use Projects."
         const val NOT_IN_DEMO = "Not available in the demo."
-        const val ENDPOINT_CHANGED = "Grok Build changed a private endpoint; this part of Projects is unavailable until the app is updated."
+        const val ENDPOINT_CHANGED = "This part of Projects is unavailable until the app is updated."
         private const val NOT_WIRED = "Projects are not wired to the account service in this build."
         private const val NO_SESSION = "Grok Build couldn't start a session for this key."
     }

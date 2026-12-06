@@ -109,7 +109,7 @@ class PaneSwapTest {
 
     private companion object {
         const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
-        const val CHAT_PLACEHOLDER = "Follow up"
+        const val CHAT_PLACEHOLDER = "Add a follow-up"
         const val MEDIA_CHAT = "Android mobile experience"
         const val FIGURE = "Sidebar drawer mid-gesture"
     }

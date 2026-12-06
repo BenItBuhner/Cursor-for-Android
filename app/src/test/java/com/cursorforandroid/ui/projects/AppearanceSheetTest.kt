@@ -46,7 +46,7 @@ class AppearanceSheetTest {
                 AppearanceSheet(current = current, onPick = { picked += it }, onDismiss = {})
             }
         }
-        compose.waitUntil(10_000) { compose.onAllNodesWithText("Icon and colour").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Icon and color").fetchSemanticsNodes().isNotEmpty() }
     }
 
     private val search: SemanticsNodeInteraction get() = compose.onAllNodes(hasSetTextAction()).onFirst()

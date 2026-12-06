@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -49,9 +50,17 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -64,27 +73,23 @@ import com.cursorforandroid.domain.MediaMarkup
 import com.cursorforandroid.domain.NewChatHome
 import com.cursorforandroid.domain.ProjectArrangement
 import com.cursorforandroid.domain.Repository
+import com.cursorforandroid.share.ShareTarget
 import com.cursorforandroid.ui.agents.AgentListUiState
 import com.cursorforandroid.ui.agents.AgentRowActions
 import com.cursorforandroid.ui.agents.ChatRowMenu
+import com.cursorforandroid.ui.components.AttachmentCounts
 import com.cursorforandroid.ui.components.ComposerAnchor
 import com.cursorforandroid.ui.components.ComposerBox
-import com.cursorforandroid.ui.components.StylusTextInput
-import com.cursorforandroid.ui.components.rememberComposerExpansion
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.onPlaced
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.platform.LocalDensity
-import kotlin.math.roundToInt
-import com.cursorforandroid.ui.components.LocalSendMotion
-import com.cursorforandroid.ui.components.SendMotion
 import com.cursorforandroid.ui.components.CursorCard
 import com.cursorforandroid.ui.components.CursorHeader
-import com.cursorforandroid.ui.components.FadingLazyColumn
 import com.cursorforandroid.ui.components.CursorIcons
 import com.cursorforandroid.ui.components.CursorPicker
+import com.cursorforandroid.ui.components.CursorSheet
+import com.cursorforandroid.ui.components.Dot
+import com.cursorforandroid.ui.components.FadingLazyColumn
+import com.cursorforandroid.ui.components.FlatIconButton
+import com.cursorforandroid.ui.components.HairlineDivider
+import com.cursorforandroid.ui.components.LocalSendMotion
 import com.cursorforandroid.ui.components.PickerAction
 import com.cursorforandroid.ui.components.PickerDismiss
 import com.cursorforandroid.ui.components.PickerDivider
@@ -94,37 +99,34 @@ import com.cursorforandroid.ui.components.PickerNote
 import com.cursorforandroid.ui.components.PickerPresentation
 import com.cursorforandroid.ui.components.PickerSection
 import com.cursorforandroid.ui.components.PickerWidths
-import com.cursorforandroid.ui.components.PopoverAnchor
-import com.cursorforandroid.ui.components.rememberComposerPickerAnchors
-import com.cursorforandroid.ui.components.CursorSheet
-import com.cursorforandroid.ui.components.Dot
-import com.cursorforandroid.ui.components.FlatIconButton
-import com.cursorforandroid.ui.components.HairlineDivider
 import com.cursorforandroid.ui.components.Pill
+import com.cursorforandroid.ui.components.PopoverAnchor
 import com.cursorforandroid.ui.components.PullRequestPill
 import com.cursorforandroid.ui.components.RefreshableSheetHeader
 import com.cursorforandroid.ui.components.RunningGlyph
+import com.cursorforandroid.ui.components.SendMotion
+import com.cursorforandroid.ui.components.StylusTextInput
+import com.cursorforandroid.ui.components.onContextClick
 import com.cursorforandroid.ui.components.pressable
 import com.cursorforandroid.ui.components.pullRequestTint
-import com.cursorforandroid.ui.components.AttachmentCounts
-import com.cursorforandroid.ui.conversation.LoadNoticeCard
-import com.cursorforandroid.ui.conversation.RECORD_FALLBACK_ASKED
+import com.cursorforandroid.ui.components.rememberComposerExpansion
+import com.cursorforandroid.ui.components.rememberComposerPickerAnchors
 import com.cursorforandroid.ui.components.rememberFilePicker
 import com.cursorforandroid.ui.components.rememberMediaPicker
 import com.cursorforandroid.ui.components.scrollEdgeFade
 import com.cursorforandroid.ui.components.stylusWriting
-import com.cursorforandroid.share.ShareTarget
 import com.cursorforandroid.ui.compose.LaunchRefusedHaptic
 import com.cursorforandroid.ui.compose.NewAgentUiState
 import com.cursorforandroid.ui.compose.NewAgentViewModel
 import com.cursorforandroid.ui.compose.rememberComposerMenuActions
 import com.cursorforandroid.ui.compose.rememberComposerVoice
+import com.cursorforandroid.ui.conversation.LoadNoticeCard
+import com.cursorforandroid.ui.conversation.NoticeAction
 import com.cursorforandroid.ui.theme.CursorDimens
 import com.cursorforandroid.ui.theme.CursorTheme
 import com.cursorforandroid.util.AppClock
 import com.cursorforandroid.util.TimeFormat
-import androidx.compose.ui.unit.IntOffset
-import com.cursorforandroid.ui.components.onContextClick
+import kotlin.math.roundToInt
 
 /**
  * The "New Chat" pane — the home of the official app: context selectors, the composer, then — as Settings › New chat
@@ -366,11 +368,9 @@ fun HomeScreen(
     }
     if (branchSheet) {
         BranchSheet(
-            repo = state.selectedRepo,
             branches = state.branches,
             selected = state.ref,
             fromCheckout = state.startsFromCheckout,
-            listedByAccount = state.branchesListedByAccount,
             onSelect = viewModel::setRef,
             onDismiss = { branchSheet = false },
             anchor = pickerAnchors.branch,
@@ -525,13 +525,20 @@ private fun LaunchRefusedHaptic(state: State<NewAgentUiState>) {
  */
 @Composable
 internal fun ComposerErrorLine(error: String, asked: String?, onDismiss: () -> Unit) {
-    if (asked != null) {
+    val uriHandler = LocalUriHandler.current
+    // A refusal that names GitHub is fixed on the dashboard's integrations page, so the card links there.
+    val connectGitHub: (@Composable RowScope.() -> Unit)? = if (ComposerErrorCopy.needsGitHub(error)) {
+        { NoticeAction("Connect GitHub", { uriHandler.openUri(ComposerErrorCopy.INTEGRATIONS_URL) }, Modifier.testTag("composer-connect-github")) }
+    } else {
+        null
+    }
+    if (asked != null || connectGitHub != null) {
         LoadNoticeCard(
             title = error,
-            detail = "$RECORD_FALLBACK_ASKED $asked",
             docked = false,
             onDismiss = onDismiss,
             titleTag = "composer-refusal-title",
+            actions = connectGitHub,
             modifier = Modifier.padding(top = 8.dp).testTag("composer-refusal"),
         )
         return
@@ -540,6 +547,17 @@ internal fun ComposerErrorLine(error: String, asked: String?, onDismiss: () -> U
         Icon(CursorIcons.Warning, null, tint = CursorTheme.colors.red, modifier = Modifier.size(14.dp))
         Spacer(Modifier.width(6.dp))
         Text(error, style = CursorTheme.typography.small, color = CursorTheme.colors.red, modifier = Modifier.testTag("composer-error"))
+    }
+}
+
+internal object ComposerErrorCopy {
+    /** Where Grok Build's GitHub integration is connected or given access to more repositories (its docs' link). */
+    const val INTEGRATIONS_URL = "https://grok.com/dashboard/integrations"
+
+    fun needsGitHub(error: String): Boolean {
+        val lower = error.lowercase()
+        // A refusal Extended mode answers says so itself; the link is for one only the integration can fix.
+        return "github" in lower && "extended mode" !in lower && listOf("app", "connect", "access", "install", "integration").any { it in lower }
     }
 }
 
@@ -611,18 +629,6 @@ private fun repositoryEntries(
         selected = !noRepo && repo.url == selected?.url,
         onPick = { onSelect(repo) },
     )
-    if (device != null && filter.isEmpty()) {
-        add(
-            PickerNote(
-                "device-note",
-                if (deviceRepo != null) {
-                    "${device.label} is checked out at ${deviceRepo.slug}. Grok Build runs a machine only in a checkout of the requested repository; pick another only if the worker was started with a root for it."
-                } else {
-                    "${device.label} reports no repository of its own (an any-repo worker): the one picked here is what the chat runs in."
-                },
-            ),
-        )
-    }
     unlisted.forEach { repo ->
         add(row("unlisted", repo, detail = if (deviceRepo?.url == repo.url) "on ${device?.label ?: "the device"}" else repo.slug.substringBeforeLast('/', "").takeIf { it.isNotEmpty() }))
     }
@@ -635,7 +641,7 @@ private fun repositoryEntries(
         restVisible.forEach { add(row("repo", it)) }
     }
     if (unavailable && repos.isEmpty()) {
-        add(PickerNote("unavailable", "Grok Build couldn't list your GitHub repositories right now (the endpoint is heavily rate limited). Refresh later or start without one."))
+        add(PickerNote("unavailable", "Couldn't load repositories"))
     }
     if (recentVisible.isEmpty() && restVisible.isEmpty() && repos.isNotEmpty()) {
         add(PickerNote("no-match", "No repositories match \"$filter\""))
@@ -646,7 +652,6 @@ private fun repositoryEntries(
         PickerAction(
             key = "none",
             label = NewAgentUiState.START_FROM_SCRATCH,
-            detail = if (device != null) "the worker's own directory" else "an empty cloud VM",
             icon = CursorIcons.Plus,
             selected = noRepo,
             dismiss = PickerDismiss.All,

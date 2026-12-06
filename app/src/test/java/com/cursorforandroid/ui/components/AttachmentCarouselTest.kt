@@ -207,7 +207,7 @@ class AttachmentCarouselTest {
                 ComposerBox(
                     value = "",
                     onValueChange = {},
-                    placeholder = "Follow up…",
+                    placeholder = "Add a follow-up",
                     onSend = {},
                     attachments = if (attached) listOf(image) else emptyList(),
                     onRemoveAttachment = { removedImages += it },

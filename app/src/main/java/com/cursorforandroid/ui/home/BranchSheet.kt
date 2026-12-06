@@ -3,7 +3,6 @@ package com.cursorforandroid.ui.home
 import androidx.compose.runtime.Composable
 import com.cursorforandroid.domain.BranchOption
 import com.cursorforandroid.domain.KnownBranches
-import com.cursorforandroid.domain.Repository
 import com.cursorforandroid.ui.components.CursorIcons
 import com.cursorforandroid.ui.components.CursorPicker
 import com.cursorforandroid.ui.components.PickerAction
@@ -26,13 +25,11 @@ import com.cursorforandroid.ui.components.pickerMatches
  */
 @Composable
 internal fun BranchSheet(
-    repo: Repository?,
     branches: List<BranchOption>,
     selected: String,
     onSelect: (String) -> Unit,
     onDismiss: () -> Unit,
     fromCheckout: Boolean = false,
-    listedByAccount: Boolean = false,
     anchor: PopoverAnchor? = null,
     presentation: PickerPresentation? = null,
 ) {
@@ -44,7 +41,7 @@ internal fun BranchSheet(
         width = PickerWidths.Default,
         presentation = presentation,
         testTag = BRANCH_PICKER_TAG,
-        entries = { query -> branchEntries(query, repo, branches, selected, fromCheckout, listedByAccount, onSelect) },
+        entries = { query -> branchEntries(query, branches, selected, fromCheckout, onSelect) },
     )
 }
 
@@ -52,11 +49,9 @@ internal const val BRANCH_PICKER_TAG = "branch-picker"
 
 private fun branchEntries(
     query: String,
-    repo: Repository?,
     branches: List<BranchOption>,
     selected: String,
     fromCheckout: Boolean,
-    listedByAccount: Boolean,
     onSelect: (String) -> Unit,
 ): List<PickerEntry> = buildList {
     val typed = query.trim()
@@ -68,9 +63,9 @@ private fun branchEntries(
     val offerTyped = unlisted && KnownBranches.isPlausibleRef(typed)
     if (typed.isEmpty()) {
         if (fromCheckout) {
-            add(PickerItem("default", "Current branch", subtitle = "The machine's checkout, on the branch it is on", icon = CursorIcons.GitBranch, selected = current.isEmpty(), onPick = { onSelect("") }))
+            add(PickerItem("default", "Current branch", icon = CursorIcons.GitBranch, selected = current.isEmpty(), onPick = { onSelect("") }))
         } else {
-            add(PickerItem("default", "Default branch", subtitle = "The repository's default branch", icon = CursorIcons.GitBranch, selected = current.isEmpty(), onPick = { onSelect("") }))
+            add(PickerItem("default", "Default branch", icon = CursorIcons.GitBranch, selected = current.isEmpty(), onPick = { onSelect("") }))
         }
         if (currentUnlisted || visible.isNotEmpty()) add(PickerDivider("default-divider"))
     }
@@ -93,8 +88,5 @@ private fun branchEntries(
     }
     if (typed.isNotEmpty() && visible.isEmpty() && !currentUnlisted && !offerTyped) {
         add(PickerNote("invalid", "\u201C$typed\u201D can't be a branch name"))
-    }
-    if (repo != null && !listedByAccount) {
-        add(PickerNote("note", "Grok Build's API can't list a repository's branches, so these are the ones your agents started from or pushed in ${repo.shortName}. Search for any other branch by name to use it."))
     }
 }

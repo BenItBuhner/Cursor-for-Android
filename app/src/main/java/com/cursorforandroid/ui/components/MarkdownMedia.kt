@@ -438,7 +438,7 @@ internal fun StoreFileCard(
             Text("Retry", style = CursorTheme.typography.small, color = colors.link, modifier = Modifier.pressable(onRetry, CursorTheme.shapes.base).padding(horizontal = 4.dp, vertical = 2.dp))
             Spacer(Modifier.width(4.dp))
         }
-        Text("Open on cursor.com", style = CursorTheme.typography.small, color = colors.link)
+        Text("Open on the web", style = CursorTheme.typography.small, color = colors.link)
     }
 }
 
@@ -486,7 +486,6 @@ internal fun MediaProblemRow(
         detail = listOfNotNull(notice ?: problem.detail, detail).joinToString(" · ").ifBlank { null },
         onRetry = onRetry,
         actions = actions,
-        asked = problem.asked,
         modifier = modifier.testTag("media-problem"),
     )
 }
@@ -544,8 +543,6 @@ private fun MediaErrorRow(
     onRetry: (() -> Unit)?,
     modifier: Modifier = Modifier,
     actions: List<Pair<String, () -> Unit>> = emptyList(),
-    /** The request a refusal answered and what came back, under the reason: which call it was, from a screenshot. */
-    asked: String? = null,
 ) {
     val colors = CursorTheme.colors
     val shape = CursorTheme.shapes.lg
@@ -564,7 +561,6 @@ private fun MediaErrorRow(
                 if (!detail.isNullOrBlank()) {
                     Text(detail, style = CursorTheme.typography.code, color = colors.textQuaternary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
-                asked?.let { Text("Asked: $it", style = CursorTheme.typography.code, color = colors.textQuaternary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("media-problem-asked")) }
             }
             if (onRetry != null) {
                 Spacer(Modifier.width(8.dp))

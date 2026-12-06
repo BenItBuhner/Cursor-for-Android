@@ -222,7 +222,7 @@ private fun FailedDialog(state: AgentLinkState.Failed, onOpenOnWeb: () -> Unit, 
         },
         confirmButton = {
             TextButton(onClick = onOpenOnWeb, modifier = Modifier.testTag(AgentLinkTags.OPEN_ON_WEB)) {
-                Text("Open on cursor.com", style = type.baseMedium, color = colors.link)
+                Text("Open on the web", style = type.baseMedium, color = colors.link)
             }
         },
         dismissButton = {

@@ -138,7 +138,7 @@ internal fun LoadNoticeRow(
     }
     LoadNoticeCard(title = notice.title, detail = notice.detail, tone = notice.tone, docked = docked, onDismiss = onDismiss, modifier = modifier.testTag(tag)) {
         NoticeAction("Retry", onRetry, Modifier.testTag(retryTag))
-        NoticeAction("Share diagnostics", onShareDiagnostics, Modifier.testTag(shareTag))
+        NoticeAction("Share details", onShareDiagnostics, Modifier.testTag(shareTag))
     }
 }
 

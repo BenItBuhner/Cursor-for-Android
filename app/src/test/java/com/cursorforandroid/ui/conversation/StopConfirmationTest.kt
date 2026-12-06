@@ -137,7 +137,6 @@ class StopConfirmationTest {
 
         tapComposerStop()
         compose.onNodeWithText(RunInterruption.Stop.title).assertIsDisplayed()
-        compose.onNodeWithText(RunInterruption.Stop.detail).assertIsDisplayed()
         compose.onNode(hasTestTag(RunStopTags.KEEP_RUNNING) and hasText(RunStopCopy.KEEP_RUNNING)).assertIsDisplayed()
         compose.onNode(hasTestTag(RunStopTags.CONFIRM) and hasText(RunInterruption.Stop.confirm)).assertIsDisplayed()
         // Nothing has gone to the server while the question stands.

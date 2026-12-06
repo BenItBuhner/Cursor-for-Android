@@ -162,7 +162,7 @@ class PopupMenusScreenshotTest {
             ComposerBox(
                 value = value,
                 onValueChange = { value = it },
-                placeholder = "Follow up…",
+                placeholder = "Add a follow-up",
                 onSend = {},
                 plusMenu = actions,
                 files = files,
@@ -277,12 +277,15 @@ class PopupMenusScreenshotTest {
         row(agent("release", "Latest release process", 28 * 60, branch = "cursor/release")),
     )
 
+    private val withReadAndDelete =
+        AgentRowActions({}, {}, {}, {}, { _, _ -> }, { _, _ -> }, {}, onToggleRead = {}, onDelete = {})
+
     private fun agentRow(mode: ThemeMode, name: String) {
         compose.setContent {
             Scene(mode) {
                 Column(Modifier.fillMaxWidth().padding(top = 24.dp)) {
                     rows.forEach { row ->
-                        AgentRowItem(row, selected = false, prefs = ListPreferences(), actions = AgentRowActions({}, {}, {}, {}, { _, _ -> }, { _, _ -> }, {}), nowMillis = NOW)
+                        AgentRowItem(row, selected = false, prefs = ListPreferences(), actions = withReadAndDelete, nowMillis = NOW)
                     }
                 }
             }

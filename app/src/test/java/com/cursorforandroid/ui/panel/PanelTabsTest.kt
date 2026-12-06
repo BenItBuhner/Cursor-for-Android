@@ -352,7 +352,7 @@ class PanelTabsTest {
         show()
         compose.onNodeWithTag("context-unavailable").assertIsDisplayed()
         assertThat(shown("Context needs Extended mode")).isTrue()
-        compose.onNodeWithText("Open on cursor.com").performClick()
+        compose.onNodeWithText("Open on the web").performClick()
         assertThat(asked).contains("url:https://cursor.com/agents/bc-root")
     }
 

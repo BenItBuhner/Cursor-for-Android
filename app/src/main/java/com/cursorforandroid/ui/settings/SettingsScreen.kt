@@ -72,7 +72,6 @@ object SettingsCopy {
     const val UNREAD_THIS_PHONE = "Unread only for chats from this phone"
     const val UNREAD_THIS_PHONE_DETAIL = "Others show as read until opened here."
     const val SHORTEN_PROJECTS = "Shorten long Projects list"
-    const val SHORTEN_PROJECTS_DETAIL = "Shows 5 until you tap Show more."
     const val GROUP_UPDATES = "Version and updates"
     const val SIGN_OUT = "Sign out"
     const val LEAVE_DEMO = "Leave demo"
@@ -288,7 +287,6 @@ private fun ShortenProjectsRow(graph: AppGraph) {
     val enabled by graph.prefs.shortenSidebarLists.collectAsStateWithLifecycle(initialValue = true, context = Dispatchers.Main.immediate)
     SettingsToggleRow(
         title = SettingsCopy.SHORTEN_PROJECTS,
-        description = SettingsCopy.SHORTEN_PROJECTS_DETAIL,
         checked = enabled,
         onCheckedChange = { scope.launch { graph.prefs.setShortenSidebarLists(it) } },
         modifier = Modifier.testTag(SettingsTags.SHORTEN_PROJECTS),
@@ -394,7 +392,7 @@ private fun UpdateRows(graph: AppGraph, open: (String) -> Unit, onDebug: () -> U
 
     SettingsRow(
         title = "Version ${graph.appVersion}",
-        description = updateStatusLine(state, graph.appVersion) + UpdateCopy.channelSuffix(channel),
+        description = (updateStatusLine(state, graph.appVersion) + UpdateCopy.channelSuffix(channel)).removePrefix(" · ").ifEmpty { null },
         descriptionColor = if (state is UpdateState.Failed) colors.red else colors.textTertiary,
         modifier = Modifier.longPressable(SettingsCopy.DEBUG_ACTION, onDebug).testTag(SettingsTags.VERSION_ROW),
         trailing = {
@@ -442,7 +440,6 @@ private fun UpdateRows(graph: AppGraph, open: (String) -> Unit, onDebug: () -> U
     HairlineDivider()
     SettingsToggleRow(
         title = "Check for updates automatically",
-        description = "Shows a new release in the sidebar. Nothing downloads or installs until you choose to here.",
         checked = autoUpdate,
         onCheckedChange = { scope.launch { updates.setAutoUpdate(it) } },
     )
@@ -458,7 +455,7 @@ private fun UpdateRows(graph: AppGraph, open: (String) -> Unit, onDebug: () -> U
         HairlineDivider()
         HintRow(
             title = "Allow installing updates",
-            description = "Required to install updates.",
+            description = null,
             onClick = { allowInstalls() },
         )
     }
@@ -483,7 +480,7 @@ private fun Modifier.longPressable(label: String, onLongPress: () -> Unit): Modi
 }
 
 private fun updateStatusLine(state: UpdateState, installedVersion: String): String = when (state) {
-    UpdateState.Idle -> "Not checked yet"
+    UpdateState.Idle -> ""
     UpdateState.Checking -> "Checking GitHub for a newer release…"
     is UpdateState.UpToDate -> "Up to date · ${checkedLabel(state.checkedAtMs)}"
     is UpdateState.Available ->

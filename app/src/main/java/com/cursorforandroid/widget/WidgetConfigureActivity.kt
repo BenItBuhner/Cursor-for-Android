@@ -74,7 +74,7 @@ class WidgetConfigureActivity : ComponentActivity() {
                 }
             }
             CursorTheme(mode = themeMode, oledBlack = oledBlack) {
-                WidgetConfigureScreen(title = kind.title, subtitle = kind.subtitle, onDone = scope.done, onClose = { finish() }) {
+                WidgetConfigureScreen(title = kind.title, onDone = scope.done, onClose = { finish() }) {
                     kind.Configure(scope)
                 }
             }
@@ -118,12 +118,11 @@ class WidgetConfigureActivity : ComponentActivity() {
 
 /** The chrome of the settings screen: header with Close and Done, then the kind's body in a scrolling column. */
 @Composable
-fun WidgetConfigureScreen(title: String, subtitle: String, onDone: () -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier, body: @Composable () -> Unit) {
+fun WidgetConfigureScreen(title: String, onDone: () -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier, body: @Composable () -> Unit) {
     val colors = CursorTheme.colors
     Column(modifier.fillMaxSize().background(colors.canvas)) {
         CursorHeader(
             title = title,
-            subtitle = subtitle,
             leading = { FlatIconButton(CursorIcons.Close, "Close", onClick = onClose) },
             trailing = {
                 Text(

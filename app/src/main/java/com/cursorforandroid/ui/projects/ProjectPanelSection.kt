@@ -61,7 +61,7 @@ fun projectPanelItems(
             agent == null -> sectionRow("project-not-loaded") { NoticeRow("This chat isn't loaded yet.", icon = CursorIcons.Clock) }
             parent != null -> sectionRow("project-coordinator-link") {
                 val role = when (parent.kind) {
-                    AgentParentKind.PROJECT_WORKER -> "A primary of"
+                    AgentParentKind.PROJECT_WORKER -> "An agent in"
                     AgentParentKind.SIDE_CHAT -> "A side chat of"
                     AgentParentKind.SUBAGENT -> "A subagent of"
                 }

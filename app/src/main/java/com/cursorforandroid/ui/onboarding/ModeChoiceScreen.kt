@@ -52,21 +52,16 @@ import kotlinx.coroutines.launch
  */
 object ModeChoiceCopy {
     const val TITLE = "Choose a mode"
-    const val LEAD = "Two ways this app can talk to Grok Build."
 
-    const val SDK_ONLY_TITLE = "SDK only"
-    const val SDK_ONLY_BODY =
-        "Uses only Grok Build's documented Cloud Agents API — everything Grok Build officially supports for third-party apps. No risk to your account."
+    const val SDK_ONLY_TITLE = "Standard"
+    const val SDK_ONLY_BODY = "Uses only Grok Build's documented API. No risk to your account."
 
     const val EXTENDED_TITLE = "Extended mode"
     const val EXTENDED_BODY =
-        "The full cloud experience — Projects, steering, queue, workspace files, remote desktop and more — through undocumented endpoints. " +
-            "This is against Grok Build's Terms of Service and can get an account restricted."
+        "Adds Projects, steering, the queue, workspace files and remote desktop through undocumented endpoints. " +
+            "Against Grok Build's Terms of Service; accounts can be restricted."
 
     const val CONTINUE = "Continue"
-
-    /** Shown once the warning has been declined: the choice fell back, and where it can be changed. */
-    const val DECLINED_NOTE = "Staying on SDK only. You can change this later in Settings."
 }
 
 /** Test tags, for the tests that drive the screen. */
@@ -75,7 +70,6 @@ object ModeChoiceTags {
     const val SDK_ONLY = "mode_choice_sdk_only"
     const val EXTENDED = "mode_choice_extended"
     const val CONTINUE = "mode_choice_continue"
-    const val NOTE = "mode_choice_note"
 }
 
 /**
@@ -95,7 +89,6 @@ fun ModeChoiceScreen(graph: AppGraph) {
     val acknowledgedAt by graph.extendedMode.acknowledgedAt.collectAsStateWithLifecycle(initialValue = null)
     var extendedSelected by rememberSaveable { mutableStateOf(false) }
     var dialogOpen by rememberSaveable { mutableStateOf(false) }
-    var declined by rememberSaveable { mutableStateOf(false) }
     // Not saveable: a recreation mid-write composes the screen again and the write it was waiting on lands regardless.
     var busy by remember { mutableStateOf(false) }
 
@@ -124,8 +117,6 @@ fun ModeChoiceScreen(graph: AppGraph) {
             Icon(CursorIcons.Cube, null, tint = colors.iconPrimary, modifier = Modifier.size(40.dp))
             Spacer(Modifier.height(22.dp))
             Text(ModeChoiceCopy.TITLE, style = type.pageTitle, color = colors.textPrimary)
-            Spacer(Modifier.height(6.dp))
-            Text(ModeChoiceCopy.LEAD, style = type.base, color = colors.textSecondary)
             Spacer(Modifier.height(22.dp))
 
             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -147,16 +138,6 @@ fun ModeChoiceScreen(graph: AppGraph) {
                 )
             }
 
-            if (declined) {
-                Spacer(Modifier.height(14.dp))
-                Text(
-                    ModeChoiceCopy.DECLINED_NOTE,
-                    style = type.small,
-                    color = colors.textTertiary,
-                    modifier = Modifier.semantics { testTag = ModeChoiceTags.NOTE },
-                )
-            }
-
             Spacer(Modifier.height(22.dp))
             CursorButton(
                 ModeChoiceCopy.CONTINUE,
@@ -174,7 +155,6 @@ fun ModeChoiceScreen(graph: AppGraph) {
             onCancel = {
                 dialogOpen = false
                 extendedSelected = false
-                declined = true
             },
             onConfirm = {
                 dialogOpen = false

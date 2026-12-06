@@ -31,6 +31,7 @@ import com.cursorforandroid.domain.EnvType
 import com.cursorforandroid.domain.MachineStatus
 import com.cursorforandroid.domain.ConversationControls
 import com.cursorforandroid.domain.MessageAttachment
+import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.PullRequestView
 import com.cursorforandroid.domain.RepoContents
 import com.cursorforandroid.domain.RepoFile
@@ -876,10 +877,10 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
                 is FileRead.Loaded -> if (read.source == FileRead.Source.Repository) FileView.Repository(read.file) else FileView.Workspace(read.file)
                 is FileRead.NotReadable -> FileView.Failed(path, read.reason, title = NO_COPY)
                 is FileRead.Failed -> when (read.reason) {
-                    FileRead.Reason.MachineAsleep -> FileView.Failed(path, "Wake it and the file is read again.", title = "The agent's machine is asleep", asked = read.asked, retryable = true, wakeable = true)
-                    FileRead.Reason.MachineGone -> FileView.Failed(path, "The chat expired or was archived, and its VM went with it; only what the transcript carried can be shown.", title = "The agent's machine is gone", asked = read.asked)
-                    FileRead.Reason.NotFound -> FileView.Failed(path, "It was moved or deleted, or went with a machine that was replaced.", title = "The agent's machine has no such file", asked = read.asked, retryable = true)
-                    FileRead.Reason.OutsideWorkspace -> FileView.Failed(path, AgentFileRepository.OUTSIDE_WORKSPACE + " This chat didn't include a copy.", title = "This file is outside the agent's workspace", asked = read.asked, copyablePath = path)
+                    FileRead.Reason.MachineAsleep -> FileView.Failed(path, "Wake it to read the file.", title = "The agent's machine is asleep", asked = read.asked, retryable = true, wakeable = true)
+                    FileRead.Reason.MachineGone -> FileView.Failed(path, "The chat's machine was removed.", title = "The agent's machine is gone", asked = read.asked)
+                    FileRead.Reason.NotFound -> FileView.Failed(path, "It may have been moved or deleted.", title = "The agent's machine has no such file", asked = read.asked, retryable = true)
+                    FileRead.Reason.OutsideWorkspace -> FileView.Failed(path, AgentFileRepository.OUTSIDE_WORKSPACE, title = "This file is outside the agent's workspace", asked = read.asked, copyablePath = path)
                     FileRead.Reason.Other -> FileView.Failed(path, read.message, asked = read.asked, retryable = read.retryable)
                 }
             }
@@ -970,12 +971,22 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
         }
     }
 
+    /** The pull request's primary button; the section reads the pull request again once the host has answered. */
+    suspend fun pullRequestAction(action: PullRequestAction): Result<String?> {
+        val url = graph.agents.agent(agentId)?.prUrl ?: return Result.failure(IllegalStateException("This chat has no pull request."))
+        return graph.reviews.act(agentId, url, action).map {
+            graph.agents.loadDetail(agentId)
+            readPullRequest(url, force = true)
+            null
+        }
+    }
+
     private fun <T> VmRead<T>.toLoad(): RemoteLoad<T> = when (this) {
         is VmRead.Loaded -> RemoteLoad.Loaded(value)
         is VmRead.NotAvailable -> RemoteLoad.Unsupported(reason)
         // The request and its answer under the words, as the transcript's notices print them; Retry always, since a
         // refusal this build reads as a removal has been a missing file before (Bennett's 2026-09-22 frame).
-        is VmRead.Failed -> RemoteLoad.Failed(listOfNotNull(message, asked?.let { "Asked: $it" }).joinToString("\n"))
+        is VmRead.Failed -> RemoteLoad.Failed(message)
     }
 
     // -- the repository browser --------------------------------------------------------------------------------------

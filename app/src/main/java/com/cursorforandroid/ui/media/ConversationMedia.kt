@@ -38,13 +38,6 @@ data class MediaEntry(
     /** A recording or a sound: the page has a player, the chrome its controls. */
     val isPlayable: Boolean get() = kind == Kind.Video || kind == Kind.Audio
 
-    /** "Image", "Video" or "Audio", for the caption's second line. */
-    val kindLabel: String get() = when (kind) {
-        Kind.Image -> "Image"
-        Kind.Video -> "Video"
-        Kind.Audio -> "Audio"
-    }
-
     /** What the viewer titles the page with: the caption if there is one, else the file's name. */
     val title: String get() = caption?.takeIf { it.isNotBlank() } ?: fileName
 

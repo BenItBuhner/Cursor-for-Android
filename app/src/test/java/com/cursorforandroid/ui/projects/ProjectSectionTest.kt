@@ -153,13 +153,13 @@ class ProjectSectionTest {
         show(state(actionsAvailable = true, subagents = listOf(subagent)))
 
         // The summary: how many primaries, when the Project last moved, who is working and who is waiting.
-        compose.onNodeWithText("2 primaries \u00B7 updated 10m").assertIsDisplayed()
+        compose.onNodeWithText("2 agents \u00B7 updated 10m").assertIsDisplayed()
         compose.onNodeWithText("1 working").assertIsDisplayed()
         compose.onNodeWithText("1 needs input").assertIsDisplayed()
         compose.onNodeWithTag("project-appearance").performClick()
         assertThat(tapped).contains("appearance")
 
-        compose.onNodeWithText("Primaries \u00B7 2").assertIsDisplayed()
+        compose.onNodeWithText("Agents \u00B7 2").assertIsDisplayed()
         compose.onNodeWithText("Stripe webhook handler").assertIsDisplayed()
         compose.onNodeWithText("Created \u00B7 cursor/stripe \u00B7 10m").assertIsDisplayed()
         compose.onNodeWithText("Usage events aggregation").assertIsDisplayed()
@@ -203,8 +203,8 @@ class ProjectSectionTest {
         show(state(actionsAvailable = false, context = ContextState.Unavailable(ProjectRepository.NEEDS_EXTENDED_MODE), notice = ProjectRepository.NEEDS_EXTENDED_MODE))
 
         compose.onNodeWithText("Stripe webhook handler").assertIsDisplayed()
-        compose.onNodeWithText("New primary").assertDoesNotExist()
-        compose.onNodeWithText("Adopt a chat").assertDoesNotExist()
+        compose.onNodeWithText("New agent").assertDoesNotExist()
+        compose.onNodeWithText("Add a chat").assertDoesNotExist()
         assertThat(compose.onAllNodesWithTag("project-appearance").fetchSemanticsNodes()).isEmpty()
         compose.onAllNodes(hasText(ProjectRepository.NEEDS_EXTENDED_MODE)).onFirst().assertExists()
         compose.onNodeWithContentDescription("Actions for Stripe webhook handler").performClick()
@@ -279,7 +279,7 @@ class ProjectSectionTest {
         current = ProjectViewState(projectId = "bc-p", root = root, hasSynced = false)
         compose.waitForIdle()
         compose.onNodeWithText("Loading\u2026").assertIsDisplayed()
-        compose.onNodeWithText("0 primaries \u00B7 updated 10m").assertIsDisplayed()
+        compose.onNodeWithText("0 agents \u00B7 updated 10m").assertIsDisplayed()
     }
 
     private fun dialogShown() = compose.onAllNodes(hasTestTag(RunStopTags.DIALOG)).fetchSemanticsNodes().isNotEmpty()

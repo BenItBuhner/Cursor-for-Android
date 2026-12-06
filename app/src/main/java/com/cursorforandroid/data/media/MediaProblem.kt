@@ -74,7 +74,7 @@ sealed interface MediaProblem {
     /** The agent's machine is not running: waking it (`WakeBackgroundComposer`) and reading again is the way on. */
     data class MachineAsleep(override val asked: String? = null) : MediaProblem {
         override val title: String get() = "The agent's machine is asleep"
-        override val detail: String get() = "Wake it and the file is read again."
+        override val detail: String get() = "Wake it to read the file."
         override val retryable: Boolean get() = true
         override val openable: Boolean get() = false
         override val wakeable: Boolean get() = true
@@ -83,7 +83,7 @@ sealed interface MediaProblem {
     /** The chat is over and its machine with it: nothing but what the transcript carried is left to show. */
     data class MachineGone(override val asked: String? = null) : MediaProblem {
         override val title: String get() = "The agent's machine is gone"
-        override val detail: String get() = "The chat expired or was archived, and its VM went with it; only what the transcript carried can be shown."
+        override val detail: String get() = "The chat's machine was removed."
         override val openable: Boolean get() = false
     }
 
@@ -93,7 +93,7 @@ sealed interface MediaProblem {
      */
     data class OutsideWorkspace(override val asked: String? = null) : MediaProblem {
         override val title: String get() = "This picture is outside the agent's workspace"
-        override val detail: String get() = "It was saved outside the agent's workspace, and Grok Build only lets apps read files inside it; this chat didn't include a copy."
+        override val detail: String get() = "It was saved outside the agent's workspace, so it can't be opened here."
         override val openable: Boolean get() = false
         /** Whether to offer "Ask the agent to copy it into the workspace", which drafts a follow-up. */
         val copyable: Boolean get() = true

@@ -115,9 +115,9 @@ class FirstRunFlowTest {
         graph = graph()
         launch(graph)
 
-        // The first screen says what the app is before it asks for anything.
+        // The first screen asks for the account and nothing else.
         waitForSignIn()
-        compose.onNodeWithText(SignInCopy.UNOFFICIAL).assertIsDisplayed()
+        compose.onNodeWithText(SignInCopy.LEAD).assertIsDisplayed()
         assertThat(tagged(ModeChoiceTags.SCREEN)).isFalse()
         assertThat(onScreen(HOME_PLACEHOLDER)).isFalse()
 
@@ -156,9 +156,8 @@ class FirstRunFlowTest {
         compose.onNodeWithText(ExtendedModeCopy.DIALOG_CANCEL).performClick()
         compose.waitUntil(10_000) { !tagged(ExtendedModeTags.DIALOG) }
 
-        // Fallen back, said so, still asking; the app is not behind the dialog.
+        // Fallen back, still asking; the app is not behind the dialog.
         compose.onNodeWithTag(ModeChoiceTags.SDK_ONLY).assertIsSelected()
-        compose.onNodeWithText(ModeChoiceCopy.DECLINED_NOTE).assertIsDisplayed()
         assertThat(pending()).isTrue()
         assertThat(onScreen(HOME_PLACEHOLDER)).isFalse()
 

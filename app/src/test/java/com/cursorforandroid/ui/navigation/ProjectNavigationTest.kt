@@ -89,7 +89,7 @@ class ProjectNavigationTest {
 
     /** The coordinator's chat is open: its name on the header, its follow-up composer, no Project view's coordinator row. */
     private fun assertCoordinatorChatOpen() {
-        waitForText("Follow up")
+        waitForText("Add a follow-up")
         waitForChat("Cesium billing launch")
         assertThat(onScreen("Plans the work and delegates it")).isFalse()
         assertThat(onScreen("Open coordinator chat")).isFalse()
@@ -125,8 +125,8 @@ class ProjectNavigationTest {
         val sections = compose.onAllNodes(hasTestTag("section-Header") or hasTestTag("section-Project") or hasTestTag("section-Changes")).fetchSemanticsNodes().sortedBy { it.boundsInRoot.top }
         assertThat(sections.map { it.config[SemanticsProperties.TestTag] }).containsExactly("section-Header", "section-Project", "section-Changes").inOrder()
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("project-new-primary"))
-        assertThat(onScreen("New primary")).isTrue()
-        assertThat(onScreen("Adopt a chat")).isTrue()
+        assertThat(onScreen("New agent")).isTrue()
+        assertThat(onScreen("Add a chat")).isTrue()
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasText("No shared context for this Project yet."))
         compose.onNodeWithTag("project-appearance").assertExists()
         // New primary opens its sheet.
@@ -149,7 +149,7 @@ class ProjectNavigationTest {
         waitForTab("panel-tab-project")
         compose.onNodeWithTag("panel-tab-details").performClick()
         compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("project-coordinator-link")).fetchSemanticsNodes().isNotEmpty() }
-        assertThat(onScreen("A primary of this chat")).isTrue()
+        assertThat(onScreen("An agent in")).isTrue()
         // That link opens the coordinator as a tab too, and from there the way back: the coordinator's chat as it was
         // left, its panel still open on the primary's tab, not a second copy of it stacked over the primary.
         compose.onNodeWithTag("project-coordinator-link").performClick()

@@ -36,7 +36,7 @@ internal fun SideChatsSection(state: PanelState, actions: PanelActions) {
         when (val load = state.sideChatsLoad) {
             RemoteLoad.Loading -> if (chats.isEmpty()) LoadingRow("Looking for side chats…")
             is RemoteLoad.Failed -> FailedRow(load.message, onRetry = if (load.retryable) ({ actions.refreshSideChats() }) else null)
-            is RemoteLoad.Loaded -> if (chats.isEmpty()) EmptyRow("No side chats yet", "A side chat branches off this conversation with its context, to explore a question without steering the agent off course.")
+            is RemoteLoad.Loaded -> if (chats.isEmpty()) EmptyRow("No side chats yet")
             // Not read, or not readable from here (the mode is off): the rows above are the whole of what is known.
             RemoteLoad.Idle, is RemoteLoad.Unsupported -> Unit
         }

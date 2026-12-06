@@ -15,8 +15,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -91,7 +93,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.contentDescription
@@ -328,6 +332,8 @@ object CursorPickerDefaults {
 
 /** Test tags shared by every picker. */
 object PickerTags {
+    /** The pinned actions under a picker's list. */
+    const val Footer = "picker-footer"
     const val Picker = "cursor-picker"
     const val Search = "cursor-picker-search"
     const val List = "cursor-picker-list"
@@ -992,32 +998,66 @@ private fun ColumnScope.PageBody(
     }
     val highlight = page.highlightIndex(entries)
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (highlight - 3).coerceAtLeast(0).takeIf { highlight > 6 } ?: 0)
-    LaunchedEffect(page.keyMoves) { if (page.keyMoves > 0) listState.reveal(page.highlightIndex(state.pageEntries(page))) }
+    LaunchedEffect(page.keyMoves) {
+        if (page.keyMoves > 0) {
+            val pageEntries = state.pageEntries(page)
+            // A row in the pinned footer is always in view; only the list's rows need scrolling to.
+            listState.reveal(page.highlightIndex(pageEntries).takeIf { it < PickerFooter.start(pageEntries) } ?: -1)
+        }
+    }
     val openKey = state.submenu?.key?.takeIf { page === state.root && state.cascade && state.submenuVisible.targetState }
-    FadingLazyColumn(
-        modifier = Modifier.fillMaxWidth().weight(1f, fill = false).testTag(PickerTags.List),
-        state = listState,
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = if (sheet) 4.dp else CursorDimens.menuInset),
-        surface = CursorTheme.colors.elevated,
-    ) {
-        itemsIndexed(entries, key = { _, entry -> entry.key }) { index, entry ->
-            val rowModifier = if (trackRows) {
-                Modifier.onGloballyPositioned { state.rowBounds[entry.key] = it.boundsInWindow().let { b -> IntRect(b.left.roundToInt(), b.top.roundToInt(), b.right.roundToInt(), b.bottom.roundToInt()) } }
-            } else {
-                Modifier
-            }
-            val highlighted = index == highlight || entry.key == openKey
-            val hover = { page.highlightKey = entry.key }
-            val pick = { state.activate(page, entry, canCascade) }
-            when (entry) {
-                is PickerSection -> PickerSectionHeader(entry.title, rowModifier, sheet)
-                is PickerItem -> PickerItemRow(entry, highlighted, metrics, rowModifier, sheet, open = entry.key == openKey, onHover = hover, onClick = pick)
-                is PickerToggle -> PickerToggleRow(entry, highlighted, metrics, rowModifier, sheet, onHover = hover, onClick = pick)
-                is PickerAction -> PickerActionRow(entry, highlighted, metrics, rowModifier, sheet, onHover = hover, onClick = pick)
-                is PickerNote -> PickerNoteText(entry.text, rowModifier, sheet)
-                is PickerDivider -> HairlineDivider(rowModifier.padding(vertical = CursorDimens.menuInset, horizontal = if (sheet) 12.dp else 0.dp))
+    // The actions at the foot ("Start from scratch", "Refresh") stay in view under the list, as the desktop's
+    // pickers keep their footer group outside the scroll area, instead of scrolling away with the rows.
+    val footerStart = PickerFooter.start(entries)
+    val listEntries = if (footerStart < entries.size) entries.subList(0, footerStart).dropLastWhile { it is PickerDivider } else entries
+    @Composable
+    fun EntryRow(index: Int, entry: PickerEntry) {
+        val rowModifier = if (trackRows) {
+            Modifier.onGloballyPositioned { state.rowBounds[entry.key] = it.boundsInWindow().let { b -> IntRect(b.left.roundToInt(), b.top.roundToInt(), b.right.roundToInt(), b.bottom.roundToInt()) } }
+        } else {
+            Modifier
+        }
+        val highlighted = index == highlight || entry.key == openKey
+        val hover = { page.highlightKey = entry.key }
+        val pick = { state.activate(page, entry, canCascade) }
+        when (entry) {
+            is PickerSection -> PickerSectionHeader(entry.title, rowModifier, sheet)
+            is PickerItem -> PickerItemRow(entry, highlighted, metrics, rowModifier, sheet, open = entry.key == openKey, onHover = hover, onClick = pick)
+            is PickerToggle -> PickerToggleRow(entry, highlighted, metrics, rowModifier, sheet, onHover = hover, onClick = pick)
+            is PickerAction -> PickerActionRow(entry, highlighted, metrics, rowModifier, sheet, onHover = hover, onClick = pick)
+            is PickerNote -> PickerNoteText(entry.text, rowModifier, sheet)
+            is PickerDivider -> HairlineDivider(rowModifier.padding(vertical = CursorDimens.menuInset, horizontal = if (sheet) 12.dp else 0.dp))
+        }
+    }
+    if (listEntries.isNotEmpty()) {
+        FadingLazyColumn(
+            modifier = Modifier.fillMaxWidth().weight(1f, fill = false).testTag(PickerTags.List),
+            state = listState,
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = if (sheet) 4.dp else CursorDimens.menuInset),
+            surface = CursorTheme.colors.elevated,
+        ) {
+            itemsIndexed(listEntries, key = { _, entry -> entry.key }) { index, entry -> EntryRow(index, entry) }
+        }
+    }
+    if (footerStart < entries.size) {
+        if (listEntries.isNotEmpty()) HairlineDivider(Modifier.padding(horizontal = if (sheet) 12.dp else 0.dp))
+        Column(Modifier.fillMaxWidth().padding(vertical = if (sheet) 4.dp else CursorDimens.menuInset).testTag(PickerTags.Footer)) {
+            for (index in footerStart until entries.size) {
+                val entry = entries[index]
+                if (entry !is PickerDivider) androidx.compose.runtime.key(entry.key) { EntryRow(index, entry) }
             }
         }
+    }
+}
+
+/** Where a page's pinned footer begins: the run of [PickerAction] rows (and hairlines) that ends its entries. */
+internal object PickerFooter {
+    fun start(entries: List<PickerEntry>): Int {
+        var start = entries.size
+        while (start > 0 && (entries[start - 1] is PickerAction || entries[start - 1] is PickerDivider)) start--
+        // Only actions after the list's own rows are a footer; a page of nothing but actions keeps them in the list.
+        while (start < entries.size && entries[start] is PickerDivider) start++
+        return if (start == 0 || entries.subList(start, entries.size).none { it is PickerAction }) entries.size else start
     }
 }
 
@@ -1048,18 +1088,33 @@ private fun Modifier.onHover(onHover: () -> Unit): Modifier = pointerInput(onHov
 }
 
 /** The row's inset highlight, concentric with the surface, and the row's press. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Modifier.pickerRowShell(highlighted: Boolean, sheet: Boolean, enabled: Boolean, role: Role?, onClick: () -> Unit): Modifier {
+private fun Modifier.pickerRowShell(highlighted: Boolean, sheet: Boolean, enabled: Boolean, role: Role?, onLongClick: (() -> Unit)? = null, onClick: () -> Unit): Modifier {
     val colors = CursorTheme.colors
     val shape = if (sheet) CursorTheme.shapes.base else CursorTheme.shapes.menuItem
     val interaction = remember { MutableInteractionSource() }
+    val rowRipple = ripple(color = colors.base, bounded = true)
     return this
         .fillMaxWidth()
         .padding(horizontal = if (sheet) 8.dp else CursorDimens.menuInset)
         .then(if (highlighted) Modifier.background(colors.fill, shape) else Modifier)
         .semantics { pickerHighlighted = highlighted }
         .clip(shape)
-        .clickable(interactionSource = interaction, indication = ripple(color = colors.base, bounded = true), enabled = enabled, role = role, onClick = onClick)
+        .then(
+            // Only a row with a long press (a model's pin) takes the combined gesture;
+            // every other row keeps the plain tap.
+            if (onLongClick != null) {
+                Modifier.combinedClickable(
+                    interaction, rowRipple, enabled = enabled, role = role,
+                    onLongClick = onLongClick, onClick = onClick,
+                )
+            } else {
+                Modifier.clickable(
+                    interaction, rowRipple, enabled = enabled, role = role, onClick = onClick,
+                )
+            },
+        )
 }
 
 @Composable
@@ -1082,17 +1137,22 @@ private fun PickerItemRow(
         item.iconTint != null -> item.iconTint
         else -> colors.iconSecondary
     }
+    // A row's own control (a model's pin) shows only while it is on; a long press flips it, so idle rows stay one tap.
+    val trailing = item.trailingAction?.takeIf { it.active }
+    val haptics = rememberHaptics()
+    val longPress = item.trailingAction?.let { action -> { haptics.toggle(!action.active); action.onClick() } }
     Row(
         modifier
             .onHover(onHover)
-            .pickerRowShell(highlighted, sheet, item.enabled, role = null, onClick = onClick)
+            .pickerRowShell(highlighted, sheet, item.enabled, role = null, onLongClick = longPress, onClick = onClick)
+            .semantics { item.trailingAction?.let { action -> customActions = listOf(CustomAccessibilityAction(action.contentDescription) { action.onClick(); true }) } }
             .semantics {
                 if (item.submenu == null || item.selected) selected = item.selected
                 if (item.submenu != null) stateDescription = if (open) "Submenu open" else "Has submenu"
             }
             .then(item.testTag?.let { Modifier.testTag(it) } ?: Modifier)
             .heightIn(min = metrics.row)
-            .padding(start = rowStart(sheet), end = if (item.trailingAction != null) 2.dp else rowEnd(sheet), top = if (item.subtitle != null) 6.dp else 0.dp, bottom = if (item.subtitle != null) 6.dp else 0.dp),
+            .padding(start = rowStart(sheet), end = if (trailing != null) 2.dp else rowEnd(sheet), top = if (item.subtitle != null) 6.dp else 0.dp, bottom = if (item.subtitle != null) 6.dp else 0.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (item.icon != null) {
@@ -1115,7 +1175,7 @@ private fun PickerItemRow(
             Spacer(Modifier.width(8.dp))
             Icon(CursorIcons.Check, null, tint = colors.accent, modifier = Modifier.size(CursorDimens.menuIcon))
         }
-        item.trailingAction?.let { action ->
+        trailing?.let { action ->
             Spacer(Modifier.width(2.dp))
             Box(
                 Modifier
@@ -1130,7 +1190,7 @@ private fun PickerItemRow(
         if (item.submenu != null) {
             Spacer(Modifier.width(6.dp))
             Icon(CursorIcons.ChevronRight, null, tint = if (open) colors.iconSecondary else colors.iconTertiary, modifier = Modifier.size(14.dp))
-            if (item.trailingAction != null) Spacer(Modifier.width(rowEnd(sheet) - 2.dp))
+            if (trailing != null) Spacer(Modifier.width(rowEnd(sheet) - 2.dp))
         }
     }
 }

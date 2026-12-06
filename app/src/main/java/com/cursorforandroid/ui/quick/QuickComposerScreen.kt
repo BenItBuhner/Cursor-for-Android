@@ -202,11 +202,9 @@ private fun QuickComposer(
     }
     if (branchSheet) {
         BranchSheet(
-            repo = state.selectedRepo,
             branches = state.branches,
             selected = state.ref,
             fromCheckout = state.startsFromCheckout,
-            listedByAccount = state.branchesListedByAccount,
             onSelect = viewModel::setRef,
             onDismiss = { branchSheet = false },
             anchor = pickerAnchors.branch,

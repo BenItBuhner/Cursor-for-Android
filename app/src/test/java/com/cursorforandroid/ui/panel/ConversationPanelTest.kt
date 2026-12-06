@@ -195,7 +195,7 @@ class ConversationPanelTest {
         assertThat(asked).contains("expanded:Usage=true")
         open(PanelSectionId.Changes)
         assertThat(asked).contains("expanded:Changes=false")
-        assertThat(shown("From the pull request · 3 files")).isFalse()
+        assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isEmpty()
 
         // Closed and opened again with what was remembered: Usage open, Changes closed, without a tap.
         asked.clear()
@@ -205,7 +205,7 @@ class ConversationPanelTest {
         panelOpen = true
         compose.waitForIdle()
         scrollTo("section-${PanelSectionId.Changes.name}")
-        assertThat(shown("From the pull request · 3 files")).isFalse()
+        assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isEmpty()
         assertThat(asked).contains("usage")
     }
 
@@ -226,7 +226,7 @@ class ConversationPanelTest {
         assertThat(compose.onAllNodesWithText("3 files").fetchSemanticsNodes()).isNotEmpty()
         // Changes is open by default and prefers the pull request's files once they are loaded.
         scrollTo("section-Changes")
-        assertThat(shown("From the pull request · 3 files")).isTrue()
+        assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isNotEmpty()
         assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).hasSize(3)
         // Opening the changes section asked for the pull request.
         assertThat(asked).contains("pr")
@@ -271,7 +271,7 @@ class ConversationPanelTest {
         state = PanelFixtures.loaded().copy(pullRequest = RemoteLoad.Idle, agent = PanelFixtures.agent.copy(branches = emptyList()))
         show()
         scrollTo("section-Changes")
-        assertThat(shown("From this conversation · 3 files")).isTrue()
+        assertThat(compose.onAllNodesWithTag("file-change").fetchSemanticsNodes()).isNotEmpty()
         val rows = compose.onAllNodesWithTag("file-change").fetchSemanticsNodes()
         assertThat(rows).hasSize(3)
         click("SettingsScreen.kt")
@@ -305,13 +305,13 @@ class ConversationPanelTest {
         open(PanelSectionId.PullRequest)
         assertThat(shown("Reading the pull request…")).isTrue()
 
-        state = state.copy(pullRequest = RemoteLoad.Unsupported("This pull request is on Origin. Reading it needs an Origin access token, which this app cannot mint yet.", "https://origin.cursor.com/a/r/pulls/1"))
+        state = state.copy(pullRequest = RemoteLoad.Unsupported("This pull request opens in the browser.", "https://origin.cursor.com/a/r/pulls/1"))
         compose.waitForIdle()
         scrollTo("section-unsupported")
         compose.onNodeWithTag("section-unsupported").assertIsDisplayed()
-        assertThat(shown("Origin access token")).isTrue()
+        assertThat(shown("This pull request opens in the browser.")).isTrue()
 
-        state = state.copy(pullRequest = RemoteLoad.Failed("GitHub's anonymous rate limit for this network is used up."))
+        state = state.copy(pullRequest = RemoteLoad.Failed("Too many requests right now. Try again in a few minutes."))
         compose.waitForIdle()
         scrollTo("section-failed")
         compose.onNodeWithTag("section-failed").assertIsDisplayed()
@@ -357,7 +357,7 @@ class ConversationPanelTest {
         // The recording from the stream and the artifact of the same path show once; the generated image without kept pixels is not a tile.
         assertThat(shown("theme-toggle.mp4")).isTrue()
         assertThat(shown("settings-dark.png")).isTrue()
-        assertThat(compose.onAllNodesWithText("Recording").fetchSemanticsNodes()).hasSize(1)
+        assertThat(compose.onAllNodesWithText("theme-toggle.mp4").fetchSemanticsNodes()).hasSize(1)
         // The artifacts that are not pictures follow the gallery as rows; the pictures are tiles, not rows too.
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasText("notes.md"))
         assertThat(compose.onAllNodesWithTag("artifact").fetchSemanticsNodes()).hasSize(1)

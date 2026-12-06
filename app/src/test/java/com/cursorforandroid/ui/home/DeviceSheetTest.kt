@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -89,10 +90,9 @@ class DeviceSheetTest {
     fun `cloud is the default row, remote holds the rest, and this phone is not offered`() {
         show()
         compose.onNodeWithText("Cloud").assertIsSelected()
-        compose.onNodeWithText("Hosted by Grok Build", substring = true, useUnmergedTree = true).assertExists()
         compose.onNodeWithText("This device").assertDoesNotExist()
         compose.onNodeWithText("Local").assertDoesNotExist()
-        compose.onNodeWithText("This phone can't run an agent itself", substring = true).assertExists()
+        compose.onAllNodes(hasText("This phone can't run an agent itself", substring = true)).assertCountEquals(0)
         compose.onNodeWithText("bennett").assertDoesNotExist()
         openRemote()
         compose.onNodeWithText("My machines").assertExists()

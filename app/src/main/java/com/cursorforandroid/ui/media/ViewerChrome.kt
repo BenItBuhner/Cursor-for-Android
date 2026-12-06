@@ -139,8 +139,10 @@ internal fun ViewerBottomBar(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.testTag("viewer-caption"),
             )
-            val detail = listOfNotNull(entry.fileName.takeIf { it != entry.title }, entry.kindLabel).joinToString(" · ")
-            Text(detail, style = CursorTheme.typography.small, color = Color.White.copy(alpha = 0.65f), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+            // The file's name under a caption that differs from it; never the kind alone, which the page already shows.
+            entry.fileName.takeIf { it != entry.title }?.let { detail ->
+                Text(detail, style = CursorTheme.typography.small, color = Color.White.copy(alpha = 0.65f), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+            }
         }
     }
 }

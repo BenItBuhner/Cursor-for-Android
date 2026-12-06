@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.cursorforandroid.AppGraph
 import com.cursorforandroid.data.api.userMessage
+import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.Agent
 import com.cursorforandroid.domain.AgentDiffFile
 import com.cursorforandroid.domain.AgentStoreRef
@@ -427,6 +428,7 @@ fun rememberPanelActions(
             }
             override fun answerQuestion(callId: String, answers: List<ToolPayload.Question.Answer>) = control { viewModel.answerQuestion(callId, answers) }
             override fun pauseRun() = control { viewModel.pauseRun() }
+            override fun pullRequestAction(action: PullRequestAction) = control { viewModel.pullRequestAction(action) }
             override fun resumeRun() = control { viewModel.resumeRun() }
             override fun stopRun() = control { viewModel.stopRun() }
             override fun wake() = control { viewModel.wake() }

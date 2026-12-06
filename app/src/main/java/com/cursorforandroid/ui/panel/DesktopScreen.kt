@@ -26,10 +26,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -53,13 +51,13 @@ import androidx.compose.ui.window.DialogProperties
 import com.cursorforandroid.domain.DesktopFailure
 import com.cursorforandroid.domain.DesktopPage
 import com.cursorforandroid.domain.DesktopSession
-import com.cursorforandroid.domain.DesktopStep
 import com.cursorforandroid.domain.DesktopTrace
 import com.cursorforandroid.ui.components.CursorButton
 import com.cursorforandroid.ui.components.CursorIcons
 import com.cursorforandroid.ui.components.CursorToggle
 import com.cursorforandroid.ui.components.FlatIconButton
 import com.cursorforandroid.ui.components.HairlineDivider
+import com.cursorforandroid.ui.components.pressable
 import com.cursorforandroid.ui.components.SpinnerRing
 import com.cursorforandroid.ui.components.fadingVerticalScroll
 import com.cursorforandroid.ui.theme.CursorTheme
@@ -161,7 +159,7 @@ fun DesktopScreen(
         Box(Modifier.fillMaxSize()) {
             when (state) {
                 DesktopState.Idle -> Unit
-                is DesktopState.Opening -> ProgressView(state.trace, Modifier.align(Alignment.Center))
+                is DesktopState.Opening -> ProgressView(Modifier.align(Alignment.Center))
                 is DesktopState.Failed -> FailureView(state.failure, onRetry = { onRetry(viewOnly) }, onShare = { onShare(state.failure.trace.report()) }, onClose = onClose, modifier = Modifier.align(Alignment.Center))
                 is DesktopState.Open -> {
                     val current = viewer!!
@@ -174,8 +172,8 @@ fun DesktopScreen(
                         current.watch(onFail)
                     }
                     when (val p = current.phase) {
-                        ViewerPhase.LoadingPage, ViewerPhase.StartingScript, ViewerPhase.Connecting -> ProgressView(current.trace, Modifier.align(Alignment.Center))
-                        is ViewerPhase.Connected -> if (!p.firstFrame) ProgressView(current.trace, Modifier.align(Alignment.Center))
+                        ViewerPhase.LoadingPage, ViewerPhase.StartingScript, ViewerPhase.Connecting -> ProgressView(Modifier.align(Alignment.Center))
+                        is ViewerPhase.Connected -> if (!p.firstFrame) ProgressView(Modifier.align(Alignment.Center))
                         is ViewerPhase.Ended -> FailureView(
                             DesktopFailure.Unreachable(endedMessage(p), current.trace),
                             title = if (p.clean) "The desktop closed the connection" else "The desktop connection dropped",
@@ -193,60 +191,30 @@ fun DesktopScreen(
 
 private fun statusLine(state: DesktopState, phase: ViewerPhase?): String = when (state) {
     DesktopState.Idle -> ""
-    is DesktopState.Opening -> state.trace.current?.let { "${it.name}…" } ?: "Finding the machine…"
-    is DesktopState.Failed -> state.failure.trace.lastFailed?.let { "Failed at ${it.name}" } ?: "Couldn't open the desktop"
-    is DesktopState.Open -> {
-        val port = state.session.port?.let { "port $it" }
-        when (phase) {
-            null, ViewerPhase.LoadingPage -> "Loading the viewer"
-            ViewerPhase.StartingScript -> "Starting noVNC"
-            ViewerPhase.Connecting -> listOfNotNull("Connecting", port).joinToString(" · ")
-            is ViewerPhase.Connected -> listOfNotNull(if (phase.firstFrame) "Connected" else "Connected · waiting for the first frame", phase.desktopName?.takeIf { it.isNotBlank() }, port).joinToString(" · ")
-            is ViewerPhase.Ended -> if (phase.clean) "Disconnected by the desktop" else "The connection dropped"
-        }
+    is DesktopState.Opening -> "Connecting…"
+    is DesktopState.Failed -> "Not connected"
+    is DesktopState.Open -> when (phase) {
+        null, ViewerPhase.LoadingPage, ViewerPhase.StartingScript, ViewerPhase.Connecting -> "Connecting…"
+        is ViewerPhase.Connected -> if (phase.firstFrame) "Connected" else "Connecting…"
+        is ViewerPhase.Ended -> "Disconnected"
     }
 }
 
 private fun endedMessage(ended: ViewerPhase.Ended): String = when {
     ended.reason != null -> "Disconnected: ${ended.reason}"
-    ended.clean -> "The desktop closed the connection in order: the VM may have stopped, or the session was ended elsewhere."
-    else -> "The connection dropped: the VM may have stopped, the network changed, or the desktop ticket ran out."
+    ended.clean -> "The desktop closed the connection."
+    else -> "The connection dropped."
 }
 
-/** The steps so far, the running one with a spinner: what the reader waits on, by name. */
+/** One line while the desktop connects; the steps behind it go to the diagnostics, not the screen. */
 @Composable
-private fun ProgressView(trace: DesktopTrace, modifier: Modifier = Modifier) {
+private fun ProgressView(modifier: Modifier = Modifier) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
-    Column(modifier.padding(24.dp), horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        val shown = trace.steps.takeLast(5)
-        if (shown.isEmpty()) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                SpinnerRing(size = 14.dp, color = colors.textSecondary)
-                Spacer(Modifier.width(10.dp))
-                Text("Finding the machine…", style = type.base, color = colors.textSecondary)
-            }
-        }
-        shown.forEach { step -> StepRow(step) }
-    }
-}
-
-@Composable
-private fun StepRow(step: DesktopStep) {
-    val colors = CursorTheme.colors
-    val type = CursorTheme.typography
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("desktop-step")) {
-        when {
-            step.isRunning -> SpinnerRing(size = 14.dp, color = colors.textSecondary)
-            step.failed -> Icon(CursorIcons.Warning, null, tint = colors.red, modifier = Modifier.size(14.dp))
-            else -> Icon(CursorIcons.Check, null, tint = colors.green, modifier = Modifier.size(14.dp))
-        }
+    Row(modifier.padding(24.dp).testTag("desktop-progress"), verticalAlignment = Alignment.CenterVertically) {
+        SpinnerRing(size = 14.dp, color = colors.textSecondary)
         Spacer(Modifier.width(10.dp))
-        Column {
-            Text(step.name.replaceFirstChar { it.uppercase() }, style = type.base, color = if (step.isRunning) colors.textPrimary else colors.textSecondary)
-            val detail = listOfNotNull(step.outcome, step.durationMillis?.let { "$it ms" }).joinToString(" · ")
-            if (detail.isNotEmpty()) Text(detail, style = type.small, color = if (step.failed) colors.red else colors.textQuaternary, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        }
+        Text("Connecting to the desktop…", style = type.base, color = colors.textSecondary)
     }
 }
 
@@ -259,22 +227,21 @@ private fun StepRow(step: DesktopStep) {
 private fun FailureView(failure: DesktopFailure, onRetry: () -> Unit, onShare: () -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier, title: String? = null) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
-    val failed = failure.trace.lastFailed
     // Over black, or over the desktop's last frame when the connection ended: dissolved into whatever is behind.
     Column(modifier.padding(24.dp).fadingVerticalScroll(surface = Color.Unspecified).testTag("desktop-failure"), horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(title ?: failed?.let { "Failed at ${it.name}" } ?: "Couldn't open the desktop", style = type.title, color = colors.textPrimary)
+        Text(title ?: "Couldn't open the desktop", style = type.title, color = colors.textPrimary)
         Text(failure.message, style = type.base, color = colors.textSecondary, modifier = Modifier.testTag("desktop-failure-message"))
-        if (failure.trace.steps.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 4.dp)) {
-                failure.trace.steps.takeLast(6).forEach { step -> StepRow(step) }
-            }
-        }
-        failure.trace.host?.let { host -> Text("Endpoint: $host${failure.trace.port?.let { ":$it" } ?: ""}", style = type.small, color = colors.textQuaternary) }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
             if (failure.retryable) CursorButton("Retry", onRetry, icon = CursorIcons.Refresh, height = 30.dp, modifier = Modifier.testTag("desktop-retry"))
-            CursorButton("Share diagnostics", onShare, icon = CursorIcons.Link, height = 30.dp, modifier = Modifier.testTag("desktop-share-diagnostics"))
             CursorButton("Close", onClose, height = 30.dp)
         }
+        // The step-by-step trace, for a bug report: a quiet link rather than a button the reader has to weigh.
+        Text(
+            "Share details",
+            style = type.small,
+            color = colors.textQuaternary,
+            modifier = Modifier.padding(top = 2.dp).pressable(onShare, CursorTheme.shapes.base).padding(vertical = 4.dp).testTag("desktop-share-diagnostics"),
+        )
     }
 }
 

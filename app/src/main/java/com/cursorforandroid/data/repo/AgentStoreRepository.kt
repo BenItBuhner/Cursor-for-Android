@@ -189,10 +189,10 @@ class AgentStoreRepository(
         const val RECENTS_LIMIT = 8
         const val RECENTS_DEPTH = 3
 
-        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: the Project's Context and your files are read through Grok Build's account service."
+        const val NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to see Context."
         const val NOT_WIRED = "Context is not wired to the account service in this build."
         const val NO_DEMO_STORE = "The demo has no Context to show."
-        const val ENDPOINT_CHANGED = "Grok Build changed a private endpoint; Context is unavailable until the app is updated."
+        const val ENDPOINT_CHANGED = "Context is unavailable until the app is updated."
 
         /** The words a failed store read shows; a method Cursor no longer offers is named as such rather than as an error. */
         fun failure(t: Throwable): VmRead.Failed = when (t) {

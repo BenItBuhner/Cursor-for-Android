@@ -60,16 +60,15 @@ class DesktopScreenTest {
         .begin("probe t-pod-1-26058.us-east1.cursorvm.com", 1_300)
 
     @Test
-    fun `while the machine is found the steps show by name, the running one first in the status line`() {
+    fun `while the machine is found one plain line shows, without hosts or step names`() {
         state = DesktopState.Opening(opening, viewOnly = false)
         show()
         compose.onNodeWithTag("desktop-screen").assertIsDisplayed()
-        assertThat(compose.onAllNodesWithTag("desktop-step").fetchSemanticsNodes()).hasSize(2)
-        assertThat(shown("GetMachine")).isTrue()
-        assertThat(shown("pod pod-1 in us-east1")).isTrue()
-        assertThat(shown("300 ms")).isTrue()
+        // One plain line while it connects: the steps go to the shared details, not the screen.
+        compose.onNodeWithTag("desktop-progress").assertIsDisplayed()
+        assertThat(shown("GetMachine")).isFalse()
+        assertThat(shown("cursorvm.com")).isFalse()
         compose.onNodeWithTag("desktop-connection").assertIsDisplayed()
-        assertThat(shown("probe t-pod-1-26058.us-east1.cursorvm.com…")).isTrue()
         // No viewer yet: no control switch to flip.
         assertThat(compose.onAllNodesWithTag("desktop-control-toggle").fetchSemanticsNodes()).isEmpty()
         compose.onNodeWithContentDescription("Reconnect").performClick()
@@ -77,17 +76,18 @@ class DesktopScreenTest {
     }
 
     @Test
-    fun `a failure names the step, quotes the reason, offers a retry where one can help and shares the redacted report`() {
+    fun `a failure says what went wrong, offers a retry where one can help and shares the redacted report`() {
         val trace = opening.end("probe t-pod-1-26058.us-east1.cursorvm.com", 1_800, "HTTP 403", failed = true)
             .begin("probe t-pod-1-6080.us-east1.cursorvm.com", 1_800).end("probe t-pod-1-6080.us-east1.cursorvm.com", 11_800, "timed out", failed = true)
             .withEndpoint("t-pod-1-6080.us-east1.cursorvm.com", null)
-        state = DesktopState.Failed(DesktopFailure.Unreachable("The desktop refused this ticket (HTTP 403).", trace))
+        state = DesktopState.Failed(DesktopFailure.Unreachable("The desktop refused the connection.", trace))
         show()
         compose.onNodeWithTag("desktop-failure").assertIsDisplayed()
-        assertThat(shown("Failed at probe t-pod-1-6080.us-east1.cursorvm.com")).isTrue()
+        assertThat(shown("Couldn't open the desktop")).isTrue()
         compose.onNodeWithTag("desktop-failure-message").assertIsDisplayed()
-        assertThat(shown("HTTP 403")).isTrue()
-        assertThat(shown("Endpoint: t-pod-1-6080.us-east1.cursorvm.com")).isTrue()
+        assertThat(shown("refused the connection")).isTrue()
+        // The host and the step trace stay in the shared details, off the screen.
+        assertThat(shown("cursorvm.com")).isFalse()
         compose.onNodeWithTag("desktop-retry").performClick()
         assertThat(asked).contains("retry:view")
         compose.onNodeWithTag("desktop-share-diagnostics").performClick()
@@ -105,7 +105,7 @@ class DesktopScreenTest {
         val trace = DesktopTrace("bc-1").begin(DesktopTrace.GET_MACHINE, 0).end(DesktopTrace.GET_MACHINE, 200, "MACHINE_NOT_PROVISIONED", failed = true)
         state = DesktopState.Failed(DesktopFailure.NoDesktop("The chat has no VM (MACHINE_NOT_PROVISIONED).", trace, MachineUnavailableReason.MACHINE_NOT_PROVISIONED))
         show()
-        assertThat(shown("Failed at GetMachine")).isTrue()
+        assertThat(shown("Couldn't open the desktop")).isTrue()
         assertThat(compose.onAllNodesWithTag("desktop-retry").fetchSemanticsNodes()).isEmpty()
         compose.onNodeWithTag("desktop-share-diagnostics").assertIsDisplayed()
     }
@@ -117,8 +117,7 @@ class DesktopScreenTest {
         compose.onNodeWithTag("desktop-screen").assertIsDisplayed()
         assertThat(shown("In control")).isTrue()
         // Under Robolectric the page never loads, so the viewer sits on its first step and says so.
-        assertThat(shown("Loading the viewer")).isTrue()
-        assertThat(shown("Viewer page")).isTrue()
+        assertThat(shown("Connecting…")).isTrue()
         compose.onNodeWithTag("desktop-control-toggle").performClick()
         assertThat(asked).contains("viewonly:true")
         compose.onNodeWithContentDescription("Reconnect").performClick()

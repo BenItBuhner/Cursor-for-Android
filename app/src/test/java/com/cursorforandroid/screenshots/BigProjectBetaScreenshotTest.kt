@@ -147,7 +147,7 @@ class BigProjectBetaScreenshotTest {
                             ComposerBox(
                                 value = "",
                                 onValueChange = {},
-                                placeholder = "Follow up…",
+                                placeholder = "Add a follow-up",
                                 onSend = {},
                                 isRunning = false,
                                 onStop = {},

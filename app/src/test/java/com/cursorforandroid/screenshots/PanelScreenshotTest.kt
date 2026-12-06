@@ -39,6 +39,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.data.FakeCursorApi
 import com.cursorforandroid.data.api.dto.DownloadArtifactResponseDto
 import com.cursorforandroid.data.media.MediaLoader
@@ -245,6 +246,19 @@ class PanelScreenshotTest {
         capture("41_panel_pull_request")
     }
 
+    /** Extended mode: the pull request's primary button (Merge here) beside Open in browser. */
+    @Test
+    fun pullRequestMergeButton() {
+        compose.setContent { Panel(PanelFixtures.loaded().copy(capabilities = Capabilities.EXTENDED)) }
+        toggle(PanelSectionId.Header)
+        toggle(PanelSectionId.Changes)
+        toggle(PanelSectionId.PullRequest)
+        val button = hasTestTag("pull-request-action")
+        compose.waitUntil(10_000) { compose.onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("panel-sections").performScrollToNode(button)
+        capture("1173_panel_pull_request_merge")
+    }
+
     /** The Artifacts section: the gallery of what the chat produced, the files under it, and the usage below. */
     @Test
     fun artifactsUsage() {
@@ -263,8 +277,8 @@ class PanelScreenshotTest {
     fun degradedStates() {
         val state = PanelFixtures.loaded().copy(
             agent = PanelFixtures.agent.copy(branches = listOf(PanelFixtures.agent.branches.single().copy(prUrl = "https://origin.cursor.com/bennett/cursor-for-android/pulls/97"))),
-            pullRequest = RemoteLoad.Unsupported("This pull request is on Origin. Reading it needs an Origin access token, which this app cannot mint yet.", "https://origin.cursor.com/bennett/cursor-for-android/pulls/97"),
-            artifacts = RemoteLoad.Failed("GitHub's anonymous rate limit for this network is used up."),
+            pullRequest = RemoteLoad.Unsupported("This pull request opens in the browser.", "https://origin.cursor.com/bennett/cursor-for-android/pulls/97"),
+            artifacts = RemoteLoad.Failed("Too many requests right now. Try again in a few minutes."),
             usage = RemoteLoad.Loading,
         )
         compose.setContent { Panel(state) }

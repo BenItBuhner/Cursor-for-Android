@@ -6,6 +6,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performCustomAccessibilityActionWithLabel
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -200,17 +204,24 @@ class ModelSheetTest {
         show(listOf(sonnet, composer), selected = null)
         compose.onAllNodes(hasText("Claude 4.6 Sonnet") and hasSubmenu).assertCountEquals(0)
         compose.onAllNodes(hasText("Composer 2") and hasSubmenu).assertCountEquals(1)
-        compose.onNodeWithContentDescription("Pin Claude 4.6 Sonnet").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Pin Composer 2").assertIsDisplayed()
+        // An unpinned row shows no pin; the pin is its long press, and TalkBack's custom action.
+        compose.onAllNodesWithContentDescription("Pin Claude 4.6 Sonnet").assertCountEquals(0)
+        compose.onNode(hasCustomAction("Pin Claude 4.6 Sonnet")).assertIsDisplayed()
+        compose.onNode(hasCustomAction("Pin Composer 2")).assertIsDisplayed()
     }
 
+    private fun hasCustomAction(label: String) = SemanticsMatcher("has custom action $label") { node ->
+        node.config.getOrElse(SemanticsActions.CustomActions) { emptyList() }.any { it.label == label }
+    }
+
+    @OptIn(ExperimentalTestApi::class)
     @Test
     fun `pinning a model reports it and an already-pinned model can be unpinned`() {
         show(listOf(composer, grok), pinnedIds = listOf(composer.id))
         compose.onNodeWithContentDescription("Unpin Composer 2").performClick()
         compose.waitForIdle()
         assertThat(pinned).isEmpty()
-        compose.onNodeWithContentDescription("Pin Cursor Grok 4.6").performClick()
+        compose.onNode(hasCustomAction("Pin Cursor Grok 4.6")).performCustomAccessibilityActionWithLabel("Pin Cursor Grok 4.6")
         compose.waitForIdle()
         assertThat(pinned).containsExactly(grok.id)
         compose.onNodeWithContentDescription("Unpin Cursor Grok 4.6").assertIsDisplayed()

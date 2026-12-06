@@ -530,13 +530,9 @@ fun ConversationScreen(
                         // The public API has no rename; the demo renames its in-memory row, Extended mode the account's.
                         if (isDemo || extendedMode) CursorMenuItem("Rename", CursorIcons.Pencil) { menuOpen = false; renameOpen = true }
                         CursorMenuItem("Reload transcript", CursorIcons.Refresh) { menuOpen = false; viewModel.reloadTranscript() }
-                        CursorMenuItem("Open on cursor.com", CursorIcons.ExternalLink) { menuOpen = false; agent?.url?.let(uriHandler::openUri) }
+                        CursorMenuItem("Open on the web", CursorIcons.ExternalLink) { menuOpen = false; agent?.url?.let(uriHandler::openUri) }
                         CursorMenuItem("Copy link", CursorIcons.Copy) { menuOpen = false; agent?.url?.let { clipboard.setText(AnnotatedString(it)) } }
                         CursorMenuItem("Share…", CursorIcons.Link) { menuOpen = false; panelActions.shareText(agent?.url ?: CursorEndpoints.webUrl(agentId)) }
-                        // The load's redacted account of this chat (see [TranscriptDiagnostics]), from any chat that
-                        // looks wrong — not only one that has failed outright: window bounds, runs and their order,
-                        // each turn's trace state, the live follow, the last errors; no message text.
-                        CursorMenuItem("Share diagnostics", CursorIcons.Warning) { menuOpen = false; scope.launch { panelActions.shareText(viewModel.loadDiagnosticsReport()) } }
                         // The agent's VM desktop (Extended mode): view it, or take control of it to try what it is
                         // building. A Remote Control chat's machine has no desktop to reach from here.
                         if (canOpenDesktop) {
@@ -556,6 +552,10 @@ fun ConversationScreen(
                         } else {
                             CursorMenuItem("Archive", CursorIcons.Archive) { menuOpen = false; viewModel.archive(onDone = { onBack?.invoke() }) }
                         }
+                        // The load's redacted account of this chat (see [TranscriptDiagnostics]), from any chat that
+                        // looks wrong: window bounds, runs and their order, each turn's trace state, the last errors;
+                        // no message text. Last, as the web's menu keeps its rarely used rows.
+                        CursorMenuItem("Report a problem", CursorIcons.Warning) { menuOpen = false; scope.launch { panelActions.shareText(viewModel.loadDiagnosticsReport()) } }
                     }
                 }
             },
@@ -828,7 +828,6 @@ fun ConversationScreen(
             transcript = transcriptMessageIds,
             scrolledAway = { !transcriptScroll.following && TranscriptScroll.offBottom(listState.layoutInfo) },
         )
-        val willQueue = isActive || queue.isNotEmpty() || (accountQueue && controls.queue.isNotEmpty())
         // The composer and the strips over it dock at the bottom (composerDockPadding): the gutter at each side, and
         // under the box a gap a shade wider than the gutter, above the keyboard's edge while there is one and above
         // the navigation bar — or the window's edge — otherwise. The transcript above takes whatever height is left
@@ -953,13 +952,8 @@ fun ConversationScreen(
                     ComposerBox(
                         value = draft,
                         onValueChange = viewModel::setDraft,
-                        placeholder = when {
-                            archived -> "Unarchive to follow up"
-                            // A send now joins the queue rather than interrupting; the placeholder says so before the tap.
-                            willQueue && accountQueue -> "Follow up (queues on your account)…"
-                            willQueue -> "Follow up (sends when the turn ends)…"
-                            else -> "Follow up…"
-                        },
+                        // The desktop's words; whether a send queues shows on the queued row itself, not in the placeholder.
+                        placeholder = if (archived) "Unarchive to follow up" else "Add a follow-up",
                         onSend = {
                             val takeoff = composerAnchor.takeoff()
                             val before = presentedState.value.userMessages.mapTo(HashSet()) { it.id }
@@ -1067,7 +1061,7 @@ fun ConversationScreen(
             // catalog no longer offers it. Picking the row keeps whatever the chat has been using.
             noModelRow = when {
                 picker.current != null -> null
-                picker.currentAssumed -> NoModelRow("Current model", "Auto, assumed: Grok Build doesn't report this chat's model to the app. Follow-ups keep the model it has been using.")
+                picker.currentAssumed -> NoModelRow("Current model", "Follow-ups use the chat's current model.")
                 else -> NoModelRow(
                     "Current model",
                     picker.currentLabel?.let { label -> listOfNotNull(label, picker.currentDetail).joinToString(" · ") } ?: "Keep the model this chat has been using",
@@ -1143,12 +1137,11 @@ internal fun RecordFallbackRow(fallback: RecordFallback, onRetry: () -> Unit, on
  * a day after the run), which only the account's record still holds.
  */
 internal const val RECORD_FALLBACK_TITLE = "Account transcript unavailable"
-/** Ahead of the request path and the server's answer, as sent and as received (see `RecordFallback.asked`). */
-internal const val RECORD_FALLBACK_ASKED = "Asked:"
-internal const val RECORD_FALLBACK_DETAIL = "Showing the transcript and the runs' logs. Turns older than about a day have no activity to show until the account's copy can be read again."
+/** Under a record fallback's title: what the transcript shows meanwhile. */
+internal const val RECORD_FALLBACK_DETAIL = "Showing what this device has. Older activity appears once the full transcript loads."
 
 /** Under a transcript that could not be refreshed (see [LoadNotices.loadError]): the agent is not what failed. */
-internal const val TRANSCRIPT_REFRESH_DETAIL = "The agent isn't affected: this is only the app's copy of the chat, shown as last read."
+internal const val TRANSCRIPT_REFRESH_DETAIL = "The agent isn't affected."
 
 /**
  * The same row when Cursor's server failed to send the record, its retries spent (see `RecordFallback.serverError`):
@@ -1157,8 +1150,8 @@ internal const val TRANSCRIPT_REFRESH_DETAIL = "The agent isn't affected: this i
  */
 internal const val RECORD_SERVER_ERROR_TITLE = "Grok Build's server errored"
 internal const val RECORD_UNREACHABLE_TITLE = "Couldn't reach Grok Build's server"
-internal const val RECORD_SERVER_ERROR_DETAIL = "Nothing is lost: the chat is still on the account, and the server failed to send it even after retrying. Showing the transcript and the runs' logs until it can be read again."
-internal const val RECORD_UNREACHABLE_DETAIL = "Nothing is lost: the chat is still on the account, and the connection to Grok Build kept failing even after retrying. Showing the transcript and the runs' logs until it can be read again."
+internal const val RECORD_SERVER_ERROR_DETAIL = "Your chat is safe. Showing what this device has until it loads."
+internal const val RECORD_UNREACHABLE_DETAIL = "Your chat is safe. Showing what this device has until it loads."
 
 /**
  * Where the activity of the turns shown stands when not every turn has it (see [TraceStatus]): "Loading the activity

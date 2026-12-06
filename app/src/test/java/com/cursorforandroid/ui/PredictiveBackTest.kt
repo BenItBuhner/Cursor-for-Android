@@ -349,7 +349,7 @@ class PredictiveBackTest {
 
     private companion object {
         const val IDLE_CHAT = "Cli exploration"
-        const val CHAT_PLACEHOLDER = "Follow up"
+        const val CHAT_PLACEHOLDER = "Add a follow-up"
         const val PROMPT = "Do the thing"
         const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
         const val ROOT_PAGE = "Group by"

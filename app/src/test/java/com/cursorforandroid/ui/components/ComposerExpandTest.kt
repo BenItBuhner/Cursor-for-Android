@@ -72,7 +72,7 @@ class ComposerExpandTest {
                     ComposerBox(
                         value = draft,
                         onValueChange = { draft = it },
-                        placeholder = "Follow up…",
+                        placeholder = "Add a follow-up",
                         onSend = { sent += draft; draft = "" },
                         plusMenu = ComposerMenuActions(onPickMedia = {}),
                         modelLabel = "Claude Fable 5.1",

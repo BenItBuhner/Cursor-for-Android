@@ -126,10 +126,10 @@ class WorkspaceRepository(
         const val TTL_MS = 30_000L
         const val FILE_TTL_MS = 5 * 60_000L
 
-        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: the agent's workspace and its branch diff come from Grok Build's account service."
+        const val NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to see the agent's workspace."
         const val NO_DEMO_WORKSPACE = "The demo has no workspace to browse."
         const val NO_DEMO_DIFF = "The demo's changes are the ones its transcript shows."
-        const val ENDPOINT_CHANGED = "Grok Build changed a private endpoint; the agent's workspace is unavailable until the app is updated."
+        const val ENDPOINT_CHANGED = "The workspace is unavailable until the app is updated."
         const val MACHINE_ASLEEP = "The agent's machine is asleep. Wake it, then try again."
         const val MACHINE_GONE = "The agent's machine is gone: the chat expired or was archived, and its VM went with it."
         const val NO_SUCH_FILE = "The agent's machine has no such file (any more)."

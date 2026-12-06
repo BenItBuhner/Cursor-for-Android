@@ -176,7 +176,7 @@ class ProjectIconsScreenshotTest {
                 AppearanceSheet(current = ProjectAppearance("logo-notion", "purple"), onPick = {}, onDismiss = {})
             }
         }
-        compose.waitUntil(10_000) { compose.onAllNodesWithText("Icon and colour").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Icon and color").fetchSemanticsNodes().isNotEmpty() }
         // The grid opens on its first section, the brand marks, where the chosen Notion cell sits marked.
         compose.onNodeWithContentDescription("Icons").performScrollToNode(hasText("Brands & tools"))
         compose.onNodeWithContentDescription("Icon Notion").assertIsDisplayed()

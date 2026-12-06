@@ -3334,6 +3334,6 @@ class AgentRepository(
         /** Same cap as `POST /v1/agents` `name` and the official rename field. */
         private const val MAX_NAME_LENGTH = 100
         /** Why [rename] refuses with Extended mode off; the screens hide the action, this is for whatever still asks. */
-        const val RENAME_NEEDS_EXTENDED_MODE = "Renaming a chat uses Grok Build's account service, which is only used in Extended mode."
+        const val RENAME_NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to rename chats."
     }
 }

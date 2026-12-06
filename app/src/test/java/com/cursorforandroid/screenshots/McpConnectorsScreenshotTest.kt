@@ -93,7 +93,7 @@ class McpConnectorsScreenshotTest {
                         ComposerBox(
                             value = value,
                             onValueChange = { value = it },
-                            placeholder = "Follow up…",
+                            placeholder = "Add a follow-up",
                             onSend = {},
                             plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}, connectors = menu),
                             modelLabel = "Claude Fable 5.1",
@@ -129,7 +129,7 @@ class McpConnectorsScreenshotTest {
 
     @Test
     fun connectorsUnavailable() {
-        open(ThemeMode.Dark, ConnectorMenu(emptyList(), error = "Sign in again to use Extended mode."), waitFor = "Manage on cursor.com")
+        open(ThemeMode.Dark, ConnectorMenu(emptyList(), error = "Sign in again to use Extended mode."), waitFor = "Manage on the web")
         capture("562_popup_plus_connectors_error_dark")
     }
 

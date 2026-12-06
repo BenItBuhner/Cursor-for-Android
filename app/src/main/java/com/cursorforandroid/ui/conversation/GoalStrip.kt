@@ -288,19 +288,13 @@ private val GoalSizeSpring = spring(dampingRatio = 0.78f, stiffness = Spring.Sti
 internal fun details(goal: Goal, elapsed: String?): List<String> = buildList {
     add(
         when (goal.status) {
-            GoalStatus.ACTIVE -> "Grok Build keeps working toward this goal between turns until it is complete."
-            GoalStatus.PAUSED -> "Held: Grok Build starts no new turn for this goal until it is resumed."
+            GoalStatus.ACTIVE -> "Keeps working between turns until it is complete."
+            GoalStatus.PAUSED -> "Paused until you resume it."
             GoalStatus.COMPLETE -> if (elapsed != null) "Complete after $elapsed of work." else "Complete."
             GoalStatus.CLEARED -> "Cleared."
         },
     )
-    if (goal.continuationCount > 0) add(if (goal.continuationCount == 1) "1 turn started by Grok Build for it." else "${goal.continuationCount} turns started by Grok Build for it.")
-    add(
-        when (goal.source) {
-            Goal.Source.Account -> "From the goal Grok Build keeps on the chat."
-            Goal.Source.Transcript -> "From the goal calls and continuations in this chat's transcript."
-        },
-    )
+    if (goal.continuationCount > 0) add(if (goal.continuationCount == 1) "1 turn so far." else "${goal.continuationCount} turns so far.")
 }
 
 private const val TICK_MS = 1_000L

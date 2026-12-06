@@ -185,7 +185,7 @@ class SidebarShortListPersistenceTest {
         listInFull()
 
         tapInSidebar(firstFive.first())
-        compose.waitUntil(20_000) { exists(hasText("Follow up", substring = true)) }
+        compose.waitUntil(20_000) { exists(hasText("Add a follow-up")) }
         compose.waitForIdle()
         // The shut drawer's sidebar, composed off screen, is still in full; and so it is when opened again.
         assertStillInFull()

@@ -17,10 +17,12 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -241,7 +243,8 @@ class ComposerPillsTest {
         show(extended = true)
 
         compose.onNodeWithContentDescription("Add to prompt").performClick()
-        val planRow = hasText(ModePills.Pill.Plan.description)
+        // The menu row, not the pill the pick puts in the composer.
+        val planRow = hasText(ModePills.Pill.Plan.label) and hasAnyAncestor(isPopup())
         compose.onNode(planRow).assertIsDisplayed()
         // First, over the pickers, as the desktop's menu opens on its modes; and the only mode, Extended or not.
         assertThat(bounds(planRow).bottom).isLessThan(bounds(hasText(MEDIA_LABEL_IMAGES)).top)

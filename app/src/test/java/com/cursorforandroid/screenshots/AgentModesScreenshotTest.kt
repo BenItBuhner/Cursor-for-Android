@@ -91,7 +91,7 @@ class AgentModesScreenshotTest {
                             ComposerBox(
                                 value = value,
                                 onValueChange = { value = it },
-                                placeholder = "Follow up…",
+                                placeholder = "Add a follow-up",
                                 onSend = {},
                                 plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),
                                 modelLabel = model?.label,
@@ -192,7 +192,7 @@ class AgentModesScreenshotTest {
     private fun plusMenu(mode: ThemeMode, name: String) {
         show(mode)
         compose.onNodeWithContentDescription("Add to prompt").performClick()
-        compose.waitUntil(10_000) { shown(Pill.Plan.description) }
+        compose.waitUntil(10_000) { shown("Skills") }
         captureScreen(name)
     }
 

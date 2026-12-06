@@ -118,7 +118,7 @@ class ProjectEditorScreenshotTest {
         capture(empty)
 
         compose.onNodeWithContentDescription("Project name").performTextInput("Billing launch")
-        waitFor("Choose a repository to continue")
+        compose.waitForIdle()
         capture(needsRepository)
 
         compose.onNodeWithContentDescription("Colour Purple").performScrollTo().performClick()
@@ -173,7 +173,7 @@ class ProjectEditorScreenshotTest {
             }
         }
         waitFor("Edit Project")
-        compose.onNodeWithText("Repositories can't be changed after a Project is created.").assertExists()
+        compose.onNodeWithText("Can't be changed after a Project is created.").assertExists()
         capture(name)
     }
 

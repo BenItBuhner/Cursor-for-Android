@@ -111,7 +111,7 @@ class DockedCardsScreenshotTest {
                         ComposerBox(
                             value = "",
                             onValueChange = {},
-                            placeholder = "Follow up (sends when the turn ends)…",
+                            placeholder = "Add a follow-up",
                             onSend = {},
                             isRunning = true,
                             onStop = {},

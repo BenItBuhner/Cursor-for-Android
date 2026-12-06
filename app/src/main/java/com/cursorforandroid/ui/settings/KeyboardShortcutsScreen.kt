@@ -306,7 +306,7 @@ private fun KeysField(active: Boolean, warning: Boolean, modifier: Modifier = Mo
     }
 }
 
-/** A shortcut's keys at rest, with the pencil that says they can change; "Not set" in an empty field for none. */
+/** A shortcut's keys at rest (the hint over the list says they can change); "Not set" in an empty field for none. */
 @Composable
 private fun IdleKeys(chords: List<List<String>>) {
     val colors = CursorTheme.colors
@@ -317,8 +317,6 @@ private fun IdleKeys(chords: List<List<String>>) {
         if (index > 0) Text("or", style = CursorTheme.typography.small, color = colors.textQuaternary, modifier = Modifier.padding(horizontal = 2.dp))
         chord.forEach { FieldKey(it) }
     }
-    Spacer(Modifier.width(2.dp))
-    Icon(CursorIcons.Pencil, null, tint = colors.iconQuaternary, modifier = Modifier.size(12.dp))
 }
 
 /** What the field shows while it waits: the chord waiting on a choice, the modifiers held so far, or the placeholder. */

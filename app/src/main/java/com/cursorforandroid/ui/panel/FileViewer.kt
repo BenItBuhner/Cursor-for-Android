@@ -106,7 +106,7 @@ internal fun FileViewerBody(view: FileView, onOpenUrl: (String) -> Unit, onRetry
         }
         is FileView.Failed -> LoadNoticeCard(
             title = view.title,
-            detail = listOfNotNull(view.message, view.asked?.let { "Asked: $it" }).joinToString("\n"),
+            detail = view.message,
             tone = if (view.wakeable) NoticeTone.Warning else NoticeTone.Error,
             docked = false,
             titleTag = "file-viewer-failed-title",

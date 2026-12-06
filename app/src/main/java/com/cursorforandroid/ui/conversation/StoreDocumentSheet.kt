@@ -85,7 +85,7 @@ fun StoreDocumentSheet(ref: MediaRef.Store, files: StoreFileRepository, onDismis
             path.fileName,
             trailing = {
                 Text(
-                    "Open on cursor.com",
+                    "Open on the web",
                     style = type.small,
                     color = colors.link,
                     modifier = Modifier.pressable({ runCatching { uriHandler.openUri(ref.webUrl) } }, CursorTheme.shapes.base).padding(horizontal = 6.dp, vertical = 4.dp).testTag("store-open-web"),

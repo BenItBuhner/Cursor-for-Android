@@ -185,13 +185,13 @@ class VmSectionsTest {
         state = PanelFixtures.loaded().copy(capabilities = Capabilities.EXTENDED, diff = RemoteLoad.Loaded(PanelFixtures.branchDiff))
         show()
         scrollTo("section-Changes")
-        assertThat(shown("From the pull request · 3 files")).isTrue()
+        assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isNotEmpty()
         assertThat(compose.onAllNodesWithTag("branch-diff-file").fetchSemanticsNodes()).isEmpty()
 
         // Extended off, no pull request: the stream's edits, with no note about what the mode would add.
         state = PanelFixtures.extended().copy(capabilities = Capabilities.DOCUMENTED, diff = RemoteLoad.Unsupported("Needs Extended mode"))
         compose.waitForIdle()
-        assertThat(shown("From this conversation · 3 files")).isTrue()
+        assertThat(compose.onAllNodesWithTag("file-change").fetchSemanticsNodes()).isNotEmpty()
         assertThat(shown("GetBackgroundComposerDiffDetails")).isFalse()
         assertThat(shown("Needs Extended mode")).isFalse()
     }

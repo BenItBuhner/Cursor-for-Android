@@ -71,7 +71,7 @@ internal fun WorkspaceBrowser(state: PanelState, actions: PanelActions) {
             val entries = tree.value.list(workspace.path)
             if (!workspace.isAtRoot) PanelRow(title = "..", icon = CursorIcons.Folder, onClick = actions::browseWorkspaceUp, modifier = Modifier.testTag("workspace-up"))
             when {
-                tree.value.isEmpty -> EmptyRow("The workspace is empty", "The agent's VM lists no files yet.")
+                tree.value.isEmpty -> EmptyRow("The workspace is empty")
                 entries.isEmpty() -> EmptyRow("Empty directory")
                 else -> entries.forEach { entry -> WorkspaceEntryRow(entry, onClick = { if (entry.isDirectory) actions.browseWorkspace(entry.path) else actions.openWorkspaceFile(entry.path) }) }
             }

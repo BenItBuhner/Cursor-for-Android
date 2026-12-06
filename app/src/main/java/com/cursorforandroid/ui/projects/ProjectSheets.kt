@@ -93,13 +93,13 @@ internal fun NewWorkerSheet(root: Agent?, onLaunch: (prompt: String, name: Strin
     CursorSheet(onDismiss = onDismiss) { dismiss ->
         val start = { onLaunch(prompt.text, name.text); dismiss() }
         val canStart = prompt.text.isNotBlank()
-        SheetHeader("New primary")
+        SheetHeader("New agent")
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SheetField(value = prompt, onValueChange = { prompt = it }, placeholder = "What should this agent do?", minLines = 4, label = "Prompt", onSubmit = start, canSubmit = canStart)
             SheetField(value = name, onValueChange = { name = it }, placeholder = "Name (optional)", minLines = 1, label = "Name", onSubmit = start, canSubmit = canStart)
             val where = listOfNotNull(root?.repoSlug, root?.startingRef?.takeIf { it.isNotBlank() }).joinToString(" \u00B7 ")
             Text(
-                if (where.isNotEmpty()) "Runs in $where, like the coordinator, and reports to it." else "Runs where the coordinator runs and reports to it.",
+                if (where.isNotEmpty()) "Runs in $where and reports to the coordinator." else "Reports to the coordinator.",
                 style = type.small, color = colors.textQuaternary,
             )
             Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 16.dp), horizontalArrangement = Arrangement.End) {
@@ -119,7 +119,7 @@ internal fun AdoptSheet(candidates: List<Agent>, onPick: (String) -> Unit, onDis
     val type = CursorTheme.typography
     var query by rememberSaveable { mutableStateOf("") }
     CursorSheet(onDismiss = onDismiss) { dismiss ->
-        SheetHeader("Adopt a chat")
+        SheetHeader("Add a chat")
         SheetSearchField(value = query, onValueChange = { query = it }, placeholder = "Search your chats")
         Spacer(Modifier.height(6.dp))
         val visible = candidates.filter { query.isBlank() || it.name.contains(query.trim(), ignoreCase = true) || it.repoSlug?.contains(query.trim(), ignoreCase = true) == true }
@@ -131,10 +131,7 @@ internal fun AdoptSheet(candidates: List<Agent>, onPick: (String) -> Unit, onDis
                 }
             }
             if (visible.isEmpty()) {
-                item("none") { Text(if (query.isBlank()) "No chats to adopt." else "No chats match \u201C$query\u201D", style = type.small, color = colors.textQuaternary, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) }
-            }
-            item("note") {
-                Text("The chat becomes one of this Project's primaries: the coordinator can message it and read its transcript.", style = type.small, color = colors.textQuaternary, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
+                item("none") { Text(if (query.isBlank()) "No chats to add." else "No chats match \u201C$query\u201D", style = type.small, color = colors.textQuaternary, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) }
             }
         }
     }
@@ -224,7 +221,7 @@ internal fun AppearanceSheet(current: ProjectAppearance?, onPick: (ProjectAppear
         ProjectIcons.groups.map { group -> group.copy(ids = ProjectIcons.search(query, within = group.ids)) }.filter { it.ids.isNotEmpty() }
     }
     CursorSheet(onDismiss = onDismiss) { dismiss ->
-        SheetHeader("Icon and colour")
+        SheetHeader("Icon and color")
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(44.dp).background(tone.copy(alpha = 0.14f), CircleShape), contentAlignment = Alignment.Center) {
                 Icon(CursorIcons.project(icon), "Chosen icon", tint = tone, modifier = Modifier.size(22.dp))

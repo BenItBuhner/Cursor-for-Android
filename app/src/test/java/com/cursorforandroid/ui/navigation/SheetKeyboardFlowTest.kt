@@ -220,7 +220,7 @@ class SheetKeyboardFlowTest {
 
     private companion object {
         const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
-        const val CHAT_PLACEHOLDER = "Follow up"
+        const val CHAT_PLACEHOLDER = "Add a follow-up"
         const val IDLE_CHAT = "Cli exploration"
         const val DISMISS_PANEL = "Dismiss panel"
         const val HIDE_PANEL = "Hide panel"

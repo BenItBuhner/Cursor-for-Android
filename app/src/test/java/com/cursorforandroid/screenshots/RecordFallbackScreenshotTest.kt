@@ -33,7 +33,6 @@ import com.cursorforandroid.fixtures.LongProject
 import com.cursorforandroid.ui.components.ComposerBox
 import com.cursorforandroid.ui.components.ComposerMenuActions
 import com.cursorforandroid.ui.conversation.LocalTranscriptControls
-import com.cursorforandroid.ui.conversation.RECORD_FALLBACK_ASKED
 import com.cursorforandroid.ui.conversation.RECORD_FALLBACK_DETAIL
 import com.cursorforandroid.ui.conversation.RECORD_FALLBACK_TITLE
 import com.cursorforandroid.ui.conversation.RecordFallbackRow
@@ -119,7 +118,7 @@ class RecordFallbackScreenshotTest {
                         ComposerBox(
                             value = "",
                             onValueChange = {},
-                            placeholder = "Follow up (queues on your account)…",
+                            placeholder = "Add a follow-up",
                             onSend = {},
                             isRunning = true,
                             onStop = {},
@@ -141,7 +140,7 @@ class RecordFallbackScreenshotTest {
         compose.waitForIdle()
         compose.onNodeWithText("$RECORD_FALLBACK_TITLE: ${fallback.reason}").assertExists()
         // The request path as sent and the answer as received, ahead of what is on screen because of it.
-        compose.onNodeWithText("$RECORD_FALLBACK_ASKED ${fallback.asked}\n$RECORD_FALLBACK_DETAIL").assertExists()
+        compose.onNodeWithText(RECORD_FALLBACK_DETAIL).assertExists()
         assertThat(fallback.asked).isEqualTo("POST /aiserver.v1.BackgroundComposerService/StreamConversation → HTTP 429 resource_exhausted")
         compose.onNodeWithTag("record-fallback-retry").performClick()
         assertThat(retried).isEqualTo(1)
@@ -165,7 +164,7 @@ class RecordFallbackScreenshotTest {
         compose.onNodeWithTag("load-notice-dismiss").performClick()
         compose.waitForIdle()
         compose.onAllNodesWithTag("record-fallback").assertCountEquals(0)
-        compose.onNodeWithText("Follow up (queues on your account)…").assertExists()
+        compose.onNodeWithText("Add a follow-up").assertExists()
         capture("108_record_fallback_dismissed")
     }
 }

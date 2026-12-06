@@ -79,7 +79,7 @@ object LoadNotices {
             fallback.httpCode != null -> RECORD_SERVER_ERROR_TITLE to RECORD_SERVER_ERROR_DETAIL
             else -> RECORD_UNREACHABLE_TITLE to RECORD_UNREACHABLE_DETAIL
         }
-        return LoadNotice(LoadNotice.Kind.RecordFallback, "$title: ${fallback.reason}", fallback.asked?.let { "$RECORD_FALLBACK_ASKED $it\n$detail" } ?: detail)
+        return LoadNotice(LoadNotice.Kind.RecordFallback, "$title: ${fallback.reason}", detail)
     }
 
     /**

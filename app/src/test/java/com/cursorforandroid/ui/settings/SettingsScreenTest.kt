@@ -220,7 +220,6 @@ class SettingsScreenTest {
     fun `the shorten Projects switch is on by default and the row turns it off and on`() {
         composeSettings(isDemo = true)
         val toggle = isToggleable() and hasAnyAncestor(hasTestTag(SettingsTags.SHORTEN_PROJECTS))
-        compose.onNodeWithText(SettingsCopy.SHORTEN_PROJECTS_DETAIL).assertExists()
         compose.onNode(toggle).assertIsOn()
         assertThat(top(SettingsCopy.GROUP_CHATS)).isLessThan(top(SettingsCopy.SHORTEN_PROJECTS))
         assertThat(top(SettingsCopy.SHORTEN_PROJECTS)).isLessThan(top(SettingsCopy.GROUP_NOTIFICATIONS))

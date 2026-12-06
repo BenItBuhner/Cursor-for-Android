@@ -239,7 +239,7 @@ class ProjectShortcutGridTest {
         assertThat(menuShown()).isFalse()
 
         hold(100)
-        listOf(EDIT_PROJECT, "Open on cursor.com", "Copy link").forEach { compose.onNodeWithText(it).assertExists() }
+        listOf(EDIT_PROJECT, "Open on the web", "Copy link").forEach { compose.onNodeWithText(it).assertExists() }
         assertThat(lastHaptic()).isEqualTo(HapticFeedbackConstants.LONG_PRESS)
         assertThat(arranging()).isFalse()
 

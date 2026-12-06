@@ -212,7 +212,7 @@ class ChatHeaderTest {
         compose.waitForIdle()
         val items = compose.onAllNodes(hasAnyAncestor(isPopup()) and hasClickAction()).fetchSemanticsNodes()
             .map { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString("") { it.text } }
-        assertThat(items).containsExactly("Unpin", "Rename", "Reload transcript", "Open on cursor.com", "Copy link", "Share…", "Share diagnostics", "Snooze", "Archive").inOrder()
+        assertThat(items).containsExactly("Unpin", "Rename", "Reload transcript", "Open on the web", "Copy link", "Share…", "Snooze", "Archive", "Report a problem").inOrder()
     }
 
     @Test

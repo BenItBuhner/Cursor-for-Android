@@ -20,9 +20,9 @@ import com.cursorforandroid.ui.theme.CursorTheme
  * is Extended mode's hold (the panel, a primary's menu). A queued message's up arrow is neither: it steers into the
  * turn under way, which carries on.
  */
-enum class RunInterruption(val title: String, val detail: String, val confirm: String) {
-    Stop("Stop the agent?", "The run ends where it is. Send a follow-up to carry on.", "Stop"),
-    Pause("Pause the agent?", "It holds where it is until you resume it.", "Pause"),
+enum class RunInterruption(val title: String, val confirm: String) {
+    Stop("Stop the agent?", "Stop"),
+    Pause("Pause the agent?", "Pause"),
 }
 
 /** The words the confirmation shows, shared with the tests. */
@@ -118,7 +118,6 @@ fun RunStopDialog(kind: RunInterruption, onConfirm: () -> Unit, onKeepRunning: (
         textContentColor = colors.textSecondary,
         shape = CursorTheme.shapes.xl,
         title = { Text(kind.title, style = type.sectionTitle) },
-        text = { Text(kind.detail, style = type.base, color = colors.textSecondary) },
         confirmButton = {
             TextButton(onClick = onConfirm, modifier = Modifier.testTag(RunStopTags.CONFIRM)) {
                 Text(kind.confirm, style = type.baseMedium, color = colors.red)

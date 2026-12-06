@@ -127,7 +127,7 @@ internal fun Group(text: String) {
 
 /** Something the system has to allow before a setting can work: the warning glyph, what to allow, and the way there. */
 @Composable
-internal fun HintRow(title: String, description: String, onClick: () -> Unit) {
+internal fun HintRow(title: String, description: String?, onClick: () -> Unit) {
     SettingsRow(
         title = title,
         description = description,
