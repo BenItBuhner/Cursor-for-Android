@@ -1015,7 +1015,7 @@
     <ID>FunctionNaming:WhatsNewScreen.kt:@Composable fun WhatsNewScreen(graph: AppGraph, onBack: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:WhatsNewScreen.kt:@Composable private fun Notes(notes: ReleaseNotes)</ID>
     <ID>FunctionNaming:WhatsNewScreen.kt:@Composable private fun Unavailable(versionName: String)</ID>
-    <ID>FunctionNaming:WidgetConfigureActivity.kt:@Composable fun WidgetConfigureScreen(title: String, subtitle: String? = null, onDone: () -&gt; Unit, onClose: () -&gt; Unit, modifier: Modifier = Modifier, body: @Composable () -&gt; Unit)</ID>
+    <ID>FunctionNaming:WidgetConfigureActivity.kt:@Composable fun WidgetConfigureScreen(title: String, onDone: () -&gt; Unit, onClose: () -&gt; Unit, modifier: Modifier = Modifier, body: @Composable () -&gt; Unit)</ID>
     <ID>FunctionNaming:WidgetKinds.kt:WidgetKind$@Composable fun Configure(scope: WidgetConfigureScope)</ID>
     <ID>FunctionNaming:WidgetOptionControls.kt:@Composable fun &lt;T&gt; SwatchRow(options: List&lt;T&gt;, selected: T, onSelect: (T) -&gt; Unit, label: (T) -&gt; String, modifier: Modifier = Modifier, swatch: @Composable (T) -&gt; Unit)</ID>
     <ID>FunctionNaming:WidgetOptionControls.kt:@Composable fun OptionGroup(label: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -&gt; Unit)</ID>

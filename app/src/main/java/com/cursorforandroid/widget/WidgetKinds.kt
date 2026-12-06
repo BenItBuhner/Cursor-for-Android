@@ -19,9 +19,6 @@ interface WidgetKind {
     /** The header's title. */
     val title: String
 
-    /** The header's detail line. */
-    val subtitle: String? get() = null
-
     /**
      * The screen's body: whatever this widget has to show and set. Options apply live — written to the widget's own
      * state as they change — and [WidgetConfigureScope.done] ends the screen with the widget placed.
