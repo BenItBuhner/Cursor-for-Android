@@ -361,6 +361,7 @@ internal fun PullRequestSection(state: PanelState, actions: PanelActions) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false) {
     val colors = CursorTheme.colors
@@ -438,7 +439,12 @@ private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct
             }
         }
         if (view.missing.isNotEmpty()) PanelNote("Could not read the ${view.missing.sorted().joinToString(", ")} from ${details.host.label}.")
-        Row(Modifier.padding(horizontal = PanelGutter, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // The buttons wrap onto a second line on a narrow panel rather than squeezing the last one to nothing.
+        FlowRow(
+            Modifier.padding(horizontal = PanelGutter, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             // The Agents Window's primary button: merge, merge when ready, or mark a draft ready.
             val action = PullRequestAction.of(details.state, details.mergeableState, checksPending = view.checksSummary.pending > 0).takeIf { canAct }
             if (action != null) {

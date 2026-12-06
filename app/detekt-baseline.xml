@@ -360,9 +360,9 @@
     <ID>CyclomaticComplexMethod:ScrollUpThroughFiguresTest.kt:ScrollUpThroughFiguresTest$private fun flingUp(durationMillis: Long, releasing: Boolean): Pass</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable internal fun ChangesSection(state: PanelState, actions: PanelActions)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable internal fun OverviewSection(state: PanelState, actions: PanelActions)</ID>
-    <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable private fun RepositoryBrowser(state: PanelState, actions: PanelActions)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable private fun TouchedFiles(state: PanelState, actions: PanelActions)</ID>
+    <ID>CyclomaticComplexMethod:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class) @Composable internal fun ArtifactsSection(state: PanelState, actions: PanelActions)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:internal fun mediaTiles(state: PanelState): List&lt;MediaTile&gt;</ID>
     <ID>CyclomaticComplexMethod:SendDiagnostics.kt:SendDiagnostics$fun render(): String</ID>
@@ -851,13 +851,13 @@
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun CreatePullRequestRow(state: PanelState, actions: PanelActions)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun FileChangeRow(change: TranscriptContent.FileChange, onOpen: () -&gt; Unit)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun MachineFact(state: PanelState, actions: PanelActions)</ID>
-    <ID>FunctionNaming:SectionViews.kt:@Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun PullRequestDescription(body: String)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun RepoEntryRow(entry: RepoEntry, onClick: () -&gt; Unit)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun RepositoryBrowser(state: PanelState, actions: PanelActions)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun TabChip(label: String, selected: Boolean, onClick: () -&gt; Unit)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun TouchedFiles(state: PanelState, actions: PanelActions)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun UsageBody(usage: AgentUsage)</ID>
+    <ID>FunctionNaming:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false)</ID>
     <ID>FunctionNaming:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class) @Composable internal fun ArtifactsSection(state: PanelState, actions: PanelActions)</ID>
     <ID>FunctionNaming:SegmentedSwitch.kt:@Composable internal fun &lt;T&gt; SegmentedSwitch( options: List&lt;T&gt;, selected: T, label: (T) -&gt; String, onSelect: (T) -&gt; Unit, modifier: Modifier = Modifier, optionTag: ((T) -&gt; String)? = null, )</ID>
     <ID>FunctionNaming:SegmentedSwitch.kt:@Composable internal fun ThemeSwitch(selected: ThemeMode, onSelect: (ThemeMode) -&gt; Unit, modifier: Modifier = Modifier)</ID>
@@ -1153,7 +1153,7 @@
     <ID>LongMethod:ReplayServer.kt:ReplayServer$private fun serve(request: RecordedRequest): MockResponse</ID>
     <ID>LongMethod:RichContent.kt:@Composable fun QuestionCard( question: ToolPayload.Question, pending: Boolean, modifier: Modifier = Modifier, onOpenInBrowser: (() -&gt; Unit)? = null, onAnswer: ((List&lt;ToolPayload.Question.Answer&gt;) -&gt; Unit)? = null, answered: Boolean = false, answering: Boolean = false, )</ID>
     <ID>LongMethod:RunStreamMultiplexBenchmarkTest.kt:RunStreamMultiplexBenchmarkTest$private fun measure(workers: Int)</ID>
-    <ID>LongMethod:SectionViews.kt:@Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false)</ID>
+    <ID>LongMethod:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false)</ID>
     <ID>LongMethod:SettingsScreen.kt:@Composable fun SettingsScreen( graph: AppGraph, user: CursorUser, isDemo: Boolean, onOpenSidebar: (() -&gt; Unit)?, onBack: (() -&gt; Unit)?, modifier: Modifier = Modifier, /** Opens the What's new page, from the row beneath the version while the installed version's notes are unread. */ onOpenWhatsNew: () -&gt; Unit = {}, /** The chats list the New Chat pane draws from, for the New chat page picker's miniatures of it. */ newChatList: AgentListUiState = AgentListUiState(), /** Opens the Keyboard shortcuts page. */ onOpenKeyboardShortcuts: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:SettingsScreen.kt:@Composable private fun UpdateRows(graph: AppGraph, open: (String) -&gt; Unit, onDebug: () -&gt; Unit, onOpenWhatsNew: () -&gt; Unit)</ID>
     <ID>LongMethod:SevenRunCoordinator.kt:SevenRunCoordinator$fun runs(firstAt: Long, leak: Boolean = true): List&lt;Run&gt;</ID>
@@ -7920,7 +7920,6 @@
     <ID>MaxLineLength:GoalStripScreenshotTest.kt:GoalStripScreenshotTest$GoalStrip(goal = goal, clock = { now }, modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp))</ID>
     <ID>MaxLineLength:GoalStripScreenshotTest.kt:GoalStripScreenshotTest$Modifier.fillMaxSize().background(CursorTheme.colors.canvas).padding(horizontal = 12.dp).padding(bottom = 10.dp)</ID>
     <ID>MaxLineLength:GoalStripScreenshotTest.kt:GoalStripScreenshotTest$assertThat(shown.filterIsInstance&lt;SystemNotification&gt;().map { it.title }).containsExactly("Goal set", SystemNotifications.GOAL_CONTINUED, "Goal completed").inOrder()</ID>
-    <ID>MaxLineLength:GoalStripScreenshotTest.kt:GoalStripScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("3 turns started by Grok Build for it.").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:GoalStripScreenshotTest.kt:GoalStripScreenshotTest$private val objective = GoalFixtures.shape("createGoal", "args", "toJson").jsonObject.getValue("objective").jsonPrimitive.content</ID>
     <ID>MaxLineLength:GoalStripScreenshotTest.kt:GoalStripScreenshotTest$queue = listOf(PendingFollowup("fu-1", "Then add a test for the light theme", 1_000L, AgentSource.GLASS))</ID>
     <ID>MaxLineLength:GoalStripScreenshotTest.kt:GoalStripScreenshotTest$val goal = Goal.fromAccount(objective, GoalStatus.PAUSED, activeDurationMs = 5_100_000L, lastAccruedAtMs = null, continuationCount = 3, goalId = "8a1c")</ID>
