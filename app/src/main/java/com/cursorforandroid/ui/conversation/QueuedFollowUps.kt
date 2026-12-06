@@ -196,7 +196,7 @@ private fun QueuedFollowUpRow(
             .dockedCard(surface = Modifier.queueCard(motion, anchor, item.id, words, queueCardSurface(), face.contentAlpha, face.cover))
             .semantics { contentDescription = QueueCardWords.description(item, position, count) }
             .heightIn(min = DockedRowHeight)
-            .padding(start = CursorDimens.composerPadding + CursorDimens.composerTextInset, end = CursorDimens.composerPadding - 6.dp)
+            .padding(start = CursorDimens.dockedCardStart, end = CursorDimens.dockedCardEnd)
             .faceOf(face),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -500,7 +500,7 @@ private fun AccountQueueRow(
             .onContextClick(enabled = onMove != null && !editing && !inFlight && !onItsWay) { at -> menuAt = at; menuOpen = true }
             .testTag("account-queue-row")
             .heightIn(min = DockedRowHeight)
-            .padding(start = CursorDimens.composerPadding + CursorDimens.composerTextInset, end = CursorDimens.composerPadding - 6.dp)
+            .padding(start = CursorDimens.dockedCardStart, end = CursorDimens.dockedCardEnd)
             .semantics { contentDescription = accountRowDescription(position, count, steer) }
             .faceOf(face),
         verticalAlignment = Alignment.CenterVertically,

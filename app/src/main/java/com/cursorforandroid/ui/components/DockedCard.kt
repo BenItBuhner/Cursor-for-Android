@@ -57,7 +57,7 @@ data class DockInset(val start: Dp, val end: Dp)
  */
 @Composable
 fun Modifier.dockedCard(
-    shape: CornerBasedShape = CursorTheme.shapes.xl,
+    shape: CornerBasedShape = CursorTheme.shapes.docked,
     fill: Color = CursorTheme.colors.elevated,
     border: Color = CursorTheme.colors.strokeSubtle,
     surface: Modifier = Modifier,
@@ -79,7 +79,7 @@ fun DockedJumpButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled
         modifier
             .dockedCard()
             .size(DockedRowHeight)
-            .pressable(onClick, CursorTheme.shapes.xl, enabled = enabled)
+            .pressable(onClick, CursorTheme.shapes.docked, enabled = enabled)
             .testTag(DOCKED_JUMP_BUTTON_TAG),
         contentAlignment = Alignment.Center,
     ) {
@@ -88,7 +88,7 @@ fun DockedJumpButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled
 }
 
 /** One line of composer text plus the composer's vertical padding: a queued follow-up's row, and the jump button. */
-val DockedRowHeight = 40.dp
+val DockedRowHeight = CursorDimens.dockedRowHeight
 
 /** Between two cards docked over the composer, and between the lowest of them and the composer. */
 val DockGap = 4.dp

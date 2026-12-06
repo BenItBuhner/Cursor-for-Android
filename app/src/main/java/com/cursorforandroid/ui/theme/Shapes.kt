@@ -22,6 +22,8 @@ data class CursorShapes(
     val xxl: RoundedCornerShape = RoundedCornerShape(14.dp),
     val sheet: RoundedCornerShape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp),
     val full: RoundedCornerShape = RoundedCornerShape(50),
+    /** A card docked over the composer: see [CursorDimens.dockedCardRadius]. */
+    val docked: RoundedCornerShape = RoundedCornerShape(CursorDimens.dockedCardRadius),
     /** Every popup menu's surface. */
     val menu: RoundedCornerShape = RoundedCornerShape(CursorDimens.menuRadius),
     /** A menu row's press highlight: concentric with [menu] across the [CursorDimens.menuInset] between them. */
@@ -140,13 +142,19 @@ object CursorDimens {
      */
     val composerTextInset = 4.dp
     /**
+     * How much rounder the composer's corners are than the arc concentric with its footer discs: Bennett found the
+     * exact concentric 24dp corner a hair sharp (2026-12-06). 4dp leaves the ring between a disc and the corner at
+     * about 10dp at its thinnest against 12dp along the sides, which the eye reads as the disc still being wrapped.
+     */
+    val composerCornerEase = 4.dp
+    /**
      * Composer corner radius, concentric with the round buttons in its footer. Each disc sits [composerPadding] in
      * from the side and, once the footer's 2dp of centring is added to the 10dp bottom padding, [composerPadding]
      * up from the bottom, so its centre is `roundButton / 2 + composerPadding` from both edges. A corner arc of
      * that radius shares the disc's centre: a constant 12dp ring of surface between the disc and the edge, and no
      * tight corner fighting the circle. The web's 12px radius reads as a pinched corner against a 24px disc.
      */
-    val composerRadius = roundButton / 2 + composerPadding
+    val composerRadius = roundButton / 2 + composerPadding + composerCornerEase
     /**
      * Popup menus. The corner is the composer's less the [composerPadding] the "+" disc stands in from its side:
      * the "+" menu's start edge drops from that disc, so its corners bend on the same verticals as the composer's,
@@ -154,6 +162,21 @@ object CursorDimens {
      * menu wears it too.
      */
     val menuRadius = composerRadius - composerPadding
+    /**
+     * A one-line card docked over the composer (a queued follow-up, the goal, the voice tray's header row): a little
+     * shorter than a touch target, as the composer's footer is.
+     */
+    val dockedRowHeight = 40.dp
+    /**
+     * The docked cards' corners: half their one-line height, so a single-line card is a pill whose ends wrap the
+     * round buttons at its end the way the composer wraps its send disc, and the cards stand only
+     * `composerRadius - dockedCardRadius` in from the composer's sides (see `composerDockInset`).
+     */
+    val dockedCardRadius = dockedRowHeight / 2
+    /** Where a docked card's text starts, in from its own edge. */
+    val dockedCardStart = 14.dp
+    /** After a docked card's last round button: centres a 32dp press disc in the card's end arc. */
+    val dockedCardEnd = (dockedRowHeight - iconButton) / 2
     /** Between a menu's edge and its rows' press highlights: above the first row, below the last, beside each. */
     val menuInset = 4.dp
     /** A menu row's glyph box. */

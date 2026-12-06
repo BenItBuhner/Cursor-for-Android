@@ -127,7 +127,7 @@ fun GoalStrip(
         modifier
             .fillMaxWidth()
             .dockedCard()
-            .pressable({ onExpandedChange(!expanded) }, CursorTheme.shapes.xl, role = Role.Button)
+            .pressable({ onExpandedChange(!expanded) }, CursorTheme.shapes.docked, role = Role.Button)
             .animateContentSize(if (animated) GoalSizeSpring else snap())
             .semantics { contentDescription = "${goal.label}${elapsed?.let { " for $it" } ?: ""}: ${goal.objective}" }
             .testTag("goal-strip")
@@ -138,7 +138,7 @@ fun GoalStrip(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = DockedRowHeight)
-                .padding(start = CursorDimens.composerPadding + CursorDimens.composerTextInset, end = CursorDimens.composerPadding - 2.dp)
+                .padding(start = CursorDimens.dockedCardStart, end = CursorDimens.dockedCardEnd + 4.dp)
                 .padding(vertical = 6.dp),
             // Opened, the glyphs stay on the label's line rather than centring on an objective of any length.
             verticalAlignment = if (expanded) Alignment.Top else Alignment.CenterVertically,
@@ -168,7 +168,7 @@ fun GoalStrip(
         if (expanded) {
             HairlineDivider(Modifier.padding(horizontal = CursorDimens.composerPadding))
             Column(
-                Modifier.padding(start = CursorDimens.composerPadding + CursorDimens.composerTextInset, end = CursorDimens.composerPadding, top = 8.dp, bottom = 10.dp).testTag("goal-details"),
+                Modifier.padding(start = CursorDimens.dockedCardStart, end = CursorDimens.dockedCardStart, top = 8.dp, bottom = 10.dp).testTag("goal-details"),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 details(goal, elapsed).forEach { line -> Text(line, style = type.small, color = colors.textTertiary) }
@@ -219,7 +219,7 @@ fun GoalDock(
         if (!showing) lingering = false
     }
     val asidePresent = showing || lingering
-    val inset = composerDockInset(CursorTheme.shapes.xl)
+    val inset = composerDockInset(CursorTheme.shapes.docked)
     Layout(
         content = {
             Box(Modifier.layoutId(DockSlot.Goal), contentAlignment = Alignment.TopCenter) { goal?.invoke() }
