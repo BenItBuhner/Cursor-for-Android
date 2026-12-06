@@ -327,7 +327,7 @@ class NewAgentViewModelTest {
         assertThat(opened).isNull()
         assertThat(vm.state.value.prompt).isEqualTo("Do the thing")
         assertThat(vm.state.value.isLaunching).isFalse()
-        assertThat(vm.state.value.error).isEqualTo("Rate limited by Cursor: Slow down. Try again in a moment.")
+        assertThat(vm.state.value.error).isEqualTo("Rate limited by Grok Build: Slow down. Try again in a moment.")
         assertThat(vm.state.value.canLaunch).isTrue()
         assertThat(created).hasSize(1)
 

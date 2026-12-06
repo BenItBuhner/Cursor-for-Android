@@ -210,7 +210,7 @@ class AppScreenshotTest {
         waitForText("Try the demo")
         compose.onNodeWithText("Try the demo").performClick()
         compose.waitUntil(20_000) { graph.session.state.value is SessionState.SignedIn }
-        waitForText("Ask Cursor to build, fix bugs, explore", 30_000)
+        waitForText("Ask Grok Build to build, fix bugs, explore", 30_000)
         // Repositories and models load in parallel; both selectors must have settled before a capture. The model chip
         // reads the model's name alone (its variant's parameters live in the picker) — the account's newest chat's
         // model, Claude Fable 5.1, since nothing was picked on this install; the repo chip is matched exactly because
@@ -230,12 +230,12 @@ class AppScreenshotTest {
         val graph = launchApp()
 
         // The account sign-in is the one primary action; the pasted-key field sits folded behind "Use an API key instead".
-        waitForText("Continue with Cursor")
+        waitForText("Continue with Grok Build")
         capture("01_sign_in")
 
         // Home: composer on top, recent chats below.
         enterDemo(graph)
-        compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Ask Cursor to build, fix bugs, explore"))
+        compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Ask Grok Build to build, fix bugs, explore"))
         compose.waitForIdle()
         capture("02_home")
 
@@ -365,7 +365,7 @@ class AppScreenshotTest {
         compose.waitForIdle()
         capture("07_settings_light")
         compose.onNodeWithContentDescription("Back").performClick()
-        scrollListTo("Ask Cursor to build, fix bugs, explore")
+        scrollListTo("Ask Grok Build to build, fix bugs, explore")
         capture("08_home_light")
 
         // Last, because opening it lets its live run finish, which would reorder the home list captured above. Back
@@ -386,14 +386,14 @@ class AppScreenshotTest {
         // demo's plugin skill whose description mentions Google Chat, as on cursor.com/agents. Picking a row completes
         // the token and closes the popover. Done here, with no capture of this composer to follow: typing leaves the
         // field focused, and its focus ring would otherwise show in the later home captures.
-        scrollListTo("Ask Cursor to build, fix bugs, explore")
+        scrollListTo("Ask Grok Build to build, fix bugs, explore")
         val composerField = compose.onAllNodes(hasSetTextAction()).onFirst()
         composerField.performTextInput("/go")
-        waitForText("Set a goal that Cursor will pursue")
+        waitForText("Set a goal that Grok Build will pursue")
         waitForText("/chat-sdk")
         capture("24_composer_slash")
         compose.onNodeWithText("/goal").performClick()
-        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Set a goal that Cursor will pursue")).fetchSemanticsNodes().isEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Set a goal that Grok Build will pursue")).fetchSemanticsNodes().isEmpty() }
         compose.waitUntil(10_000) { compose.onAllNodes(hasText("/goal ")).fetchSemanticsNodes().isNotEmpty() }
         composerField.performTextClearance()
         compose.waitForIdle()
@@ -451,7 +451,7 @@ class AppScreenshotTest {
         // The sheet closes and the repository chip follows the machine's checkout.
         compose.waitUntil(20_000) { compose.onAllNodesWithText("My machines").fetchSemanticsNodes().isEmpty() }
         compose.waitUntil(20_000) { compose.onAllNodesWithText("codex-poly-bot").fetchSemanticsNodes().isNotEmpty() }
-        compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Ask Cursor to build, fix bugs, explore"))
+        compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Ask Grok Build to build, fix bugs, explore"))
         compose.waitForIdle()
         capture("69_composer_device_repo")
 
@@ -463,9 +463,9 @@ class AppScreenshotTest {
 
         // Back on Cloud, the repository chosen there is back.
         compose.onNodeWithText("bennett").performClick()
-        waitForText("Cursor-hosted VM")
+        waitForText("Hosted by Grok Build")
         compose.onNodeWithText("Cloud").performClick()
-        compose.waitUntil(20_000) { compose.onAllNodesWithText("Cursor-hosted VM").fetchSemanticsNodes().isEmpty() }
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Hosted by Grok Build").fetchSemanticsNodes().isEmpty() }
         compose.waitUntil(20_000) { compose.onAllNodesWithText("cursor-for-android").fetchSemanticsNodes().isNotEmpty() }
     }
 
@@ -573,7 +573,7 @@ class AppScreenshotTest {
         compose.waitForIdle()
         capture("21_settings_oled")
         compose.onNodeWithContentDescription("Back").performClick()
-        scrollListTo("Ask Cursor to build, fix bugs, explore")
+        scrollListTo("Ask Grok Build to build, fix bugs, explore")
         capture("22_home_oled")
     }
 

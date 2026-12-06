@@ -850,9 +850,9 @@ class LongConversationStressTest {
         conversations.reload(agentId)
         awaitUntil { api.conversationCalls > calls && !conversations.state(agentId).value.isLoading }
         val failed = conversations.state(agentId).value
-        assertThat(failed.transcriptError).isEqualTo("Cursor took too long to respond.")
+        assertThat(failed.transcriptError).isEqualTo("Grok Build took too long to respond.")
         assertThat(failed.footers()).hasSize(9)
         assertThat(failed.toolCalls().count { !it.isRunning }).isAtLeast(9 * callsPerRun)
-        assertThat(conversations.loadDiagnostics(agentId)!!.transcriptError).isEqualTo("Cursor took too long to respond.")
+        assertThat(conversations.loadDiagnostics(agentId)!!.transcriptError).isEqualTo("Grok Build took too long to respond.")
     }
 }

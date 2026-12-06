@@ -189,19 +189,19 @@ class AgentStoreRepository(
         const val RECENTS_LIMIT = 8
         const val RECENTS_DEPTH = 3
 
-        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: the Project's Context and your files are read through Cursor's account service."
+        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: the Project's Context and your files are read through Grok Build's account service."
         const val NOT_WIRED = "Context is not wired to the account service in this build."
         const val NO_DEMO_STORE = "The demo has no Context to show."
-        const val ENDPOINT_CHANGED = "Cursor changed a private endpoint; Context is unavailable until the app is updated."
+        const val ENDPOINT_CHANGED = "Grok Build changed a private endpoint; Context is unavailable until the app is updated."
 
         /** The words a failed store read shows; a method Cursor no longer offers is named as such rather than as an error. */
         fun failure(t: Throwable): VmRead.Failed = when (t) {
-            is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) VmRead.Failed(NEEDS_EXTENDED_MODE) else VmRead.Failed(t.message ?: "Cursor couldn't start a session for this key.")
+            is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) VmRead.Failed(NEEDS_EXTENDED_MODE) else VmRead.Failed(t.message ?: "Grok Build couldn't start a session for this key.")
             is ConnectRpcException -> when {
                 t.httpCode == 404 || t.code == "unimplemented" -> VmRead.Failed(ENDPOINT_CHANGED, endpointChanged = true)
                 t.code == "not_found" -> VmRead.Failed("The store has no such file any more.")
-                t.code == "permission_denied" -> VmRead.Failed("Cursor would not open this store for this account.")
-                else -> VmRead.Failed("Cursor refused (${t.message}).")
+                t.code == "permission_denied" -> VmRead.Failed("Grok Build would not open this store for this account.")
+                else -> VmRead.Failed("Grok Build refused (${t.message}).")
             }
             is IOException -> VmRead.Failed(t.userMessage())
             else -> VmRead.Failed(t.message ?: "Something went wrong.")

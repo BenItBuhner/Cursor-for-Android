@@ -448,8 +448,8 @@ class PinRepository(
     }
 
     private fun describe(t: Throwable): String = when (t) {
-        is SessionUnavailableException -> t.message ?: "Cursor couldn't start a session for this key."
-        is ConnectRpcException -> "Cursor refused the pin change (${t.message})."
+        is SessionUnavailableException -> t.message ?: "Grok Build couldn't start a session for this key."
+        is ConnectRpcException -> "Grok Build refused the pin change (${t.message})."
         is IOException -> t.userMessage()
         else -> t.message ?: "Couldn't sync pins."
     }

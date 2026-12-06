@@ -157,7 +157,7 @@ class GallerySaver(private val context: Context, private val sdk: Int = Build.VE
     }
 
     companion object {
-        const val GalleryFolder = "Cursor for Android"
+        const val GalleryFolder = "Grok Build for Android"
         const val PERMISSION_NEEDED = "Saving needs access to photos and media"
 
         /**

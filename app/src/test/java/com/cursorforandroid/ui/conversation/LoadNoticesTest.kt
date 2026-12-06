@@ -14,21 +14,21 @@ import org.junit.Test
 class LoadNoticesTest {
 
     private val items = listOf(UserMessage("m1", "Ship it", 1_000L))
-    private val fallback = RecordFallback("Rate limited by Cursor: Too many requests.", sinceMillis = 1_000L, readMillis = 640L, retryAfterMillis = 2_000L)
+    private val fallback = RecordFallback("Rate limited by Grok Build: Too many requests.", sinceMillis = 1_000L, readMillis = 640L, retryAfterMillis = 2_000L)
 
     @Test
     fun `the notices are the load's failure over a loaded transcript, then the record's refusal, in the screen's words`() {
-        val both = ConversationState("bc-1", items = items, isLoading = false, transcriptError = "Cursor took too long to respond.", recordFallback = fallback)
+        val both = ConversationState("bc-1", items = items, isLoading = false, transcriptError = "Grok Build took too long to respond.", recordFallback = fallback)
         assertThat(LoadNotices.of(both).map { it.kind }).containsExactly(LoadNotice.Kind.LoadError, LoadNotice.Kind.RecordFallback).inOrder()
-        assertThat(LoadNotices.of(both)[0].title).isEqualTo("Couldn't refresh the transcript: Cursor took too long to respond.")
+        assertThat(LoadNotices.of(both)[0].title).isEqualTo("Couldn't refresh the transcript: Grok Build took too long to respond.")
         assertThat(LoadNotices.of(both)[0].detail).isEqualTo(TRANSCRIPT_REFRESH_DETAIL)
         assertThat(LoadNotices.of(both)[0].tone).isEqualTo(NoticeTone.Error)
         assertThat(LoadNotices.of(both)[1].title).isEqualTo("$RECORD_FALLBACK_TITLE: ${fallback.reason}")
         assertThat(LoadNotices.of(both)[1].detail).isEqualTo(RECORD_FALLBACK_DETAIL)
         assertThat(LoadNotices.of(both)[1].tone).isEqualTo(NoticeTone.Neutral)
         // The load's own error outranks the transcript's, and stands the record's refusal down.
-        val failed = both.copy(error = "Couldn't reach Cursor.")
-        assertThat(LoadNotices.of(failed).map { it.title }).containsExactly("Couldn't reach Cursor.")
+        val failed = both.copy(error = "Couldn't reach Grok Build.")
+        assertThat(LoadNotices.of(failed).map { it.title }).containsExactly("Couldn't reach Grok Build.")
         assertThat(LoadNotices.of(failed).single().detail).isNull()
         // A failure with nothing loaded is the screen, not a notice over it; the record's refusal is a notice regardless.
         assertThat(LoadNotices.of(both.copy(items = emptyList()))).hasSize(1)
@@ -63,7 +63,7 @@ class LoadNoticesTest {
 
     @Test
     fun `what is shown leaves the closed notices out, and everything out while what is closed is still being read`() {
-        val state = ConversationState("bc-1", items = items, isLoading = false, transcriptError = "Cursor took too long to respond.", recordFallback = fallback)
+        val state = ConversationState("bc-1", items = items, isLoading = false, transcriptError = "Grok Build took too long to respond.", recordFallback = fallback)
         val (error, record) = LoadNotices.of(state)
         assertThat(LoadNotices.shown(state, hidden = null)).isEmpty()
         assertThat(LoadNotices.shown(state, hidden = emptySet())).containsExactly(error, record).inOrder()

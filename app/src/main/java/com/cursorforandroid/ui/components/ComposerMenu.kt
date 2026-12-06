@@ -560,7 +560,7 @@ fun McpServerSheet(
             }
             Text(
                 when (transport) {
-                    McpTransport.Http -> "Calls are proxied by Cursor; the agent never sees the headers."
+                    McpTransport.Http -> "Calls are proxied by Grok Build; the agent never sees the headers."
                     McpTransport.Stdio -> "Starts inside the agent's VM, so the command has to be available there."
                 },
                 style = type.small,

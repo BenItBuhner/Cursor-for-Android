@@ -121,7 +121,7 @@ class SentFadeScreenshotTest {
 
     @Test
     fun statusLineLeaving() {
-        outgoing = mapOf("local-1" to OutgoingStatus.Failed("Couldn't reach Cursor. Check your connection."))
+        outgoing = mapOf("local-1" to OutgoingStatus.Failed("Couldn't reach Grok Build. Check your connection."))
         show(listOf(earlier, reply, UserMessage("local-1", prompt, isPending = true)))
         compose.runOnUiThread {
             outgoing = mapOf("local-1" to OutgoingStatus.Sending)

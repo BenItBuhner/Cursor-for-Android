@@ -27,7 +27,7 @@ fun writtenLinesOf(items: List<TimelineItem>): List<WrittenLine> = items.mapNotN
  */
 object VoiceCallPrompt {
     /** The name the agent's lines go under in the recent conversation (the desktop's `agentName`). */
-    const val AgentName = "Cursor"
+    const val AgentName = "Grok Build"
     private const val RecentLines = 6
     private const val LineChars = 240
     private const val RecentChars = 1_000

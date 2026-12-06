@@ -60,7 +60,7 @@ class ImeHardwareEnterTest {
     // "/go" lists "goal" first.
     private val catalog = SlashCatalog(
         listOf(
-            SlashCommand("goal", "Set a goal that Cursor will pursue", kind = SlashCommand.Kind.Command, origin = SlashCommand.Origin.BuiltIn),
+            SlashCommand("goal", "Set a goal that Grok Build will pursue", kind = SlashCommand.Kind.Command, origin = SlashCommand.Origin.BuiltIn),
             SlashCommand("go-live", "Ship the branch to production", origin = SlashCommand.Origin.Project),
         ),
     )
@@ -399,7 +399,7 @@ class ImeHardwareEnterTest {
     }
 
     private fun popoverOpen() =
-        compose.onAllNodes(hasClickAction() and hasText("Set a goal that Cursor will pursue", substring = true)).fetchSemanticsNodes().isNotEmpty()
+        compose.onAllNodes(hasClickAction() and hasText("Set a goal that Grok Build will pursue", substring = true)).fetchSemanticsNodes().isNotEmpty()
 }
 
 /** This configuration with a hardware keyboard attached and exposed, or with none. */

@@ -12,7 +12,7 @@ import org.junit.Test
  */
 class ModelResolutionTest {
 
-    private val auto = ModelOption(id = "auto-smart", displayName = "Auto", description = "Cursor picks the model.")
+    private val auto = ModelOption(id = "auto-smart", displayName = "Auto", description = "Grok Build picks the model.")
     private val fast = ModelVariant("Composer 2.5", listOf(ModelParam("fast", "true")), isDefault = true)
     private val slow = ModelVariant("Composer 2.5", listOf(ModelParam("fast", "false")), isDefault = false)
     private val composer = ModelOption(id = "composer-2.5", displayName = "Composer 2.5", variants = listOf(fast, slow), aliases = listOf("composer-latest", "composer"))

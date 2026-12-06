@@ -309,7 +309,7 @@ class FoldingPanelTest {
     }
 
     private companion object {
-        const val HOME_PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+        const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
         const val CHAT_PLACEHOLDER = "Follow up"
         const val COMPOSER = "follow-up-composer"
         const val DRAFT = "Bill the upgrade from the next cycle"

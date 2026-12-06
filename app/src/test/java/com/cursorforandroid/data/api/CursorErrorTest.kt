@@ -44,7 +44,8 @@ class CursorErrorTest {
         val failure = httpFailure(429, """{"error":{"code":"rate_limited","message":"Too many requests."}}""")
 
         assertThat(failure.toCursorError()?.isRateLimited).isTrue()
-        assertThat(failure.userMessage()).isEqualTo("Rate limited by Cursor: Too many requests. Try again in a moment.")
+        assertThat(failure.userMessage())
+            .isEqualTo("Rate limited by Grok Build: Too many requests. Try again in a moment.")
     }
 
     @Test
@@ -62,7 +63,7 @@ class CursorErrorTest {
 
         val flat = httpFailure(403, """{"code":"usage_limit_exceeded","message":"You've used all of this month's agents."}""")
         assertThat(flat.toCursorError()!!.code).isEqualTo("usage_limit_exceeded")
-        assertThat(flat.userMessage()).isEqualTo("Your Cursor usage limit has been reached.")
+        assertThat(flat.userMessage()).isEqualTo("Your Grok Build usage limit has been reached.")
 
         val onDemandObject = httpFailure(
             403,

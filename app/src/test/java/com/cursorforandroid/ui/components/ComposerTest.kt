@@ -33,7 +33,7 @@ class ComposerTest {
                 ComposerBox(
                     value = "",
                     onValueChange = {},
-                    placeholder = "Ask Cursor to build, fix bugs, explore",
+                    placeholder = "Ask Grok Build to build, fix bugs, explore",
                     onSend = {},
                     plusMenu = ComposerMenuActions(onPickMedia = {}),
                     modelLabel = "Claude Fable 5.1",
@@ -61,7 +61,7 @@ class ComposerTest {
                 ComposerBox(
                     value = "",
                     onValueChange = {},
-                    placeholder = "Ask Cursor to build, fix bugs, explore",
+                    placeholder = "Ask Grok Build to build, fix bugs, explore",
                     onSend = {},
                     plusMenu = ComposerMenuActions(onPickMedia = {}),
                     modelLabel = "Claude Fable 5.1",
@@ -71,7 +71,7 @@ class ComposerTest {
         }
         compose.waitForIdle()
 
-        val placeholder = compose.onNodeWithText("Ask Cursor to build, fix bugs, explore").fetchSemanticsNode().boundsInRoot
+        val placeholder = compose.onNodeWithText("Ask Grok Build to build, fix bugs, explore").fetchSemanticsNode().boundsInRoot
         val plus = compose.onNodeWithContentDescription("Add to prompt").fetchSemanticsNode().boundsInRoot
         val send = compose.onNodeWithContentDescription("Send").fetchSemanticsNode().boundsInRoot
 
@@ -89,7 +89,7 @@ class ComposerTest {
         var canSend by mutableStateOf(false)
         compose.setContent {
             CursorTheme(mode = ThemeMode.Dark) {
-                ComposerBox(value = "Do the thing", onValueChange = {}, placeholder = "Ask Cursor to build, fix bugs, explore", onSend = {}, canSend = canSend)
+                ComposerBox(value = "Do the thing", onValueChange = {}, placeholder = "Ask Grok Build to build, fix bugs, explore", onSend = {}, canSend = canSend)
             }
         }
         compose.onNodeWithContentDescription("Send").assertIsNotEnabled()

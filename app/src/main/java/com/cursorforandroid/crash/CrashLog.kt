@@ -85,12 +85,12 @@ class CrashLog(
         // The trace first and on its own: under an OutOfMemoryError the context may not fit, the trace must.
         val head = runCatching {
             buildString {
-                appendLine("Cursor for Android $appVersion crashed at ${Instant.ofEpochMilli(at)}")
+                appendLine("Grok Build for Android $appVersion crashed at ${Instant.ofEpochMilli(at)}")
                 appendLine("Uncaught on thread \"$threadName\"")
                 appendLine()
                 append(stackTrace(error))
             }
-        }.getOrElse { "Cursor for Android $appVersion crashed at ${Instant.ofEpochMilli(at)}\n${error.javaClass.name}\n" }
+        }.getOrElse { "Grok Build for Android $appVersion crashed at ${Instant.ofEpochMilli(at)}\n${error.javaClass.name}\n" }
         runCatching {
             dir.mkdirs()
             file.writeText(head.take(MAX_REPORT_CHARS))
@@ -196,7 +196,7 @@ class CrashLog(
             val suffix = if (exit.reason in KILL_REASONS) KILL_SUFFIX else EXIT_SUFFIX
             val file = File(dir, "$PREFIX${exit.timestamp}$suffix")
             val text = buildString {
-                appendLine("Cursor for Android ended at ${Instant.ofEpochMilli(exit.timestamp)}: ${reasonName(exit.reason)}")
+                appendLine("Grok Build for Android ended at ${Instant.ofEpochMilli(exit.timestamp)}: ${reasonName(exit.reason)}")
                 appendLine("Read by $appVersion at ${Instant.ofEpochMilli(nowMillis())} from Android's exit record")
                 appendLine()
                 append(describe(exit, withTrace = true))

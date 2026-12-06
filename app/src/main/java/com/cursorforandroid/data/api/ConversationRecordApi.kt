@@ -452,7 +452,7 @@ class HeadlessConversationApi(
         val bytes = response.blobData?.let { runCatching { Base64.getDecoder().decode(it) }.getOrNull() }
         if (bytes == null) {
             counts.missing.incrementAndGet()
-            throw ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "Cursor's answer to GetBlobForAgentKV carried no blob.", path = ConnectRpc.path(SERVICE, BLOB_METHOD))
+            throw ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "Grok Build's answer to GetBlobForAgentKV carried no blob.", path = ConnectRpc.path(SERVICE, BLOB_METHOD))
         }
         counts.fetchedBytes.addAndGet(bytes.size.toLong())
         blobs.keep(agentId, blobId, bytes)

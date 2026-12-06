@@ -654,7 +654,7 @@ class AppGraph(
         demoBackend,
         browserLogin = lazy { CursorLogin(lazyAccountClient.value) },
         // What the key is called on cursor.com/dashboard/api, so the user can tell this phone's key from others.
-        mintedKeyName = "Cursor for Android (${Build.MODEL.ifBlank { "Android" }})",
+        mintedKeyName = "Grok Build for Android (${Build.MODEL.ifBlank { "Android" }})",
         profile = lazy { AccountApi(lazyAccountRpc.value, lazySessionTokens.value) },
         capabilities = capabilities,
         keepAccountSession = { tokens -> userSession.save(tokens) },

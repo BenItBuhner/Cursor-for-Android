@@ -526,7 +526,7 @@ class AgentRepositoryLaunchTest {
         val error = failed.exceptionOrNull()!!
         assertThat(error.toCursorError()!!.code).isEqualTo("usage_limit_exceeded")
         // What ChatLauncher hands back to the composer as FailedLaunch.reason.
-        assertThat(error.userMessage()).isEqualTo("Your Cursor usage limit has been reached.")
+        assertThat(error.userMessage()).isEqualTo("Your Grok Build usage limit has been reached.")
         assertThat(agents.state.value.agents).isEmpty()
     }
 
@@ -679,7 +679,7 @@ class AgentRepositoryLaunchTest {
             FakeStart(),
             FakeUploads(),
             capabilities = Capabilities.DOCUMENTED,
-            includedUsageStart = { throw SessionUnavailableException("Cursor won't start a session for this API key.", SessionUnavailableException.KEY_REJECTED) },
+            includedUsageStart = { throw SessionUnavailableException("Grok Build won't start a session for this API key.", SessionUnavailableException.KEY_REJECTED) },
         )
         val id = LaunchIdempotency.agentId(request, "nonce")
         api.failNextCreate = onDemandRefusal()
@@ -689,7 +689,7 @@ class AgentRepositoryLaunchTest {
         val error = failed.exceptionOrNull()!!
         assertThat(error).isInstanceOf(IncludedUsageStartUnreachableException::class.java)
         assertThat(error.userMessage()).contains("didn't get through")
-        assertThat(error.userMessage()).contains("Cursor won't start a session for this API key")
+        assertThat(error.userMessage()).contains("Grok Build won't start a session for this API key")
         assertThat(error.userMessage()).doesNotContain("has been reached")
         assertThat(agents.launchDiagnostics(id)!!.outcome).contains("account start unreachable")
         assertThat(agents.state.value.agents).isEmpty()

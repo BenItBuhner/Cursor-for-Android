@@ -126,10 +126,10 @@ class WorkspaceRepository(
         const val TTL_MS = 30_000L
         const val FILE_TTL_MS = 5 * 60_000L
 
-        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: the agent's workspace and its branch diff come from Cursor's account service."
+        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: the agent's workspace and its branch diff come from Grok Build's account service."
         const val NO_DEMO_WORKSPACE = "The demo has no workspace to browse."
         const val NO_DEMO_DIFF = "The demo's changes are the ones its transcript shows."
-        const val ENDPOINT_CHANGED = "Cursor changed a private endpoint; the agent's workspace is unavailable until the app is updated."
+        const val ENDPOINT_CHANGED = "Grok Build changed a private endpoint; the agent's workspace is unavailable until the app is updated."
         const val MACHINE_ASLEEP = "The agent's machine is asleep. Wake it, then try again."
         const val MACHINE_GONE = "The agent's machine is gone: the chat expired or was archived, and its VM went with it."
         const val NO_SUCH_FILE = "The agent's machine has no such file (any more)."
@@ -143,7 +143,7 @@ class WorkspaceRepository(
          * `GetMachine` names) is gone; one that is not running, or still coming up, is asleep.
          */
         fun failure(t: Throwable): VmRead.Failed = when (t) {
-            is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) VmRead.Failed(NEEDS_EXTENDED_MODE, kind = VmRead.FailureKind.NeedsExtendedMode) else VmRead.Failed(t.message ?: "Cursor couldn't start a session for this key.")
+            is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) VmRead.Failed(NEEDS_EXTENDED_MODE, kind = VmRead.FailureKind.NeedsExtendedMode) else VmRead.Failed(t.message ?: "Grok Build couldn't start a session for this key.")
             is ConnectRpcException -> {
                 val reason = MachineUnavailableReason.parse(t.message)
                 val asked = askedOf(t)
@@ -153,7 +153,7 @@ class WorkspaceRepository(
                     t.isRemoved -> VmRead.Failed(ENDPOINT_CHANGED, endpointChanged = true, kind = VmRead.FailureKind.EndpointChanged, asked = asked)
                     t.code == "not_found" -> VmRead.Failed(NO_SUCH_FILE, kind = VmRead.FailureKind.NotFound, asked = asked)
                     t.code in ASLEEP_CODES -> VmRead.Failed(MACHINE_ASLEEP, kind = VmRead.FailureKind.MachineAsleep, asked = asked)
-                    else -> VmRead.Failed("Cursor refused (${t.message}).", asked = asked)
+                    else -> VmRead.Failed("Grok Build refused (${t.message}).", asked = asked)
                 }
             }
             is IOException -> VmRead.Failed(t.userMessage())

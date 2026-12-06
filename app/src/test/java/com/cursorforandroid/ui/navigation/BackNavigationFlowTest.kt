@@ -376,7 +376,7 @@ class BackNavigationFlowTest {
         const val IDLE_CHAT = "Cli exploration"
         const val IDLE_CHAT_ID = "bc-demo-0004"
         const val DRAFT = "Prorate the upgrade"
-        const val HOME_PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+        const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
         const val SETTINGS_PAGE = "Appearance"
     }
 }

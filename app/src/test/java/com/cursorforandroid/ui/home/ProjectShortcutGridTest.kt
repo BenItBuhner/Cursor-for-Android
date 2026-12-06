@@ -276,7 +276,7 @@ class ProjectShortcutGridTest {
         show(followOrder = true)
         assertThat(order()).containsExactly(*NAMES.toTypedArray()).inOrder()
         val start = at(NewChatHomeFixtures.SHIPYARD_NAME)
-        val target = at("Cursor for Android")
+        val target = at("Grok Build for Android")
 
         press(NewChatHomeFixtures.SHIPYARD_NAME)
         hold(2 * longPress + 100)
@@ -284,7 +284,7 @@ class ProjectShortcutGridTest {
         assertThat(lastHaptic()).isEqualTo(HapticFeedbackConstants.SEGMENT_TICK)
         hold(1_000)
         // Mid-drag: the others have made room, the lifted one is still under the finger.
-        assertThat(order()).containsExactly(NewChatHomeFixtures.BILLING_NAME, "Design system", "Cursor for Android", NewChatHomeFixtures.SHIPYARD_NAME, NewChatHomeFixtures.PIPELINE_NAME).inOrder()
+        assertThat(order()).containsExactly(NewChatHomeFixtures.BILLING_NAME, "Design system", "Grok Build for Android", NewChatHomeFixtures.SHIPYARD_NAME, NewChatHomeFixtures.PIPELINE_NAME).inOrder()
         assertThat(reorders).isEmpty()
 
         release()
@@ -297,7 +297,7 @@ class ProjectShortcutGridTest {
         assertThat(arranging()).isFalse()
         // The list came back in the arranged order, and the page shows it as its own.
         assertThat(list.projectRows.map { it.agent.id }).containsExactly(NewChatHomeFixtures.BILLING, "bc-design", "bc-android", "bc-shipyard", "bc-pipeline").inOrder()
-        assertThat(order()).containsExactly(NewChatHomeFixtures.BILLING_NAME, "Design system", "Cursor for Android", NewChatHomeFixtures.SHIPYARD_NAME, NewChatHomeFixtures.PIPELINE_NAME).inOrder()
+        assertThat(order()).containsExactly(NewChatHomeFixtures.BILLING_NAME, "Design system", "Grok Build for Android", NewChatHomeFixtures.SHIPYARD_NAME, NewChatHomeFixtures.PIPELINE_NAME).inOrder()
         assertThat(opened).isEmpty()
     }
 
@@ -446,18 +446,18 @@ class ProjectShortcutGridTest {
     @Test
     fun `a hidden shortcut dragged back above the line is shown again where it is dropped`() {
         show(followOrder = true, local = LocalAgentState(hiddenProjectIds = setOf("bc-design", "bc-pipeline")))
-        assertThat(order()).containsExactly(NewChatHomeFixtures.SHIPYARD_NAME, NewChatHomeFixtures.BILLING_NAME, "Cursor for Android").inOrder()
+        assertThat(order()).containsExactly(NewChatHomeFixtures.SHIPYARD_NAME, NewChatHomeFixtures.BILLING_NAME, "Grok Build for Android").inOrder()
 
         enterArranging(NewChatHomeFixtures.SHIPYARD_NAME)
         assertThat(hiddenNames()).containsExactly("Design system", NewChatHomeFixtures.PIPELINE_NAME).inOrder()
         val felt = dragArranged("Design system", overLine(x = at(NewChatHomeFixtures.BILLING_NAME).x))
         assertThat(felt).contains(HapticFeedbackConstants.GESTURE_THRESHOLD_DEACTIVATE)
-        assertThat(shownNames()).containsExactly(NewChatHomeFixtures.SHIPYARD_NAME, NewChatHomeFixtures.BILLING_NAME, "Cursor for Android", "Design system").inOrder()
+        assertThat(shownNames()).containsExactly(NewChatHomeFixtures.SHIPYARD_NAME, NewChatHomeFixtures.BILLING_NAME, "Grok Build for Android", "Design system").inOrder()
         assertThat(hiddenNames()).containsExactly(NewChatHomeFixtures.PIPELINE_NAME)
         assertThat(arrangements.last().hidden).containsExactly("bc-pipeline")
 
         tapAway()
-        assertThat(order()).containsExactly(NewChatHomeFixtures.SHIPYARD_NAME, NewChatHomeFixtures.BILLING_NAME, "Cursor for Android", "Design system").inOrder()
+        assertThat(order()).containsExactly(NewChatHomeFixtures.SHIPYARD_NAME, NewChatHomeFixtures.BILLING_NAME, "Grok Build for Android", "Design system").inOrder()
     }
 
     @Test
@@ -466,7 +466,7 @@ class ProjectShortcutGridTest {
         enterArranging(NewChatHomeFixtures.SHIPYARD_NAME)
 
         dragArranged(NewChatHomeFixtures.BILLING_NAME, at(NewChatHomeFixtures.PIPELINE_NAME))
-        assertThat(shownNames()).containsExactly(NewChatHomeFixtures.SHIPYARD_NAME, "Design system", "Cursor for Android").inOrder()
+        assertThat(shownNames()).containsExactly(NewChatHomeFixtures.SHIPYARD_NAME, "Design system", "Grok Build for Android").inOrder()
         assertThat(hiddenNames()).containsExactly(NewChatHomeFixtures.BILLING_NAME, NewChatHomeFixtures.PIPELINE_NAME).inOrder()
 
         val felt = dragArranged(NewChatHomeFixtures.PIPELINE_NAME, at(NewChatHomeFixtures.BILLING_NAME))
@@ -474,8 +474,8 @@ class ProjectShortcutGridTest {
         assertThat(felt).contains(HapticFeedbackConstants.SEGMENT_TICK)
         assertThat(hiddenNames()).containsExactly(NewChatHomeFixtures.PIPELINE_NAME, NewChatHomeFixtures.BILLING_NAME).inOrder()
 
-        dragArranged("Cursor for Android", at(NewChatHomeFixtures.SHIPYARD_NAME))
-        assertThat(shownNames()).containsExactly("Cursor for Android", NewChatHomeFixtures.SHIPYARD_NAME, "Design system").inOrder()
+        dragArranged("Grok Build for Android", at(NewChatHomeFixtures.SHIPYARD_NAME))
+        assertThat(shownNames()).containsExactly("Grok Build for Android", NewChatHomeFixtures.SHIPYARD_NAME, "Design system").inOrder()
         assertThat(hiddenNames()).containsExactly(NewChatHomeFixtures.PIPELINE_NAME, NewChatHomeFixtures.BILLING_NAME).inOrder()
 
         val saved = arrangements.last()
@@ -484,7 +484,7 @@ class ProjectShortcutGridTest {
         assertThat(saved.order.filterNot { it in saved.hidden }).containsExactly("bc-android", "bc-shipyard", "bc-design").inOrder()
 
         tapAway()
-        assertThat(order()).containsExactly("Cursor for Android", NewChatHomeFixtures.SHIPYARD_NAME, "Design system").inOrder()
+        assertThat(order()).containsExactly("Grok Build for Android", NewChatHomeFixtures.SHIPYARD_NAME, "Design system").inOrder()
     }
 
     @Test
@@ -611,6 +611,6 @@ class ProjectShortcutGridTest {
         const val EDIT_PROJECT = "Edit Project"
         const val FRAME_MILLIS = 16L
         const val STEPS = 10
-        val NAMES = listOf(NewChatHomeFixtures.SHIPYARD_NAME, NewChatHomeFixtures.BILLING_NAME, "Design system", "Cursor for Android", NewChatHomeFixtures.PIPELINE_NAME)
+        val NAMES = listOf(NewChatHomeFixtures.SHIPYARD_NAME, NewChatHomeFixtures.BILLING_NAME, "Design system", "Grok Build for Android", NewChatHomeFixtures.PIPELINE_NAME)
     }
 }

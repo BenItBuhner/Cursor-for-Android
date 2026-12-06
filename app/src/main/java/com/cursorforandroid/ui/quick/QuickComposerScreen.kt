@@ -108,8 +108,8 @@ fun QuickComposerHost(
         }
         SessionState.SignedOut -> SheetFrame(onDismiss) {
             SheetTitle(onCancel = onDismiss)
-            Text("Sign in to Cursor to start a chat.", style = CursorTheme.typography.base, color = CursorTheme.colors.textSecondary, modifier = Modifier.padding(start = 2.dp, top = 4.dp, bottom = 14.dp))
-            CursorButton("Open Cursor", onClick = onOpenApp, primary = true)
+            Text("Sign in to Grok Build to start a chat.", style = CursorTheme.typography.base, color = CursorTheme.colors.textSecondary, modifier = Modifier.padding(start = 2.dp, top = 4.dp, bottom = 14.dp))
+            CursorButton("Open Grok Build", onClick = onOpenApp, primary = true)
         }
         is SessionState.SignedIn -> QuickComposer(graph, onComposer, onDismiss, onCancel, onOpened)
     }
@@ -285,7 +285,7 @@ fun QuickComposerSheet(
         ComposerBox(
             value = state.prompt,
             onValueChange = onPrompt,
-            placeholder = "Ask Cursor to build, fix bugs, explore",
+            placeholder = "Ask Grok Build to build, fix bugs, explore",
             onSend = onSend,
             canSend = state.canLaunch,
             isSending = state.isLaunching,
@@ -324,7 +324,7 @@ private fun SheetTitle(onCancel: () -> Unit) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
     Row(Modifier.fillMaxWidth().heightIn(min = 36.dp).padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(CursorIcons.Cube, "Cursor", tint = colors.iconPrimary, modifier = Modifier.padding(start = 2.dp).size(CursorDimens.logo))
+        Icon(CursorIcons.Cube, "Grok Build", tint = colors.iconPrimary, modifier = Modifier.padding(start = 2.dp).size(CursorDimens.logo))
         Spacer(Modifier.width(10.dp))
         Text("New chat", style = type.title, color = colors.textPrimary, modifier = Modifier.weight(1f))
         Text(

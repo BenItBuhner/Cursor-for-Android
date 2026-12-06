@@ -88,7 +88,7 @@ class LoadNoticeCardTest {
             CursorTheme(mode = ThemeMode.Dark) {
                 Column(Modifier.width(411.dp)) {
                     // The failure that is the whole screen: closing it would leave a blank transcript with nothing to act on.
-                    LoadErrorRow("Couldn't load the transcript: Cursor took too long to respond.", onRetry = {}, onShareDiagnostics = {}, docked = false, modifier = Modifier.fillMaxWidth())
+                    LoadErrorRow("Couldn't load the transcript: Grok Build took too long to respond.", onRetry = {}, onShareDiagnostics = {}, docked = false, modifier = Modifier.fillMaxWidth())
                     QueuedFollowUps(
                         queue = listOf(
                             QueuedFollowUp("q-1", "Then add a test for the light theme", queuedAtMillis = 1_000L),

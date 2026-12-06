@@ -1067,7 +1067,7 @@ fun ConversationScreen(
             // catalog no longer offers it. Picking the row keeps whatever the chat has been using.
             noModelRow = when {
                 picker.current != null -> null
-                picker.currentAssumed -> NoModelRow("Current model", "Auto, assumed: Cursor doesn't report this chat's model to the app. Follow-ups keep the model it has been using.")
+                picker.currentAssumed -> NoModelRow("Current model", "Auto, assumed: Grok Build doesn't report this chat's model to the app. Follow-ups keep the model it has been using.")
                 else -> NoModelRow(
                     "Current model",
                     picker.currentLabel?.let { label -> listOfNotNull(label, picker.currentDetail).joinToString(" · ") } ?: "Keep the model this chat has been using",
@@ -1155,10 +1155,10 @@ internal const val TRANSCRIPT_REFRESH_DETAIL = "The agent isn't affected: this i
  * a 5xx — Bennett's frame of 2026-09-23, a bare `HTTP 502` from the load balancer on one blob — or, with no answer
  * at all, a connection that kept dropping. The chat is not gone and the row does not say it is.
  */
-internal const val RECORD_SERVER_ERROR_TITLE = "Cursor's server errored"
-internal const val RECORD_UNREACHABLE_TITLE = "Couldn't reach Cursor's server"
+internal const val RECORD_SERVER_ERROR_TITLE = "Grok Build's server errored"
+internal const val RECORD_UNREACHABLE_TITLE = "Couldn't reach Grok Build's server"
 internal const val RECORD_SERVER_ERROR_DETAIL = "Nothing is lost: the chat is still on the account, and the server failed to send it even after retrying. Showing the transcript and the runs' logs until it can be read again."
-internal const val RECORD_UNREACHABLE_DETAIL = "Nothing is lost: the chat is still on the account, and the connection to Cursor kept failing even after retrying. Showing the transcript and the runs' logs until it can be read again."
+internal const val RECORD_UNREACHABLE_DETAIL = "Nothing is lost: the chat is still on the account, and the connection to Grok Build kept failing even after retrying. Showing the transcript and the runs' logs until it can be read again."
 
 /**
  * Where the activity of the turns shown stands when not every turn has it (see [TraceStatus]): "Loading the activity
@@ -1180,7 +1180,7 @@ internal fun TraceStatusRow(status: TraceStatus, onRetry: () -> Unit, modifier: 
             }
         }
         if (status.expired > 0) {
-            Text("Cursor no longer has the activity of ${turns(status.expired)}; their replies are shown.", style = type.small, color = colors.textQuaternary, modifier = Modifier.padding(top = if (status.pending > 0) 4.dp else 0.dp))
+            Text("Grok Build no longer has the activity of ${turns(status.expired)}; their replies are shown.", style = type.small, color = colors.textQuaternary, modifier = Modifier.padding(top = if (status.pending > 0) 4.dp else 0.dp))
         }
         if (status.failed > 0) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = if (status.pending + status.expired > 0) 4.dp else 0.dp)) {

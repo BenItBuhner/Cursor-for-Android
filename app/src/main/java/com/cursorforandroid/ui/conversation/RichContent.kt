@@ -342,7 +342,7 @@ fun QuestionCard(
                                 modifier = Modifier.pressable(onOpenInBrowser, CursorTheme.shapes.base).padding(vertical = 2.dp),
                             )
                         }
-                        Text("Answering needs Cursor's own app or Extended mode; the run waits until then.", style = type.small, color = colors.textQuaternary)
+                        Text("Answering needs Grok Build's own app or Extended mode; the run waits until then.", style = type.small, color = colors.textQuaternary)
                     }
                 }
             }

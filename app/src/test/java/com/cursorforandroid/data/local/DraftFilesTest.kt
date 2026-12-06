@@ -98,7 +98,7 @@ class DraftFilesTest {
         // A digest, and nothing else: no id, no address.
         assertThat(byId).matches("[0-9a-f]{24}")
         assertThat(byEmail).matches("[0-9a-f]{24}")
-        assertThat(DraftFiles.ownerKey(CursorUser("Cursor", null, null, null, null))).isNull()
+        assertThat(DraftFiles.ownerKey(CursorUser("Grok Build", null, null, null, null))).isNull()
     }
 
     /**

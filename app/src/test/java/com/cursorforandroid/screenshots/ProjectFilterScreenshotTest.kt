@@ -229,7 +229,7 @@ class ProjectFilterScreenshotTest {
             KnownRoot("bc-billing", "Cesium billing launch", ProjectAppearance("rocket", "purple"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen),
             KnownRoot("bc-shipyard", "Shipyard", ProjectAppearance("logo-github", "blue"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen),
             KnownRoot("bc-design", "Design system", ProjectAppearance("logo-figma", "magenta"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen),
-            KnownRoot("bc-mobile", "Cursor for Android", ProjectAppearance("phone", "green"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen),
+            KnownRoot("bc-mobile", "Grok Build for Android", ProjectAppearance("phone", "green"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen),
             KnownRoot("bc-notion", "Notion knowledge base", ProjectAppearance("logo-notion", "gray"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen),
             KnownRoot("bc-infra", "Infra cost review", ProjectAppearance("gauge", "orange"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen),
             KnownRoot("bc-linear", "Linear triage", ProjectAppearance("logo-linear", "indigo"), signal = LineageSignal.MEMBERSHIP, lastSeenMillis = seen),
@@ -242,7 +242,7 @@ class ProjectFilterScreenshotTest {
         val projects = sections.first { it.key == AgentListOrganizer.PROJECTS_KEY }.rows
         // Eight Projects render — the archived one waits behind the Archived filter — the loaded three first.
         assertThat(projects.map { it.agent.name })
-            .containsExactly("Shipyard", "Cesium billing launch", "Design system", "Cursor for Android", "Infra cost review", "Linear triage", "Notion knowledge base", "Rust rewrite spike").inOrder()
+            .containsExactly("Shipyard", "Cesium billing launch", "Design system", "Grok Build for Android", "Infra cost review", "Linear triage", "Notion knowledge base", "Rust rewrite spike").inOrder()
         assertThat(projects.filter { it.isStandIn }.map { it.agent.id }).containsExactly("bc-mobile", "bc-infra", "bc-linear", "bc-notion", "bc-rust").inOrder()
         assertThat(projects.none { it.isPlaceholder }).isTrue()
         assertThat(projects.map { it.shownCount }).containsExactly(3, 3, 2, 5, 2, 4, 1, 2).inOrder()
@@ -272,7 +272,7 @@ class ProjectFilterScreenshotTest {
     /** A page that failed: the server's words in the tail, and Retry — nothing spins for a page that is not being fetched. */
     @Test
     fun sidebarLoadMoreFailed() {
-        val state = state(ListPreferences()).copy(tail = SidebarTail.Failed("Cursor is rate limiting requests. Try again in 30 s."))
+        val state = state(ListPreferences()).copy(tail = SidebarTail.Failed("Grok Build is rate limiting requests. Try again in 30 s."))
         show(state)
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Retry").fetchSemanticsNodes().isNotEmpty() }
         capture("126_sidebar_load_more_failed")

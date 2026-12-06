@@ -269,7 +269,7 @@ fun VoiceCallTray(calls: VoiceCalls, modifier: Modifier = Modifier) {
             when {
                 failed?.opensSettings == true -> openAppSettings(context)
                 failed?.connectsAccount == true -> calls.connectAccount { url ->
-                    check(openLoginPage(context, url, canvas)) { "No browser is set up to open Cursor's sign-in." }
+                    check(openLoginPage(context, url, canvas)) { "No browser is set up to open Grok Build's sign-in." }
                 }
                 else -> calls.tap()
             }

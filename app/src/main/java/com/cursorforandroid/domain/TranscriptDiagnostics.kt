@@ -289,7 +289,7 @@ object TranscriptDiagnostics {
     )
 
     fun render(input: Input): String = buildString {
-        appendLine("Cursor for Android ${input.appVersion} · transcript diagnostics · ${input.nowIso}")
+        appendLine("Grok Build for Android ${input.appVersion} · transcript diagnostics · ${input.nowIso}")
         appendLine("mode=${if (input.extendedMode) "extended" else "default"} engine=${input.engine.key}")
         val id = input.agentId
         if (id == null) {

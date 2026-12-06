@@ -405,8 +405,8 @@ class SidebarSectionsTest {
     fun `a page that failed shows the server's words with Retry, and Retry asks for the page again`() {
         var retries = 0
         var loads = 0
-        showSidebar(tail = SidebarTail.Failed("Cursor is rate limiting requests. Try again in 30 s."), onRetryLoadMore = { retries++ }, onLoadMore = { loads++ })
-        compose.onNodeWithText("Cursor is rate limiting requests. Try again in 30 s.").assertIsDisplayed()
+        showSidebar(tail = SidebarTail.Failed("Grok Build is rate limiting requests. Try again in 30 s."), onRetryLoadMore = { retries++ }, onLoadMore = { loads++ })
+        compose.onNodeWithText("Grok Build is rate limiting requests. Try again in 30 s.").assertIsDisplayed()
         compose.onNodeWithText("Loading more\u2026").assertDoesNotExist()
         compose.waitForIdle()
         // The failed page is not asked for again by the list's own paging.

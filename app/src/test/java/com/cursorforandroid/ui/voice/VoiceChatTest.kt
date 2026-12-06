@@ -93,7 +93,7 @@ class VoiceChatTest {
         runCurrent()
         val session = dialer.frames("session.update").single()["session"]!!.jsonObject
         assertThat(session["voice"]!!.jsonPrimitive.content).isEqualTo("eve")
-        assertThat(session["instructions"]!!.jsonPrimitive.content).startsWith("You are Cursor's voice.")
+        assertThat(session["instructions"]!!.jsonPrimitive.content).startsWith("You are Grok Build's voice.")
         assertThat(session["instructions"]!!.jsonPrimitive.content).contains("User: Fix the login bug")
         assertThat(session["tools"]!!.jsonArray.single().jsonObject["name"]!!.jsonPrimitive.content).isEqualTo("send_task")
         assertThat(session["turn_detection"]!!.jsonObject["type"]!!.jsonPrimitive.content).isEqualTo("server_vad")
@@ -293,13 +293,13 @@ class VoiceChatTest {
 
     @Test
     fun `a call without the account session offers to connect it, and calls again once it is connected`() = scope.runTest {
-        account.mintFailure = SessionUnavailableException("Calls use your Cursor account.", SessionUnavailableException.NO_ACCOUNT_SESSION)
+        account.mintFailure = SessionUnavailableException("Calls use your Grok Build account.", SessionUnavailableException.NO_ACCOUNT_SESSION)
         val chat = chat()
         chat.start()
         runCurrent()
         val failed = chat.state.value.phase as VoiceChatPhase.Failed
         assertThat(failed.connectsAccount).isTrue()
-        assertThat(failed.message).isEqualTo("Calls use your Cursor account.")
+        assertThat(failed.message).isEqualTo("Calls use your Grok Build account.")
         // A tap does not just mint again with nothing changed.
         chat.tap()
         runCurrent()
@@ -318,7 +318,7 @@ class VoiceChatTest {
 
     @Test
     fun `a connection that fails is shown, and the call can be tried again`() = scope.runTest {
-        account.mintFailure = SessionUnavailableException("Calls use your Cursor account.", SessionUnavailableException.NO_ACCOUNT_SESSION)
+        account.mintFailure = SessionUnavailableException("Calls use your Grok Build account.", SessionUnavailableException.NO_ACCOUNT_SESSION)
         val chat = chat()
         chat.start()
         runCurrent()

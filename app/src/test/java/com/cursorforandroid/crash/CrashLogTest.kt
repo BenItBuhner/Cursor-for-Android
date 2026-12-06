@@ -232,7 +232,7 @@ class CrashLogTest {
     @Test
     fun `an older build's low-memory exit report is not offered after the update`() {
         val dir = folder.newFolder("crash")
-        val ended = "Cursor for Android ended at 2027-01-15T08:00:00Z"
+        val ended = "Grok Build for Android ended at 2027-01-15T08:00:00Z"
         File(dir, "report-${now - 1_000}-exit.txt").writeText("$ended: LOW_MEMORY\nRead by 0.3.98\n")
         val log = log(dir).also { it.load() }
         assertThat(log.pending.value).isNull()

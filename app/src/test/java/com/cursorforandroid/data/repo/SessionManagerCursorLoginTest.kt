@@ -59,7 +59,7 @@ class SessionManagerCursorLoginTest {
             backend,
             CursorBackend(api, FakeRunStreamer(), isDemo = true),
             browserLogin = lazyOf(CursorLogin(OkHttpClient(), websiteUrl = "https://cursor.test", apiUrl = server.url("/").toString(), sleep = { delay(1) })),
-            mintedKeyName = "Cursor for Android (test)",
+            mintedKeyName = "Grok Build for Android (test)",
             mintedKeyTtlMs = 90L * 24 * 60 * 60 * 1000,
         )
     }

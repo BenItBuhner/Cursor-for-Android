@@ -182,7 +182,7 @@ class GoalStripScreenshotTest {
             }
         }
         compose.onNodeWithTag("goal-strip").performClick()
-        compose.waitUntil(10_000) { compose.onAllNodesWithText("3 turns started by Cursor for it.").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("3 turns started by Grok Build for it.").fetchSemanticsNodes().isNotEmpty() }
         // The strip grows into place over a few frames; the frame is of it settled.
         compose.mainClock.advanceTimeBy(1_000L)
         capture("67_composer_goal_strip_open")

@@ -46,7 +46,7 @@ internal class ScriptedVoiceAccount(
         ).jsonArray
 
         fun plan() = RealtimeVoicePlan(
-            instructions = "You are Cursor's voice.",
+            instructions = "You are Grok Build's voice.",
             tools = TOOLS,
             greeting = "Greet the caller.",
             underWay = RealtimeVoicePlan.Receipt("""{"receipt":"under way"}""", "Say you sent it."),

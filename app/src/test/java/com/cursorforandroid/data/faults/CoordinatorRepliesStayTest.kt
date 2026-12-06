@@ -598,7 +598,7 @@ class CoordinatorRepliesStayTest {
 
     companion object {
         const val AGENT_ID = "bc-replies-coordinator-0000000000000000000001"
-        const val NAME = "Cursor for Android"
+        const val NAME = "Grok Build for Android"
         const val WORKER = "bc-00000001-replies-worker-000000000000000000000001"
         const val REPORT = "(a worker's report)"
         const val MINUTE = 60_000L

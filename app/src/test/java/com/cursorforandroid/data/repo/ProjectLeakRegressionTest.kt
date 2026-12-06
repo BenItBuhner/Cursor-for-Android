@@ -111,7 +111,7 @@ class ProjectLeakRegressionTest {
 
     /** The account as it showed: a Project, two workers the account created, one it adopted, a side chat, a chat of its own. */
     private suspend fun seed(): AgentRepository {
-        api.addIdleAgent("bc-p", "Cursor for Android", "run-p")
+        api.addIdleAgent("bc-p", "Grok Build for Android", "run-p")
         api.addRunningAgent("bc-w1", "New chat creation issue", "run-w1")
         api.addRunningAgent("bc-w2", "User interface polish", "run-w2")
         api.addRunningAgent("bc-a", "Model picker stability", "run-a")
@@ -207,7 +207,7 @@ class ProjectLeakRegressionTest {
 
     @Test
     fun `a row the public list brings after the word about it, or brings again, is placed on arrival`() = runBlocking<Unit> {
-        api.addIdleAgent("bc-p", "Cursor for Android", "run-p")
+        api.addIdleAgent("bc-p", "Grok Build for Android", "run-p")
         api.addRunningAgent("bc-x", "Cesium", "run-x")
         val agents = agents()
         agents.refresh()
@@ -274,7 +274,7 @@ class ProjectLeakRegressionTest {
         api.addRunningAgent("bc-w1", "Worker one", "run-w1", createdAt = "2026-04-14T10:00:00.000Z")
         api.addRunningAgent("bc-x", "A chat of its own", "run-x", createdAt = "2026-04-14T09:00:00.000Z")
         api.addRunningAgent("bc-w2", "Worker two", "run-w2", createdAt = "2026-04-13T10:00:00.000Z")
-        api.addIdleAgent("bc-p", "Cursor for Android", "run-p", createdAt = "2026-04-12T10:00:00.000Z")
+        api.addIdleAgent("bc-p", "Grok Build for Android", "run-p", createdAt = "2026-04-12T10:00:00.000Z")
         api.pageSize = 2
         val agents = agents()
         val projects = projects(agents)
@@ -362,7 +362,7 @@ class ProjectLeakRegressionTest {
 
     @Test
     fun `a record read is the last word over a coordinator's create_agent, for a machine chat as for any`() = runBlocking<Unit> {
-        api.addIdleAgent("bc-p", "Cursor for Android", "run-p")
+        api.addIdleAgent("bc-p", "Grok Build for Android", "run-p")
         api.addRunningAgent("bc-x", "Cesium", "run-x")
         val at = "2026-04-13T18:30:00.000Z"
         api.agents["bc-m"] = com.cursorforandroid.data.api.dto.AgentDto(id = "bc-m", name = "Codex-Poly-Bot Scaling", status = "ACTIVE", env = com.cursorforandroid.data.api.dto.AgentEnvDto(type = "machine", name = "poly"), createdAt = at, updatedAt = at, latestRunId = "run-m")
@@ -392,7 +392,7 @@ class ProjectLeakRegressionTest {
 
     @Test
     fun `the account's word about a chat no page holds yet places the row the page brings later`() = runBlocking<Unit> {
-        api.addIdleAgent("bc-p", "Cursor for Android", "run-p")
+        api.addIdleAgent("bc-p", "Grok Build for Android", "run-p")
         api.addRunningAgent("bc-w1", "New chat creation issue", "run-w1", createdAt = "2026-04-12T18:30:00.000Z")
         api.addRunningAgent("bc-s", "Pricing copy", "run-s", createdAt = "2026-04-11T18:30:00.000Z")
         api.pageSize = 1

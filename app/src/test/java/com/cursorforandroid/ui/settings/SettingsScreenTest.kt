@@ -136,7 +136,7 @@ class SettingsScreenTest {
             SettingsDebugCopy.GROUP_ABOUT, SettingsDebugCopy.GROUP_DIAGNOSTICS, SettingsDebugCopy.GROUP_CREDITS, SettingsCopy.CREDITS, "Privacy", "Updates",
             "Transcript engine", "Stable", "Beta", "Takes effect the next time a chat is opened.",
             "Confirm before stopping", "Keep chats live", "Full transcript history", "Send crash reports", "Not available in this build.",
-            "Match system", "Cursor Dark", "Cursor Light",
+            "Match system", "Grok Build Dark", "Grok Build Light",
         )
         compose.onAllNodes(hasText("hardware keyboard", substring = true)).assertCountEquals(0)
         compose.onAllNodes(hasText(ExtendedModeCopy.SETTING_TITLE)).assertCountEquals(1)
@@ -322,11 +322,11 @@ class SettingsScreenTest {
         @Suppress("DEPRECATION")
         val send = chooser.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)!!
         assertThat(send.action).isEqualTo(Intent.ACTION_SEND)
-        assertThat(send.getStringExtra(Intent.EXTRA_TEXT)).startsWith("Cursor for Android ")
+        assertThat(send.getStringExtra(Intent.EXTRA_TEXT)).startsWith("Grok Build for Android ")
         assertThat(send.getStringExtra(Intent.EXTRA_TEXT)).contains("Project diagnostics")
     }
 
     private companion object {
-        val USER = CursorUser("Cursor for Android (Pixel 9)", "alex@example.com", "Alex", "Rivera", 7L)
+        val USER = CursorUser("Grok Build for Android (Pixel 9)", "alex@example.com", "Alex", "Rivera", 7L)
     }
 }

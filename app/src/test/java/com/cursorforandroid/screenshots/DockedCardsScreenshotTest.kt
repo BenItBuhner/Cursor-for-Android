@@ -183,7 +183,7 @@ class DockedCardsScreenshotTest {
     @Test
     fun loadErrorCard() {
         compose.setContent {
-            Dock(notice = { LoadErrorRow("Couldn't refresh the transcript: Cursor took too long to respond.", onRetry = {}, onShareDiagnostics = {}, onDismiss = {}, modifier = noticeModifier) }) {}
+            Dock(notice = { LoadErrorRow("Couldn't refresh the transcript: Grok Build took too long to respond.", onRetry = {}, onShareDiagnostics = {}, onDismiss = {}, modifier = noticeModifier) }) {}
         }
         capture("107_dock_load_error_card")
     }

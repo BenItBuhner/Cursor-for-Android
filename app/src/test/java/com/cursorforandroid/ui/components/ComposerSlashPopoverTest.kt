@@ -57,7 +57,7 @@ class ComposerSlashPopoverTest {
 
     private fun shown(text: String) = compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty()
     /** A row of the popover is on screen: the field itself never carries a description. */
-    private fun popoverOpen() = compose.onAllNodes(hasClickAction() and hasText("Set a goal that Cursor will pursue", substring = true)).fetchSemanticsNodes().isNotEmpty()
+    private fun popoverOpen() = compose.onAllNodes(hasClickAction() and hasText("Set a goal that Grok Build will pursue", substring = true)).fetchSemanticsNodes().isNotEmpty()
 
     @Test
     fun `typing a slash one character at a time narrows the list, and a tap completes the token typed so far`() {
@@ -76,7 +76,7 @@ class ComposerSlashPopoverTest {
         assertThat(shown("/multitask")).isFalse()
 
         compose.onNodeWithText("/goal").performClick()
-        compose.waitUntil(10_000) { !shown("Set a goal that Cursor will pursue") }
+        compose.waitUntil(10_000) { !shown("Set a goal that Grok Build will pursue") }
 
         // The whole "/go" is replaced, not just the slash the row was first composed under.
         assertThat(prompt).isEqualTo("/goal ")

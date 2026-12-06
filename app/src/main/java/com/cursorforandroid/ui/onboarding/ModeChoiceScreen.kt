@@ -52,16 +52,16 @@ import kotlinx.coroutines.launch
  */
 object ModeChoiceCopy {
     const val TITLE = "Choose a mode"
-    const val LEAD = "Two ways this app can talk to Cursor."
+    const val LEAD = "Two ways this app can talk to Grok Build."
 
     const val SDK_ONLY_TITLE = "SDK only"
     const val SDK_ONLY_BODY =
-        "Uses only Cursor's documented Cloud Agents API — everything Cursor officially supports for third-party apps. No risk to your account."
+        "Uses only Grok Build's documented Cloud Agents API — everything Grok Build officially supports for third-party apps. No risk to your account."
 
     const val EXTENDED_TITLE = "Extended mode"
     const val EXTENDED_BODY =
         "The full cloud experience — Projects, steering, queue, workspace files, remote desktop and more — through undocumented endpoints. " +
-            "This is against Cursor's Terms of Service and can get an account restricted."
+            "This is against Grok Build's Terms of Service and can get an account restricted."
 
     const val CONTINUE = "Continue"
 

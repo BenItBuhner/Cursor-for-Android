@@ -158,7 +158,7 @@ object BuiltInSlashCommands {
         SlashCommand(name, description, SlashCommand.Kind.Skill, SlashCommand.Origin.BuiltIn)
 
     val commands: List<SlashCommand> = listOf(
-        command("goal", "Set a goal that Cursor will pursue to completion", argumentHint = "<objective>"),
+        command("goal", "Set a goal that Grok Build will pursue to completion", argumentHint = "<objective>"),
         command(SlashCommands.MULTITASK, "Orchestrate multiple subagents in parallel"),
         // The composer's word for plan mode: it becomes the Plan pill rather than text (see ModePills).
         command(SlashCommands.PLAN, "Explore first and draft a plan before making changes"),
@@ -181,14 +181,14 @@ object BuiltInSlashCommands {
         skill("split-to-prs", "Split large changes into smaller pull requests"),
         skill("subscribe", "Wait for GitHub, Slack, Linear or timer events and keep working"),
         skill("loop", "Run a prompt or skill repeatedly at an interval"),
-        skill("automate", "Create a Cursor Automation from schedules, Slack, GitHub or other triggers"),
+        skill("automate", "Create a Grok Build Automation from schedules, Slack, GitHub or other triggers"),
         skill("create-skill", "Create an Agent Skill with its SKILL.md"),
-        skill("create-rule", "Create a Cursor rule with the right scope"),
+        skill("create-rule", "Create a Grok Build rule with the right scope"),
         skill("create-subagent", "Create a custom subagent with a focused role"),
-        skill("create-hook", "Create Cursor hooks in hooks.json"),
+        skill("create-hook", "Create Grok Build hooks in hooks.json"),
         skill("cursor-blame", "Investigate AI-authored changes and the prompts behind them"),
         skill("migrate-to-skills", "Convert dynamic rules and slash commands into skills"),
-        skill("sdk", "Build applications and integrations with the Cursor SDK"),
+        skill("sdk", "Build applications and integrations with the Grok Build SDK"),
         skill("shell", "Run the message as a literal shell command"),
     )
 

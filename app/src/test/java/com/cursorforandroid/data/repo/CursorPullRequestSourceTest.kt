@@ -50,7 +50,7 @@ class CursorPullRequestSourceTest {
 
     @Test
     fun `a session failure that may pass does not halt it`() = runBlocking<Unit> {
-        answer = { throw SessionUnavailableException("Couldn't reach Cursor.") }
+        answer = { throw SessionUnavailableException("Couldn't reach Grok Build.") }
         assertThat(source.lookup(url)).isEqualTo(PullRequestLookup.Failed)
         answer = { PullRequestState.Closed }
         assertThat(source.lookup(url)).isEqualTo(PullRequestLookup.Found(PullRequestState.Closed))

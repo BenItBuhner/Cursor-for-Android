@@ -87,7 +87,7 @@ object BlobRecord {
 
         fun unreadable(what: String) {
             missing.incrementAndGet()
-            last = ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "A blob Cursor's GetBlobForAgentKV gave could not be read as $what.", path = ConnectRpc.path(HeadlessConversationApi.SERVICE, HeadlessConversationApi.BLOB_METHOD))
+            last = ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "A blob Grok Build's GetBlobForAgentKV gave could not be read as $what.", path = ConnectRpc.path(HeadlessConversationApi.SERVICE, HeadlessConversationApi.BLOB_METHOD))
         }
     }
 

@@ -106,7 +106,7 @@ class SideChatsSectionTest {
         assertThat(compose.onAllNodesWithTag("new-side-chat").fetchSemanticsNodes()).isEmpty()
 
         // A refusal is an error, whatever it says: the account's words, and a way to try again — never a "coming soon".
-        state = state.copy(sideChatCreation = RemoteLoad.Failed("Cursor refused (name too long)."))
+        state = state.copy(sideChatCreation = RemoteLoad.Failed("Grok Build refused (name too long)."))
         compose.waitForIdle()
         scrollTo("side-chat-failed")
         assertThat(shown("Couldn't start a side chat")).isTrue()
@@ -126,7 +126,7 @@ class SideChatsSectionTest {
         open()
         assertThat(shown("Looking for side chats…")).isTrue()
 
-        state = state.copy(sideChatsLoad = RemoteLoad.Failed("Cursor refused (the chat is archived)."))
+        state = state.copy(sideChatsLoad = RemoteLoad.Failed("Grok Build refused (the chat is archived)."))
         compose.waitForIdle()
         assertThat(shown("the chat is archived")).isTrue()
         compose.onNodeWithText("Retry").performClick()

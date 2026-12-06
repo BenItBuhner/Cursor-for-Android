@@ -334,7 +334,7 @@ class BigProjectLoadTest {
         assertThat(server.requests(FaultServer.Route.RecordState)).hasSize(1 + quickWaits.state.size)
         val notice = LoadNotices.recordFallback(fallback)
         println("   notice: ${notice.title} / ${notice.detail}")
-        assertThat(notice.title).isEqualTo("Cursor's server errored: HTTP 502")
+        assertThat(notice.title).isEqualTo("Grok Build's server errored: HTTP 502")
         assertThat(notice.detail).startsWith("Asked: POST /aiserver.v1.BackgroundComposerService/StreamConversation → HTTP 502\n")
         assertThat(notice.detail).contains("Nothing is lost")
 

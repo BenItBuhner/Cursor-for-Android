@@ -179,9 +179,9 @@ class ComposerBottomGapTest {
 
     private companion object {
         const val IDLE_CHAT = "Cli exploration"
-        const val CHAT_PROMPT = "Explore how the Cursor CLI resumes cloud agents"
+        const val CHAT_PROMPT = "Explore how the Grok Build CLI resumes cloud agents"
         const val CHAT_PLACEHOLDER = "Follow up"
-        const val HOME_PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+        const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
         const val KEYBOARD_DP = 300
         /** How much more than the sides the bottom may have: "equal to or slightly greater". */
         const val SLIGHTLY_MORE_DP = 2f

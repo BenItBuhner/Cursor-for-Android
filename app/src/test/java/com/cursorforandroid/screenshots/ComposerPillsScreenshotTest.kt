@@ -74,7 +74,7 @@ class ComposerPillsScreenshotTest {
                     ComposerBox(
                         value = scene.value,
                         onValueChange = {},
-                        placeholder = "Ask Cursor to build, fix bugs, explore",
+                        placeholder = "Ask Grok Build to build, fix bugs, explore",
                         onSend = {},
                         minLines = 3,
                         plusMenu = ComposerMenuActions(onPickMedia = {}),
@@ -101,7 +101,7 @@ class ComposerPillsScreenshotTest {
         compose.setContent { Composer(scene) }
 
         // Nothing on: "+", the model chip beside send, the placeholder.
-        capture("33_composer_no_pill", settledText = "Ask Cursor to build")
+        capture("33_composer_no_pill", settledText = "Ask Grok Build to build")
 
         // Plan mode, as the "+" menu's Plan or `/plan` leaves it: a yellow pill right of "+", the chip the model's
         // name alone, and a `/command` in the pill's yellow beside it in the text.

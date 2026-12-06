@@ -351,7 +351,7 @@ class PredictiveBackTest {
         const val IDLE_CHAT = "Cli exploration"
         const val CHAT_PLACEHOLDER = "Follow up"
         const val PROMPT = "Do the thing"
-        const val HOME_PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+        const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
         const val ROOT_PAGE = "Group by"
         const val STATUS_PAGE = "Archived"
         const val SETTINGS_PAGE = "Appearance"

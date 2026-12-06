@@ -340,7 +340,7 @@ class SteeringApi(
      */
     private fun OutcomeDto.require(method: String) {
         val refused = success == false || !errorMessage.isNullOrBlank()
-        if (refused) throw ConnectRpcException(200, null, errorMessage?.takeIf { it.isNotBlank() } ?: "Cursor refused $method.")
+        if (refused) throw ConnectRpcException(200, null, errorMessage?.takeIf { it.isNotBlank() } ?: "Grok Build refused $method.")
     }
 
     // Request fields carry no defaults on purpose where the wire needs them: CursorJson does not encode defaults.

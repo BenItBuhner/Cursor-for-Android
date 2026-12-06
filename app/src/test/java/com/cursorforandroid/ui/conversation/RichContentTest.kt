@@ -125,7 +125,7 @@ class RichContentTest {
         compose.onNodeWithText("Which theme should the panel use?").assertIsDisplayed()
         compose.onNodeWithText("Dark").assertIsDisplayed()
         compose.onNodeWithText("Light").assertIsDisplayed()
-        assertThat(shown("Answering needs Cursor's own app or Extended mode")).isTrue()
+        assertThat(shown("Answering needs Grok Build's own app or Extended mode")).isTrue()
     }
 
     @Test

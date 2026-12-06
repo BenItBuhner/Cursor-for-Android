@@ -69,7 +69,7 @@ class RealtimeWireTest {
         val dto = CursorJson.decodeFromString(
             MintResponseDto.serializer(),
             """{"clientSecret":"s","model":"grok-voice","websocketUrl":"wss://api.x.ai/v1/realtime","voiceId":"eve","idleSeconds":300,"useServerVoiceTools":true,
-              "sessionPlan":{"instructions":"Be Cursor.","toolsJson":"[{\"type\":\"function\",\"name\":\"send_task\"}]","greetingInstructions":"Greet.",
+              "sessionPlan":{"instructions":"Be Grok Build.","toolsJson":"[{\"type\":\"function\",\"name\":\"send_task\"}]","greetingInstructions":"Greet.",
               "underWayReceipt":{"outputJson":"{\"receipt\":\"ok\"}","instructions":"Say sent."},"queuedReceipt":{"outputJson":"{}","instructions":"Say queued."},
               "replyLines":{"unknownToolErrorTemplate":"No {name}.","noReplyLine":"Nothing back."},
               "speeds":[{"value":1.25,"label":"1.25x"}],"languages":[{"id":"fr","label":"French"}],"defaultSpeed":1,"voiceOptions":[{"id":"eve","label":"Eve"}]}}""",
@@ -78,7 +78,7 @@ class RealtimeWireTest {
         assertThat(session.idleSeconds).isEqualTo(300)
         assertThat(session.useServerVoiceTools).isTrue()
         val plan = session.plan!!
-        assertThat(plan.instructions).isEqualTo("Be Cursor.")
+        assertThat(plan.instructions).isEqualTo("Be Grok Build.")
         assertThat(plan.tools.single().jsonObject["name"]!!.jsonPrimitive.content).isEqualTo("send_task")
         assertThat(plan.underWay.outputJson).isEqualTo("""{"receipt":"ok"}""")
         assertThat(plan.lines.noReplyLine).isEqualTo("Nothing back.")

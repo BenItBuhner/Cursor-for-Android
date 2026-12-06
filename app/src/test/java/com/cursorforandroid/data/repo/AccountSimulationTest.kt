@@ -156,7 +156,7 @@ class AccountSimulationTest {
         Project("bc-revenue", "Revenue Scaling Pipeline", 115, ProjectAppearance("lightning", "green"), ageHours = 1),
         Project("bc-noetic", "Noetic", 28, null, ageHours = 30),
         Project("bc-murmur", "Murmur", 6, ProjectAppearance("target", "purple"), ageHours = 60),
-        Project("bc-mobile", "Cursor for Android", 17, ProjectAppearance("lightning", "default"), ageHours = 3),
+        Project("bc-mobile", "Grok Build for Android", 17, ProjectAppearance("lightning", "default"), ageHours = 3),
         Project("bc-meter", "Codex Meter", 2, ProjectAppearance("gauge", "cyan"), newProjectFlagOnly = true, ageHours = 400),
         Project("bc-retro", "Q2 launch retro", 4, ProjectAppearance("flag", "yellow"), archived = true, ageHours = 900),
     )
@@ -196,7 +196,7 @@ class AccountSimulationTest {
             listCalls.incrementAndGet()
             if (listFailuresLeft > 0) {
                 listFailuresLeft--
-                throw SessionUnavailableException("Couldn't reach Cursor to start a session.")
+                throw SessionUnavailableException("Couldn't reach Grok Build to start a session.")
             }
             val (rows, next) = page(null, 200)
             return AccountList(
@@ -639,7 +639,7 @@ class AccountSimulationTest {
         awaitUntil("the roots the page named to be fetched") { setOf("bc-revenue", "bc-shipyard", "bc-mobile", "bc-jobs", "bc-emptymeta").all { agents.agent(it) != null } }
         val group = sections(agents, projects).firstOrNull { it.key == AgentListOrganizer.PROJECTS_KEY }?.rows.orEmpty()
         assertWithMessage("the Projects among the newest 200 records are in the group").that(group.map { it.agent.name })
-            .containsAtLeast("Revenue Scaling Pipeline", "Shipyard", "Cursor for Android", "Job & Bounty Research", "Empty project metadata")
+            .containsAtLeast("Revenue Scaling Pipeline", "Shipyard", "Grok Build for Android", "Job & Bounty Research", "Empty project metadata")
         assertWithMessage("the archived Project beyond the page is not known yet").that(agents.knownRoots.value.map { it.id }).doesNotContain("bc-retro")
         assertThat(projects.lastRootScan.value!!.pagesRead).isEqualTo(1)
 

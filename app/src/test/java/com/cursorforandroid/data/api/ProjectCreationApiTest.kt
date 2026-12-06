@@ -199,7 +199,7 @@ class ProjectCreationApiTest {
         server.enqueue(MockResponse().setBody("""{"environments":"none"}"""))
         val unreadable = runCatching { api.noRepoEnvironmentPublicId() }.exceptionOrNull() as ConnectRpcException
         assertThat(unreadable.isUnreadableAnswer).isTrue()
-        assertThat(unreadable.message).startsWith("Cursor's answer to ListEnvironments could not be read: ")
+        assertThat(unreadable.message).startsWith("Grok Build's answer to ListEnvironments could not be read: ")
     }
 
     @Test

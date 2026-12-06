@@ -95,6 +95,6 @@ private fun branchEntries(
         add(PickerNote("invalid", "\u201C$typed\u201D can't be a branch name"))
     }
     if (repo != null && !listedByAccount) {
-        add(PickerNote("note", "Cursor's API can't list a repository's branches, so these are the ones your agents started from or pushed in ${repo.shortName}. Search for any other branch by name to use it."))
+        add(PickerNote("note", "Grok Build's API can't list a repository's branches, so these are the ones your agents started from or pushed in ${repo.shortName}. Search for any other branch by name to use it."))
     }
 }

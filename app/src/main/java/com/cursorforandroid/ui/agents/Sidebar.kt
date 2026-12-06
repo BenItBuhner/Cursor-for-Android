@@ -225,7 +225,7 @@ fun Sidebar(
             Modifier.fillMaxWidth().height(CursorDimens.headerHeight).padding(start = 14.dp, end = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(CursorIcons.Cube, "Cursor", tint = colors.iconPrimary, modifier = Modifier.size(CursorDimens.logo))
+            Icon(CursorIcons.Cube, "Grok Build", tint = colors.iconPrimary, modifier = Modifier.size(CursorDimens.logo))
             Spacer(Modifier.weight(1f))
             FlatIconButton(CursorIcons.Plus, "New chat", onClick = callbacks.onNewChat)
             FlatIconButton(

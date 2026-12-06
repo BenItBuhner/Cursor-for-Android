@@ -119,13 +119,13 @@ class VmSectionsTest {
         clickTag("files-tab-Workspace")
         assertThat(shown("Listing the agent's workspace…")).isTrue()
 
-        state = state.copy(workspace = WorkspaceBrowserState(tree = RemoteLoad.Failed("Cursor refused (pod is hibernated).")))
+        state = state.copy(workspace = WorkspaceBrowserState(tree = RemoteLoad.Failed("Grok Build refused (pod is hibernated).")))
         compose.waitForIdle()
         assertThat(shown("pod is hibernated")).isTrue()
         click("Retry")
         assertThat(asked).contains("workspace!")
 
-        state = state.copy(workspace = WorkspaceBrowserState(tree = RemoteLoad.Failed("Cursor changed a private endpoint", retryable = false)))
+        state = state.copy(workspace = WorkspaceBrowserState(tree = RemoteLoad.Failed("Grok Build changed a private endpoint", retryable = false)))
         compose.waitForIdle()
         assertThat(shown("Retry")).isFalse()
 
@@ -225,7 +225,7 @@ class VmSectionsTest {
 
         state = state.copy(pullRequestCreation = RemoteLoad.Loading)
         compose.waitForIdle()
-        assertThat(shown("Asking Cursor to open the pull request…")).isTrue()
+        assertThat(shown("Asking Grok Build to open the pull request…")).isTrue()
 
         state = state.copy(pullRequestCreation = RemoteLoad.Failed("The branch has no commits yet"))
         compose.waitForIdle()

@@ -831,7 +831,7 @@ class PinnedPanelFlowTest {
         node.fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text.orEmpty()
 
     private companion object {
-        const val HOME_PLACEHOLDER = "Ask Cursor to build, fix bugs, explore"
+        const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
         const val CHAT_PLACEHOLDER = "Follow up"
         const val CLI = "Cli exploration"
         const val HOUSE = "House environment overhaul"

@@ -1,12 +1,12 @@
-# Cursor for Android
+# Grok Build for Android
 
-Unofficial native Android client for [Cursor Cloud Agents](https://cursor.com/agents). Kotlin and Jetpack Compose. Not affiliated with Anysphere, Inc.
+Unofficial native Android client for [Grok Build](https://cursor.com/agents) cloud agents (formerly Cursor). Kotlin and Jetpack Compose. Not affiliated with Anysphere, Inc., xAI or SpaceX.
 
 <p align="center">
   <img src="docs/hero.jpg" alt="Phone, foldable, and tablet" width="640" />
 </p>
 
-Sign in with your Cursor account, or paste an API key. Launch agents, follow them live, and ship pull requests from your phone.
+Sign in with your Grok Build account (your existing Cursor account works as is), or paste an API key. Launch agents, follow them live, and ship pull requests from your phone.
 
 ## Install
 

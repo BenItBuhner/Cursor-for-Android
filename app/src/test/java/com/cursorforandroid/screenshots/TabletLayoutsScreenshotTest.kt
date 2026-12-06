@@ -394,7 +394,7 @@ class TabletLayoutsScreenshotTest {
     fun signInTablet() {
         val graph = AppGraph(context, keyStore())
         compose.setContent { Scene { SignInScreen(graph) } }
-        compose.waitUntil(30_000) { onScreen("Continue with Cursor") }
+        compose.waitUntil(30_000) { onScreen("Continue with Grok Build") }
         capture("384_tablet_layouts_sign_in_tablet")
     }
 

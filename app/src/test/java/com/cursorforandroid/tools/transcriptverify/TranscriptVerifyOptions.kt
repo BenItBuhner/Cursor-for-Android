@@ -60,7 +60,7 @@ data class TranscriptVerifyOptions(
 
         /** The text of `--help`: what the harness does, every call it makes, and what it never does. */
         val HELP: String = """
-            |transcript-verify — runs Cursor for Android's own transcript pipeline on this machine, against one chat of a
+            |transcript-verify — runs Grok Build for Android's own transcript pipeline on this machine, against one chat of a
             |real account or against the recorded fixtures, and prints what each stage read and decided. It exists to
             |find where a message is lost between the account and the screen when the app's simulations cannot.
             |
@@ -69,7 +69,7 @@ data class TranscriptVerifyOptions(
             |
             |Options
             |  --agent <bc-id>           The chat to read. Required for a live run.
-            |  --key-file <path>         A file whose whole content (trimmed) is a Cursor user API key (cursor.com/dashboard/api).
+            |  --key-file <path>         A file whose whole content (trimmed) is a Grok Build user API key (cursor.com/dashboard/api).
             |                            Required for a live run. The key is read from this file only: it is never taken from the
             |                            command line, the environment or the repository, and never printed or logged.
             |  --mode extended|default   Which of the app's two paths to run (default: extended — the account's record is the

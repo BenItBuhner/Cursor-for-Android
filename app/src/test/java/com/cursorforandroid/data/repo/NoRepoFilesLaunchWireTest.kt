@@ -227,7 +227,7 @@ class NoRepoFilesLaunchWireTest {
         val id = launchAndSettle(fromScratchWithVideo)
 
         val failed = failures.single()
-        assertThat(failed.reason).startsWith("Cursor's answer to ListEnvironments could not be read")
+        assertThat(failed.reason).startsWith("Grok Build's answer to ListEnvironments could not be read")
         assertThat(agents.agent(id)).isNull()
     }
 

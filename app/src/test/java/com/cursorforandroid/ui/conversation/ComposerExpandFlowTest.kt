@@ -346,7 +346,7 @@ class ComposerExpandFlowTest {
 
     private companion object {
         const val IDLE_CHAT = "Cli exploration"
-        const val CHAT_PROMPT = "Explore how the Cursor CLI resumes cloud agents"
+        const val CHAT_PROMPT = "Explore how the Grok Build CLI resumes cloud agents"
         const val COMPOSER = "follow-up-composer"
         const val EDIT = "Keep the old flag working for a release."
         val PROMPT = listOf(

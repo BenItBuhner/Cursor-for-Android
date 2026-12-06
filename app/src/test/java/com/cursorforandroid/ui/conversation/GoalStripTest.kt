@@ -108,17 +108,18 @@ class GoalStripTest {
         compose.mainClock.advanceTimeBy(1_000L)
         compose.waitForIdle()
         compose.onNodeWithTag("goal-details", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithText("Cursor keeps working toward this goal between turns until it is complete.", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithText("3 turns started by Cursor for it.", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithText("From the goal Cursor keeps on the chat.", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("Grok Build keeps working toward this goal between turns until it is complete.", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("3 turns started by Grok Build for it.", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("From the goal Grok Build keeps on the chat.", useUnmergedTree = true)
+            .assertIsDisplayed()
         compose.onNodeWithTag("goal-strip").performClick()
         compose.mainClock.advanceTimeBy(1_000L)
         compose.waitForIdle()
         compose.onNodeWithTag("goal-details", useUnmergedTree = true).assertDoesNotExist()
         // The details name what the status means, in every state.
-        assertThat(details(Goal("x", GoalStatus.PAUSED), null)).containsExactly("Held: Cursor starts no new turn for this goal until it is resumed.", "From the goal calls and continuations in this chat's transcript.").inOrder()
+        assertThat(details(Goal("x", GoalStatus.PAUSED), null)).containsExactly("Held: Grok Build starts no new turn for this goal until it is resumed.", "From the goal calls and continuations in this chat's transcript.").inOrder()
         assertThat(details(Goal("x", GoalStatus.COMPLETE, activeDurationMs = 60_000L, continuationCount = 1), "1m 0s").first()).isEqualTo("Complete after 1m 0s of work.")
-        assertThat(details(Goal("x", GoalStatus.COMPLETE, continuationCount = 1), null)).contains("1 turn started by Cursor for it.")
+        assertThat(details(Goal("x", GoalStatus.COMPLETE, continuationCount = 1), null)).contains("1 turn started by Grok Build for it.")
     }
 
     @OptIn(ExperimentalMaterial3Api::class)

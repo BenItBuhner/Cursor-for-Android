@@ -69,7 +69,7 @@ fun SettingsDebugSheet(graph: AppGraph, isDemo: Boolean, extendedMode: Boolean, 
             SettingsCard {
                 SettingsRow(
                     title = SettingsDebugCopy.API,
-                    description = if (extendedMode && !isDemo) "Cloud Agents v1 · v0 transcript · Cursor account service" else "Cloud Agents v1 · v0 transcript",
+                    description = if (extendedMode && !isDemo) "Cloud Agents v1 · v0 transcript · Grok Build account service" else "Cloud Agents v1 · v0 transcript",
                 )
                 HairlineDivider()
                 LinkRow(SettingsDebugCopy.API_DOCS, SettingsDebugCopy.API_DOCS_URL, open)

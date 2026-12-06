@@ -126,7 +126,7 @@ class VoiceCallScreenshotTest {
     fun muted() = tray("1165_voice_chat_muted", VoiceChatState(VoiceChatPhase.Working("Run the tests again"), muted = true))
 
     @Test
-    fun failed() = tray("1166_voice_chat_failed", VoiceChatState(VoiceChatPhase.Failed("Couldn't reach Cursor. Check the connection and try again.")))
+    fun failed() = tray("1166_voice_chat_failed", VoiceChatState(VoiceChatPhase.Failed("Couldn't reach Grok Build. Check the connection and try again.")))
 
     @Test
     @Config(sdk = [35], qualifiers = "w411dp-h220dp-notnight-420dpi")
