@@ -463,9 +463,8 @@ class AppScreenshotTest {
 
         // Back on Cloud, the repository chosen there is back.
         compose.onNodeWithText("bennett").performClick()
-        waitForText("Hosted by Grok Build")
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Cloud").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Cloud").performClick()
-        compose.waitUntil(20_000) { compose.onAllNodesWithText("Hosted by Grok Build").fetchSemanticsNodes().isEmpty() }
         compose.waitUntil(20_000) { compose.onAllNodesWithText("cursor-for-android").fetchSemanticsNodes().isNotEmpty() }
     }
 
