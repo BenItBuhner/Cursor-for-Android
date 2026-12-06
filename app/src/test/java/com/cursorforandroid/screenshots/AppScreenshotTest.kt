@@ -630,6 +630,8 @@ class AppScreenshotTest {
         compose.waitUntil(20_000) { compose.onAllNodesWithTag("agent-composer").fetchSemanticsNodes().isNotEmpty() }
         val transcript = hasTestTag("agent-transcript") or hasTestTag("agent-transcript-empty")
         compose.waitUntil(20_000) { compose.onAllNodes(transcript).fetchSemanticsNodes().isNotEmpty() }
+        // The first message in view, so the frame does not depend on where the list settled.
+        compose.onNodeWithTag("agent-transcript").performScrollToNode(hasText("Roll the usage events", substring = true))
         compose.waitForIdle()
         capture("1181_panel_agent_tab_app")
         Espresso.pressBack()
