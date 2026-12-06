@@ -155,7 +155,7 @@ class QueueMotionScene(private val compose: AndroidComposeTestRule<ActivityScena
                             ComposerBox(
                                 value = composerText,
                                 onValueChange = {},
-                                placeholder = if (onAccount) "Follow up (queues on your account)…" else "Follow up (sends when the turn ends)…",
+                                placeholder = if (onAccount) "Add a follow-up" else "Add a follow-up",
                                 onSend = {},
                                 canSend = composerText.isNotBlank() || images.isNotEmpty() || files.isNotEmpty(),
                                 isRunning = true,

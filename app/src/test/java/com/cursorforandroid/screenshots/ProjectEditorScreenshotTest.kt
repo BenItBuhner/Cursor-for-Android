@@ -118,7 +118,7 @@ class ProjectEditorScreenshotTest {
         capture(empty)
 
         compose.onNodeWithContentDescription("Project name").performTextInput("Billing launch")
-        waitFor("Choose a repository to continue")
+        compose.waitForIdle()
         capture(needsRepository)
 
         compose.onNodeWithContentDescription("Colour Purple").performScrollTo().performClick()

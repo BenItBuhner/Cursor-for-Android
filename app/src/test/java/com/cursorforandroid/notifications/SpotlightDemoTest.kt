@@ -157,8 +157,8 @@ class SpotlightDemoTest {
         3_300L to { touch(node { row(CESIUM_NAME) }) },
         3_800L to { row(CESIUM_NAME).performTouchInput { longClick() } },
         4_300L to { release() },
-        6_400L to { touch(node { compose.onAllNodesWithText("Spotlight").onFirst() }) },
-        6_700L to { compose.onAllNodesWithText("Spotlight").onFirst().performClick(); release() },
+        6_400L to { touch(node { compose.onAllNodesWithText("Follow live").onFirst() }) },
+        6_700L to { compose.onAllNodesWithText("Follow live").onFirst().performClick(); release() },
         7_600L to { shade(true) },
         34_500L to { shade(false) },
         35_700L to { touch(node { row(CESIUM_NAME) }) },
@@ -184,8 +184,8 @@ class SpotlightDemoTest {
         2_400L to { touch(node { row(CESIUM_NAME) }) },
         2_800L to { row(CESIUM_NAME).performTouchInput { longClick() } },
         3_200L to { release() },
-        4_600L to { touch(node { compose.onAllNodesWithText("Spotlight").onFirst() }) },
-        4_900L to { compose.onAllNodesWithText("Spotlight").onFirst().performClick(); release() },
+        4_600L to { touch(node { compose.onAllNodesWithText("Follow live").onFirst() }) },
+        4_900L to { compose.onAllNodesWithText("Follow live").onFirst().performClick(); release() },
         5_800L to { shade(true) },
         10_500L to { touchCard() },
         10_900L to { tapCard(); release() },
@@ -196,7 +196,7 @@ class SpotlightDemoTest {
         27_500L to { shade(false) },
         28_600L to { compose.onNodeWithContentDescription("Open sidebar").performClick() },
         29_800L to { row(CESIUM_NAME).performTouchInput { longClick() } },
-        31_000L to { compose.onAllNodesWithText("Spotlight").onFirst().performClick() },
+        31_000L to { compose.onAllNodesWithText("Follow live").onFirst().performClick() },
         32_600L to { touch(node { row(CESIUM_NAME) }) },
         33_000L to { row(CESIUM_NAME).performTouchInput { longClick() } },
         33_400L to { release() },
@@ -205,7 +205,7 @@ class SpotlightDemoTest {
         36_400L to { shade(true) },
         39_400L to { shade(false) },
         40_400L to { row(CESIUM_NAME).performTouchInput { longClick() } },
-        41_600L to { compose.onAllNodesWithText("Spotlight").onFirst().performClick() },
+        41_600L to { compose.onAllNodesWithText("Follow live").onFirst().performClick() },
         42_600L to { shade(true) },
         46_000L to { startSwipe() },
         46_000L + SWIPE_MS to { finishSwipe() },
@@ -231,8 +231,8 @@ class SpotlightDemoTest {
         2_400L to { touch(node { row(PROJECT_NAME) }) },
         2_800L to { row(PROJECT_NAME).performTouchInput { longClick() } },
         3_200L to { release() },
-        5_000L to { touch(node { compose.onAllNodesWithText("Spotlight").onFirst() }) },
-        5_300L to { compose.onAllNodesWithText("Spotlight").onFirst().performClick(); release() },
+        5_000L to { touch(node { compose.onAllNodesWithText("Follow live").onFirst() }) },
+        5_300L to { compose.onAllNodesWithText("Follow live").onFirst().performClick(); release() },
         6_200L to { shade(true) },
     )
 
@@ -654,7 +654,7 @@ class SpotlightDemoTest {
         const val CESIUM_NAME = "Cesium Revenue Strategy"
         const val PROJECT = DemoData.PROJECT_ID
         const val PROJECT_NAME = "Cesium billing launch"
-        const val STOP = "Stop Spotlight"
+        const val STOP = "Stop following"
         const val DILATION = 6L
         const val SHADE_MS = 380L
         const val SWIPE_MS = 320L

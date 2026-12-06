@@ -618,7 +618,7 @@ class AppScreenshotTest {
         compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("panel-tab-details")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("panel-tab-details").performClick()
         waitForText("Stripe webhook handler")
-        waitForText("New primary")
+        waitForText("New agent")
         waitForText("No shared context for this Project yet.")
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("section-Header"))
         compose.waitForIdle()

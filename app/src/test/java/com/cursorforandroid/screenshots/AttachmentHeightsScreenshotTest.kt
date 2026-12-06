@@ -117,7 +117,7 @@ class AttachmentHeightsScreenshotTest {
                         ComposerBox(
                             value = "Guess who installed the latest version. Still not opening; the diagnostics are attached.",
                             onValueChange = {},
-                            placeholder = "Follow up…",
+                            placeholder = "Add a follow-up",
                             onSend = {},
                             plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),
                             attachments = listOf(pasted()),
@@ -132,7 +132,7 @@ class AttachmentHeightsScreenshotTest {
                         ComposerBox(
                             value = "The recording, the spec and the trace.",
                             onValueChange = {},
-                            placeholder = "Follow up…",
+                            placeholder = "Add a follow-up",
                             onSend = {},
                             canSend = false,
                             plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),

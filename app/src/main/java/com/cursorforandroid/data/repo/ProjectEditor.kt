@@ -150,7 +150,7 @@ class ProjectEditor(
     companion object {
         const val DEFAULT_NAME = "New Project"
         const val MAX_NAME_LENGTH = 100
-        const val NEEDS_EXTENDED_MODE = "Projects are managed through the account service, which Extended mode turns on in Settings."
+        const val NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to manage Projects."
 
         /** The desktop's `A_t`: the icons a Project without a chosen look is given one of at random. */
         val DEFAULT_ICONS: List<String> = listOf(

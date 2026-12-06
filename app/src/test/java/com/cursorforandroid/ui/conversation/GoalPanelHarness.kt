@@ -76,7 +76,7 @@ class GoalPanelHarness(open: Boolean = false, keyboard: Dp = 0.dp) {
                         ComposerBox(
                             value = "",
                             onValueChange = {},
-                            placeholder = "Follow up (queues on your account)…",
+                            placeholder = "Add a follow-up",
                             onSend = {},
                             isRunning = true,
                             onStop = {},

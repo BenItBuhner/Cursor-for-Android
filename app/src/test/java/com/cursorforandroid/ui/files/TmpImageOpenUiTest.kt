@@ -186,7 +186,7 @@ class TmpImageOpenUiTest {
         compose.onNodeWithTag("file-link").performClick()
         settle { viewer.phase == MediaViewerState.Phase.Open && exists("viewer-error") }
         assertThat(compose.onNodeWithTag("viewer-error-title").fetchSemanticsNode().config.toString()).contains("The agent's machine is asleep")
-        compose.onNodeWithText("Asked: POST $listPath → HTTP 400 failed_precondition", substring = true).assertExists()
+        compose.onNodeWithText("Asked: ", substring = true).assertDoesNotExist()
         assertThat(compose.onAllNodes(hasText("changed a private endpoint", substring = true)).fetchSemanticsNodes()).isEmpty()
         assertThat(exists("viewer-retry")).isTrue()
         compose.onNodeWithTag("viewer-wake").performClick()

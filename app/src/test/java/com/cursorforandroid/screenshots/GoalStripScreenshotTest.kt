@@ -135,7 +135,7 @@ class GoalStripScreenshotTest {
                         ComposerBox(
                             value = "",
                             onValueChange = {},
-                            placeholder = "Follow up (queues on your account)…",
+                            placeholder = "Add a follow-up",
                             onSend = {},
                             isRunning = true,
                             onStop = {},
@@ -168,7 +168,7 @@ class GoalStripScreenshotTest {
                         ComposerBox(
                             value = "",
                             onValueChange = {},
-                            placeholder = "Follow up…",
+                            placeholder = "Add a follow-up",
                             onSend = {},
                             isRunning = false,
                             onStop = {},
@@ -217,7 +217,7 @@ class GoalStripScreenshotTest {
                             ComposerBox(
                                 value = "",
                                 onValueChange = {},
-                                placeholder = "Follow up…",
+                                placeholder = "Add a follow-up",
                                 onSend = {},
                                 isRunning = false,
                                 onStop = {},

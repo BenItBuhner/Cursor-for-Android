@@ -235,9 +235,7 @@ internal fun ChangesSection(state: PanelState, actions: PanelActions) {
     Column(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
         when {
             prFiles.isNotEmpty() -> {
-                PanelCaption("From the pull request · ${prFiles.size} ${if (prFiles.size == 1) "file" else "files"}")
                 prFiles.forEach { file -> ChangedFileRow(file) }
-                if (local.isNotEmpty()) PanelNote("The edits streamed in this conversation are in the pull request above; open a file under Files › Touched to see each one.")
             }
             // The account's diff of the branch against its base (Extended): whole, whether or not a pull request exists yet.
             branchFiles.isNotEmpty() -> {
@@ -251,7 +249,6 @@ internal fun ChangesSection(state: PanelState, actions: PanelActions) {
                 }
             }
             local.isNotEmpty() -> {
-                PanelCaption("From this conversation · ${local.size} ${if (local.size == 1) "file" else "files"}")
                 local.forEach { change -> FileChangeRow(change, onOpen = { actions.openChange(change) }) }
                 when {
                     pr is RemoteLoad.Loading -> LoadingRow("Reading the pull request's files…")
@@ -268,9 +265,9 @@ internal fun ChangesSection(state: PanelState, actions: PanelActions) {
             }
             branch is RemoteLoad.Loading -> LoadingRow("Reading the branch's diff…")
             branch is RemoteLoad.Failed -> FailedRow(branch.message, onRetry = if (branch.retryable) ({ actions.loadDiff(force = true) }) else null)
-            branch is RemoteLoad.Loaded -> EmptyRow("No changes yet", "The branch matches its base; edits arrive here as the agent commits them.")
+            branch is RemoteLoad.Loaded -> EmptyRow("No changes yet")
             else -> {
-                EmptyRow("No changes yet", "Edits arrive here as the agent makes them; a pull request's files once it opens one.")
+                EmptyRow("No changes yet")
                 BranchDiffNote(state)
             }
         }

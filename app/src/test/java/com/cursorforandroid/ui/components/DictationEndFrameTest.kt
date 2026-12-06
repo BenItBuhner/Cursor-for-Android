@@ -89,7 +89,7 @@ class DictationEndFrameTest {
             val scope = rememberCoroutineScope()
             voice = remember { VoiceInput(scope, transcription, { capture }, io = Dispatchers.Unconfined) }
             CursorTheme(mode = ThemeMode.Dark) {
-                ComposerBox(value = value.value, onValueChange = { value.value = it }, placeholder = "Follow up…", onSend = {}, voice = voice)
+                ComposerBox(value = value.value, onValueChange = { value.value = it }, placeholder = "Add a follow-up", onSend = {}, voice = voice)
             }
         }
         compose.waitForIdle()

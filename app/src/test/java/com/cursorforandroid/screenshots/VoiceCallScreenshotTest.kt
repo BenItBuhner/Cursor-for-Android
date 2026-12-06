@@ -87,7 +87,7 @@ class VoiceCallScreenshotTest {
         ComposerBox(
             value = "",
             onValueChange = {},
-            placeholder = "Follow up…",
+            placeholder = "Add a follow-up",
             onSend = {},
             plusMenu = ComposerMenuActions(onPickMedia = {}),
             modelLabel = "Claude Fable 5.1",

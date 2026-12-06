@@ -159,7 +159,7 @@ class BigProjectScaleBenchmarkTest {
         panel.extra["primaryRealMs"] = primaryRealMs
         panel.extra["primariesOnScreen"] = primaries
         panel.extra["settledMainMs"] = ScaleMeter.Phase.f(panel.wall.sum())
-        panel.extra["primariesLabel"] = compose.onAllNodes(hasText("Primaries", substring = true)).fetchSemanticsNodes().firstOrNull()
+        panel.extra["primariesLabel"] = compose.onAllNodes(hasText("Agents \u00B7", substring = true)).fetchSemanticsNodes().firstOrNull()
             ?.config?.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }?.replace(' ', '_') ?: "-"
 
         // Thirty seconds of the fleet ticking with the coordinator and its panel open.

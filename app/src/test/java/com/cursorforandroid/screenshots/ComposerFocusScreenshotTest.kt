@@ -76,7 +76,7 @@ class ComposerFocusScreenshotTest {
                         ComposerBox(
                             value = "Also fix the flaky queue test while the run is going",
                             onValueChange = {},
-                            placeholder = "Follow up (sends when the turn ends)…",
+                            placeholder = "Add a follow-up",
                             onSend = {},
                             isRunning = true,
                             onStop = {},

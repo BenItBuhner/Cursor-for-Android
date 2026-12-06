@@ -128,7 +128,7 @@ class ComposerFilesScreenshotTest {
                 ComposerBox(
                     value = "Stitch the picture into the green screen in the recording; the spec says where.",
                     onValueChange = {},
-                    placeholder = "Follow up…",
+                    placeholder = "Add a follow-up",
                     onSend = {},
                     plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),
                     attachments = listOf(screenshot()),
@@ -153,7 +153,7 @@ class ComposerFilesScreenshotTest {
                     ComposerBox(
                         value = "Stitch the picture into the green screen in the recording.",
                         onValueChange = {},
-                        placeholder = "Follow up…",
+                        placeholder = "Add a follow-up",
                         onSend = {},
                         plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),
                         attachments = listOf(still),
@@ -341,7 +341,7 @@ class ComposerFilesScreenshotTest {
                 ComposerBox(
                     value = "Read the spec and the trace, then fix the checkout regression shown in the reco",
                     onValueChange = {},
-                    placeholder = "Follow up…",
+                    placeholder = "Add a follow-up",
                     onSend = {},
                     canSend = false,
                     plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),
@@ -367,7 +367,7 @@ class ComposerFilesScreenshotTest {
                 ComposerBox(
                     value = value,
                     onValueChange = {},
-                    placeholder = "Follow up…",
+                    placeholder = "Add a follow-up",
                     onSend = {},
                     plusMenu = actions,
                     modelLabel = "Claude Fable 5.1",
@@ -410,7 +410,7 @@ class ComposerFilesScreenshotTest {
                 ComposerBox(
                     value = "Take this image and stitch it into the green screen in the recording; the spec says where.",
                     onValueChange = {},
-                    placeholder = "Follow up…",
+                    placeholder = "Add a follow-up",
                     onSend = {},
                     plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),
                     attachments = listOf(screenshot()),
@@ -484,7 +484,7 @@ class ComposerFilesScreenshotTest {
                 ComposerBox(
                     value = "",
                     onValueChange = {},
-                    placeholder = "Follow up…",
+                    placeholder = "Add a follow-up",
                     onSend = {},
                     plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),
                     modelLabel = "Claude Fable 5.1",
@@ -520,7 +520,7 @@ class ComposerFilesScreenshotTest {
                 ComposerBox(
                     value = "Meanwhile, compare the before and after",
                     onValueChange = {},
-                    placeholder = "Follow up…",
+                    placeholder = "Add a follow-up",
                     onSend = {},
                     canSend = true,
                     plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),

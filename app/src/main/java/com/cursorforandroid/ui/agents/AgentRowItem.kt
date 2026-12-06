@@ -332,16 +332,16 @@ fun ChatOverflowMenu(
         actions.onSpotlight?.let { spotlight ->
             // A Live Update is for something in progress, so only a turn going (here or under a Project) is offered.
             if (actions.spotlightedId == agent.id) {
-                CursorMenuItem("Stop Spotlight", CursorIcons.EyeOff) { onDismiss(); spotlight(row) }
+                CursorMenuItem("Stop following", CursorIcons.EyeOff) { onDismiss(); spotlight(row) }
             } else if (!agent.isArchived && (agent.isRunning || row.workingCount > 0)) {
-                CursorMenuItem("Spotlight", CursorIcons.Eye) { onDismiss(); spotlight(row) }
+                CursorMenuItem("Follow live", CursorIcons.Eye) { onDismiss(); spotlight(row) }
             }
         }
         if (AgentListOrganizer.canPin(agent)) CursorMenuItem(if (row.isPinned) "Unpin" else "Pin", CursorIcons.Pin) { onDismiss(); actions.onTogglePin(row) }
         val editProject = actions.onEditProject?.takeIf { agent.isProjectRoot }
         if (editProject != null) CursorMenuItem("Edit Project", CursorIcons.Pencil) { onDismiss(); editProject(row) }
         if (actions.onRename != null && editProject == null) CursorMenuItem("Rename", CursorIcons.Pencil) { onRename() }
-        CursorMenuItem("Open on cursor.com", CursorIcons.ExternalLink) { onDismiss(); uriHandler.openUri(agent.url) }
+        CursorMenuItem("Open on the web", CursorIcons.ExternalLink) { onDismiss(); uriHandler.openUri(agent.url) }
         CursorMenuItem("Copy link", CursorIcons.Copy) { onDismiss(); clipboard.setText(AnnotatedString(agent.url)) }
         if (!agent.isArchived) {
             if (row.isSnoozed) {

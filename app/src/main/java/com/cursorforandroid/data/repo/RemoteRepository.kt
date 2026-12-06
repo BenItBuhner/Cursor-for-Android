@@ -108,7 +108,7 @@ class RemoteRepository(
         val reference = try {
             withTimeoutOrNull(STEP_TIMEOUT_MS) { machines.machine(agent.id) } ?: run {
                 update(trace.end(DesktopTrace.GET_MACHINE, now(), "timed out after ${STEP_TIMEOUT_MS / 1000} s", failed = true))
-                return DesktopOpen.Failed(DesktopFailure.Refused("GetMachine did not answer within ${STEP_TIMEOUT_MS / 1000} seconds.", trace))
+                return DesktopOpen.Failed(DesktopFailure.Refused("The desktop took too long to answer. Try again in a moment.", trace))
             }
         } catch (e: CancellationException) {
             throw e
@@ -121,7 +121,7 @@ class RemoteRepository(
                 update(trace.end(DesktopTrace.GET_MACHINE, now(), "worker ${reference.workerId}"))
                 DesktopOpen.Failed(
                     DesktopFailure.NoDesktop(
-                        reference.unavailableReason?.let { "The machine reports its desktop as unavailable: $it." }
+                        reference.unavailableReason?.let { "This machine's desktop is unavailable: $it." }
                             ?: if (reference.available) WORKER_DESKTOP_RELAY else WORKER_NO_DESKTOP,
                         trace,
                     ),
@@ -158,25 +158,25 @@ class RemoteRepository(
         val reason = MachineUnavailableReason.parse(t.message)
         if (reason != null) {
             return when {
-                reason.isExpired -> DesktopFailure.NoDesktop("This chat's VM is gone: ${reason.code.lowercase().replace('_', ' ')}. An archived or expired chat has no desktop.", trace, reason)
+                reason.isExpired -> DesktopFailure.NoDesktop("This chat's machine has expired, so it has no desktop.", trace, reason)
                 reason == MachineUnavailableReason.WORKSPACE_ON_COORDINATOR -> DesktopFailure.NoDesktop("This worker runs on its coordinator's machine. Open the coordinator's workspace instead.", trace, reason)
                 reason == MachineUnavailableReason.MACHINE_NOT_PROVISIONED -> DesktopFailure.NoDesktop(
-                    if (agent.isRunning) "The chat has no VM yet (MACHINE_NOT_PROVISIONED). It is starting one; try again in a moment." else "The chat has no VM (MACHINE_NOT_PROVISIONED): a Project coordinator, or a chat that never started one, has no desktop to show.",
+                    if (agent.isRunning) "The chat's machine is still starting. Try again in a moment." else "This chat has no machine, so there's no desktop to show.",
                     trace,
                     reason,
                     retryable = agent.isRunning,
                 )
-                else -> DesktopFailure.Preparing("The VM is still coming up (${reason.code}). The Agents Window waits ten seconds and asks again; so can you.", trace, reason)
+                else -> DesktopFailure.Preparing("The machine is still starting. Try again in a moment.", trace, reason)
             }
         }
         return when (t) {
             is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) DesktopFailure.NotAvailable(NEEDS_EXTENDED_MODE, trace) else DesktopFailure.Refused(t.message ?: "Grok Build couldn't start a session for this key.", trace)
             is ConnectRpcException -> when {
                 t.httpCode == 404 || t.code == "unimplemented" -> DesktopFailure.Refused(ENDPOINT_CHANGED, trace, endpointChanged = true, statusCode = t.httpCode)
-                t.isUnauthenticated || t.code == "permission_denied" || t.httpCode == 403 -> DesktopFailure.Refused("You are not authorized to access this agent's desktop (HTTP ${t.httpCode}).", trace, statusCode = t.httpCode)
-                t.code == "not_found" -> DesktopFailure.Unreachable("Grok Build has no machine for this chat right now (not found). A finished chat's VM is hibernated; a follow-up wakes it.", trace)
-                t.code == "failed_precondition" -> DesktopFailure.Unreachable("The agent's VM isn't running right now (${t.message}). A finished chat's VM is hibernated; a follow-up wakes it.", trace)
-                else -> DesktopFailure.Refused("Grok Build refused (${t.message}).", trace, statusCode = t.httpCode)
+                t.isUnauthenticated || t.code == "permission_denied" || t.httpCode == 403 -> DesktopFailure.Refused("You don't have access to this agent's desktop.", trace, statusCode = t.httpCode)
+                t.code == "not_found" -> DesktopFailure.Unreachable("This chat's machine is asleep. Send a follow-up to wake it.", trace)
+                t.code == "failed_precondition" -> DesktopFailure.Unreachable("This chat's machine is asleep. Send a follow-up to wake it.", trace)
+                else -> DesktopFailure.Refused("Grok Build couldn't open the desktop.", trace, statusCode = t.httpCode)
             }
             is IOException -> DesktopFailure.Refused(t.userMessage(), trace)
             else -> DesktopFailure.Refused(t.message ?: "Couldn't find the agent's machine.", trace)
@@ -194,10 +194,10 @@ class RemoteRepository(
         val refused = failures.filterIsInstance<ProbeResult.Refused>()
         val running = agent.isRunning
         return when {
-            refused.any { it.httpCode == 401 || it.httpCode == 403 } -> "The desktop refused this ticket (HTTP ${refused.first { it.httpCode == 401 || it.httpCode == 403 }.httpCode}). Grok Build may have changed how desktop sessions are opened; try again, or open the chat on cursor.com."
-            refused.isNotEmpty() -> "The desktop endpoint answered but would not open a session (HTTP ${refused.first().httpCode}) on port ${MachineReference.Pod.DEFAULT_PORT} or ${MachineReference.Pod.FALLBACK_PORT}. Grok Build may have moved it."
-            running -> "The agent's desktop isn't reachable right now on port ${MachineReference.Pod.DEFAULT_PORT} or ${MachineReference.Pod.FALLBACK_PORT}. The VM may still be starting; try again in a moment."
-            else -> "The agent's desktop isn't reachable: a finished chat's VM is hibernated, and a stopped one has no desktop. A follow-up wakes it."
+            refused.any { it.httpCode == 401 || it.httpCode == 403 } -> "The desktop refused the connection. Try again, or open the chat on the web."
+            refused.isNotEmpty() -> "The desktop wouldn't start a session. Try again, or open the chat on the web."
+            running -> "The desktop isn't reachable yet. The machine may still be starting; try again in a moment."
+            else -> "This chat's machine is asleep. Send a follow-up to wake it."
         }
     }
 
@@ -205,10 +205,10 @@ class RemoteRepository(
         const val WORKERS_TTL_MS = 30_000L
         /** What each step gets before it is called out as the one that hung: the Agents Window's own connect timeout. */
         const val STEP_TIMEOUT_MS = 10_000L
-        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: the desktop is opened through GetMachine and the VM's own endpoint, neither of them documented."
+        const val NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to open the desktop."
         const val NOT_IN_DEMO = "The demo has no desktop to show."
-        const val ENDPOINT_CHANGED = "Grok Build changed a private endpoint; the desktop is unavailable until the app is updated."
-        const val WORKER_DESKTOP_RELAY = "This chat runs on your own machine. Its desktop streams through a relay this build doesn't carry yet; open it in Grok Build on the desktop."
-        const val WORKER_NO_DESKTOP = "This chat runs on your own machine, which shares no desktop. Start its worker with --share-desktop to offer one."
+        const val ENDPOINT_CHANGED = "The desktop is unavailable until the app is updated."
+        const val WORKER_DESKTOP_RELAY = "This chat runs on your own machine. Open its desktop from Grok Build on that computer."
+        const val WORKER_NO_DESKTOP = "This chat runs on your own machine, which isn't sharing its desktop."
     }
 }

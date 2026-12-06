@@ -74,16 +74,14 @@ class ModeChoiceScreenTest {
         show()
 
         compose.onNodeWithText(ModeChoiceCopy.TITLE).assertIsDisplayed()
-        compose.onNodeWithText(ModeChoiceCopy.LEAD).assertIsDisplayed()
         compose.onNodeWithText(ModeChoiceCopy.SDK_ONLY_TITLE).assertIsDisplayed()
         compose.onNodeWithText(ModeChoiceCopy.SDK_ONLY_BODY).assertIsDisplayed()
         compose.onNodeWithText(ModeChoiceCopy.EXTENDED_TITLE).assertIsDisplayed()
         compose.onNodeWithText(ModeChoiceCopy.EXTENDED_BODY).assertIsDisplayed()
-        // Two options, both radio choices, SDK only the selected one; no note until something has been declined.
+        // Two options, both radio choices, SDK only the selected one.
         compose.onAllNodes(isSelectable()).assertCountEquals(2)
         compose.onNodeWithTag(ModeChoiceTags.SDK_ONLY).assertIsSelected()
         compose.onNodeWithTag(ModeChoiceTags.EXTENDED).assertIsNotSelected()
-        compose.onAllNodes(hasTestTag(ModeChoiceTags.NOTE)).assertCountEquals(0)
         compose.onNodeWithTag(ModeChoiceTags.CONTINUE).assertIsEnabled()
         assertThat(pending()).isTrue()
 
@@ -123,8 +121,6 @@ class ModeChoiceScreenTest {
         compose.waitUntil(10_000) { !dialogShown() }
         compose.onNodeWithTag(ModeChoiceTags.SDK_ONLY).assertIsSelected()
         compose.onNodeWithTag(ModeChoiceTags.EXTENDED).assertIsNotSelected()
-        compose.onNodeWithTag(ModeChoiceTags.NOTE).assertIsDisplayed()
-        compose.onNodeWithText(ModeChoiceCopy.DECLINED_NOTE).assertIsDisplayed()
         // Declining decides nothing by itself: the screen is still here, with SDK only selected, until Continue.
         assertThat(pending()).isTrue()
         assertThat(acknowledgedAt()).isNull()
@@ -184,7 +180,6 @@ class ModeChoiceScreenTest {
         restoration.emulateSavedInstanceStateRestore()
 
         compose.onNodeWithTag(ModeChoiceTags.EXTENDED).assertIsSelected()
-        compose.onNodeWithTag(ModeChoiceTags.NOTE).assertIsDisplayed()
         assertThat(pending()).isTrue()
     }
 }

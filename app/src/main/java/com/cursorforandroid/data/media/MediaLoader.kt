@@ -746,7 +746,7 @@ class MediaLoader(
         fun problemOf(read: FileRead.Failed): MediaProblem = when (read.reason) {
             FileRead.Reason.MachineAsleep -> MediaProblem.MachineAsleep(read.asked)
             FileRead.Reason.MachineGone -> MediaProblem.MachineGone(read.asked)
-            FileRead.Reason.NotFound -> MediaProblem.Failed("The agent's machine has no such file", "It was moved or deleted, or went with a machine that was replaced.", asked = read.asked)
+            FileRead.Reason.NotFound -> MediaProblem.Failed("The agent's machine has no such file", "It may have been moved or deleted.", asked = read.asked)
             FileRead.Reason.OutsideWorkspace -> MediaProblem.OutsideWorkspace(read.asked)
             FileRead.Reason.Other -> MediaProblem.Failed("Couldn't read this file", read.message, retryable = read.retryable, asked = read.asked)
         }

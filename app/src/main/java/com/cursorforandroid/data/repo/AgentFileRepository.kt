@@ -318,7 +318,7 @@ class AgentFileRepository(
         const val WAKE_POLL_MS = 3_000L
         /** How long a server `GetCursorServerUrl` named is used before it is asked for again. */
         const val SERVER_TTL_MS = 10 * 60_000L
-        const val OUTSIDE_WORKSPACE = "The picture was saved outside the agent's workspace, and Grok Build only lets apps read files inside it."
+        const val OUTSIDE_WORKSPACE = "It was saved outside the agent's workspace, so it can't be opened here."
 
         /** What default mode says of a file outside the repository: only the agent's machine holds it. */
         fun outsideNeedsExtended(path: String): String = "${path.trim()} is on the agent's machine, outside the repository; reading it needs Extended mode."

@@ -125,8 +125,8 @@ class ProjectNavigationTest {
         val sections = compose.onAllNodes(hasTestTag("section-Header") or hasTestTag("section-Project") or hasTestTag("section-Changes")).fetchSemanticsNodes().sortedBy { it.boundsInRoot.top }
         assertThat(sections.map { it.config[SemanticsProperties.TestTag] }).containsExactly("section-Header", "section-Project", "section-Changes").inOrder()
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("project-new-primary"))
-        assertThat(onScreen("New primary")).isTrue()
-        assertThat(onScreen("Adopt a chat")).isTrue()
+        assertThat(onScreen("New agent")).isTrue()
+        assertThat(onScreen("Add a chat")).isTrue()
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasText("No shared context for this Project yet."))
         compose.onNodeWithTag("project-appearance").assertExists()
         // New primary opens its sheet.

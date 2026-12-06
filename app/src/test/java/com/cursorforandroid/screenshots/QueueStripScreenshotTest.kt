@@ -101,7 +101,7 @@ class QueueStripScreenshotTest {
                         ComposerBox(
                             value = "",
                             onValueChange = {},
-                            placeholder = "Follow up (queues on your account)…",
+                            placeholder = "Add a follow-up",
                             onSend = {},
                             isRunning = true,
                             onStop = {},
@@ -140,7 +140,7 @@ class QueueStripScreenshotTest {
                         ComposerBox(
                             value = "",
                             onValueChange = {},
-                            placeholder = "Follow up (sends when the turn ends)…",
+                            placeholder = "Add a follow-up",
                             onSend = {},
                             isRunning = true,
                             onStop = {},
@@ -186,7 +186,7 @@ class QueueStripScreenshotTest {
                         ComposerBox(
                             value = "",
                             onValueChange = {},
-                            placeholder = "Follow up (sends when the turn ends)…",
+                            placeholder = "Add a follow-up",
                             onSend = {},
                             plusMenu = ComposerMenuActions(onPickMedia = {}),
                             modelLabel = "Claude Fable 5.1",

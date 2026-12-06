@@ -48,7 +48,7 @@ class ComposerErrorLineTest {
         compose.onNodeWithTag("composer-refusal").assertIsDisplayed()
         compose.onNodeWithTag("composer-refusal-title").assertIsDisplayed()
         compose.onNodeWithText("The requested self-hosted worker is not connected.").assertIsDisplayed()
-        compose.onNodeWithText("Asked: POST /aiserver.v1.BackgroundComposerService/StartBackgroundComposerFromSnapshot → HTTP 400 failed_precondition").assertIsDisplayed()
+        compose.onNodeWithText("Asked: ", substring = true).assertDoesNotExist()
         assertThat(shown("composer-error")).isFalse()
         compose.onNodeWithContentDescription("Close notice").performClick()
         assertThat(dismissed).isEqualTo(1)

@@ -99,7 +99,7 @@ class ComposerVoiceTest {
             ComposerBox(
                 value = value.value,
                 onValueChange = { value.value = it },
-                placeholder = "Follow up…",
+                placeholder = "Add a follow-up",
                 onSend = { sent += value.value },
                 isRunning = running,
                 onStop = {},

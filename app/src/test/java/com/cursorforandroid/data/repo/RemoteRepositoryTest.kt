@@ -220,11 +220,10 @@ class RemoteRepositoryTest {
         val running = repo().openDesktop(agent(running = true)) as DesktopOpen.Failed
         assertThat(running.failure).isInstanceOf(DesktopFailure.Unreachable::class.java)
         assertThat(running.failure.retryable).isTrue()
-        assertThat(running.failure.message).contains("would not open a session")
-        assertThat(running.failure.message).contains("26058 or 6080")
+        assertThat(running.failure.message).contains("wouldn't start a session")
         assertThat(running.failure.trace.lastFailed?.name).isEqualTo("probe t-pod-6080.c.cursorvm.com")
         val finished = repo().openDesktop(agent(running = false)) as DesktopOpen.Failed
-        assertThat(finished.failure.message).contains("would not open a session")
+        assertThat(finished.failure.message).contains("wouldn't start a session")
     }
 
     @Test
@@ -262,7 +261,7 @@ class RemoteRepositoryTest {
         // No VM: final for a finished chat (a coordinator never has one), worth another try while the chat runs.
         machine = { throw ConnectRpcException(200, "failed_precondition", "cursorServerUrlReason=MACHINE_NOT_PROVISIONED") }
         val noVm = repo().openDesktop(agent(running = false)) as DesktopOpen.Failed
-        assertThat(noVm.failure.message).contains("Project coordinator")
+        assertThat(noVm.failure.message).contains("no machine")
         assertThat(noVm.failure.retryable).isFalse()
         val starting = repo().openDesktop(agent(running = true)) as DesktopOpen.Failed
         assertThat(starting.failure.retryable).isTrue()
@@ -271,7 +270,7 @@ class RemoteRepositoryTest {
         val preparing = repo().openDesktop(agent()) as DesktopOpen.Failed
         assertThat(preparing.failure).isInstanceOf(DesktopFailure.Preparing::class.java)
         assertThat(preparing.failure.retryable).isTrue()
-        assertThat(preparing.failure.message).contains("EXEC_DAEMON_NOT_READY")
+        assertThat(preparing.failure.message).contains("still starting")
         assertThat(server.requestCount).isEqualTo(0)
     }
 
@@ -287,13 +286,13 @@ class RemoteRepositoryTest {
 
         machine = { throw ConnectRpcException(403, "permission_denied", "Error") }
         val forbidden = repo().openDesktop(agent()) as DesktopOpen.Failed
-        assertThat(forbidden.failure.message).contains("not authorized")
+        assertThat(forbidden.failure.message).contains("don't have access")
         assertThat(forbidden.failure.retryable).isFalse()
 
         machine = { throw ConnectRpcException(200, "failed_precondition", "pod is hibernated") }
         val asleep = repo().openDesktop(agent()) as DesktopOpen.Failed
         assertThat(asleep.failure).isInstanceOf(DesktopFailure.Unreachable::class.java)
-        assertThat(asleep.failure.message).contains("hibernated")
+        assertThat(asleep.failure.message).contains("asleep")
 
         machine = { throw SessionUnavailableException("off", SessionUnavailableException.EXTENDED_MODE_OFF) }
         val off = repo().openDesktop(agent()) as DesktopOpen.Failed

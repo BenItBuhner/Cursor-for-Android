@@ -186,7 +186,7 @@ class ShortcutWidgetScreenshotTest {
         compose.setContent {
             CursorTheme(mode = appMode) {
                 CompositionLocalProvider(LocalRippleConfiguration provides null) {
-                    WidgetConfigureScreen(title = "New chat button", subtitle = "What it opens and how it looks", onDone = {}, onClose = {}) {
+                    WidgetConfigureScreen(title = "New chat button", onDone = {}, onClose = {}) {
                         ShortcutWidgetOptions(settings = settings, variant = ShortcutVariant.Button, targets = targets, appMode = appMode, appOledBlack = false, onChange = {})
                     }
                 }

@@ -454,9 +454,9 @@ class SteeringRepository(
         private const val LOCAL_RUN_PREFIX = "local-"
 
         /** Why a control is refused with Extended mode off; the screen names it instead of the control. */
-        const val NEEDS_EXTENDED_MODE = "Needs Extended mode: answering, the account's queue, steering, pausing and stopping a tool use Grok Build's account service."
+        const val NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to use this."
         const val NOT_IN_DEMO = "Not available in the demo."
-        const val ENDPOINT_CHANGED = "Grok Build changed a private endpoint; this control is unavailable until the app is updated."
+        const val ENDPOINT_CHANGED = "This is unavailable until the app is updated."
         private const val NOT_WIRED = "The chat's controls are not wired to the account service in this build."
         private const val NO_SESSION = "Grok Build couldn't start a session for this key."
         /** Under a row whose steer the account refused, the message still in its queue. */

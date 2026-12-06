@@ -282,19 +282,10 @@ fun ProjectEditorSheet(
     val look = ProjectAppearance(icon, colorId)
     val restyled = look != ProjectAppearance(startIcon, startColor)
     val trimmed = name.trim()
-    val blocker = when {
-        creating && trimmed.isEmpty() && repos.isEmpty() -> "Add a name and a repository"
-        trimmed.isEmpty() -> if (creating) "Add a name to continue" else "Add a name to save"
-        creating && repos.isEmpty() -> "Choose a repository to continue"
-        !creating && trimmed == initialName.trim() && !restyled -> "No changes yet"
-        else -> null
-    }
+    // Create and Save stay off until there is something to send; the disabled button says so without a caption.
+    val ready = trimmed.isNotEmpty() && (if (creating) repos.isNotEmpty() else trimmed != initialName.trim() || restyled)
     CursorSheet(onDismiss = onDismiss) { dismiss ->
         SheetHeader(if (creating) "New Project" else "Edit Project")
-        Text(
-            if (creating) "One chat that plans the work and runs agents to do it." else "Changes also show on desktop and on cursor.com.",
-            style = type.small, color = colors.textTertiary, modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 6.dp),
-        )
         Column(
             Modifier
                 .fillMaxWidth()
@@ -303,34 +294,28 @@ fun ProjectEditorSheet(
                 .padding(bottom = 6.dp)
                 .testTag("project-editor-list"),
         ) {
-            StepHeader(step = 1.takeIf { creating }, title = "Name", done = trimmed.isNotEmpty(), status = "Required".takeIf { trimmed.isEmpty() })
+            StepHeader(title = "Name")
             NameField(value = name, onValueChange = { name = it.take(MAX_NAME) })
 
             StepHeader(
-                step = 2.takeIf { creating },
                 title = "Repositories",
-                helper = if (creating) "The code this Project works on." else "Repositories can't be changed after a Project is created.",
-                done = creating && repos.isNotEmpty(),
-                status = when {
-                    !creating -> null
-                    repos.isEmpty() -> "Required"
-                    else -> "${repos.size} selected"
-                },
+                helper = if (creating) null else "Can't be changed after a Project is created.",
+                status = if (creating && repos.size > 1) "${repos.size} selected" else null,
             )
             StepCard(Modifier.testTag("project-repos")) {
                 repos.forEach { url -> RepositoryLine(Repository(url), confirmed = creating) }
                 when {
-                    creating && repos.isEmpty() -> CardRow(CursorIcons.Plus, "Choose repositories", "Pick one or more", onClick = { pickingRepos = true }, chevron = true)
+                    creating && repos.isEmpty() -> CardRow(CursorIcons.Plus, "Choose repositories", null, onClick = { pickingRepos = true }, chevron = true)
                     creating -> CardRow(CursorIcons.Pencil, "Change repositories", null, onClick = { pickingRepos = true }, chevron = true)
                     repos.isEmpty() -> CardRow(CursorIcons.Repo, "No repository", "This Project runs without one.", onClick = null)
                 }
             }
 
-            StepHeader(step = 3.takeIf { creating }, title = "Icon and colour", helper = "How the Project shows in your sidebar.", status = "Optional".takeIf { creating })
+            StepHeader(title = "Icon and color")
             StepCard {
                 ProjectRowPreview(name = trimmed, look = look, repo = repos.firstOrNull()?.let { Repository(it).shortName })
                 Spacer(Modifier.height(12.dp))
-                CardLabel("Colour")
+                CardLabel("Color")
                 ColourSwatches(colorId = colorId, onPick = { colorId = it })
                 Spacer(Modifier.height(12.dp))
                 CardLabel("Icon")
@@ -340,7 +325,7 @@ fun ProjectEditorSheet(
             }
 
             if (creating) {
-                StepHeader(step = 4, title = "Model", helper = "The AI model the Project works with.", status = "Optional")
+                StepHeader(title = "Model")
                 StepCard {
                     val label = when {
                         model != null -> model.label
@@ -373,12 +358,7 @@ fun ProjectEditorSheet(
             }
         }
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = CardGutter).padding(top = 10.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                blocker.orEmpty(),
-                style = type.small, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f).testTag("project-create-reason"),
-            )
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.weight(1f))
             CursorButton("Cancel", onClick = dismiss, enabled = !busy)
             Spacer(Modifier.width(8.dp))
             if (busy) {
@@ -387,7 +367,7 @@ fun ProjectEditorSheet(
                 CursorButton(
                     if (creating) "Create" else "Save",
                     primary = true,
-                    enabled = blocker == null,
+                    enabled = ready,
                     onClick = { onConfirm(ProjectEditorResult(name, look.takeIf { creating || restyled }, repos, model)) },
                 )
             }
@@ -527,34 +507,19 @@ private fun IconCatalogSheet(selected: String, tone: Color, onPick: (String) -> 
     }
 }
 
-/**
- * A step's title: its number in a disc that turns into a check once a required step is filled in, a line saying
- * what the step is for, and on the right whether it is required, optional or how much is chosen. An existing
- * Project's sheet has no steps to work through, so its titles carry no number.
- */
+/** A section's title, with a [helper] line only where it says something the title can't, and a count on the right. */
 @Composable
-private fun StepHeader(step: Int?, title: String, helper: String? = null, done: Boolean = false, status: String? = null) {
+private fun StepHeader(title: String, helper: String? = null, status: String? = null) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.Top) {
-        if (step != null) {
-            val disc by animateColorAsState(if (done) colors.accent else colors.fill, tween(160), label = "step")
-            Box(Modifier.padding(top = 1.dp).size(StepDisc).background(disc, CircleShape), contentAlignment = Alignment.Center) {
-                if (done) {
-                    Icon(CursorIcons.Check, null, tint = colors.onAccent, modifier = Modifier.size(11.dp))
-                } else {
-                    Text(step.toString(), style = type.tiny, color = colors.textSecondary)
-                }
-            }
-            Spacer(Modifier.width(10.dp))
-        }
         Column(Modifier.weight(1f)) {
             Text(title, style = type.baseMedium, color = colors.textPrimary)
             if (helper != null) Text(helper, style = type.small, color = colors.textTertiary)
         }
         if (status != null) {
             Spacer(Modifier.width(8.dp))
-            Text(status, style = type.small, color = if (done) colors.textSecondary else colors.textQuaternary, maxLines = 1)
+            Text(status, style = type.small, color = colors.textSecondary, maxLines = 1)
         }
     }
 }
@@ -811,5 +776,4 @@ private val CardPadding = 6.dp
 private val CardShape: Shape @Composable get() = CursorTheme.shapes.xl
 /** The step surface's radius less its padding (12 − 6), so a row's corners share the surface's centres. */
 private val InnerShape: Shape @Composable get() = CursorTheme.shapes.base
-private val StepDisc = 18.dp
 private val IconCellSize = 40.dp

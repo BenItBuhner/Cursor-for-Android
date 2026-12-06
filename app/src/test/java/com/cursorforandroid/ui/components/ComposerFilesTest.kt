@@ -43,7 +43,7 @@ class ComposerFilesTest {
                 ComposerBox(
                     value = "",
                     onValueChange = {},
-                    placeholder = "Follow up…",
+                    placeholder = "Add a follow-up",
                     onSend = {},
                     plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),
                     files = listOf(pdf, zip),
@@ -79,7 +79,7 @@ class ComposerFilesTest {
                 ComposerBox(
                     value = "Read both",
                     onValueChange = {},
-                    placeholder = "Follow up…",
+                    placeholder = "Add a follow-up",
                     onSend = { sent++ },
                     canSend = false,
                     plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),
@@ -118,7 +118,7 @@ class ComposerFilesTest {
                 ComposerBox(
                     value = "Read both",
                     onValueChange = {},
-                    placeholder = "Follow up…",
+                    placeholder = "Add a follow-up",
                     onSend = { sent++ },
                     canSend = true,
                     files = listOf(pdf, zip),
@@ -143,7 +143,7 @@ class ComposerFilesTest {
         val photo = PendingFile("f3", PromptFile(ByteArray(900), "IMG_20260917_074100.jpg", "image/jpeg"), thumbnail = bitmap)
         compose.setContent {
             CursorTheme(mode = ThemeMode.Dark) {
-                ComposerBox(value = "", onValueChange = {}, placeholder = "Follow up…", onSend = {}, files = listOf(photo), onRemoveFile = {})
+                ComposerBox(value = "", onValueChange = {}, placeholder = "Add a follow-up", onSend = {}, files = listOf(photo), onRemoveFile = {})
             }
         }
         compose.waitForIdle()
@@ -164,7 +164,7 @@ class ComposerFilesTest {
                 ComposerBox(
                     value = "",
                     onValueChange = {},
-                    placeholder = "Follow up…",
+                    placeholder = "Add a follow-up",
                     onSend = {},
                     plusMenu = ComposerMenuActions(onPickMedia = { pickedMedia++ }, onPickFiles = { pickedFiles++ }),
                 )
@@ -199,7 +199,7 @@ class ComposerFilesTest {
                 ComposerBox(
                     value = "",
                     onValueChange = {},
-                    placeholder = "Follow up…",
+                    placeholder = "Add a follow-up",
                     onSend = {},
                     plusMenu = ComposerMenuActions(onPickMedia = { pickedMedia++ }),
                 )

@@ -185,7 +185,7 @@ class DockedJumpScreenshotTest {
                                 ComposerBox(
                                     value = "",
                                     onValueChange = {},
-                                    placeholder = if (cards > 0) "Follow up (sends when the turn ends)…" else "Follow up…",
+                                    placeholder = if (cards > 0) "Add a follow-up" else "Add a follow-up",
                                     onSend = {},
                                     isRunning = cards > 0,
                                     onStop = {},
@@ -287,7 +287,7 @@ class DockedJumpScreenshotTest {
                             ComposerBox(
                                 value = "",
                                 onValueChange = {},
-                                placeholder = "Follow up…",
+                                placeholder = "Add a follow-up",
                                 onSend = {},
                                 modelLabel = "Claude Fable 5.1",
                                 onModel = {},

@@ -65,7 +65,7 @@ private fun deviceEntries(
     onRefresh: () -> Unit,
 ): List<PickerEntry> = buildList {
     val cloud = devices.firstOrNull { it.section == DeviceSection.Cloud } ?: KnownDevices.cloud
-    add(PickerItem("cloud", cloud.target.label, detail = cloud.subtitle, icon = CursorIcons.Cloud, selected = selected.isCloud, onPick = { onSelect(DeviceTarget.Cloud) }))
+    add(PickerItem("cloud", cloud.target.label, icon = CursorIcons.Cloud, selected = selected.isCloud, onPick = { onSelect(DeviceTarget.Cloud) }))
     add(
         PickerItem(
             key = "remote",
@@ -80,7 +80,6 @@ private fun deviceEntries(
     )
     add(PickerDivider("refresh-divider"))
     add(PickerAction("refresh", "Refresh devices", onClick = onRefresh, icon = CursorIcons.Refresh, busy = loading))
-    add(PickerNote("note", "This phone can't run an agent itself. Cloud is Grok Build's hosted VM; a machine or team pool is one you've left online."))
 }
 
 private fun remoteEntries(query: String, devices: List<DeviceOption>, selected: DeviceTarget, onSelect: (DeviceTarget) -> Unit): List<PickerEntry> = buildList {
@@ -123,7 +122,7 @@ private fun remoteEntries(query: String, devices: List<DeviceOption>, selected: 
     when {
         typed.isNotEmpty() && visible.isEmpty() && !currentUnlisted && !typedAsNew -> add(PickerNote("no-match", "No devices match \"$typed\""))
         typed.isEmpty() && remote.isEmpty() && !currentUnlisted ->
-            add(PickerNote("empty", "No machines or team pools yet. Type a name to use one that hasn't connected."))
+            add(PickerNote("empty", "No machines or team pools yet"))
     }
 }
 

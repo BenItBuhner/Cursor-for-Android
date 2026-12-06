@@ -91,7 +91,7 @@ class AgentModesScreenshotTest {
                             ComposerBox(
                                 value = value,
                                 onValueChange = { value = it },
-                                placeholder = "Follow up…",
+                                placeholder = "Add a follow-up",
                                 onSend = {},
                                 plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),
                                 modelLabel = model?.label,

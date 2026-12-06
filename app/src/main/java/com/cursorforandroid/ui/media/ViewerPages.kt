@@ -705,7 +705,7 @@ internal fun PageProblem(
     val elsewhere = problem.openable && problem !is MediaProblem.NotReadable && problem !is MediaProblem.Failed &&
         !(problem is MediaProblem.NotMedia && problem.actual == FileFormat.HTML) && problem !is MediaProblem.LfsPointer
     val copyPath = (ref as? MediaRef.Workspace)?.path?.takeIf { problem is MediaProblem.OutsideWorkspace && onCopyIntoWorkspace != null }
-    val detail = listOfNotNull(problem.detail, problem.asked?.let { "Asked: $it" }).joinToString("\n").ifEmpty { null }
+    val detail = problem.detail?.ifEmpty { null }
     val tone = when (problem) {
         is MediaProblem.MachineAsleep, is MediaProblem.NotReadable, is MediaProblem.Unsupported, is MediaProblem.LfsPointer -> NoticeTone.Warning
         else -> NoticeTone.Error

@@ -138,14 +138,14 @@ class GoalStripTest {
                         onEditing = { _, _ -> },
                         modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
                     )
-                    ComposerBox(value = "", onValueChange = {}, placeholder = "Follow up…", onSend = {}, isRunning = true, onStop = {}, plusMenu = ComposerMenuActions(onPickMedia = {}), modifier = Modifier.fillMaxWidth())
+                    ComposerBox(value = "", onValueChange = {}, placeholder = "Add a follow-up", onSend = {}, isRunning = true, onStop = {}, plusMenu = ComposerMenuActions(onPickMedia = {}), modifier = Modifier.fillMaxWidth())
                 }
             }
         }
         compose.waitForIdle()
         val strip = compose.onNodeWithTag("goal-strip").fetchSemanticsNode().boundsInRoot
         val queue = compose.onNodeWithTag("account-queue").fetchSemanticsNode().boundsInRoot
-        val composer = compose.onNodeWithText("Follow up…").fetchSemanticsNode().boundsInRoot
+        val composer = compose.onNodeWithText("Add a follow-up").fetchSemanticsNode().boundsInRoot
         assertThat(strip.bottom).isAtMost(queue.top)
         assertThat(queue.bottom).isAtMost(composer.top)
         // The strip's surface and the queue's row share their edges: both are docked cards, inset alike (DockedCardsTest).

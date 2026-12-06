@@ -56,7 +56,7 @@ class SpotlightRendererTest {
         val n = SpotlightRenderer.spotlight(context, view)
         assertThat(n.title()).isEqualTo("Map the codebase")
         assertThat(n.text()).isEqualTo("Delegating to 3 subagents")
-        assertThat(n.subText()).isEqualTo("Spotlight")
+        assertThat(n.subText()).isEqualTo("Following")
         assertThat(n.bigText()).isEqualTo("Delegating to 3 subagents\n\u2022 Survey cloud sync layer\n\u2022 Survey distribution\n7 tool calls")
         assertThat(n.`when`).isEqualTo(startedAt)
         assertThat(n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER)).isTrue()
@@ -72,7 +72,7 @@ class SpotlightRendererTest {
     @Test
     fun `Stop Spotlight and a swipe both stop the Spotlight, and a tap opens the chat`() {
         val n = SpotlightRenderer.spotlight(context, view)
-        assertThat(n.actions.orEmpty().map { it.title.toString() }).containsExactly("Stop Spotlight")
+        assertThat(n.actions.orEmpty().map { it.title.toString() }).containsExactly("Stop following")
         val stop = shadowOf(n.actions.single().actionIntent).savedIntent
         assertThat(stop.action).isEqualTo(SpotlightService.ACTION_STOP)
         assertThat(stop.component?.className).isEqualTo(SpotlightService::class.java.name)

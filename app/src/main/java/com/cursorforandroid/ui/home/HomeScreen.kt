@@ -108,7 +108,6 @@ import com.cursorforandroid.ui.components.pressable
 import com.cursorforandroid.ui.components.pullRequestTint
 import com.cursorforandroid.ui.components.AttachmentCounts
 import com.cursorforandroid.ui.conversation.LoadNoticeCard
-import com.cursorforandroid.ui.conversation.RECORD_FALLBACK_ASKED
 import com.cursorforandroid.ui.components.rememberFilePicker
 import com.cursorforandroid.ui.components.rememberMediaPicker
 import com.cursorforandroid.ui.components.scrollEdgeFade
@@ -366,11 +365,9 @@ fun HomeScreen(
     }
     if (branchSheet) {
         BranchSheet(
-            repo = state.selectedRepo,
             branches = state.branches,
             selected = state.ref,
             fromCheckout = state.startsFromCheckout,
-            listedByAccount = state.branchesListedByAccount,
             onSelect = viewModel::setRef,
             onDismiss = { branchSheet = false },
             anchor = pickerAnchors.branch,
@@ -528,7 +525,6 @@ internal fun ComposerErrorLine(error: String, asked: String?, onDismiss: () -> U
     if (asked != null) {
         LoadNoticeCard(
             title = error,
-            detail = "$RECORD_FALLBACK_ASKED $asked",
             docked = false,
             onDismiss = onDismiss,
             titleTag = "composer-refusal-title",
@@ -611,18 +607,6 @@ private fun repositoryEntries(
         selected = !noRepo && repo.url == selected?.url,
         onPick = { onSelect(repo) },
     )
-    if (device != null && filter.isEmpty()) {
-        add(
-            PickerNote(
-                "device-note",
-                if (deviceRepo != null) {
-                    "${device.label} is checked out at ${deviceRepo.slug}. Grok Build runs a machine only in a checkout of the requested repository; pick another only if the worker was started with a root for it."
-                } else {
-                    "${device.label} reports no repository of its own (an any-repo worker): the one picked here is what the chat runs in."
-                },
-            ),
-        )
-    }
     unlisted.forEach { repo ->
         add(row("unlisted", repo, detail = if (deviceRepo?.url == repo.url) "on ${device?.label ?: "the device"}" else repo.slug.substringBeforeLast('/', "").takeIf { it.isNotEmpty() }))
     }
@@ -635,7 +619,7 @@ private fun repositoryEntries(
         restVisible.forEach { add(row("repo", it)) }
     }
     if (unavailable && repos.isEmpty()) {
-        add(PickerNote("unavailable", "Grok Build couldn't list your GitHub repositories right now (the endpoint is heavily rate limited). Refresh later or start without one."))
+        add(PickerNote("unavailable", "Couldn't load repositories"))
     }
     if (recentVisible.isEmpty() && restVisible.isEmpty() && repos.isNotEmpty()) {
         add(PickerNote("no-match", "No repositories match \"$filter\""))
@@ -646,7 +630,6 @@ private fun repositoryEntries(
         PickerAction(
             key = "none",
             label = NewAgentUiState.START_FROM_SCRATCH,
-            detail = if (device != null) "the worker's own directory" else "an empty cloud VM",
             icon = CursorIcons.Plus,
             selected = noRepo,
             dismiss = PickerDismiss.All,

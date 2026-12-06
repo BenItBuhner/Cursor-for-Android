@@ -243,7 +243,7 @@ class WidgetScreenshotTest {
     private fun showOptions(snapshot: WidgetSnapshot, settings: ChatsWidgetSettings, placement: DpSize? = null, appMode: ThemeMode = ThemeMode.Dark) {
         compose.setContent {
             CursorTheme(mode = appMode) {
-                WidgetConfigureScreen(title = "Chats widget", subtitle = "What it shows and how it looks", onDone = {}, onClose = {}) {
+                WidgetConfigureScreen(title = "Chats widget", onDone = {}, onClose = {}) {
                     ChatsWidgetOptions(settings = settings, snapshot = snapshot, onChange = {}, placement = placement)
                 }
             }
@@ -285,7 +285,7 @@ class WidgetScreenshotTest {
         }.copy(theme = ThemeMode.Dark)
         compose.setContent {
             CursorTheme(mode = ThemeMode.Dark) {
-                WidgetConfigureScreen(title = "Chats widget", subtitle = "What it shows and how it looks", onDone = {}, onClose = {}) {
+                WidgetConfigureScreen(title = "Chats widget", onDone = {}, onClose = {}) {
                     ChatsWidgetOptions(settings = ChatsWidgetSettings(), snapshot = snapshot, onChange = {})
                 }
             }

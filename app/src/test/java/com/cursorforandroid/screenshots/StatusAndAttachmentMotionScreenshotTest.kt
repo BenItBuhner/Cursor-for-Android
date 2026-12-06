@@ -187,7 +187,7 @@ class StatusAndAttachmentMotionScreenshotTest {
                             ComposerBox(
                                 value = composerText,
                                 onValueChange = {},
-                                placeholder = "Follow up…",
+                                placeholder = "Add a follow-up",
                                 onSend = {},
                                 plusMenu = ComposerMenuActions(onPickMedia = {}, onPickFiles = {}),
                                 attachments = images.toList(),

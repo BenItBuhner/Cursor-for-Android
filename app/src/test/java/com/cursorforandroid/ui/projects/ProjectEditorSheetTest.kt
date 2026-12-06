@@ -104,8 +104,6 @@ class ProjectEditorSheetTest {
 
     private fun waitGone(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isEmpty() }
 
-    private fun reason() = compose.onNodeWithTag("project-create-reason")
-
     private fun create() = compose.onNode(hasText("Create") and hasClickAction())
 
     /** A repository's row in the picker, not the step's list of confirmed ones behind it. */
@@ -127,20 +125,16 @@ class ProjectEditorSheetTest {
     }
 
     @Test
-    fun `Create waits for a name and a repository, and says which is missing`() {
+    fun `Create waits for a name and a repository`() {
         show(ProjectEditorTarget.Create)
-        compose.onNodeWithText("One chat that plans the work and runs agents to do it.").assertIsDisplayed()
         create().assertIsNotEnabled()
-        reason().assertTextEquals("Add a name and a repository")
 
         compose.onNodeWithContentDescription("Project name").performTextInput("Billing launch")
         create().assertIsNotEnabled()
-        reason().assertTextEquals("Choose a repository to continue")
 
         compose.onNodeWithContentDescription("Project name").performTextClearance()
         confirmRepositories("web")
         create().assertIsNotEnabled()
-        reason().assertTextEquals("Add a name to continue")
 
         // Blank is not a name.
         compose.onNodeWithContentDescription("Project name").performTextInput("   ")
@@ -149,7 +143,6 @@ class ProjectEditorSheetTest {
 
         compose.onNodeWithContentDescription("Project name").performTextInput("Billing launch")
         create().assertIsEnabled()
-        reason().assertTextEquals("")
         create().performClick()
         assertThat(results).containsExactly(ProjectEditorResult("Billing launch", suggested, listOf("https://github.com/acme/web")))
     }
@@ -157,7 +150,6 @@ class ProjectEditorSheetTest {
     @Test
     fun `repositories are picked in their own sheet, and only Done confirms them`() {
         show(ProjectEditorTarget.Create, name = "Billing launch")
-        compose.onNodeWithText("Required").assertIsDisplayed()
 
         // Picked, then cancelled: nothing is kept, and Create stays off.
         compose.onNode(hasText("Choose repositories") and hasClickAction()).performScrollTo().performClick()
@@ -178,7 +170,6 @@ class ProjectEditorSheetTest {
         compose.onNodeWithText("2 selected").assertIsDisplayed()
         compose.onNodeWithText("web").assertIsDisplayed()
         compose.onNodeWithText("billing").assertIsDisplayed()
-        assertThat(compose.onAllNodesWithText("Required").fetchSemanticsNodes()).isEmpty()
         create().performClick()
         assertThat(results.single().repoUrls).containsExactly("https://github.com/acme/web", "https://github.com/acme/billing").inOrder()
 
@@ -230,10 +221,9 @@ class ProjectEditorSheetTest {
     @Test
     fun `an existing Project edits its name and look, and lists its repositories as fixed`() {
         show(ProjectEditorTarget.Edit("bc-p"), name = "Cesium billing", appearance = ProjectAppearance("flag", "green"), owned = listOf("https://github.com/acme/billing"))
-        compose.onNodeWithText("Changes also show on desktop and on cursor.com.").assertIsDisplayed()
         compose.onNodeWithContentDescription("Preview: Flag icon in Green").assertExists()
         compose.onNodeWithContentDescription("Colour Green").assertIsSelected()
-        compose.onNodeWithText("Repositories can't be changed after a Project is created.").assertIsDisplayed()
+        compose.onNodeWithText("Can't be changed after a Project is created.").assertIsDisplayed()
         compose.onNodeWithText("billing").assertIsDisplayed()
         // No picker and no model on an existing Project: the name is the one text field.
         assertThat(compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes()).hasSize(1)
@@ -242,9 +232,7 @@ class ProjectEditorSheetTest {
 
         val save = compose.onNode(hasText("Save") and hasClickAction())
         save.assertIsNotEnabled()
-        reason().assertTextEquals("No changes yet")
         compose.onNodeWithContentDescription("Project name").performTextClearance()
-        reason().assertTextEquals("Add a name to save")
         compose.onNodeWithContentDescription("Project name").performTextInput("Cesium billing v2")
         compose.onNodeWithContentDescription("Colour Brand").performScrollTo().performClick()
         save.assertIsEnabled()

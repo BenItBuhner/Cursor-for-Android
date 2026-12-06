@@ -20,7 +20,7 @@ interface WidgetKind {
     val title: String
 
     /** The header's detail line. */
-    val subtitle: String
+    val subtitle: String? get() = null
 
     /**
      * The screen's body: whatever this widget has to show and set. Options apply live — written to the widget's own

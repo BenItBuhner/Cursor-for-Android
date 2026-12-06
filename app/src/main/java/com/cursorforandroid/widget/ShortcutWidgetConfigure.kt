@@ -61,7 +61,6 @@ import kotlinx.coroutines.flow.drop
  * [ShortcutWidgetSettings]; the appearance section is the one every widget of this app carries.
  */
 abstract class ShortcutWidgetKind(private val variant: ShortcutVariant) : WidgetKind {
-    override val subtitle: String get() = "What it opens and how it looks"
 
     @OptIn(FlowPreview::class)
     @Composable

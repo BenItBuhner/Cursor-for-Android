@@ -162,7 +162,7 @@ class PopupMenusScreenshotTest {
             ComposerBox(
                 value = value,
                 onValueChange = { value = it },
-                placeholder = "Follow up…",
+                placeholder = "Add a follow-up",
                 onSend = {},
                 plusMenu = actions,
                 files = files,

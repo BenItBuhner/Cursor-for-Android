@@ -412,7 +412,7 @@ private fun ContextUnavailable(reason: String, state: PanelState, actions: Panel
         title = "Context needs Extended mode",
         detail = reason,
         tint = CursorTheme.colors.orange,
-        actionLabel = "Open on cursor.com",
+        actionLabel = "Open on the web",
         onAction = { actions.openUrl(state.agent?.url ?: CursorEndpoints.webUrl(state.agentId)) },
         modifier = modifier.testTag("context-unavailable"),
     )

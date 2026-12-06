@@ -61,7 +61,6 @@ import com.cursorforandroid.domain.McpServer
 import com.cursorforandroid.domain.McpServerForm
 import com.cursorforandroid.domain.McpTransport
 import com.cursorforandroid.domain.MediaRef
-import com.cursorforandroid.domain.PromptFile
 import com.cursorforandroid.domain.SlashCatalog
 import com.cursorforandroid.domain.SlashCommand
 import com.cursorforandroid.domain.SlashCommands
@@ -243,8 +242,6 @@ private fun RootPage(planOn: Boolean, onPlan: (() -> Unit)?, onMedia: () -> Unit
         CursorMenuItem(
             plan.label,
             plan.icon,
-            subtitle = plan.description,
-            subtitleMaxLines = 1,
             iconTint = pillTint(plan),
             trailing = { if (planOn) Icon(CursorIcons.Check, "On", tint = CursorTheme.colors.iconSecondary, modifier = Modifier.size(CursorDimens.menuIcon)) },
             onClick = onPlan,
@@ -257,7 +254,7 @@ private fun RootPage(planOn: Boolean, onPlan: (() -> Unit)?, onMedia: () -> Unit
         CursorMenuItem(MEDIA_LABEL_IMAGES, CursorIcons.Image, onClick = onMedia)
     } else {
         CursorMenuItem(MEDIA_LABEL_IMAGES_AND_VIDEOS, CursorIcons.Image, onClick = onMedia)
-        CursorMenuItem(FILES_LABEL, CursorIcons.Paperclip, subtitle = "Any type, up to ${PromptFile.MAX_BYTES / (1024 * 1024)} MB each", onClick = onFiles)
+        CursorMenuItem(FILES_LABEL, CursorIcons.Paperclip, onClick = onFiles)
     }
     CursorMenuItem("Skills", CursorIcons.Book, trailing = { Chevron() }, onClick = onSkills)
     CursorMenuItem("MCP Servers", CursorIcons.Plug, trailing = { Chevron() }, onClick = onMcpServers)
@@ -327,12 +324,6 @@ private fun McpServersPage(
                 ) { onEdit(server) }
             }
         }
-        Text(
-            "Enabled servers are sent inline with each prompt. Tap a server to edit it.",
-            style = type.small,
-            color = colors.textQuaternary,
-            modifier = Modifier.padding(horizontal = CursorDimens.menuTextInset, vertical = 6.dp),
-        )
     }
     CursorMenuSeparator()
     CursorMenuItem("Add MCP server", CursorIcons.Plus, onClick = onAdd)
@@ -359,9 +350,8 @@ private fun ConnectorsPage(menu: ConnectorMenu, onBack: () -> Unit, onManage: ()
         else -> PageNote("No MCP servers on your account yet. Add them on cursor.com/agents, or ask a team admin to share some.")
     }
     menu.notice?.let { PageNote(it, colors.red) }
-    if (rows.isNotEmpty()) PageNote("Switches apply to every cloud agent on your account, wherever it starts.")
     CursorMenuSeparator()
-    CursorMenuItem("Manage on cursor.com", CursorIcons.ExternalLink, onClick = onManage)
+    CursorMenuItem("Manage on the web", CursorIcons.ExternalLink, onClick = onManage)
 }
 
 @Composable

@@ -89,7 +89,7 @@ class ComposerScreenshotTest {
         show(
             mode = ThemeMode.Dark,
             value = "",
-            placeholder = "Follow up…",
+            placeholder = "Add a follow-up",
             minLines = 1,
         )
         capture("31_composer_follow_up")

@@ -85,7 +85,7 @@ class ComposerKeystrokeCostTest {
                     ComposerBox(
                         value = value,
                         onValueChange = { value = it },
-                        placeholder = "Follow up…",
+                        placeholder = "Add a follow-up",
                         onSend = {},
                         plusMenu = plusMenu,
                         modelLabel = model?.label,

@@ -102,15 +102,15 @@ object RowElementSetSerializer : LenientEnumSetSerializer<RowElement>(RowElement
  * widget draws it, so hiding it also takes it off the one-line arrangement and the Projects strip.
  */
 @Serializable
-enum class HeaderElement(val label: String, val detail: String) {
+enum class HeaderElement(val label: String) {
     /** The list's name and its chevron. */
-    Title("List name", "Opens these settings"),
+    Title("List name"),
     /** The app's cube at the start of the row. */
-    Logo("Logo", "Opens the app"),
+    Logo("Logo"),
     /** The refresh button, a spinner while the refresh it asked for runs. Not drawn while the corner button refreshes. */
-    Refresh("Refresh button", "Fetches the list now"),
+    Refresh("Refresh button"),
     /** The "+" that starts a chat. Not drawn while the corner button starts one. */
-    NewChat("New chat button", "Starts a chat"),
+    NewChat("New chat button"),
 }
 
 /** [RowElementSetSerializer] for the header's parts. */

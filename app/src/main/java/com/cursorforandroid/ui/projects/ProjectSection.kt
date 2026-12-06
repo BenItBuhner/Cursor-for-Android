@@ -112,14 +112,14 @@ internal fun LazyListScope.projectSection(
     }
 
     sectionRow("project-primaries-label") {
-        val label by rememberPick(panel) { (if (it.view.workers.isEmpty()) "Primaries" else "Primaries \u00B7 ${it.view.workers.size}") to it.view.isSyncing }
+        val label by rememberPick(panel) { (if (it.view.workers.isEmpty()) "Agents" else "Agents \u00B7 ${it.view.workers.size}") to it.view.isSyncing }
         SectionLabel(label.first, syncing = label.second)
     }
     if (shape.workerIds.isEmpty()) {
         sectionRow("project-primaries-empty") {
             val synced by rememberPick(panel) { it.view.hasSynced || it.view.isSyncing }
             Text(
-                if (synced) "No primaries yet. The coordinator creates them as it delegates; you can start one below." else "Loading\u2026",
+                if (synced) "No agents yet" else "Loading\u2026",
                 style = CursorTheme.typography.small, color = CursorTheme.colors.textQuaternary, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
             )
         }
@@ -131,10 +131,10 @@ internal fun LazyListScope.projectSection(
     shape.lineageNotice?.let { notice -> sectionRow("project-lineage-notice") { NoticeRow(notice) } }
     if (shape.actionsAvailable) {
         sectionRow("project-new-primary") {
-            ActionRow(CursorIcons.Plus, "New primary", "Start an agent under this Project", enabled = !busy, onClick = actions.onNewWorker, modifier = Modifier.testTag("project-new-primary"))
+            ActionRow(CursorIcons.Plus, "New agent", null, enabled = !busy, onClick = actions.onNewWorker, modifier = Modifier.testTag("project-new-primary"))
         }
         sectionRow("project-adopt") {
-            ActionRow(CursorIcons.Layers, "Adopt a chat", "Bring one of your chats into the Project", enabled = !busy, onClick = actions.onAdopt, modifier = Modifier.testTag("project-adopt"))
+            ActionRow(CursorIcons.Layers, "Add a chat", null, enabled = !busy, onClick = actions.onAdopt, modifier = Modifier.testTag("project-adopt"))
         }
     }
 
@@ -153,7 +153,7 @@ internal fun LazyListScope.projectSection(
     contextItems(shape.projectId, shape.context, busy, actions)
 
     sectionRow("project-refresh") {
-        ActionRow(CursorIcons.Refresh, "Refresh", "Re-read the primaries and the account's memberships", enabled = !busy, onClick = actions.onRefresh, modifier = Modifier.testTag("project-refresh"))
+        ActionRow(CursorIcons.Refresh, "Refresh", null, enabled = !busy, onClick = actions.onRefresh, modifier = Modifier.testTag("project-refresh"))
     }
     sectionRow("project-end") { Spacer(Modifier.fillMaxWidth().height(6.dp)) }
 }
@@ -230,7 +230,7 @@ private fun ProjectSummary(facts: SummaryFacts, nowMillis: Long, clock: State<Lo
         Column(Modifier.weight(1f)) {
             AgeLine(nowMillis, clock, type.small, colors.textQuaternary) { now ->
                 buildList {
-                    add("$primaries ${if (primaries == 1) "primary" else "primaries"}")
+                    add("$primaries ${if (primaries == 1) "agent" else "agents"}")
                     root?.let { add("updated ${TimeFormat.relativeShort(it.listedAtMillis, now)}") }
                 }.joinToString(" \u00B7 ")
             }

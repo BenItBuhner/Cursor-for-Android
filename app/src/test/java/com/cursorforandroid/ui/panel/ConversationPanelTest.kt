@@ -305,13 +305,13 @@ class ConversationPanelTest {
         open(PanelSectionId.PullRequest)
         assertThat(shown("Reading the pull request…")).isTrue()
 
-        state = state.copy(pullRequest = RemoteLoad.Unsupported("This pull request is on Origin. Reading it needs an Origin access token, which this app cannot mint yet.", "https://origin.cursor.com/a/r/pulls/1"))
+        state = state.copy(pullRequest = RemoteLoad.Unsupported("This pull request opens in the browser.", "https://origin.cursor.com/a/r/pulls/1"))
         compose.waitForIdle()
         scrollTo("section-unsupported")
         compose.onNodeWithTag("section-unsupported").assertIsDisplayed()
         assertThat(shown("Origin access token")).isTrue()
 
-        state = state.copy(pullRequest = RemoteLoad.Failed("GitHub's anonymous rate limit for this network is used up."))
+        state = state.copy(pullRequest = RemoteLoad.Failed("Too many requests right now. Try again in a few minutes."))
         compose.waitForIdle()
         scrollTo("section-failed")
         compose.onNodeWithTag("section-failed").assertIsDisplayed()
