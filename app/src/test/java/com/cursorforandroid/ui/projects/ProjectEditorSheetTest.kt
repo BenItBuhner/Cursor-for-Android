@@ -97,14 +97,14 @@ class ProjectEditorSheetTest {
                 )
             }
         }
-        waitFor(if (target is ProjectEditorTarget.Create) "New Project" else "Edit Project")
+        waitFor(if (target is ProjectEditorTarget.Create) "Create Project" else "Edit Project")
     }
 
     private fun waitFor(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
 
     private fun waitGone(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isEmpty() }
 
-    private fun create() = compose.onNode(hasText("Create") and hasClickAction())
+    private fun create() = compose.onNode(hasText("Create Project") and hasClickAction())
 
     /** A repository's row in the picker, not the step's list of confirmed ones behind it. */
     private fun waitForModelPicker() = compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag(MODEL_PICKER_TAG)).fetchSemanticsNodes().isNotEmpty() }
@@ -194,6 +194,10 @@ class ProjectEditorSheetTest {
     @Test
     fun `the look opens on the suggested one, the preview follows each pick, and the catalog finds any icon`() {
         show(ProjectEditorTarget.Create, name = "Billing launch")
+        confirmRepositories("web")
+        // The look is a tap on the icon beside the name away, as on the desktop's form.
+        compose.onNodeWithContentDescription("Edit project icon: Code icon in Blue").performClick()
+        waitFor("Project icon")
         compose.onNodeWithContentDescription("Preview: Code icon in Blue").assertExists()
         compose.onNodeWithContentDescription("Colour Blue").assertIsSelected()
         compose.onNodeWithContentDescription("Icon Code").assertIsSelected()
@@ -212,8 +216,8 @@ class ProjectEditorSheetTest {
         waitGone("All icons")
         compose.onNodeWithContentDescription("Icon Rocket").assertIsSelected()
         compose.onNodeWithContentDescription("Preview: Rocket icon in Purple").assertExists()
+        compose.onNodeWithContentDescription("Edit project icon: Rocket icon in Purple").assertExists()
 
-        confirmRepositories("web")
         create().performClick()
         assertThat(results.single().appearance).isEqualTo(ProjectAppearance("rocket", "purple"))
     }

@@ -298,6 +298,7 @@ fun ProjectEditorSheet(
         NewProjectPage(
             showIntro = showIntro,
             onIntroSeen = onIntroSeen,
+            initialName = initialName,
             initialAppearance = initialAppearance,
             repositories = repositories,
             repositoriesLoading = repositoriesLoading,

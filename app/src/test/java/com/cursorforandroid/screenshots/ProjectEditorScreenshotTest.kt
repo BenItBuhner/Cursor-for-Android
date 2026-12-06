@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.test.espresso.Espresso
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -25,6 +26,8 @@ import com.cursorforandroid.domain.ModelVariant
 import com.cursorforandroid.domain.ProjectAppearance
 import com.cursorforandroid.domain.Repository
 import com.cursorforandroid.ui.icons.ProjectIcons
+import com.cursorforandroid.ui.projects.NewProjectCopy
+import com.cursorforandroid.ui.projects.NewProjectTags
 import com.cursorforandroid.ui.projects.ProjectEditorSheet
 import com.cursorforandroid.ui.projects.ProjectEditorTarget
 import com.cursorforandroid.ui.theme.CursorTheme
@@ -83,7 +86,7 @@ class ProjectEditorScreenshotTest {
     private val sonnet = ModelOption("claude-4.5-sonnet", "Claude 4.5 Sonnet", variants = listOf(ModelVariant("Default", emptyList(), isDefault = true), ModelVariant("High effort", listOf(ModelParam("effort", "high")), isDefault = false)))
     private val models = listOf(auto, sonnet, ModelOption("gpt-5.6", "GPT-5.6"))
 
-    private fun showCreate(mode: ThemeMode) {
+    private fun showCreate(mode: ThemeMode, intro: Boolean = false) {
         compose.setContent {
             Scene(mode) {
                 ProjectEditorSheet(
@@ -102,10 +105,13 @@ class ProjectEditorScreenshotTest {
                     models = models,
                     // The composer's default: the model this device last launched with, as the row opens on it.
                     defaultModel = ModelChoice(sonnet, sonnet.variants.last()),
+                    showIntro = intro,
                 )
             }
         }
         compose.waitUntil(10_000) { compose.onAllNodesWithText("New Project").fetchSemanticsNodes().isNotEmpty() }
+        // The page rises into place and the pitch's story plays out; the frame is the page at rest.
+        compose.mainClock.advanceTimeBy(5_000)
     }
 
     private fun waitFor(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
@@ -113,7 +119,7 @@ class ProjectEditorScreenshotTest {
     private fun waitGone(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isEmpty() }
 
     /** The sheet as it opens, then with a name but no repository, then ready; [picker] also takes the repository picker. */
-    private fun createFlow(mode: ThemeMode, empty: String, needsRepository: String, ready: String, picker: String? = null) {
+    private fun createFlow(mode: ThemeMode, empty: String, needsRepository: String, ready: String, picker: String? = null, look: String? = null) {
         showCreate(mode)
         capture(empty)
 
@@ -121,12 +127,18 @@ class ProjectEditorScreenshotTest {
         compose.waitForIdle()
         capture(needsRepository)
 
+        // The look is a tap on the icon beside the name away.
+        compose.onNodeWithTag(NewProjectTags.ICON_BUTTON).performClick()
+        waitFor(NewProjectCopy.ICON_SHEET)
         compose.onNodeWithContentDescription("Colour Purple").performScrollTo().performClick()
         compose.onNodeWithTag("browse-icons").performScrollTo().performClick()
         waitFor("All icons")
         compose.onNodeWithText("Search ${ProjectIcons.ids.size} icons").performTextInput("rocket")
         compose.onNodeWithContentDescription("Icon Rocket").performClick()
         waitGone("All icons")
+        look?.let(::capture)
+        Espresso.pressBack()
+        waitGone(NewProjectCopy.ICON_SHEET)
 
         compose.onNodeWithText("Choose repositories").performScrollTo().performClick()
         waitFor("Search repositories")
@@ -141,14 +153,29 @@ class ProjectEditorScreenshotTest {
     }
 
     @Test
-    fun createProjectSheetDark() = createFlow(ThemeMode.Dark, "165_project_create_empty", "166_project_create_needs_repository", "76_project_create_sheet", picker = "167_project_repository_picker")
+    fun createProjectSheetDark() = createFlow(ThemeMode.Dark, "165_project_create_empty", "166_project_create_needs_repository", "76_project_create_sheet", picker = "167_project_repository_picker", look = "1174_new_project_icon_sheet")
 
     @Test
     fun createProjectSheetLight() = createFlow(ThemeMode.Light, "168_project_create_empty_light", "169_project_create_needs_repository_light", "170_project_create_sheet_light")
 
+    /** The first New Project page: Grok Build's pitch, with its orchestrator story played out. */
+    @Test
+    fun newProjectIntroDark() {
+        showCreate(ThemeMode.Dark, intro = true)
+        capture("1175_new_project_intro")
+    }
+
+    @Test
+    fun newProjectIntroLight() {
+        showCreate(ThemeMode.Light, intro = true)
+        capture("1176_new_project_intro_light")
+    }
+
     @Test
     fun iconCatalog() {
         showCreate(ThemeMode.Dark)
+        compose.onNodeWithTag(NewProjectTags.ICON_BUTTON).performClick()
+        waitFor(NewProjectCopy.ICON_SHEET)
         compose.onNodeWithTag("browse-icons").performScrollTo().performClick()
         waitFor("All icons")
         capture("171_project_icon_catalog")

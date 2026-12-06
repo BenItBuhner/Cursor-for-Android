@@ -121,6 +121,7 @@ object NewProjectTags {
 internal fun NewProjectPage(
     showIntro: Boolean,
     onIntroSeen: () -> Unit,
+    initialName: String,
     initialAppearance: ProjectAppearance?,
     repositories: List<Repository>,
     repositoriesLoading: Boolean,
@@ -172,6 +173,7 @@ internal fun NewProjectPage(
                         NewProjectIntro(onStart = { onIntroSeen(); intro = false })
                     } else {
                         NewProjectForm(
+                            initialName = initialName,
                             initialAppearance = initialAppearance,
                             repositories = repositories,
                             repositoriesLoading = repositoriesLoading,
@@ -305,6 +307,7 @@ private fun PopIn(visible: Boolean, content: @Composable () -> Unit) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun NewProjectForm(
+    initialName: String,
     initialAppearance: ProjectAppearance?,
     repositories: List<Repository>,
     repositoriesLoading: Boolean,
@@ -321,7 +324,7 @@ private fun NewProjectForm(
     val type = CursorTheme.typography
     val startIcon = ProjectIcons.canonical(initialAppearance?.icon) ?: initialAppearance?.icon ?: ProjectIcons.DEFAULT_ICON
     val startColor = initialAppearance?.colorId?.takeIf(ProjectPalette::isKnown) ?: ProjectPalette.DEFAULT_ID
-    var name by rememberSaveable { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf(initialName) }
     var icon by rememberSaveable { mutableStateOf(startIcon) }
     var colorId by rememberSaveable { mutableStateOf(startColor) }
     var repos by rememberSaveable { mutableStateOf(ArrayList<String>()) }
