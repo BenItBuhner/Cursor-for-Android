@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cursorforandroid.AppGraph
 import com.cursorforandroid.domain.AppRelease
 import com.cursorforandroid.domain.AppVersion
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.CursorUser
 import com.cursorforandroid.domain.ProjectNotificationPrefs
 import com.cursorforandroid.domain.ReleaseNotes
@@ -69,6 +70,8 @@ object SettingsCopy {
     const val GROUP_NOTIFICATIONS = "Notifications"
     const val GROUP_ADVANCED = "Advanced"
     const val OLED_BLACK = "OLED black"
+    const val CURSOR_NAMING = "Cursor naming"
+    const val CURSOR_NAMING_DETAIL = "Say Cursor instead of Grok Build across the app."
     const val UNREAD_THIS_PHONE = "Unread only for chats from this phone"
     const val UNREAD_THIS_PHONE_DETAIL = "Others show as read until opened here."
     const val SHORTEN_PROJECTS = "Shorten long Projects list"
@@ -78,8 +81,8 @@ object SettingsCopy {
     const val DEMO_ACCOUNT = "Demo · sample data"
 
     /** The one sentence the screen explains itself with; everything else about the build is behind the version row. */
-    const val DISCLAIMER =
-        "Unofficial client for Grok Build (formerly Cursor) cloud agents; not affiliated with Anysphere, Inc., xAI or SpaceX."
+    val DISCLAIMER: String get() =
+        "Unofficial client for ${Brand.name}${Brand.formerly} cloud agents; not affiliated with Anysphere, Inc., xAI or SpaceX."
 
     /** The licenses of what the app bundles, in the debug sheet's Credits group. */
     const val CREDITS = "JetBrains Mono is bundled under the SIL Open Font License. Icons are derived from Lucide (ISC); the Project icon " +
@@ -96,6 +99,7 @@ object SettingsTags {
     const val ACCOUNT_ROW = "settings_account"
     const val SIGN_OUT = "settings_sign_out"
     const val OLED_BLACK = "settings_oled_black"
+    const val CURSOR_NAMING = "settings_cursor_naming"
     const val UNREAD_THIS_PHONE = "settings_unread_this_phone"
     const val SHORTEN_PROJECTS = "settings_shorten_projects"
     const val VERSION_ROW = "settings_version"
@@ -188,6 +192,8 @@ fun SettingsScreen(
                     enabled = themeMode != ThemeMode.Light,
                     modifier = Modifier.testTag(SettingsTags.OLED_BLACK),
                 )
+                HairlineDivider()
+                CursorNamingRow(graph)
             }
 
             Group(NewChatHomePickerCopy.GROUP)
@@ -279,6 +285,28 @@ private fun UnreadThisPhoneRow(graph: AppGraph) {
     )
 }
 
+/**
+ * Whether the app's copy says Cursor, as it did before the Grok Build rename, rather than Grok Build (see [Brand]).
+ * Words only: the switch changes no host, package or account.
+ */
+@Composable
+private fun CursorNamingRow(graph: AppGraph) {
+    val scope = rememberCoroutineScope()
+    // On the main dispatcher for the reason the Extended mode switch is (see SettingsScreen).
+    val enabled by graph.prefs.cursorNaming.collectAsStateWithLifecycle(initialValue = Brand.cursorNaming, context = Dispatchers.Main.immediate)
+    SettingsToggleRow(
+        title = SettingsCopy.CURSOR_NAMING,
+        description = SettingsCopy.CURSOR_NAMING_DETAIL,
+        checked = enabled,
+        onCheckedChange = { on ->
+            // The copy turns at once, on this frame, rather than when the stored value comes back round.
+            Brand.cursorNaming = on
+            scope.launch { graph.prefs.setCursorNaming(on) }
+        },
+        modifier = Modifier.testTag(SettingsTags.CURSOR_NAMING),
+    )
+}
+
 /** Whether the sidebar's long Projects (and Pinned) group lists its first five rows until "Show N more" is tapped. */
 @Composable
 private fun ShortenProjectsRow(graph: AppGraph) {
@@ -321,7 +349,7 @@ private fun NotificationRows(graph: AppGraph) {
     if (enabled && !notificationsAllowed) {
         HairlineDivider()
         HintRow(
-            title = "Notifications are off for Grok Build",
+            title = "Notifications are off for ${Brand.name}",
             description = "Allow them in system settings.",
             onClick = { runCatching { context.startActivity(LiveNotifications.appNotificationSettingsIntent(context)) } },
         )
@@ -433,7 +461,7 @@ private fun UpdateRows(graph: AppGraph, open: (String) -> Unit, onDebug: () -> U
         HintRow(
             title = "Reinstall to move to ${mismatch.release.versionName}",
             description = "This build and the new release are signed with different keys, so Android won't update it in place. " +
-                "Download the APK from the release page, uninstall Grok Build, then install it. You'll sign in again afterwards.",
+                "Download the APK from the release page, uninstall ${Brand.name}, then install it. You'll sign in again afterwards.",
             onClick = { open(mismatch.release.htmlUrl) },
         )
     }

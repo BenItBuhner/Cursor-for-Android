@@ -3,6 +3,7 @@ package com.cursorforandroid.data.api
 import com.cursorforandroid.BuildConfig
 import com.cursorforandroid.data.api.dto.ApiErrorDto
 import com.cursorforandroid.data.auth.SessionUnavailableException
+import com.cursorforandroid.domain.Brand
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -145,7 +146,7 @@ fun Throwable.userMessage(): String {
             e.code == "agent_archived" -> "This agent is archived. Unarchive it to send a follow-up."
             // The on-demand sentence is what the create endpoint says on the consolidated plans even when included
             // usage remains (there is no on-demand setting to turn on). A launch reroutes before this is shown.
-            e.code == "usage_limit_exceeded" -> if (e.message.isOnDemandBillingMismatch()) ON_DEMAND_BILLING_MISMATCH else "Your Grok Build usage limit has been reached."
+            e.code == "usage_limit_exceeded" -> if (e.message.isOnDemandBillingMismatch()) ON_DEMAND_BILLING_MISMATCH else "Your ${Brand.name} usage limit has been reached."
             else -> e.message
         }
     }
@@ -157,8 +158,8 @@ fun Throwable.userMessage(): String {
     if (online == false) return OFFLINE
     return when (this) {
         is java.net.UnknownHostException -> if (online == true) LOOKUP_FAILED_ONLINE else LOOKUP_FAILED
-        is java.net.SocketTimeoutException -> "Grok Build took too long to respond."
-        is java.net.ConnectException -> "Grok Build couldn't be reached. Check your connection."
+        is java.net.SocketTimeoutException -> "${Brand.name} took too long to respond."
+        is java.net.ConnectException -> "${Brand.name} couldn't be reached. Check your connection."
         is IOException -> transportWords() ?: message ?: "Something went wrong."
         else -> message ?: "Something went wrong."
     }
@@ -172,7 +173,7 @@ fun Throwable.userMessage(): String {
 private fun Throwable.rateLimitedMessage(e: CursorApiException): String {
     val words = e.message.trim().takeIf { it.isNotBlank() && !it.startsWith("Request failed") && !it.equals("Too Many Requests", ignoreCase = true) }
     val wait = retryAfterMillis()?.let { "in ${((it + 999) / 1000).coerceAtLeast(1)} s" } ?: "in a moment"
-    return if (words == null) "Rate limited by Grok Build. Try again $wait." else "Rate limited by Grok Build: ${words.trimEnd('.')}. Try again $wait."
+    return if (words == null) "Rate limited by ${Brand.name}. Try again $wait." else "Rate limited by ${Brand.name}: ${words.trimEnd('.')}. Try again $wait."
 }
 
 /**
@@ -181,31 +182,31 @@ private fun Throwable.rateLimitedMessage(e: CursorApiException): String {
  * [IOException] that carries a message of its own worth showing (an API error, a launch left unanswered).
  */
 private fun IOException.transportWords(): String? = when (this) {
-    is java.io.InterruptedIOException -> if (message == "timeout") "Grok Build took too long to respond." else null
+    is java.io.InterruptedIOException -> if (message == "timeout") "${Brand.name} took too long to respond." else null
     is java.net.SocketException, is java.io.EOFException, is javax.net.ssl.SSLException, is okhttp3.internal.http2.StreamResetException -> CONNECTION_DROPPED
     else -> if (message?.startsWith("unexpected end of stream") == true || message == "Socket closed" || message == "Canceled") CONNECTION_DROPPED else null
 }
 
 /** Said of a request whose reply never came back whole: the connection went, not the server. */
-const val CONNECTION_DROPPED = "The connection to Grok Build dropped before it answered."
+val CONNECTION_DROPPED: String get() = "The connection to ${Brand.name} dropped before it answered."
 
 /** Said of any failure to reach Cursor while the phone has no network (see [DeviceNetwork]). */
 const val OFFLINE = "You're offline. Check your connection."
 
 /** Said of a failed name lookup of Cursor's host while the phone has a network. */
-const val LOOKUP_FAILED_ONLINE =
-    "Couldn't look up Grok Build's server, though the phone is online. Try again in a moment."
+val LOOKUP_FAILED_ONLINE: String get() =
+    "Couldn't look up ${Brand.name}'s server, though the phone is online. Try again in a moment."
 
 /** Said of a failed name lookup of Cursor's host when the phone cannot tell whether it has a network. */
-const val LOOKUP_FAILED = "Couldn't look up Grok Build's server. Check your connection."
+val LOOKUP_FAILED: String get() = "Couldn't look up ${Brand.name}'s server. Check your connection."
 
 /**
  * Said when creating an agent is refused as `usage_limit_exceeded` with the on-demand wording, and the launch could
  * not be started the way the desktop starts one. Since the consolidated plans (October 2026) `POST /v1/agents`
  * returns that refusal without checking included usage, and those plans have no on-demand setting.
  */
-const val ON_DEMAND_BILLING_MISMATCH =
-    "Grok Build refused to start this chat and called it a usage limit, without checking the included usage the current plans bill. On-demand usage is not a setting those plans have."
+val ON_DEMAND_BILLING_MISMATCH: String get() =
+    "${Brand.name} refused to start this chat and called it a usage limit, without checking the included usage the current plans bill. On-demand usage is not a setting those plans have."
 
 /** The on-demand sentence the create endpoint uses for the billing mismatch above, as opposed to a limit that was actually spent. */
 private fun String.isOnDemandBillingMismatch(): Boolean = contains("on-demand usage", ignoreCase = true)

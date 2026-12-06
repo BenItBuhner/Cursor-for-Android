@@ -54,6 +54,7 @@ import com.cursorforandroid.AppGraph
 import com.cursorforandroid.domain.AccountModel
 import com.cursorforandroid.domain.AgentIndicator
 import com.cursorforandroid.domain.AgentRow
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.DeviceTarget
 import com.cursorforandroid.domain.ModelResolution
 import com.cursorforandroid.domain.NewChatHome
@@ -84,7 +85,7 @@ import kotlinx.coroutines.flow.map
 
 /** The New Chat pane's words that tests and the Settings picker have to agree on. */
 object NewChatHomeCopy {
-    const val PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
+    val PLACEHOLDER: String get() = "Ask ${Brand.name} to build, fix bugs, explore"
     const val NO_CHATS = "No chats yet"
     const val NEEDS_EXTENDED_TITLE = "Projects need Extended mode"
     const val OPEN_SETTINGS = "Open Settings"

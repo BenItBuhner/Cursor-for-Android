@@ -104,7 +104,7 @@ enum class SteerOutcome {
         get() = when (this) {
             QUEUED -> "Steer delivered: the agent reads it at its next step."
             QUEUED_FOR_NEXT_TURN -> "Steer held for the agent's next turn."
-            REJECTED -> "Grok Build did not take the steer; send it as a follow-up instead."
+            REJECTED -> "${Brand.name} did not take the steer; send it as a follow-up instead."
             UNKNOWN -> "Steer sent."
         }
 

@@ -41,6 +41,7 @@ import com.cursorforandroid.domain.Agent
 import com.cursorforandroid.domain.AgentParentKind
 import com.cursorforandroid.domain.AgentUsage
 import com.cursorforandroid.domain.Artifact
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.ChangedFile
 import com.cursorforandroid.domain.ChangedFileStatus
@@ -473,10 +474,10 @@ private fun CreatePullRequestRow(state: PanelState, actions: PanelActions) {
         RemoteLoad.Idle -> Row(Modifier.padding(horizontal = PanelGutter, vertical = 6.dp)) {
             CursorButton("Create pull request", actions::createPullRequest, icon = CursorIcons.GitPullRequest, height = 30.dp, modifier = Modifier.testTag("create-pull-request"))
         }
-        RemoteLoad.Loading -> LoadingRow("Asking Grok Build to open the pull request…")
+        RemoteLoad.Loading -> LoadingRow("Asking ${Brand.name} to open the pull request…")
         is RemoteLoad.Failed -> FailedRow(creation.message, onRetry = if (creation.retryable) actions::createPullRequest else null)
         is RemoteLoad.Unsupported -> UnsupportedRow(creation.reason, creation.url, actions::openUrl)
-        is RemoteLoad.Loaded -> PanelRow("Pull request opened", icon = CursorIcons.Check, iconTint = CursorTheme.colors.green, subtitle = creation.value.ifBlank { "Grok Build is opening it; the chat row follows." }, onClick = creation.value.takeIf { it.isNotBlank() }?.let { url -> { actions.openUrl(url) } })
+        is RemoteLoad.Loaded -> PanelRow("Pull request opened", icon = CursorIcons.Check, iconTint = CursorTheme.colors.green, subtitle = creation.value.ifBlank { "${Brand.name} is opening it; the chat row follows." }, onClick = creation.value.takeIf { it.isNotBlank() }?.let { url -> { actions.openUrl(url) } })
     }
 }
 

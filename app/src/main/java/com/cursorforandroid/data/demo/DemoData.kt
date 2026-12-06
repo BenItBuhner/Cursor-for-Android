@@ -16,6 +16,7 @@ import com.cursorforandroid.domain.AgentParent
 import com.cursorforandroid.domain.AgentParentKind
 import com.cursorforandroid.domain.AgentSource
 import com.cursorforandroid.domain.ArtifactPaths
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.ModelParam
 import com.cursorforandroid.domain.ProjectAppearance
 import com.cursorforandroid.domain.PullRequestState
@@ -293,7 +294,7 @@ internal object DemoData {
             id = "bc-demo-0004", name = "Cli exploration", repo = REPO_ANDROID, ageMillis = 19 * MIN,
             source = AgentSource.CLI,
             runStatus = "FINISHED", branch = "cursor/cli-exploration-9c1d", durationMs = 12 * MIN,
-            prompt = "Explore how the Grok Build CLI resumes cloud agents and summarize the flags worth mirroring in the app.",
+            prompt = "Explore how the ${Brand.name} CLI resumes cloud agents and summarize the flags worth mirroring in the app.",
             replies = listOf("The CLI resumes with `agent --resume <bc-id>` and only needs the API key. Worth mirroring: `--model`, `--plan`, and `--auto-pr`. I pushed notes to a branch."),
             trace = listOf(
                 thought("Read the CLI's own help output before trusting the docs; the resume flags are what the app would mirror."),

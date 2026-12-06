@@ -67,6 +67,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.ui.auth.openLoginPage
 import com.cursorforandroid.ui.components.CursorButton
 import com.cursorforandroid.ui.components.CursorIcons
@@ -269,7 +270,7 @@ fun VoiceCallTray(calls: VoiceCalls, modifier: Modifier = Modifier) {
             when {
                 failed?.opensSettings == true -> openAppSettings(context)
                 failed?.connectsAccount == true -> calls.connectAccount { url ->
-                    check(openLoginPage(context, url, canvas)) { "No browser is set up to open Grok Build's sign-in." }
+                    check(openLoginPage(context, url, canvas)) { "No browser is set up to open ${Brand.name}'s sign-in." }
                 }
                 else -> calls.tap()
             }

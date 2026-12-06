@@ -77,6 +77,7 @@ import com.cursorforandroid.data.media.MediaLoader
 import com.cursorforandroid.domain.AgentListOrganizer
 import com.cursorforandroid.domain.AgentRow
 import com.cursorforandroid.domain.AgentSection
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.CursorUser
 import com.cursorforandroid.domain.MediaRef
 import com.cursorforandroid.domain.NestedRow
@@ -225,7 +226,7 @@ fun Sidebar(
             Modifier.fillMaxWidth().height(CursorDimens.headerHeight).padding(start = 14.dp, end = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(CursorIcons.Cube, "Grok Build", tint = colors.iconPrimary, modifier = Modifier.size(CursorDimens.logo))
+            Icon(CursorIcons.Cube, Brand.name, tint = colors.iconPrimary, modifier = Modifier.size(CursorDimens.logo))
             Spacer(Modifier.weight(1f))
             FlatIconButton(CursorIcons.Plus, "New chat", onClick = callbacks.onNewChat)
             FlatIconButton(

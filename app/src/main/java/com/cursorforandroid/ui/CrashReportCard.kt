@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cursorforandroid.AppGraph
 import com.cursorforandroid.crash.CrashLog
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.NoticeTone
 import com.cursorforandroid.ui.conversation.LoadNoticeCard
 import com.cursorforandroid.ui.conversation.NoticeAction
@@ -54,7 +55,7 @@ fun CrashReportCard(graph: AppGraph, modifier: Modifier = Modifier) {
 fun shareCrashReports(context: Context, text: String) {
     val intent = Intent(Intent.ACTION_SEND).apply {
         setType("text/plain")
-        putExtra(Intent.EXTRA_SUBJECT, "Grok Build for Android · Crash report")
+        putExtra(Intent.EXTRA_SUBJECT, "${Brand.name} for Android · Crash report")
         putExtra(Intent.EXTRA_TEXT, text)
     }
     runCatching { context.startActivity(Intent.createChooser(intent, "Share crash report").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }

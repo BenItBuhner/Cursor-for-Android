@@ -54,6 +54,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.ConnectorStatus
 import com.cursorforandroid.domain.McpConnector
 import com.cursorforandroid.domain.McpConnectors
@@ -550,7 +551,7 @@ fun McpServerSheet(
             }
             Text(
                 when (transport) {
-                    McpTransport.Http -> "Calls are proxied by Grok Build; the agent never sees the headers."
+                    McpTransport.Http -> "Calls are proxied by ${Brand.name}; the agent never sees the headers."
                     McpTransport.Stdio -> "Starts inside the agent's VM, so the command has to be available there."
                 },
                 style = type.small,

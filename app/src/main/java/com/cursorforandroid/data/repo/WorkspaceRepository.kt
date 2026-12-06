@@ -6,6 +6,7 @@ import com.cursorforandroid.data.api.WorkspaceFilesApi
 import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.data.auth.SessionUnavailableException
 import com.cursorforandroid.domain.AgentDiff
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.MachineUnavailableReason
 import com.cursorforandroid.domain.RepoFile
@@ -143,7 +144,7 @@ class WorkspaceRepository(
          * `GetMachine` names) is gone; one that is not running, or still coming up, is asleep.
          */
         fun failure(t: Throwable): VmRead.Failed = when (t) {
-            is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) VmRead.Failed(NEEDS_EXTENDED_MODE, kind = VmRead.FailureKind.NeedsExtendedMode) else VmRead.Failed(t.message ?: "Grok Build couldn't start a session for this key.")
+            is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) VmRead.Failed(NEEDS_EXTENDED_MODE, kind = VmRead.FailureKind.NeedsExtendedMode) else VmRead.Failed(t.message ?: "${Brand.name} couldn't start a session for this key.")
             is ConnectRpcException -> {
                 val reason = MachineUnavailableReason.parse(t.message)
                 val asked = askedOf(t)
@@ -153,7 +154,7 @@ class WorkspaceRepository(
                     t.isRemoved -> VmRead.Failed(ENDPOINT_CHANGED, endpointChanged = true, kind = VmRead.FailureKind.EndpointChanged, asked = asked)
                     t.code == "not_found" -> VmRead.Failed(NO_SUCH_FILE, kind = VmRead.FailureKind.NotFound, asked = asked)
                     t.code in ASLEEP_CODES -> VmRead.Failed(MACHINE_ASLEEP, kind = VmRead.FailureKind.MachineAsleep, asked = asked)
-                    else -> VmRead.Failed("Grok Build refused (${t.message}).", asked = asked)
+                    else -> VmRead.Failed("${Brand.name} refused (${t.message}).", asked = asked)
                 }
             }
             is IOException -> VmRead.Failed(t.userMessage())

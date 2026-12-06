@@ -11,6 +11,7 @@ import com.cursorforandroid.data.voice.RealtimeDialer
 import com.cursorforandroid.data.voice.RealtimeLine
 import com.cursorforandroid.data.voice.RealtimeLineListener
 import com.cursorforandroid.data.voice.RealtimeWire
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.SpokenText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -212,8 +213,8 @@ class VoiceChat(
                 val mintedPlan = minted.plan
                 when {
                     !minted.websocketUrl.startsWith(RealtimeVoiceSession.ALLOWED_HOST) -> fail("Realtime voice host is not allowed.")
-                    minted.clientSecret.isBlank() || minted.model.isBlank() -> fail("Grok Build did not hand out a voice line for this chat.")
-                    mintedPlan == null -> fail("Grok Build's voice plan for this call could not be read.")
+                    minted.clientSecret.isBlank() || minted.model.isBlank() -> fail("${Brand.name} did not hand out a voice line for this chat.")
+                    mintedPlan == null -> fail("${Brand.name}'s voice plan for this call could not be read.")
                     else -> open(call, minted, mintedPlan)
                 }
             } catch (e: CancellationException) {
@@ -222,7 +223,7 @@ class VoiceChat(
                 if (call != generation) return@launch
                 if (e.code == SessionUnavailableException.NO_ACCOUNT_SESSION) {
                     leave()
-                    enter(VoiceChatPhase.Failed(e.message ?: "Connect your Grok Build account for calls.", connectsAccount = true))
+                    enter(VoiceChatPhase.Failed(e.message ?: "Connect your ${Brand.name} account for calls.", connectsAccount = true))
                 } else {
                     fail(errorMessage(e))
                 }

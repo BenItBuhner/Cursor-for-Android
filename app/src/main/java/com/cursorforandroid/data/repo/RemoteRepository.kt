@@ -9,6 +9,7 @@ import com.cursorforandroid.data.api.dto.WorkerDto
 import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.data.auth.SessionUnavailableException
 import com.cursorforandroid.domain.Agent
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.DesktopFailure
 import com.cursorforandroid.domain.DesktopSession
@@ -170,13 +171,13 @@ class RemoteRepository(
             }
         }
         return when (t) {
-            is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) DesktopFailure.NotAvailable(NEEDS_EXTENDED_MODE, trace) else DesktopFailure.Refused(t.message ?: "Grok Build couldn't start a session for this key.", trace)
+            is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) DesktopFailure.NotAvailable(NEEDS_EXTENDED_MODE, trace) else DesktopFailure.Refused(t.message ?: "${Brand.name} couldn't start a session for this key.", trace)
             is ConnectRpcException -> when {
                 t.httpCode == 404 || t.code == "unimplemented" -> DesktopFailure.Refused(ENDPOINT_CHANGED, trace, endpointChanged = true, statusCode = t.httpCode)
                 t.isUnauthenticated || t.code == "permission_denied" || t.httpCode == 403 -> DesktopFailure.Refused("You don't have access to this agent's desktop.", trace, statusCode = t.httpCode)
                 t.code == "not_found" -> DesktopFailure.Unreachable("This chat's machine is asleep. Send a follow-up to wake it.", trace)
                 t.code == "failed_precondition" -> DesktopFailure.Unreachable("This chat's machine is asleep. Send a follow-up to wake it.", trace)
-                else -> DesktopFailure.Refused("Grok Build couldn't open the desktop.", trace, statusCode = t.httpCode)
+                else -> DesktopFailure.Refused("${Brand.name} couldn't open the desktop.", trace, statusCode = t.httpCode)
             }
             is IOException -> DesktopFailure.Refused(t.userMessage(), trace)
             else -> DesktopFailure.Refused(t.message ?: "Couldn't find the agent's machine.", trace)
@@ -208,7 +209,7 @@ class RemoteRepository(
         const val NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to open the desktop."
         const val NOT_IN_DEMO = "The demo has no desktop to show."
         const val ENDPOINT_CHANGED = "The desktop is unavailable until the app is updated."
-        const val WORKER_DESKTOP_RELAY = "This chat runs on your own machine. Open its desktop from Grok Build on that computer."
+        val WORKER_DESKTOP_RELAY: String get() = "This chat runs on your own machine. Open its desktop from ${Brand.name} on that computer."
         const val WORKER_NO_DESKTOP = "This chat runs on your own machine, which isn't sharing its desktop."
     }
 }

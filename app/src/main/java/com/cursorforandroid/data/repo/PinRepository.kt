@@ -6,6 +6,7 @@ import com.cursorforandroid.data.api.PinsApi
 import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.data.auth.SessionUnavailableException
 import com.cursorforandroid.data.local.PreferencesStore
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.PendingWork
 import com.cursorforandroid.domain.RefreshStats
@@ -448,8 +449,8 @@ class PinRepository(
     }
 
     private fun describe(t: Throwable): String = when (t) {
-        is SessionUnavailableException -> t.message ?: "Grok Build couldn't start a session for this key."
-        is ConnectRpcException -> "Grok Build refused the pin change (${t.message})."
+        is SessionUnavailableException -> t.message ?: "${Brand.name} couldn't start a session for this key."
+        is ConnectRpcException -> "${Brand.name} refused the pin change (${t.message})."
         is IOException -> t.userMessage()
         else -> t.message ?: "Couldn't sync pins."
     }

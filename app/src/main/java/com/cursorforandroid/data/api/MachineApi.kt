@@ -1,6 +1,7 @@
 package com.cursorforandroid.data.api
 
 import com.cursorforandroid.data.auth.SessionTokenProvider
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.MachineReference
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
@@ -37,7 +38,7 @@ class MachineApi(
             call("GetMachine", BcIdDto(agentId), BcIdDto.serializer(), GetMachineResponseDto.serializer())
         }
         return referenceOf(response)
-            ?: throw ConnectRpcException(200, null, "Grok Build named no machine for this chat.")
+            ?: throw ConnectRpcException(200, null, "${Brand.name} named no machine for this chat.")
     }
 
     private suspend fun <I, O> call(method: String, body: I, requestSerializer: KSerializer<I>, responseSerializer: KSerializer<O>): O =

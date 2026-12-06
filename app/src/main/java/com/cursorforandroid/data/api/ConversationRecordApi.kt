@@ -3,6 +3,7 @@ package com.cursorforandroid.data.api
 import com.cursorforandroid.data.api.proto.AgentSchemas
 import com.cursorforandroid.data.api.proto.ProtoWire
 import com.cursorforandroid.data.auth.SessionTokenProvider
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.StepShape
 import com.cursorforandroid.domain.SubagentChild
 import com.cursorforandroid.domain.TranscriptPerf
@@ -452,7 +453,7 @@ class HeadlessConversationApi(
         val bytes = response.blobData?.let { runCatching { Base64.getDecoder().decode(it) }.getOrNull() }
         if (bytes == null) {
             counts.missing.incrementAndGet()
-            throw ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "Grok Build's answer to GetBlobForAgentKV carried no blob.", path = ConnectRpc.path(SERVICE, BLOB_METHOD))
+            throw ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "${Brand.name}'s answer to GetBlobForAgentKV carried no blob.", path = ConnectRpc.path(SERVICE, BLOB_METHOD))
         }
         counts.fetchedBytes.addAndGet(bytes.size.toLong())
         blobs.keep(agentId, blobId, bytes)

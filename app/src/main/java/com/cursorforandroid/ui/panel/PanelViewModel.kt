@@ -18,6 +18,7 @@ import com.cursorforandroid.domain.AgentDiffFile
 import com.cursorforandroid.domain.AgentStoreKind
 import com.cursorforandroid.domain.AgentStoreRef
 import com.cursorforandroid.domain.AgentUsage
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.ContextDocument
 import com.cursorforandroid.domain.ContextEntry
 import com.cursorforandroid.domain.ContextStores
@@ -966,7 +967,7 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
                     created.url?.let { readPullRequest(it, force = true) }
                     RemoteLoad.Loaded(created.url.orEmpty())
                 },
-                onFailure = { RemoteLoad.Failed(it.message ?: "Grok Build could not open the pull request.", retryable = it !is IllegalStateException) },
+                onFailure = { RemoteLoad.Failed(it.message ?: "${Brand.name} could not open the pull request.", retryable = it !is IllegalStateException) },
             )
         }
     }

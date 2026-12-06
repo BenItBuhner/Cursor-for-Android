@@ -3,6 +3,7 @@ package com.cursorforandroid.data.api
 import com.cursorforandroid.data.auth.SessionTokenProvider
 import com.cursorforandroid.domain.AccountModel
 import com.cursorforandroid.domain.AgentSource
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.ProjectAppearance
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
@@ -166,7 +167,7 @@ class ConnectProjectCreationApi(
             SetPersonalEnvironmentDto.serializer(),
             SetPersonalEnvironmentResponseDto.serializer(),
         )
-        return created.environment?.publicId?.takeIf { it.isNotBlank() } ?: throw ConnectRpcException(200, null, "Grok Build created no environment for a Project without a repository.")
+        return created.environment?.publicId?.takeIf { it.isNotBlank() } ?: throw ConnectRpcException(200, null, "${Brand.name} created no environment for a Project without a repository.")
     }
 
     private suspend fun <I, O> call(method: String, body: I, requestSerializer: KSerializer<I>, responseSerializer: KSerializer<O>): O =

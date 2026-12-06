@@ -38,6 +38,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cursorforandroid.AppGraph
 import com.cursorforandroid.data.local.DraftStore
 import com.cursorforandroid.data.repo.SessionState
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.ModelChoice
 import com.cursorforandroid.domain.SlashCatalog
 import com.cursorforandroid.share.ShareTarget
@@ -108,8 +109,8 @@ fun QuickComposerHost(
         }
         SessionState.SignedOut -> SheetFrame(onDismiss) {
             SheetTitle(onCancel = onDismiss)
-            Text("Sign in to Grok Build to start a chat.", style = CursorTheme.typography.base, color = CursorTheme.colors.textSecondary, modifier = Modifier.padding(start = 2.dp, top = 4.dp, bottom = 14.dp))
-            CursorButton("Open Grok Build", onClick = onOpenApp, primary = true)
+            Text("Sign in to ${Brand.name} to start a chat.", style = CursorTheme.typography.base, color = CursorTheme.colors.textSecondary, modifier = Modifier.padding(start = 2.dp, top = 4.dp, bottom = 14.dp))
+            CursorButton("Open ${Brand.name}", onClick = onOpenApp, primary = true)
         }
         is SessionState.SignedIn -> QuickComposer(graph, onComposer, onDismiss, onCancel, onOpened)
     }
@@ -283,7 +284,7 @@ fun QuickComposerSheet(
         ComposerBox(
             value = state.prompt,
             onValueChange = onPrompt,
-            placeholder = "Ask Grok Build to build, fix bugs, explore",
+            placeholder = "Ask ${Brand.name} to build, fix bugs, explore",
             onSend = onSend,
             canSend = state.canLaunch,
             isSending = state.isLaunching,
@@ -322,7 +323,7 @@ private fun SheetTitle(onCancel: () -> Unit) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
     Row(Modifier.fillMaxWidth().heightIn(min = 36.dp).padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(CursorIcons.Cube, "Grok Build", tint = colors.iconPrimary, modifier = Modifier.padding(start = 2.dp).size(CursorDimens.logo))
+        Icon(CursorIcons.Cube, Brand.name, tint = colors.iconPrimary, modifier = Modifier.padding(start = 2.dp).size(CursorDimens.logo))
         Spacer(Modifier.width(10.dp))
         Text("New chat", style = type.title, color = colors.textPrimary, modifier = Modifier.weight(1f))
         Text(
