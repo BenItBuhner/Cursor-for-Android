@@ -10,6 +10,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -52,6 +53,7 @@ class VmSectionsTest {
         override fun openWorkspaceFile(path: String) { asked += "open:$path" }
         override fun createPullRequest() { asked += "create-pr" }
         override fun openUrl(url: String) { asked += "url:$url" }
+        override fun selectTab(tab: PanelTab) { state = state.copy(tabs = state.tabs.selecting(tab)) }
     }
 
     private fun show() {
@@ -61,6 +63,17 @@ class VmSectionsTest {
     private fun scrollTo(tag: String) = compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag(tag))
 
     private fun open(section: PanelSectionId) {
+        // Changes, the pull request and Files are tabs, opened from the strip's "+" or the apps list.
+        val tab = when (section) {
+            PanelSectionId.Changes -> PanelTab.Changes
+            PanelSectionId.PullRequest -> PanelTab.PullRequest
+            PanelSectionId.Files -> PanelTab.Files
+            else -> null
+        }
+        if (tab != null) {
+            compose.pickPanelTab(tab)
+            return
+        }
         scrollTo("section-${section.name}")
         compose.onNodeWithTag("section-${section.name}").performClick()
     }
@@ -71,7 +84,8 @@ class VmSectionsTest {
     }
 
     private fun clickTag(tag: String) {
-        scrollTo(tag)
+        // A tab's own controls (the Files views) sit above its scrolling body: those need no scroll.
+        if (compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isEmpty()) scrollTo(tag)
         compose.onAllNodesWithTag(tag)[0].performClick()
     }
 
@@ -82,8 +96,6 @@ class VmSectionsTest {
     @Test
     fun `the workspace tab walks the live tree and opens a file through the VM read`() {
         show()
-        // The Overview names the base branch "main", which is also a directory below: fold it away first.
-        open(PanelSectionId.Header)
         open(PanelSectionId.Files)
         clickTag("files-tab-Workspace")
         assertThat(shown("Live VM")).isTrue()
@@ -168,28 +180,34 @@ class VmSectionsTest {
     @Test
     fun `without a pull request the changes are the branch's diff from the account, and a row opens its patch`() {
         show()
-        scrollTo("section-Changes")
         compose.waitForIdle()
         assertThat(asked).contains("diff")
-        assertThat(shown("From the branch · cursor/theme-toggle-4f2a → main · 4 files")).isTrue()
+        // The apps list offers the branch's changes.
+        compose.onNodeWithTag("app-changes").assertIsDisplayed()
+        open(PanelSectionId.Changes)
+        assertThat(shown("4 Files Changed")).isTrue()
+        assertThat(shown("Branch · cursor/theme-toggle-4f2a → main")).isTrue()
         assertThat(compose.onAllNodesWithTag("branch-diff-file").fetchSemanticsNodes()).hasSize(4)
-        assertThat(shown("was ")).isFalse()
-        click("SettingsScreen.kt")
+        assertThat(shown("from ")).isFalse()
+        compose.onNodeWithContentDescription("Open SettingsScreen.kt").performClick()
         assertThat(asked).contains("diff-file:${PanelFixtures.settingsDiff.path}")
-        // The hint counts the branch's files.
-        assertThat(compose.onAllNodesWithText("4 files").fetchSemanticsNodes().size).isAtLeast(1)
     }
 
     @Test
     fun `the pull request's files still come first once it exists, and the stream's edits are the fallback`() {
         state = PanelFixtures.loaded().copy(capabilities = Capabilities.EXTENDED, diff = RemoteLoad.Loaded(PanelFixtures.branchDiff))
         show()
-        scrollTo("section-Changes")
+        open(PanelSectionId.Changes)
         assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isNotEmpty()
         assertThat(compose.onAllNodesWithTag("branch-diff-file").fetchSemanticsNodes()).isEmpty()
 
         // Extended off, no pull request: the stream's edits, with no note about what the mode would add.
-        state = PanelFixtures.extended().copy(capabilities = Capabilities.DOCUMENTED, diff = RemoteLoad.Unsupported("Needs Extended mode"))
+        // A new chat state keeps the strip on the Changes tab, as the view model does.
+        state = PanelFixtures.extended().copy(
+            capabilities = Capabilities.DOCUMENTED,
+            diff = RemoteLoad.Unsupported("Needs Extended mode"),
+            tabs = state.tabs,
+        )
         compose.waitForIdle()
         assertThat(compose.onAllNodesWithTag("file-change").fetchSemanticsNodes()).isNotEmpty()
         assertThat(shown("GetBackgroundComposerDiffDetails")).isFalse()
@@ -239,18 +257,18 @@ class VmSectionsTest {
         // Off, with no pull request: nothing to offer, so no section. A chat without a branch: nothing to open one from.
         state = state.copy(capabilities = Capabilities.DOCUMENTED, pullRequestCreation = RemoteLoad.Idle)
         compose.waitForIdle()
-        assertThat(compose.onAllNodesWithTag("section-PullRequest").fetchSemanticsNodes()).isEmpty()
+        assertThat(compose.onAllNodesWithTag("app-${PanelTab.PullRequest.key}").fetchSemanticsNodes()).isEmpty()
         assertThat(shown("MakePRBackgroundComposer")).isFalse()
         state = state.copy(capabilities = Capabilities.EXTENDED, agent = state.agent!!.copy(branches = emptyList()))
         compose.waitForIdle()
-        assertThat(compose.onAllNodesWithTag("section-PullRequest").fetchSemanticsNodes()).isEmpty()
+        assertThat(compose.onAllNodesWithTag("app-${PanelTab.PullRequest.key}").fetchSemanticsNodes()).isEmpty()
     }
 
     // ---- Remote -----------------------------------------------------------------------------------------------------
 
     @Test
     fun `the agent's desktop is not a panel section, and the changes hint counts the branch's files`() {
-        // Remote left the panel: the desktop is opened from the chat's header menu, a machine's state is an Overview fact.
+        // Remote left the panel: the desktop is opened from the chat's header menu, a machine's state is a row of the apps list.
         assertThat(PanelRegistry.default().sections.map { it.title }).containsNoneOf("Remote", "Share", "Queue and steering", "Images and media")
         show()
         assertThat(shown("Remote")).isFalse()

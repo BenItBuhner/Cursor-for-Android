@@ -33,6 +33,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.cursorforandroid.domain.Agent
@@ -421,6 +422,10 @@ class StylusHandwritingTest {
         compose.waitForIdle()
         val name = compose.onNodeWithTag("project-name")
         val box = bounds(name)
+        // The New Project page hands the name the keyboard as it opens; Done lets it go, so the pen takes it back.
+        name.assertIsFocused()
+        name.performImeAction()
+        compose.waitForIdle()
         name.assertIsNotFocused()
 
         // Downward, the way a sheet is dragged shut and its steps scrolled.

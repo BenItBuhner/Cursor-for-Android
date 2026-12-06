@@ -6,6 +6,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -63,6 +65,7 @@ class ConversationPanelTest {
         override fun openArtifact(artifact: Artifact) { asked += "artifact:${artifact.path}" }
         override fun openChange(change: TranscriptContent.FileChange) { asked += "change:${change.path}" }
         override fun openTouched(path: String) { asked += "touched:$path" }
+        override fun selectTab(tab: PanelTab) { state = state.copy(tabs = state.tabs.selecting(tab)) }
     }
 
     private fun show() {
@@ -87,6 +90,14 @@ class ConversationPanelTest {
         compose.onAllNodesWithTag(tag)[0].performClick()
     }
 
+    /** Picks one of the strip's tabs: Changes, the pull request, Files. */
+    private fun tab(tab: PanelTab) = compose.pickPanelTab(tab)
+
+    private fun hasTab(tab: PanelTab) = compose.onAllNodesWithTag("panel-tab-${tab.key}").fetchSemanticsNodes().isNotEmpty()
+
+    /** Whether the apps list offers [tab] as a row. */
+    private fun hasApp(tab: PanelTab) = compose.onAllNodesWithTag("app-${tab.key}").fetchSemanticsNodes().isNotEmpty()
+
     private fun shown(text: String) = compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
 
     /** Whether the panel draws [id]'s header, scrolling the list to it: a section past the fold is not composed until it is. */
@@ -97,13 +108,24 @@ class ConversationPanelTest {
 
     @Test
     fun `the registry keeps the sections in the web panel's order, and a finished chat with a pull request gets the ones it has something for`() {
-        assertThat(PanelRegistry.default().sections.map { it.title }).isEqualTo(listOf("Overview", "Pending question", "Changes", "Pull request", "Files", "Artifacts", "Side chats", "Project", "Usage"))
+        assertThat(PanelRegistry.default().sections.map { it.title }).isEqualTo(listOf("Pending question", "Changes", "Pull request", "Files", "Artifacts", "Side chats", "Project"))
         // No question waiting, no side chats known with the mode off, not part of a Project: those three are not drawn.
-        assertThat(titles(PanelFixtures.loaded())).isEqualTo(listOf("Overview", "Changes", "Pull request", "Files", "Artifacts", "Usage"))
+        assertThat(titles(PanelFixtures.loaded())).isEqualTo(listOf("Changes", "Pull request", "Files", "Artifacts"))
         show()
-        titles(state).forEach { title ->
-            compose.onNodeWithTag("panel-sections").performScrollToNode(hasText(title))
-            compose.onNodeWithText(title).assertIsDisplayed()
+        // Changes, the pull request and Files are rows of the apps list that open tabs; the rest fold under them.
+        val tabbed = mapOf(
+            PanelSectionId.Changes to PanelTab.Changes,
+            PanelSectionId.PullRequest to PanelTab.PullRequest,
+            PanelSectionId.Files to PanelTab.Files,
+        )
+        PanelRegistry.default().shown(state.capabilities, state).forEach { section ->
+            val tab = tabbed[section.id]
+            if (tab != null) {
+                assertThat(hasApp(tab)).isTrue()
+            } else {
+                scrollTo("section-${section.id.name}")
+                compose.onNodeWithTag("section-${section.id.name}").assertIsDisplayed()
+            }
         }
         // The list asks for the artifacts as the panel opens, so the section can know whether it belongs.
         assertThat(asked).contains("artifacts")
@@ -111,8 +133,8 @@ class ConversationPanelTest {
 
     @Test
     fun `sections with nothing to show are left out, and come in with what feeds them`() {
-        // A brand-new chat: nothing touched, no repository, no pull request, no artifacts — its facts and its (empty) changes alone.
-        assertThat(titles(PanelFixtures.empty())).isEqualTo(listOf("Overview", "Changes", "Usage"))
+        // A brand-new chat: nothing touched, no repository, no pull request, no artifacts — its (empty) changes alone.
+        assertThat(titles(PanelFixtures.empty())).isEqualTo(listOf("Changes"))
         // A question waiting brings the section in, in either mode.
         val asking = PanelFixtures.loaded().copy(content = TranscriptContent.of(PanelFixtures.itemsWithQuestion()))
         assertThat(titles(asking)).contains("Pending question")
@@ -171,76 +193,52 @@ class ConversationPanelTest {
     }
 
     @Test
-    fun `a side chat's overview names the chat it branched from and opens it`() {
-        state = PanelFixtures.loaded().copy(agent = PanelFixtures.sideChats[0], agentId = "bc-side-1", parentAgent = PanelFixtures.agent)
-        val opened = mutableListOf<String>()
-        compose.setContent { CursorTheme(mode = ThemeMode.Dark) { ConversationPanel(state, object : PanelActions by PanelActions.None { override fun openAgent(agentId: String) { opened += agentId } }, onClose = {}) } }
-        compose.onNodeWithTag("parent-fact").assertIsDisplayed()
-        assertThat(shown("Side chat of")).isTrue()
-        assertThat(shown("Dark theme toggle for Settings")).isTrue()
-        compose.onNodeWithTag("parent-fact").performClick()
-        assertThat(opened).containsExactly("bc-demo")
-        // The parent's row not loaded yet: the link still stands, to "another chat".
-        state = state.copy(parentAgent = null)
-        compose.waitForIdle()
-        assertThat(shown("another chat")).isTrue()
-    }
-
-    @Test
     fun `a section the reader opened or closed is reported, and a reopened panel starts from what was remembered`() {
         var panelOpen by mutableStateOf(true)
         compose.setContent { CursorTheme(mode = ThemeMode.Dark) { if (panelOpen) ConversationPanel(state, actions, onClose = {}) } }
-        // Usage is closed by default; opening it is reported to whoever remembers, and closing Changes too.
-        open(PanelSectionId.Usage)
-        assertThat(asked).contains("expanded:Usage=true")
-        open(PanelSectionId.Changes)
-        assertThat(asked).contains("expanded:Changes=false")
-        assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isEmpty()
+        // Artifacts is closed by default; opening it is reported to whoever remembers.
+        assertThat(shown("settings-dark.png")).isFalse()
+        open(PanelSectionId.Artifacts)
+        assertThat(asked).contains("expanded:Artifacts=true")
 
-        // Closed and opened again with what was remembered: Usage open, Changes closed, without a tap.
+        // Closed and opened again with what was remembered: Artifacts open, without a tap.
         asked.clear()
         panelOpen = false
         compose.waitForIdle()
-        state = state.copy(expandedSections = mapOf(PanelSectionId.Usage to true, PanelSectionId.Changes to false))
+        state = state.copy(expandedSections = mapOf(PanelSectionId.Artifacts to true))
         panelOpen = true
         compose.waitForIdle()
-        scrollTo("section-${PanelSectionId.Changes.name}")
-        assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isEmpty()
-        assertThat(asked).contains("usage")
+        compose.onNodeWithTag("panel-sections").performScrollToNode(hasText("settings-dark.png", substring = true))
+        assertThat(asked.filter { it.startsWith("expanded:") }).isEmpty()
     }
 
     @Test
-    fun `the overview reads the agent's facts in a few rows, and the changes list the conversation's edits`() {
+    fun `the apps list leads with what this chat can open, and the changes list the conversation's edits`() {
         show()
-        // The status is the Overview's hint and its first fact.
-        assertThat(compose.onAllNodesWithText("Finished").fetchSemanticsNodes()).hasSize(2)
-        compose.onNodeWithText("bennett/cursor-for-android").assertIsDisplayed()
-        compose.onNodeWithText("cursor/theme-toggle-4f2a").assertIsDisplayed()
-        compose.onNodeWithText("Claude Fable 5.1").assertIsDisplayed()
-        // When it started and how long it worked share a row; a cloud chat's environment and its source are not rows.
-        assertThat(shown("Jan 15")).isTrue()
-        assertThat(shown(" · worked 34m 0s")).isTrue()
-        assertThat(shown("Environment")).isFalse()
-        assertThat(shown("Started from")).isFalse()
-        // Three files changed; the deleted one carries no counts, so no total is claimed.
-        assertThat(compose.onAllNodesWithText("3 files").fetchSemanticsNodes()).isNotEmpty()
-        // Changes is open by default and prefers the pull request's files once they are loaded.
-        scrollTo("section-Changes")
-        assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isNotEmpty()
+        // No Overview: no status, repository, branch or model rows, and no title over the list.
+        assertThat(shown("Overview")).isFalse()
+        assertThat(shown("bennett/cursor-for-android")).isFalse()
+        assertThat(compose.onAllNodesWithTag("details-title").fetchSemanticsNodes()).isEmpty()
+        compose.onNodeWithText("On cursor-for-android").assertIsDisplayed()
+        // Three files changed: the Changes row counts the lines and opens the Changes tab.
+        compose.onNodeWithTag("app-changes").assertIsDisplayed()
+        compose.onNodeWithTag("app-changes").performClick()
+        compose.waitForIdle()
+        // The Changes tab prefers the pull request's files once they are loaded.
         assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).hasSize(3)
-        // Opening the changes section asked for the pull request.
+        compose.onNodeWithTag("panel-tab-changes").assertIsSelected()
+        // The panel asked for the pull request as it opened.
         assertThat(asked).contains("pr")
     }
 
     @Test
-    fun `a Remote Control chat's machine is an Overview fact, read from the fleet endpoint, in either mode`() {
+    fun `a Remote Control chat's machine is a row of the apps list, read from the fleet endpoint, in either mode`() {
         state = PanelFixtures.remoteControl()
         show()
         assertThat(asked).contains("machine")
-        assertThat(shown("Remote Control · studio-mac")).isTrue()
-        compose.onNodeWithTag("machine-fact").assertIsDisplayed()
+        compose.onNodeWithTag("app-machine").assertIsDisplayed()
         assertThat(shown("Connected · working on this chat")).isTrue()
-        compose.onNodeWithTag("machine-fact").performClick()
+        compose.onNodeWithTag("app-machine").performClick()
         assertThat(asked).contains("machine!")
 
         state = state.copy(machine = RemoteLoad.Loaded(MachineStatus("studio-mac", connected = false)))
@@ -253,48 +251,67 @@ class ConversationPanelTest {
         asked.clear()
         state = PanelFixtures.loaded().copy(agent = PanelFixtures.agent.copy(envType = EnvType.CLOUD))
         compose.waitForIdle()
-        assertThat(compose.onAllNodesWithTag("machine-fact").fetchSemanticsNodes()).isEmpty()
+        assertThat(compose.onAllNodesWithTag("app-machine").fetchSemanticsNodes()).isEmpty()
+        assertThat(asked).doesNotContain("machine")
     }
 
     @Test
-    fun `a changed file opens onto its patch, and a removed one says there is nothing to show`() {
+    fun `a changed file opens onto its patch with line numbers, folds away, and a removed one says there is nothing to show`() {
         show()
-        clickTag("changed-file")
+        tab(PanelTab.Changes)
+        assertThat(shown("3 Files Changed")).isTrue()
+        // A short list opens onto every patch.
         scrollTo("diff-block")
-        compose.onNodeWithTag("diff-block").assertIsDisplayed()
-        assertThat(shown("+        ToggleRow(\"Dim wallpaper\"")).isTrue()
+        compose.onAllNodesWithTag("diff-block")[0].assertIsDisplayed()
+        assertThat(shown("ToggleRow(\"Dim wallpaper\"")).isTrue()
         assertThat(shown("Removed; nothing to show.")).isTrue()
+        // A tap on the card's header folds it to its name.
+        val before = compose.onAllNodesWithTag("diff-block").fetchSemanticsNodes().size
+        compose.onAllNodesWithTag("changed-file-header")[0].performClick()
+        compose.waitForIdle()
+        assertThat(compose.onAllNodesWithTag("diff-block").fetchSemanticsNodes().size).isLessThan(before)
     }
 
     @Test
     fun `without a pull request the changes come from the conversation and open into the viewer, and there is no pull request section`() {
         state = PanelFixtures.loaded().copy(pullRequest = RemoteLoad.Idle, agent = PanelFixtures.agent.copy(branches = emptyList()))
         show()
-        scrollTo("section-Changes")
-        assertThat(compose.onAllNodesWithTag("file-change").fetchSemanticsNodes()).isNotEmpty()
+        tab(PanelTab.Changes)
         val rows = compose.onAllNodesWithTag("file-change").fetchSemanticsNodes()
         assertThat(rows).hasSize(3)
-        click("SettingsScreen.kt")
+        compose.onNodeWithContentDescription("Open SettingsScreen.kt").performClick()
         assertThat(asked).contains("change:${PanelFixtures.settingsDiff.path}")
-        // No pull request and no way to open one from here: nothing to say, so no section.
-        assertThat(hasSection(PanelSectionId.PullRequest)).isFalse()
+        // No pull request and no way to open one from here: nothing to say, so no tab.
+        assertThat(hasTab(PanelTab.PullRequest)).isFalse()
         assertThat(shown("No pull request yet")).isFalse()
     }
 
     @Test
     fun `the pull request shows its title, body, chips, checks and threads verbatim`() {
         show()
-        open(PanelSectionId.PullRequest)
-        scrollTo("pull-request")
+        tab(PanelTab.PullRequest)
         compose.onNodeWithText("Settings: a dark theme toggle beside the theme row").assertIsDisplayed()
-        assertThat(shown("#97 · by cursor[bot] · cursor/theme-toggle-4f2a → main · +61 -12 · 3 files · 2 commits")).isTrue()
+        compose.onNodeWithText("PR #97").assertIsDisplayed()
+        assertThat(shown("#97")).isTrue()
+        assertThat(shown("cursor[bot]")).isTrue()
+        assertThat(shown("2 commits")).isTrue()
+        compose.onNodeWithText("cursor/theme-toggle-4f2a").assertIsDisplayed()
+        compose.onNodeWithText("main").assertIsDisplayed()
         assertThat(shown("Open")).isTrue()
-        assertThat(shown("1 of 3 checks running")).isTrue()
+        // The Description is the first view; Checks, Reviews and Changes are a tap each.
         assertThat(shown("Adds ")).isTrue()
+        compose.onNodeWithTag("pr-pane-Checks").performClick()
+        assertThat(shown("1 of 3 checks running")).isTrue()
         assertThat(compose.onAllNodesWithTag("check-run").fetchSemanticsNodes()).hasSize(3)
+        compose.onNodeWithTag("pr-pane-Reviews").performClick()
+        val thread = hasText("Should the widget follow", substring = true)
+        compose.onNodeWithTag("panel-sections").performScrollToNode(thread)
         assertThat(shown("Should the widget follow the toggle too?")).isTrue()
         assertThat(shown("bennett commented")).isTrue()
-        click("Open in browser")
+        compose.onNodeWithTag("pr-pane-Changes").performClick()
+        assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isNotEmpty()
+        // Without Extended mode there is no Merge; the pinned button opens it on its host.
+        compose.onNodeWithText("Open on GitHub").performClick()
         assertThat(asked).contains("open:https://github.com/bennett/cursor-for-android/pull/97")
     }
 
@@ -302,7 +319,7 @@ class ConversationPanelTest {
     fun `the pull request section names each degraded state`() {
         state = PanelFixtures.loaded().copy(pullRequest = RemoteLoad.Loading)
         show()
-        open(PanelSectionId.PullRequest)
+        tab(PanelTab.PullRequest)
         assertThat(shown("Reading the pull request…")).isTrue()
 
         state = state.copy(pullRequest = RemoteLoad.Unsupported("This pull request opens in the browser.", "https://origin.cursor.com/a/r/pulls/1"))
@@ -327,12 +344,12 @@ class ConversationPanelTest {
     @Test
     fun `files has the touched list and the repository browser, and no workspace tab while the mode is off`() {
         show()
-        open(PanelSectionId.Files)
+        tab(PanelTab.Files)
         assertThat(compose.onAllNodesWithTag("touched-file").fetchSemanticsNodes()).hasSize(4)
         click("CursorTheme.kt")
         assertThat(asked).contains("touched:${PanelFixtures.themeRead.path}")
 
-        clickTag("files-tab-Repository")
+        compose.onNodeWithTag("files-tab-Repository").performClick()
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasText("README.md"))
         assertThat(compose.onAllNodesWithTag("repo-dir").fetchSemanticsNodes()).hasSize(4)
         assertThat(compose.onAllNodesWithTag("repo-file").fetchSemanticsNodes()).hasSize(3)
@@ -345,12 +362,11 @@ class ConversationPanelTest {
         assertThat(shown("Needs Extended mode")).isFalse()
         state = state.copy(capabilities = Capabilities.EXTENDED)
         compose.waitForIdle()
-        scrollTo("files-tab-Workspace")
         compose.onNodeWithTag("files-tab-Workspace").assertIsDisplayed()
     }
 
     @Test
-    fun `artifacts gather the gallery and the files in one section, and usage reads the documented endpoint`() {
+    fun `artifacts gather the gallery and the files in one section`() {
         show()
         open(PanelSectionId.Artifacts)
         scrollTo("media-grid")
@@ -365,12 +381,6 @@ class ConversationPanelTest {
         assertThat(asked).contains("artifact:artifacts/notes.md")
         // The hint counts both: two tiles and one file.
         assertThat(PanelRegistry.default()[PanelSectionId.Artifacts]!!.hint(state)).isEqualTo("3")
-
-        open(PanelSectionId.Usage)
-        scrollTo("usage")
-        assertThat(asked).contains("usage")
-        assertThat(shown("314.5k")).isTrue()
-        assertThat(shown("By run")).isTrue()
     }
 
     @Test
@@ -401,14 +411,14 @@ class ConversationPanelTest {
         assertThat(project.isShown(Capabilities.EXTENDED, PanelFixtures.loaded())).isFalse()
         assertThat(project.isShown(Capabilities.DOCUMENTED, PanelFixtures.projectRoot())).isTrue()
         assertThat(project.hint(PanelFixtures.projectRoot())).isEqualTo("Coordinator")
-        // In the coordinator's chat the Project follows the Overview, open; in a primary's it keeps the registry's place.
-        assertThat(titles(PanelFixtures.projectRoot())).isEqualTo(listOf("Overview", "Project", "Changes", "Pull request", "Files", "Artifacts", "Usage"))
+        // In the coordinator's chat the Project leads, open; in a primary's it keeps the registry's place.
+        assertThat(titles(PanelFixtures.projectRoot())).isEqualTo(listOf("Project", "Changes", "Pull request", "Files", "Artifacts"))
         val worker = PanelFixtures.loaded().copy(agent = PanelFixtures.agent.copy(parent = AgentParent("bc-root", AgentParentKind.PROJECT_WORKER), scopeSignal = LineageSignal.MEMBERSHIP))
-        assertThat(titles(worker)).isEqualTo(listOf("Overview", "Changes", "Pull request", "Files", "Artifacts", "Project", "Usage"))
+        assertThat(titles(worker)).isEqualTo(listOf("Changes", "Pull request", "Files", "Artifacts", "Project"))
         assertThat(project.expandedByDefault).isTrue()
 
         // Rendered on its own, without the graph it owns a view model through, it says so rather than crashing. The
-        // coordinator's panel opens on its Project tab; the section is under Details.
+        // coordinator's panel opens on its Project tab; the section is on the apps list.
         state = PanelFixtures.projectRoot().copy(tabs = PanelTabsState(selectedKey = PanelTab.Details.key))
         show()
         scrollTo("section-Project")
@@ -416,14 +426,14 @@ class ConversationPanelTest {
     }
 
     @Test
-    fun `a chat with nothing yet has its facts and an empty changes section, and nothing else to open`() {
+    fun `a chat with nothing yet offers no changes, pull request or files to open`() {
         state = PanelFixtures.empty()
         show()
-        assertThat(compose.onAllNodesWithText("Working").fetchSemanticsNodes()).hasSize(2)
-        scrollTo("section-Changes")
-        assertThat(shown("No changes yet")).isTrue()
-        assertThat(hasSection(PanelSectionId.PullRequest)).isFalse()
-        assertThat(hasSection(PanelSectionId.Files)).isFalse()
+        // Nothing changed and no pull request: no rows or tabs for them.
+        assertThat(hasApp(PanelTab.Changes)).isFalse()
+        assertThat(hasApp(PanelTab.PullRequest)).isFalse()
+        assertThat(hasApp(PanelTab.Files)).isFalse()
+        assertThat(hasTab(PanelTab.Changes)).isFalse()
         assertThat(hasSection(PanelSectionId.Artifacts)).isFalse()
         assertThat(hasSection(PanelSectionId.PendingQuestion)).isFalse()
     }

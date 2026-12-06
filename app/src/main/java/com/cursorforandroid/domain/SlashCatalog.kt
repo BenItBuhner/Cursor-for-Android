@@ -157,8 +157,8 @@ object BuiltInSlashCommands {
     private fun skill(name: String, description: String) =
         SlashCommand(name, description, SlashCommand.Kind.Skill, SlashCommand.Origin.BuiltIn)
 
-    val commands: List<SlashCommand> = listOf(
-        command("goal", "Set a goal that Grok Build will pursue to completion", argumentHint = "<objective>"),
+    val commands: List<SlashCommand> get() = listOf(
+        command("goal", "Set a goal that ${Brand.name} will pursue to completion", argumentHint = "<objective>"),
         command(SlashCommands.MULTITASK, "Orchestrate multiple subagents in parallel"),
         // The composer's word for plan mode: it becomes the Plan pill rather than text (see ModePills).
         command(SlashCommands.PLAN, "Explore first and draft a plan before making changes"),
@@ -173,7 +173,7 @@ object BuiltInSlashCommands {
         command(SlashCommands.DEBUG, "Investigate a bug with runtime evidence before fixing it"),
     )
 
-    val skills: List<SlashCommand> = listOf(
+    val skills: List<SlashCommand> get() = listOf(
         skill("autopilot", "Monitor a pull request and address feedback, conflicts and failing checks"),
         skill("review", "Select and run the appropriate code-review agent"),
         skill("review-bugbot", "Review the changes for likely bugs and regressions with Bugbot"),
@@ -181,14 +181,14 @@ object BuiltInSlashCommands {
         skill("split-to-prs", "Split large changes into smaller pull requests"),
         skill("subscribe", "Wait for GitHub, Slack, Linear or timer events and keep working"),
         skill("loop", "Run a prompt or skill repeatedly at an interval"),
-        skill("automate", "Create a Grok Build Automation from schedules, Slack, GitHub or other triggers"),
+        skill("automate", "Create a ${Brand.name} Automation from schedules, Slack, GitHub or other triggers"),
         skill("create-skill", "Create an Agent Skill with its SKILL.md"),
-        skill("create-rule", "Create a Grok Build rule with the right scope"),
+        skill("create-rule", "Create a ${Brand.name} rule with the right scope"),
         skill("create-subagent", "Create a custom subagent with a focused role"),
-        skill("create-hook", "Create Grok Build hooks in hooks.json"),
+        skill("create-hook", "Create ${Brand.name} hooks in hooks.json"),
         skill("cursor-blame", "Investigate AI-authored changes and the prompts behind them"),
         skill("migrate-to-skills", "Convert dynamic rules and slash commands into skills"),
-        skill("sdk", "Build applications and integrations with the Grok Build SDK"),
+        skill("sdk", "Build applications and integrations with the ${Brand.name} SDK"),
         skill("shell", "Run the message as a literal shell command"),
     )
 

@@ -64,6 +64,7 @@ import com.cursorforandroid.AppGraph
 import com.cursorforandroid.data.api.ConnectRpcException
 import com.cursorforandroid.data.repo.ProjectEditor
 import com.cursorforandroid.domain.AccountModel
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.ModelChoice
 import com.cursorforandroid.domain.ModelOption
 import com.cursorforandroid.domain.ModelResolution
@@ -224,11 +225,11 @@ fun ProjectEditorHost(graph: AppGraph, target: ProjectEditorTarget, onOpenAgent:
  */
 internal fun refusalText(failure: Throwable): String = when (failure) {
     is ConnectRpcException -> buildString {
-        append(failure.message?.takeIf { it.isNotBlank() } ?: "Grok Build refused the request.")
+        append(failure.message?.takeIf { it.isNotBlank() } ?: "${Brand.name} refused the request.")
         val detail = listOfNotNull(failure.code?.takeIf { it.isNotBlank() }, "HTTP ${failure.httpCode}".takeIf { failure.httpCode != 200 })
-        if (detail.isNotEmpty()) append(" (Grok Build: ").append(detail.joinToString(", ")).append(')')
+        if (detail.isNotEmpty()) append(" (${Brand.name}: ").append(detail.joinToString(", ")).append(')')
     }
-    else -> failure.message?.takeIf { it.isNotBlank() } ?: "Grok Build didn't answer."
+    else -> failure.message?.takeIf { it.isNotBlank() } ?: "${Brand.name} didn't answer."
 }
 
 /**
@@ -284,7 +285,23 @@ fun ProjectEditorSheet(
     val trimmed = name.trim()
     // Create and Save stay off until there is something to send; the disabled button says so without a caption.
     val ready = trimmed.isNotEmpty() && (if (creating) repos.isNotEmpty() else trimmed != initialName.trim() || restyled)
-    CursorSheet(onDismiss = onDismiss) { dismiss ->
+    if (creating) {
+        NewProjectDialog(
+            initialName = initialName,
+            initialAppearance = initialAppearance,
+            repositories = repositories,
+            repositoriesLoading = repositoriesLoading,
+            busy = busy,
+            error = error,
+            onRefreshRepositories = onRefreshRepositories,
+            onConfirm = onConfirm,
+            onDismiss = onDismiss,
+            model = model,
+            modelsLoading = modelsLoading,
+            modelsUnavailable = modelsUnavailable,
+            onOpenModels = { modelSheetOpen = true },
+        )
+    } else CursorSheet(onDismiss = onDismiss) { dismiss ->
         SheetHeader(if (creating) "New Project" else "Edit Project")
         Column(
             Modifier
@@ -336,7 +353,7 @@ fun ProjectEditorSheet(
                     val detail = when {
                         variant != null -> variant
                         modelsUnavailable && model == null -> "Couldn't load the model list"
-                        model?.model?.isAuto != false -> "Grok Build picks the model for each task"
+                        model?.model?.isAuto != false -> "${Brand.name} picks the model for each task"
                         else -> null
                     }
                     CardRow(CursorIcons.Sparkle, label, detail, onClick = { modelSheetOpen = true }, chevron = true, modifier = Modifier.testTag("project-model"))
@@ -352,7 +369,7 @@ fun ProjectEditorSheet(
                 Icon(CursorIcons.Warning, null, tint = colors.red, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(if (creating) "Grok Build didn't create the Project" else "Grok Build didn't save the Project", style = type.baseMedium, color = colors.textPrimary)
+                    Text(if (creating) "${Brand.name} didn't create the Project" else "${Brand.name} didn't save the Project", style = type.baseMedium, color = colors.textPrimary)
                     Text(it, style = type.small, color = colors.textSecondary)
                 }
             }
@@ -409,7 +426,7 @@ fun ProjectEditorSheet(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RepositoryPickerSheet(
+internal fun RepositoryPickerSheet(
     repositories: List<Repository>,
     chosen: List<String>,
     loading: Boolean,
@@ -467,7 +484,7 @@ private fun RepositoryPickerSheet(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun IconCatalogSheet(selected: String, tone: Color, onPick: (String) -> Unit, onDismiss: () -> Unit) {
+internal fun IconCatalogSheet(selected: String, tone: Color, onPick: (String) -> Unit, onDismiss: () -> Unit) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
     var query by rememberSaveable { mutableStateOf("") }
@@ -526,7 +543,7 @@ private fun StepHeader(title: String, helper: String? = null, status: String? = 
 
 /** A step's surface: a soft lift off the sheet, no stroke, its rows inset so their corners are concentric with its own. */
 @Composable
-private fun StepCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun StepCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier.fillMaxWidth().padding(horizontal = CardGutter).background(CursorTheme.colors.fillSoft, CardShape).padding(CardPadding),
         content = content,
@@ -591,7 +608,7 @@ private fun SearchField(value: String, onValueChange: (String) -> Unit, placehol
 
 /** A row inside a step's surface: a glyph, a title and an optional line under it, a chevron when it opens a picker. */
 @Composable
-private fun CardRow(
+internal fun CardRow(
     icon: ImageVector,
     title: String,
     subtitle: String?,
@@ -626,7 +643,7 @@ private fun CardRow(
 
 /** A repository the Project has: its name and owner, with the accent check while it is a new Project's confirmed pick. */
 @Composable
-private fun RepositoryLine(repo: Repository, confirmed: Boolean) {
+internal fun RepositoryLine(repo: Repository, confirmed: Boolean) {
     val colors = CursorTheme.colors
     CardRow(CursorIcons.Repo, repo.shortName, repo.slug.substringBeforeLast('/', "").ifEmpty { null }, onClick = null) {
         if (confirmed) {
@@ -674,7 +691,7 @@ private fun RepositoryChoice(repo: Repository, on: Boolean, onToggle: () -> Unit
  * trailing edge — on the sidebar's own surface, so the look is judged where it will be seen.
  */
 @Composable
-private fun ProjectRowPreview(name: String, look: ProjectAppearance, repo: String?) {
+internal fun ProjectRowPreview(name: String, look: ProjectAppearance, repo: String?) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
     Row(
@@ -702,13 +719,13 @@ private fun ProjectRowPreview(name: String, look: ProjectAppearance, repo: Strin
 }
 
 @Composable
-private fun CardLabel(text: String) {
+internal fun CardLabel(text: String) {
     Text(text, style = CursorTheme.typography.small, color = CursorTheme.colors.textTertiary, modifier = Modifier.padding(start = 10.dp, bottom = 8.dp))
 }
 
 /** The ten tones across the step's width, as large as the width allows up to 32dp; the chosen one ringed. */
 @Composable
-private fun ColourSwatches(colorId: String, onPick: (String) -> Unit) {
+internal fun ColourSwatches(colorId: String, onPick: (String) -> Unit) {
     val colors = CursorTheme.colors
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 10.dp)) {
         val gap = 6.dp
@@ -736,7 +753,7 @@ private fun ColourSwatches(colorId: String, onPick: (String) -> Unit) {
  * always among them, first when it came from the full catalog.
  */
 @Composable
-private fun IconSuggestions(selected: String, tone: Color, onPick: (String) -> Unit) {
+internal fun IconSuggestions(selected: String, tone: Color, onPick: (String) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
         val perRow = ((maxWidth + 4.dp) / (IconCellSize + 4.dp)).toInt().coerceAtLeast(4)
         val shown = perRow * SUGGESTED_ROWS
@@ -767,7 +784,7 @@ private fun LookIconCell(candidate: String, selected: Boolean, tone: Color, onPi
     }
 }
 
-private const val MAX_NAME = 100
+internal const val MAX_NAME = 100
 private const val NAME_PLACEHOLDER = "Project name"
 private const val SUGGESTED_ROWS = 2
 

@@ -9,6 +9,7 @@ import com.cursorforandroid.data.api.dto.PoolDto
 import com.cursorforandroid.data.api.dto.WorkerDto
 import com.cursorforandroid.data.local.CatalogCache
 import com.cursorforandroid.domain.Agent
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.DeviceOption
 import com.cursorforandroid.domain.DeviceSection
 import com.cursorforandroid.domain.DeviceTarget
@@ -338,7 +339,7 @@ class CatalogRepository(
     private fun rateLimited() = CursorApiException(
         httpCode = 429,
         code = "rate_limited",
-        message = "Grok Build allows one repository refresh a minute.",
+        message = "${Brand.name} allows one repository refresh a minute.",
     )
 
     companion object {

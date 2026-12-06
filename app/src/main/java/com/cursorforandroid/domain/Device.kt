@@ -114,9 +114,9 @@ data class DeviceOption(
  */
 object KnownDevices {
 
-    val cloud: DeviceOption = DeviceOption(
+    val cloud: DeviceOption get() = DeviceOption(
         target = DeviceTarget.Cloud,
-        subtitle = "Hosted by Grok Build",
+        subtitle = "Hosted by ${Brand.name}",
         online = true,
         section = DeviceSection.Cloud,
     )

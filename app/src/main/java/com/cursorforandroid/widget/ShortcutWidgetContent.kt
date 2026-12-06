@@ -35,6 +35,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.cursorforandroid.R
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.ShortcutStyle
 import com.cursorforandroid.domain.ShortcutTarget
 import com.cursorforandroid.domain.ShortcutWidgetSettings
@@ -47,7 +48,7 @@ import com.cursorforandroid.ui.theme.CursorOledColors
 import com.cursorforandroid.ui.theme.ThemeMode
 
 /** The composer's placeholder, as the New Chat pane words it; the compose bar wears the same line. */
-const val COMPOSER_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
+val COMPOSER_PLACEHOLDER: String get() = "Ask ${Brand.name} to build, fix bugs, explore"
 
 /**
  * The shortcut widget, in the shape its cells allow ([ShortcutVariant]): the round button centred in its cell, or

@@ -32,6 +32,7 @@ import com.cursorforandroid.ui.components.Haptic
 import com.cursorforandroid.ui.components.rememberHaptics
 import com.cursorforandroid.ui.theme.CursorDimens
 import com.cursorforandroid.ui.theme.CursorTheme
+import com.cursorforandroid.ui.theme.Motion
 import com.cursorforandroid.ui.theme.ThemeMode
 
 object ThemeSwitchCopy {
@@ -84,7 +85,8 @@ internal fun <T> SegmentedSwitch(
     val type = CursorTheme.typography
     val haptics = rememberHaptics()
     val index = options.indexOf(selected).coerceAtLeast(0)
-    val thumbOffset by animateDpAsState(SegmentWidth * index, tween(SlideMillis, easing = SlideEasing), label = "thumb")
+    // The thumb springs to the chosen segment and settles with a small bounce.
+    val thumbOffset by animateDpAsState(SegmentWidth * index, Motion.bouncy(), label = "thumb")
     val thumb = if (colors.isDark) colors.fillMedium else colors.elevated
     val thumbBorder = if (colors.isDark) colors.strokeSubtle else colors.stroke
     Box(

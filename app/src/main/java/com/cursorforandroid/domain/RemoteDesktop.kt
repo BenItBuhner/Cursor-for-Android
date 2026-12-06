@@ -130,7 +130,7 @@ object DesktopEligibility {
     fun reasonNotOffered(agent: Agent?): String? = when {
         agent == null -> "The chat is not loaded yet."
         agent.envType == EnvType.MACHINE -> "This chat runs on your own machine, whose desktop streams through a relay this app doesn't carry."
-        agent.envType != EnvType.CLOUD -> "Only a chat in Grok Build's cloud has a desktop to show."
+        agent.envType != EnvType.CLOUD -> "Only a chat in ${Brand.name}'s cloud has a desktop to show."
         agent.isArchived -> "An archived chat's VM is gone."
         agent.runStatus == RunStatus.EXPIRED -> "An expired chat's VM is gone."
         agent.looksLikeProject -> "A Project's coordinator has no VM of its own; open one of its workers."
@@ -194,7 +194,7 @@ data class DesktopTrace(
 
     /** The redacted report: one line per step, then the endpoint. Tokens never reach it; the query string is not recorded. */
     fun report(): String = buildString {
-        appendLine("Grok Build for Android desktop diagnostics")
+        appendLine("${Brand.name} for Android desktop diagnostics")
         appendLine("agent: $agentId")
         appVersion?.let { appendLine("app: $it") }
         host?.let { appendLine("endpoint: $it${port?.let { p -> ":$p" } ?: ""} (websockify)") }

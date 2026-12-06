@@ -9,6 +9,7 @@ import com.cursorforandroid.data.auth.CursorLogin
 import com.cursorforandroid.data.auth.SessionTokens
 import com.cursorforandroid.data.local.PreferencesStore
 import com.cursorforandroid.data.local.SecureKeyStore
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.CredentialInfo
 import com.cursorforandroid.domain.CursorUser
@@ -224,7 +225,7 @@ class SessionManager(
         credential: CredentialInfo = CredentialInfo(SignInMethod.ApiKey, expiresAtMs = null),
     ): Result<CursorUser> {
         val trimmed = apiKey.trim()
-        if (trimmed.isEmpty()) return Result.failure(IllegalArgumentException("Paste your Grok Build API key first."))
+        if (trimmed.isEmpty()) return Result.failure(IllegalArgumentException("Paste your ${Brand.name} API key first."))
         storeKey(trimmed)
         _backend.value = realBackend
         return runCatching { realBackend.api.me().toUser() }
@@ -321,7 +322,7 @@ class SessionManager(
             } catch (e: CancellationException) {
                 throw e
             } catch (t: Throwable) {
-                if (loginJob === me) _loginProgress.value = LoginProgress.Failed(t.message ?: "Couldn't sign in with Grok Build.")
+                if (loginJob === me) _loginProgress.value = LoginProgress.Failed(t.message ?: "Couldn't sign in with ${Brand.name}.")
             }
         }
         loginJob = job
@@ -401,7 +402,7 @@ class SessionManager(
     )
 
     /** Offline with no cached account: the key is kept and the UI shows a degraded signed-in state. */
-    private fun placeholderUser() = CursorUser("Grok Build", null, null, null, null)
+    private fun placeholderUser() = CursorUser(Brand.name, null, null, null, null)
 
     private companion object {
         const val RESTORE_TIMEOUT_MS = 8_000L

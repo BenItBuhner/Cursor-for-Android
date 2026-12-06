@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import com.cursorforandroid.AppGraph
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.ui.components.CursorIcons
 import kotlinx.coroutines.launch
 
@@ -30,7 +31,7 @@ fun TranscriptDiagnosticsRow(graph: AppGraph, share: ((String) -> Unit)? = null)
     val send = share ?: { report ->
         val intent = Intent(Intent.ACTION_SEND).apply {
             setType("text/plain")
-            putExtra(Intent.EXTRA_SUBJECT, "Grok Build for Android · Transcript diagnostics")
+            putExtra(Intent.EXTRA_SUBJECT, "${Brand.name} for Android · Transcript diagnostics")
             putExtra(Intent.EXTRA_TEXT, report)
         }
         runCatching { context.startActivity(Intent.createChooser(intent, "Share transcript diagnostics")) }

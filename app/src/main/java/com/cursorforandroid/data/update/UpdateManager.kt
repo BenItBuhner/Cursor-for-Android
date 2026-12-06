@@ -7,6 +7,7 @@ import com.cursorforandroid.data.local.DiskSweep
 import com.cursorforandroid.data.local.JsonDiskCache
 import com.cursorforandroid.data.local.PreferencesStore
 import com.cursorforandroid.domain.AppRelease
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.UpdateChannel
 import com.cursorforandroid.domain.UpdatePhase
 import com.cursorforandroid.domain.UpdateState
@@ -740,6 +741,6 @@ class UpdateManager(
         const val FOREGROUND_CHECK_INTERVAL_MS = 60 * 60 * 1000L
         /** How long a committed session's verdict is still expected; after that the session is treated as orphaned. */
         const val PENDING_INSTALL_TTL_MS = 10 * 60 * 1000L
-        const val SIGNATURE_MISMATCH_MESSAGE = "This release is signed with a different key than the installed build, so Android can't update it in place. Uninstall Grok Build, then install the APK from the release page; you'll sign in again afterwards."
+        val SIGNATURE_MISMATCH_MESSAGE: String get() = "This release is signed with a different key than the installed build, so Android can't update it in place. Uninstall ${Brand.name}, then install the APK from the release page; you'll sign in again afterwards."
     }
 }

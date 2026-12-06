@@ -39,6 +39,7 @@ import com.cursorforandroid.domain.AgentParent
 import com.cursorforandroid.domain.AgentParentKind
 import com.cursorforandroid.domain.AgentScope
 import com.cursorforandroid.domain.AgentSource
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.DeviceTarget
 import com.cursorforandroid.domain.EnvType
@@ -316,8 +317,8 @@ fun LaunchRequest.launchTarget(via: String): String {
  * the moments after (see [AgentRepository.launch]). Worded for the composer, where the draft comes back with it.
  */
 class LaunchUnansweredException(cause: Throwable) : IOException(
-    "Grok Build didn't answer the request to start this chat, and no chat appeared on your account. " +
-        "Send it again to retry: a chat Grok Build did create after all is picked up rather than started twice.",
+    "${Brand.name} didn't answer the request to start this chat, and no chat appeared on your account. " +
+        "Send it again to retry: a chat ${Brand.name} did create after all is picked up rather than started twice.",
     cause,
 )
 
@@ -326,7 +327,7 @@ class LaunchUnansweredException(cause: Throwable) : IOException(
  * still checks included usage — never got an answer. [cause] is why that second start did not get through.
  */
 class IncludedUsageStartUnreachableException(cause: Throwable) : IOException(
-    "Grok Build's API refused this chat before checking your included usage, and starting it the way the desktop does didn't get through: ${cause.userMessage().trimEnd('.')}.",
+    "${Brand.name}'s API refused this chat before checking your included usage, and starting it the way the desktop does didn't get through: ${cause.userMessage().trimEnd('.')}.",
     cause,
 )
 
@@ -336,7 +337,7 @@ class IncludedUsageStartUnreachableException(cause: Throwable) : IOException(
  * `POST /aiserver.v1.BackgroundComposerService/StartBackgroundComposerFromSnapshot → HTTP 400 failed_precondition`.
  */
 class MachineStartRefusedException(cause: ConnectRpcException) : IOException(
-    cause.message?.trim()?.takeIf { it.isNotEmpty() } ?: "Grok Build refused to start this chat on the machine.",
+    cause.message?.trim()?.takeIf { it.isNotEmpty() } ?: "${Brand.name} refused to start this chat on the machine.",
     cause,
 ) {
     val asked: String = "POST ${cause.path ?: "(no request)"} → HTTP ${cause.httpCode}" + (cause.code?.let { " $it" } ?: "")
@@ -3316,14 +3317,14 @@ class AgentRepository(
         /** What `POST /v1/agents` returns when it will not start the chat, included usage notwithstanding. */
         private const val USAGE_LIMIT_EXCEEDED = "usage_limit_exceeded"
         const val FILES_NEED_EXTENDED = "Attaching files needs Extended mode; turn it on in Settings, or take the files off."
-        const val FILES_NEED_CLOUD = "Files can go on a new chat that runs on Grok Build's cloud only. Start it on Cloud, or attach them in a follow-up once it is running."
+        val FILES_NEED_CLOUD: String get() = "Files can go on a new chat that runs on ${Brand.name}'s cloud only. Start it on Cloud, or attach them in a follow-up once it is running."
 
         /** Why an Ask or Debug chat did not start: the mode is Extended mode's. */
         fun modeNeedsExtended(mode: AgentMode): String = "${mode.label} mode needs Extended mode; turn it on in Settings, or take ${mode.label} off."
 
         /** Why an Ask or Debug chat did not start on a pool or a machine without a repository. */
-        fun modeNeedsCloud(mode: AgentMode): String = "A new chat starts in ${mode.label} mode on Grok Build's cloud or a machine's repository only. Start it there, or take ${mode.label} off."
-        const val MACHINE_NEEDS_EXTENDED = "A machine's repository that isn't on a GitHub owner with Grok Build's GitHub app starts only in Extended mode (Settings › Advanced)."
+        fun modeNeedsCloud(mode: AgentMode): String = "A new chat starts in ${mode.label} mode on ${Brand.name}'s cloud or a machine's repository only. Start it there, or take ${mode.label} off."
+        val MACHINE_NEEDS_EXTENDED: String get() = "A machine's repository that isn't on a GitHub owner with ${Brand.name}'s GitHub app starts only in Extended mode (Settings › Advanced)."
         /** How the documented create refuses a machine's repository its GitHub app cannot vouch for. */
         val MACHINE_REPOSITORY_REFUSALS = setOf("integration_not_connected", "repository_access")
         /** Reads of the chat by id after a launch's reply was lost, and the wait between them: about a quarter of a minute in all. */

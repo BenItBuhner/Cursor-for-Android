@@ -1,6 +1,7 @@
 package com.cursorforandroid.ui.voice
 
 import com.cursorforandroid.domain.AssistantMessage
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.TimelineItem
 import com.cursorforandroid.domain.UserMessage
 import java.text.SimpleDateFormat
@@ -27,7 +28,7 @@ fun writtenLinesOf(items: List<TimelineItem>): List<WrittenLine> = items.mapNotN
  */
 object VoiceCallPrompt {
     /** The name the agent's lines go under in the recent conversation (the desktop's `agentName`). */
-    const val AgentName = "Grok Build"
+    val AgentName: String get() = Brand.name
     private const val RecentLines = 6
     private const val LineChars = 240
     private const val RecentChars = 1_000

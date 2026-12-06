@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.ui.components.CursorButton
 import com.cursorforandroid.ui.components.CursorIcons
 import com.cursorforandroid.ui.components.SpinnerRing
@@ -200,7 +201,7 @@ internal fun RequiresExtendedRow(availability: SectionAvailability.RequiresExten
     StateRow(
         icon = CursorIcons.Shield,
         title = if (!extendedOn) "Needs Extended mode" else if (availability.ready) "Extended mode is on" else "Arrives with a later build",
-        detail = availability.reason + if (!extendedOn) ". Turn Extended mode on in Settings to use Grok Build's undocumented endpoints for it." else "",
+        detail = availability.reason + if (!extendedOn) ". Turn Extended mode on in Settings to use ${Brand.name}'s undocumented endpoints for it." else "",
         tint = CursorTheme.colors.orange,
         modifier = modifier.testTag("requires-extended"),
     )

@@ -1,5 +1,7 @@
 package com.cursorforandroid
 
+import androidx.compose.runtime.SideEffect
+import com.cursorforandroid.domain.Brand
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
@@ -72,6 +74,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             val themeMode by graph.prefs.themeMode.collectAsStateWithLifecycle(initialValue = ThemeMode.System)
             val oledBlack by graph.prefs.oledBlack.collectAsStateWithLifecycle(initialValue = false)
+            // The name the copy gives the service follows Settings › Appearance › Cursor naming (see Brand).
+            val cursorNaming by graph.prefs.cursorNaming.collectAsStateWithLifecycle(initialValue = Brand.cursorNaming)
+            SideEffect { Brand.cursorNaming = cursorNaming }
             CursorTheme(mode = themeMode, oledBlack = oledBlack) {
                 CompositionLocalProvider(LocalKeyboardShortcuts provides shortcuts, LocalHinge provides hinge) {
                     CursorRoot(

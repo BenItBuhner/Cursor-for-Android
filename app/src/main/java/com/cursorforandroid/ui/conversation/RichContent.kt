@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.cursorforandroid.domain.ActivityGroup
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.ToolCall
 import com.cursorforandroid.domain.ToolNames
 import com.cursorforandroid.domain.ToolPayload
@@ -342,7 +343,7 @@ fun QuestionCard(
                                 modifier = Modifier.pressable(onOpenInBrowser, CursorTheme.shapes.base).padding(vertical = 2.dp),
                             )
                         }
-                        Text("Answering needs Grok Build's own app or Extended mode; the run waits until then.", style = type.small, color = colors.textQuaternary)
+                        Text("Answering needs ${Brand.name}'s own app or Extended mode; the run waits until then.", style = type.small, color = colors.textQuaternary)
                     }
                 }
             }

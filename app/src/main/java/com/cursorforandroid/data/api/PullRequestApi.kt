@@ -1,6 +1,7 @@
 package com.cursorforandroid.data.api
 
 import com.cursorforandroid.data.auth.SessionTokenProvider
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.ChangedFile
 import com.cursorforandroid.domain.ChangedFileStatus
@@ -88,7 +89,7 @@ class PullRequestApi(
 
     override suspend fun pullRequest(prUrl: String): PullRequestDetails {
         val response = scm("GetPullRequest", GetPullRequestDto(prUrl, skipCache = false), GetPullRequestDto.serializer(), GetPullRequestResponseDto.serializer())
-        val pr = response.pullRequest ?: throw ConnectRpcException(200, null, "Grok Build has no record of this pull request.")
+        val pr = response.pullRequest ?: throw ConnectRpcException(200, null, "${Brand.name} has no record of this pull request.")
         return detailsOf(prUrl, pr)
     }
 
@@ -159,7 +160,7 @@ class PullRequestApi(
         return CreatedPullRequest(
             url = response.prUrl?.takeIf { it.isNotBlank() },
             branchName = response.branchName?.takeIf { it.isNotBlank() },
-            error = response.error?.takeIf { it.isNotBlank() } ?: if (response.success == false) "Grok Build could not open the pull request." else null,
+            error = response.error?.takeIf { it.isNotBlank() } ?: if (response.success == false) "${Brand.name} could not open the pull request." else null,
         )
     }
 
@@ -169,7 +170,7 @@ class PullRequestApi(
             PullRequestAction.MergeWhenReady -> composer("EnablePullRequestAutoMerge", PrUrlDto(prUrl), PrUrlDto.serializer(), ActionResponseDto.serializer())
             PullRequestAction.MarkReady -> composer("ConvertPullRequestFromDraft", ReadyDto(agentId, prUrl), ReadyDto.serializer(), ActionResponseDto.serializer())
         }
-        return if (response.success == true) null else response.error?.takeIf { it.isNotBlank() } ?: "Grok Build couldn't ${action.label.lowercase()} this pull request."
+        return if (response.success == true) null else response.error?.takeIf { it.isNotBlank() } ?: "${Brand.name} couldn't ${action.label.lowercase()} this pull request."
     }
 
     private suspend fun <I, O> scm(method: String, body: I, requestSerializer: KSerializer<I>, responseSerializer: KSerializer<O>): O =

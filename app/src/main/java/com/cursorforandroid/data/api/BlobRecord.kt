@@ -2,6 +2,7 @@ package com.cursorforandroid.data.api
 
 import com.cursorforandroid.data.api.proto.AgentSchemas
 import com.cursorforandroid.data.api.proto.ProtoWire
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.StepShape
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -87,7 +88,7 @@ object BlobRecord {
 
         fun unreadable(what: String) {
             missing.incrementAndGet()
-            last = ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "A blob Grok Build's GetBlobForAgentKV gave could not be read as $what.", path = ConnectRpc.path(HeadlessConversationApi.SERVICE, HeadlessConversationApi.BLOB_METHOD))
+            last = ConnectRpcException(200, ConnectRpcException.UNREADABLE_ANSWER, "A blob ${Brand.name}'s GetBlobForAgentKV gave could not be read as $what.", path = ConnectRpc.path(HeadlessConversationApi.SERVICE, HeadlessConversationApi.BLOB_METHOD))
         }
     }
 

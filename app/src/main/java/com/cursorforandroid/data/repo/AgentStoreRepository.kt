@@ -7,6 +7,7 @@ import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.data.auth.SessionUnavailableException
 import com.cursorforandroid.domain.AgentStoreKind
 import com.cursorforandroid.domain.AgentStoreRef
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.ContextDocument
 import com.cursorforandroid.domain.ContextEntry
@@ -196,12 +197,12 @@ class AgentStoreRepository(
 
         /** The words a failed store read shows; a method Cursor no longer offers is named as such rather than as an error. */
         fun failure(t: Throwable): VmRead.Failed = when (t) {
-            is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) VmRead.Failed(NEEDS_EXTENDED_MODE) else VmRead.Failed(t.message ?: "Grok Build couldn't start a session for this key.")
+            is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) VmRead.Failed(NEEDS_EXTENDED_MODE) else VmRead.Failed(t.message ?: "${Brand.name} couldn't start a session for this key.")
             is ConnectRpcException -> when {
                 t.httpCode == 404 || t.code == "unimplemented" -> VmRead.Failed(ENDPOINT_CHANGED, endpointChanged = true)
                 t.code == "not_found" -> VmRead.Failed("The store has no such file any more.")
-                t.code == "permission_denied" -> VmRead.Failed("Grok Build would not open this store for this account.")
-                else -> VmRead.Failed("Grok Build refused (${t.message}).")
+                t.code == "permission_denied" -> VmRead.Failed("${Brand.name} would not open this store for this account.")
+                else -> VmRead.Failed("${Brand.name} refused (${t.message}).")
             }
             is IOException -> VmRead.Failed(t.userMessage())
             else -> VmRead.Failed(t.message ?: "Something went wrong.")

@@ -1,17 +1,35 @@
 package com.cursorforandroid.ui.panel
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -21,15 +39,33 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.cursorforandroid.ui.components.AttachmentCounts
+import com.cursorforandroid.ui.components.rememberFilePicker
+import com.cursorforandroid.ui.components.rememberMediaPicker
+import com.cursorforandroid.ui.components.rememberPopoverAnchor
+import com.cursorforandroid.ui.compose.rememberComposerMenuActions
+import com.cursorforandroid.ui.compose.rememberComposerVoice
+import com.cursorforandroid.ui.conversation.ConversationViewModel
+import com.cursorforandroid.ui.home.ModelSheet
 import com.cursorforandroid.AppGraph
 import com.cursorforandroid.data.repo.AgentRepository
 import com.cursorforandroid.domain.Agent
@@ -37,11 +73,16 @@ import com.cursorforandroid.domain.RunStatus
 import com.cursorforandroid.domain.StorePath
 import com.cursorforandroid.domain.SubagentPlacement
 import com.cursorforandroid.domain.TranscriptPresenter
+import com.cursorforandroid.ui.components.ComposerBox
+import com.cursorforandroid.ui.components.CursorIcons
 import com.cursorforandroid.ui.components.FlatIconButton
 import com.cursorforandroid.ui.components.LocalMarkdownMedia
 import com.cursorforandroid.ui.components.MarkdownMediaContext
 import com.cursorforandroid.ui.components.ShimmerText
+import com.cursorforandroid.ui.components.StylusTextInput
+import com.cursorforandroid.ui.components.cursorSurface
 import com.cursorforandroid.ui.components.scrollEdgeFade
+import com.cursorforandroid.ui.components.stylusWriting
 import com.cursorforandroid.ui.conversation.LocalTranscriptControls
 import com.cursorforandroid.ui.conversation.OlderPagingEffect
 import com.cursorforandroid.ui.conversation.OlderTurnsRow
@@ -50,7 +91,10 @@ import com.cursorforandroid.ui.conversation.TranscriptControls
 import com.cursorforandroid.ui.conversation.TranscriptRowView
 import com.cursorforandroid.ui.conversation.workingCaption
 import com.cursorforandroid.ui.media.ConversationMedia
+import com.cursorforandroid.ui.theme.CursorDimens
 import com.cursorforandroid.ui.theme.CursorTheme
+import com.cursorforandroid.ui.theme.Motion
+import com.cursorforandroid.ui.theme.pressBounce
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -61,44 +105,156 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 
 /**
- * Another chat — a worker, a subagent, a side chat, the Project's coordinator — read beside this one, as its own tab:
- * a row with back, the chat's name and where it stands, and the way to open it as the conversation; under it the
- * chat's transcript as its own screen draws it, the newest turn at the bottom. Read-only: answering, stopping and
- * opening its files are the chat's own screen's, a tap away.
+ * Another chat — a worker, a subagent, a side chat, the Project's coordinator — beside this one, as its own tab, the
+ * way the desktop opens a subagent in a pane: the chat's transcript as its own screen draws it, the newest turn at the
+ * bottom, and along the bottom the same composer the chat docks, to message it or stop it without leaving this chat.
+ * The tab's chip already names it, so there is no title row.
  */
 @Composable
 internal fun AgentTab(tab: PanelTab.Agent, state: PanelState, actions: PanelActions, modifier: Modifier = Modifier) {
     val graph = LocalPanelGraph.current
     val agent = state.tabAgents[tab.agentId]
     Column(modifier.fillMaxSize().testTag("agent-tab")) {
-        AgentTabBar(agent, onBack = actions::back, onOpenChat = { actions.openAgentAsChat(tab.agentId) })
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            if (graph == null) {
+                PanelNote("The transcript opens here inside a running conversation.", Modifier.padding(vertical = 8.dp))
+            } else {
+                AgentTranscript(graph, tab.agentId, agent, actions)
+            }
+        }
         if (graph == null) {
-            PanelNote("The transcript opens here inside a running conversation.", Modifier.padding(vertical = 8.dp))
+            AgentComposer(
+                agentId = tab.agentId,
+                modelLabel = agent?.modelName,
+                running = agent?.isRunning == true,
+                onSend = { actions.sendToAgent(tab.agentId, it) },
+                onStop = { actions.stopAgent(tab.agentId) },
+            )
         } else {
-            AgentTranscript(graph, tab.agentId, agent, actions)
+            ChatComposer(graph, tab.agentId, onStop = { actions.stopAgent(tab.agentId) })
         }
     }
 }
 
+/**
+ * The composer the chat's own screen docks, on that chat's own view model: its draft, "+" with its pickers, the
+ * model chip and its sheet, the mode pill, `/` commands, dictation and Stop, so writing to a subagent here is writing
+ * to it in its chat.
+ */
 @Composable
-private fun AgentTabBar(agent: Agent?, onBack: () -> Unit, onOpenChat: () -> Unit) {
-    val colors = CursorTheme.colors
-    val type = CursorTheme.typography
-    TabBar(
-        onBack = onBack,
-        height = AgentBarHeight,
-        trailing = {
-            FlatIconButton(PanelIcons.ArrowUpRight, "Open chat", onClick = onOpenChat, size = 32.dp, iconSize = 15.dp, tint = colors.iconSecondary, modifier = Modifier.testTag("agent-tab-open"))
-        },
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(agent?.name ?: "Agent", style = type.baseMedium, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("agent-tab-title"))
-            agentCaption(agent)?.let { caption ->
-                Text(caption, style = type.small, color = colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-        }
+private fun ChatComposer(graph: AppGraph, agentId: String, onStop: () -> Unit) {
+    val viewModel: ConversationViewModel = viewModel(key = "conversation-$agentId", factory = ConversationViewModel.Factory(graph, agentId))
+    val draft by viewModel.draftText.collectAsStateWithLifecycle()
+    val presented by viewModel.presented.collectAsStateWithLifecycle()
+    val attachments by viewModel.pendingAttachments.collectAsStateWithLifecycle()
+    val files by viewModel.pendingFiles.collectAsStateWithLifecycle()
+    val fileUploads by viewModel.fileUploads.collectAsStateWithLifecycle()
+    val uploadHint by viewModel.uploadHint.collectAsStateWithLifecycle()
+    val picker by viewModel.modelPicker.collectAsStateWithLifecycle()
+    val commands by viewModel.commands.collectAsStateWithLifecycle()
+    val capabilities by viewModel.capabilities.collectAsStateWithLifecycle()
+    val agent by viewModel.agent.collectAsStateWithLifecycle()
+    val isDemo = graph.session.isDemo
+    val archived = agent?.isArchived == true
+    val running = presented.state.let { it.runStatus?.isActive == true || it.isStreaming }
+    val extendedFiles = capabilities.promptFiles && !isDemo
+    val counts = AttachmentCounts.of(attachments, files)
+    val pickMedia = rememberMediaPicker(
+        extended = extendedFiles,
+        counts = counts,
+        onPickedImages = viewModel::addAttachments,
+        onPickedFiles = viewModel::addFiles,
+        onError = viewModel::showMessage,
+    )
+    val pickFiles = rememberFilePicker(counts = counts, onPickedFiles = viewModel::addFiles, onError = viewModel::showMessage)
+    val plusMenu = rememberComposerMenuActions(graph, onPickMedia = pickMedia, onPickFiles = if (extendedFiles) pickFiles else null)
+    val voice = rememberComposerVoice(graph)
+    val modelAnchor = rememberPopoverAnchor()
+    var modelSheet by rememberSaveable(agentId) { mutableStateOf(false) }
+    ComposerBox(
+        value = draft,
+        onValueChange = viewModel::setDraft,
+        placeholder = if (archived) "Unarchive to follow up" else "Add a follow-up",
+        onSend = { viewModel.submit() },
+        canSend = (draft.isNotBlank() || attachments.isNotEmpty() || files.isNotEmpty()) && !archived,
+        isRunning = running,
+        onStop = onStop,
+        plusMenu = plusMenu,
+        commands = commands,
+        attachments = attachments,
+        onRemoveAttachment = viewModel::removeAttachment,
+        onAddAttachments = viewModel::addAttachments,
+        onAttachmentError = viewModel::showMessage,
+        files = files,
+        onRemoveFile = viewModel::removeFile,
+        fileUploads = fileUploads,
+        onRetryFile = viewModel::retryFile,
+        sendHint = uploadHint,
+        mediaAgentId = agentId,
+        media = graph.media,
+        modelLabel = picker.chipLabel,
+        onModel = if (archived) null else ({ modelSheet = true }),
+        modelAnchor = modelAnchor,
+        modePill = picker.modePill,
+        onModePill = viewModel::setModePill,
+        extendedModes = capabilities.agentModes && !isDemo,
+        models = picker.models,
+        currentModel = picker.selected,
+        onPickModel = if (archived) null else ({ viewModel.selectModel(it.model, it.variant) }),
+        voice = voice.takeUnless { archived },
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = CursorDimens.composerGutter)
+            .padding(top = 6.dp, bottom = CursorDimens.composerGutter)
+            .testTag("agent-composer"),
+    )
+    if (modelSheet) {
+        ModelSheet(
+            models = picker.models,
+            selectedModel = picker.selected?.model,
+            selectedVariant = picker.selected?.variant,
+            loading = picker.isLoading,
+            unavailable = picker.unavailable,
+            onRefresh = viewModel::refreshModels,
+            onSelect = viewModel::selectModel,
+            onDismiss = { modelSheet = false },
+            pinnedIds = picker.pinnedModelIds,
+            onTogglePin = viewModel::togglePinnedModel,
+            anchor = modelAnchor,
+        )
     }
 }
+
+/**
+ * Without the app's graph (a test's panel alone), the same composer box over the panel's own send and stop.
+ * The tab's composer: the chat's own composer box, the same one the conversation docks, so a message to another chat
+ * reads and sends the way one to this chat does; stop while that chat is working and nothing is typed.
+ */
+@Composable
+private fun AgentComposer(agentId: String, modelLabel: String?, running: Boolean, onSend: (String) -> Unit, onStop: () -> Unit) {
+    var text by rememberSaveable(agentId) { mutableStateOf("") }
+    ComposerBox(
+        value = text,
+        onValueChange = { text = it },
+        placeholder = "Add a follow-up",
+        onSend = {
+            val message = text.trim()
+            if (message.isNotEmpty()) {
+                onSend(message)
+                text = ""
+            }
+        },
+        isRunning = running,
+        onStop = onStop,
+        modelLabel = modelLabel,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = CursorDimens.composerGutter)
+            .padding(top = 6.dp, bottom = CursorDimens.composerGutter)
+            .testTag("agent-composer"),
+    )
+}
+
 
 /** Where the chat stands, then its repository and branch: "Running · cursor-for-android · cursor/icons-c930". */
 internal fun agentCaption(agent: Agent?): String? {
@@ -252,5 +408,3 @@ private fun rememberLinkedAgents(agents: AgentRepository): LinkedAgents {
     return remember(agents, asked, rows) { LinkedAgents(agents, asked, rows) }
 }
 
-/** The agent tab's second row, a line taller than a file's: the chat's name over where it stands. */
-private val AgentBarHeight = 48.dp

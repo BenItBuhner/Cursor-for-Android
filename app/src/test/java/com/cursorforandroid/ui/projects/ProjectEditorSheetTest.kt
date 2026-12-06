@@ -97,14 +97,14 @@ class ProjectEditorSheetTest {
                 )
             }
         }
-        waitFor(if (target is ProjectEditorTarget.Create) "New Project" else "Edit Project")
+        waitFor(if (target is ProjectEditorTarget.Create) "Create Project" else "Edit Project")
     }
 
     private fun waitFor(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
 
     private fun waitGone(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isEmpty() }
 
-    private fun create() = compose.onNode(hasText("Create") and hasClickAction())
+    private fun create() = compose.onNode(hasText("Create Project") and hasClickAction())
 
     /** A repository's row in the picker, not the step's list of confirmed ones behind it. */
     private fun waitForModelPicker() = compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag(MODEL_PICKER_TAG)).fetchSemanticsNodes().isNotEmpty() }
@@ -117,7 +117,7 @@ class ProjectEditorSheetTest {
 
     /** Opens the repository picker, taps [names] in order and confirms them with Done. */
     private fun confirmRepositories(vararg names: String) {
-        compose.onNode(hasText("Choose repositories") and hasClickAction()).performScrollTo().performClick()
+        compose.onNode(hasText("Choose repositories") and hasClickAction()).performClick()
         waitFor("Search repositories")
         names.forEach { choice(it).performClick() }
         compose.onNodeWithTag("repo-picker-done").performClick()
@@ -152,7 +152,7 @@ class ProjectEditorSheetTest {
         show(ProjectEditorTarget.Create, name = "Billing launch")
 
         // Picked, then cancelled: nothing is kept, and Create stays off.
-        compose.onNode(hasText("Choose repositories") and hasClickAction()).performScrollTo().performClick()
+        compose.onNode(hasText("Choose repositories") and hasClickAction()).performClick()
         waitFor("Search repositories")
         compose.onNodeWithText("Pick at least one").assertIsDisplayed()
         compose.onNodeWithTag("repo-picker-done").assertIsNotEnabled()
@@ -165,16 +165,14 @@ class ProjectEditorSheetTest {
         create().assertIsNotEnabled()
         assertThat(compose.onAllNodesWithText("infra").fetchSemanticsNodes()).isEmpty()
 
-        // Picked in order and confirmed: listed on the step, counted, and sent in that order.
+        // Picked in order and confirmed: named on the Workspace row, and sent in that order.
         confirmRepositories("web", "billing")
-        compose.onNodeWithText("2 selected").assertIsDisplayed()
-        compose.onNodeWithText("web").assertIsDisplayed()
-        compose.onNodeWithText("billing").assertIsDisplayed()
+        compose.onNodeWithText("web, billing").assertIsDisplayed()
         create().performClick()
         assertThat(results.single().repoUrls).containsExactly("https://github.com/acme/web", "https://github.com/acme/billing").inOrder()
 
-        // Reopened, the picker starts on what was confirmed; the list searches, refreshes, and unpicks.
-        compose.onNode(hasText("Change repositories") and hasClickAction()).performScrollTo().performClick()
+        // Reopened from the Workspace row, the picker starts on what was confirmed.
+        compose.onNodeWithTag("project-repos").performClick()
         waitFor("Search repositories")
         choice("web").assertIsSelected()
         choice("infra").assertIsNotSelected()
@@ -194,14 +192,18 @@ class ProjectEditorSheetTest {
     @Test
     fun `the look opens on the suggested one, the preview follows each pick, and the catalog finds any icon`() {
         show(ProjectEditorTarget.Create, name = "Billing launch")
-        compose.onNodeWithContentDescription("Preview: Code icon in Blue").assertExists()
+        confirmRepositories("web")
+        // The look is a tap on the icon beside the name away, as on the desktop's form.
+        compose.onNodeWithContentDescription("Edit project icon: Code icon in Blue").performClick()
+        waitFor("Project icon")
+        compose.onNodeWithContentDescription("Edit project icon: Code icon in Blue").assertExists()
         compose.onNodeWithContentDescription("Colour Blue").assertIsSelected()
         compose.onNodeWithContentDescription("Icon Code").assertIsSelected()
 
         compose.onNodeWithContentDescription("Colour Purple").performScrollTo().performClick()
         compose.onNodeWithContentDescription("Colour Purple").assertIsSelected()
         compose.onNodeWithContentDescription("Icon Terminal").performScrollTo().performClick()
-        compose.onNodeWithContentDescription("Preview: Terminal icon in Purple").assertExists()
+        compose.onNodeWithContentDescription("Edit project icon: Terminal icon in Purple").assertExists()
 
         // Not among the suggestions: found in the catalog, and then shown first among them, chosen.
         assertThat(compose.onAllNodes(hasContentDescription("Icon Rocket")).fetchSemanticsNodes()).isEmpty()
@@ -211,9 +213,8 @@ class ProjectEditorSheetTest {
         compose.onNodeWithContentDescription("Icon Rocket").performClick()
         waitGone("All icons")
         compose.onNodeWithContentDescription("Icon Rocket").assertIsSelected()
-        compose.onNodeWithContentDescription("Preview: Rocket icon in Purple").assertExists()
+        compose.onNodeWithContentDescription("Edit project icon: Rocket icon in Purple").assertExists()
 
-        confirmRepositories("web")
         create().performClick()
         assertThat(results.single().appearance).isEqualTo(ProjectAppearance("rocket", "purple"))
     }
@@ -259,7 +260,7 @@ class ProjectEditorSheetTest {
     fun `the Model row opens on the composer's default and the picker changes it, Auto included`() {
         show(ProjectEditorTarget.Create, name = "Billing launch", models = catalog, defaultModel = ModelChoice(sonnet, sonnet.variants.first()))
         confirmRepositories("web")
-        compose.onNodeWithTag("project-model").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("project-model").assertIsDisplayed()
         compose.onNodeWithText("Claude 4.5 Sonnet").assertIsDisplayed()
 
         compose.onNodeWithTag("project-model").performClick()
@@ -285,9 +286,7 @@ class ProjectEditorSheetTest {
     fun `with no model list the row says Auto and the Project is created with none named, which the account reads as Auto`() {
         show(ProjectEditorTarget.Create, name = "Billing launch")
         confirmRepositories("web")
-        compose.onNodeWithTag("project-model").performScrollTo()
         compose.onNodeWithText("Auto").assertIsDisplayed()
-        compose.onNodeWithText("Grok Build picks the model for each task").assertIsDisplayed()
         create().performClick()
         assertThat(results.single().model).isNull()
         assertThat(results.single().accountModel).isNull()

@@ -155,7 +155,11 @@ object DefaultPanelSections {
         content = { state, actions -> UsageSection(state, actions) },
     )
 
-    val all: List<PanelSection> = listOf(header, pendingQuestion, changes, pullRequest, files, artifacts, sideChats, project, usage)
+    /**
+     * What the panel draws. The Overview ([header]) and [usage] are kept out, as the desktop's panel has neither: its
+     * apps list opens the chat's changes, pull request and files, and the chat's own header already names the rest.
+     */
+    val all: List<PanelSection> = listOf(pendingQuestion, changes, pullRequest, files, artifacts, sideChats, project)
 
     /** Extended mode can open the pull request from here (`MakePRBackgroundComposer`) for a chat with a branch on a repository. */
     fun canCreatePullRequest(capabilities: Capabilities, state: PanelState): Boolean {

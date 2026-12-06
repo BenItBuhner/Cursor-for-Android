@@ -96,9 +96,21 @@ object CursorDimens {
      * on the grid to look the same size (the composer's microphone).
      */
     val roundButtonGlyph = 17.dp
-    /** Composer box: 640px max, 12px padding. */
+    /** Composer box: 640px max. */
     val composerMaxWidth = 640.dp
-    val composerPadding = 12.dp
+    /**
+     * Between the composer's edge and what sits inside it: the "+", the model picker and send in the footer, and
+     * the field above them. 10dp rather than the web's 12px (Bennett, 2026-12-06): the controls sit a little closer
+     * to the edge, so the corner that wraps the send disc ([composerRadius]) comes down from 24dp to 22dp.
+     */
+    val composerPadding = 10.dp
+    /**
+     * Inside a card docked over the composer (a queued follow-up, the goal, a load notice, the voice tray): the
+     * composer's old 12dp, kept apart from [composerPadding] so the cards look exactly as they did when the
+     * composer's padding came down. Only how far in they stand changes, with the composer's radius
+     * (`composerDockInset`).
+     */
+    val dockedCardPadding = 12.dp
     /**
      * The widest a screen's content column gets in a pane wider than a phone — Settings and its pages, What's new, a
      * widget's settings, the share picker — centred, [pageGutter] clear of the pane's sides (`Modifier.contentColumn`).
@@ -141,17 +153,16 @@ object CursorDimens {
     val composerTextInset = 4.dp
     /**
      * Composer corner radius, concentric with the round buttons in its footer. Each disc sits [composerPadding] in
-     * from the side and, once the footer's 2dp of centring is added to the 10dp bottom padding, [composerPadding]
-     * up from the bottom, so its centre is `roundButton / 2 + composerPadding` from both edges. A corner arc of
-     * that radius shares the disc's centre: a constant 12dp ring of surface between the disc and the edge, and no
-     * tight corner fighting the circle. The web's 12px radius reads as a pinched corner against a 24px disc.
+     * from the side and, once the footer's 2dp of centring is added to the `composerPadding - 2dp` bottom padding,
+     * [composerPadding] up from the bottom, so its centre is `roundButton / 2 + composerPadding` from both edges. A
+     * corner arc of that radius shares the disc's centre: a constant [composerPadding] ring of surface between the
+     * disc and the edge, and no tight corner fighting the circle. The web's 12px radius reads as a pinched corner against a 24px disc.
      */
     val composerRadius = roundButton / 2 + composerPadding
     /**
      * Popup menus. The corner is the composer's less the [composerPadding] the "+" disc stands in from its side:
      * the "+" menu's start edge drops from that disc, so its corners bend on the same verticals as the composer's,
-     * as the cards docked over the box do (`composerDockInset`). It is the docked cards' radius, and every other
-     * menu wears it too.
+     * as the cards docked over the box do (`composerDockInset`). Every other menu wears it too.
      */
     val menuRadius = composerRadius - composerPadding
     /** Between a menu's edge and its rows' press highlights: above the first row, below the last, beside each. */

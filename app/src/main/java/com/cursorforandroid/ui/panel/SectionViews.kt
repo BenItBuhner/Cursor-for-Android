@@ -41,6 +41,7 @@ import com.cursorforandroid.domain.Agent
 import com.cursorforandroid.domain.AgentParentKind
 import com.cursorforandroid.domain.AgentUsage
 import com.cursorforandroid.domain.Artifact
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.ChangedFile
 import com.cursorforandroid.domain.ChangedFileStatus
@@ -160,13 +161,15 @@ private fun environmentLabel(agent: Agent): String = when (agent.envType) {
  */
 @Composable
 private fun MachineFact(state: PanelState, actions: PanelActions) {
-    val value = when (val machine = state.machine) {
-        RemoteLoad.Idle, RemoteLoad.Loading -> "Checking the machine…"
-        is RemoteLoad.Failed -> "Couldn't read the machine: ${machine.message}"
-        is RemoteLoad.Unsupported -> machine.reason
-        is RemoteLoad.Loaded -> machine.value.label(state.agentId)
-    }
-    FactRow("Machine", value, onClick = { actions.loadMachine(force = true) }, modifier = Modifier.testTag("machine-fact"))
+    FactRow("Machine", machineLabel(state), onClick = { actions.loadMachine(force = true) }, modifier = Modifier.testTag("machine-fact"))
+}
+
+/** What the fleet endpoint says of a Remote Control chat's machine, as its row in the panel reads. */
+internal fun machineLabel(state: PanelState): String = when (val machine = state.machine) {
+    RemoteLoad.Idle, RemoteLoad.Loading -> "Checking the machine…"
+    is RemoteLoad.Failed -> "Couldn't read the machine: ${machine.message}"
+    is RemoteLoad.Unsupported -> machine.reason
+    is RemoteLoad.Loaded -> machine.value.label(state.agentId)
 }
 
 /**
@@ -277,7 +280,7 @@ internal fun ChangesSection(state: PanelState, actions: PanelActions) {
 
 /** Under the stream's own changes: the account's diff of the branch on its way, or why it could not be read. */
 @Composable
-private fun BranchDiffNote(state: PanelState) {
+internal fun BranchDiffNote(state: PanelState) {
     when (val branch = state.diff) {
         RemoteLoad.Loading -> LoadingRow("Reading the branch's diff…")
         is RemoteLoad.Failed -> PanelNote("The branch's own diff could not be read: ${branch.message}")
@@ -462,7 +465,7 @@ private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct
  * [DefaultPanelSections.canCreatePullRequest]); a chat with no branch has nothing to open one from.
  */
 @Composable
-private fun CreatePullRequestRow(state: PanelState, actions: PanelActions) {
+internal fun CreatePullRequestRow(state: PanelState, actions: PanelActions) {
     val agent = state.agent ?: return
     if (!state.capabilities.scmPullRequests || state.isDemo) return
     if (!agent.hasBranch || agent.repoUrl == null) {
@@ -473,10 +476,10 @@ private fun CreatePullRequestRow(state: PanelState, actions: PanelActions) {
         RemoteLoad.Idle -> Row(Modifier.padding(horizontal = PanelGutter, vertical = 6.dp)) {
             CursorButton("Create pull request", actions::createPullRequest, icon = CursorIcons.GitPullRequest, height = 30.dp, modifier = Modifier.testTag("create-pull-request"))
         }
-        RemoteLoad.Loading -> LoadingRow("Asking Grok Build to open the pull request…")
+        RemoteLoad.Loading -> LoadingRow("Asking ${Brand.name} to open the pull request…")
         is RemoteLoad.Failed -> FailedRow(creation.message, onRetry = if (creation.retryable) actions::createPullRequest else null)
         is RemoteLoad.Unsupported -> UnsupportedRow(creation.reason, creation.url, actions::openUrl)
-        is RemoteLoad.Loaded -> PanelRow("Pull request opened", icon = CursorIcons.Check, iconTint = CursorTheme.colors.green, subtitle = creation.value.ifBlank { "Grok Build is opening it; the chat row follows." }, onClick = creation.value.takeIf { it.isNotBlank() }?.let { url -> { actions.openUrl(url) } })
+        is RemoteLoad.Loaded -> PanelRow("Pull request opened", icon = CursorIcons.Check, iconTint = CursorTheme.colors.green, subtitle = creation.value.ifBlank { "${Brand.name} is opening it; the chat row follows." }, onClick = creation.value.takeIf { it.isNotBlank() }?.let { url -> { actions.openUrl(url) } })
     }
 }
 
@@ -508,7 +511,7 @@ private fun PullRequestDescription(body: String) {
 private const val DESCRIPTION_FOLD_LINES = 12
 
 @Composable
-private fun CheckRow(check: CheckRun, onOpen: (() -> Unit)?) {
+internal fun CheckRow(check: CheckRun, onOpen: (() -> Unit)?) {
     val colors = CursorTheme.colors
     val (icon, tint) = when {
         check.isPending -> CursorIcons.Clock to colors.orange
@@ -580,7 +583,7 @@ private fun TabChip(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun TouchedFiles(state: PanelState, actions: PanelActions) {
+internal fun TouchedFiles(state: PanelState, actions: PanelActions) {
     val touched = state.content.touched
     if (touched.isEmpty()) {
         EmptyRow("Nothing touched yet")
@@ -618,7 +621,7 @@ private fun TouchedFiles(state: PanelState, actions: PanelActions) {
 }
 
 @Composable
-private fun RepositoryBrowser(state: PanelState, actions: PanelActions) {
+internal fun RepositoryBrowser(state: PanelState, actions: PanelActions) {
     val browser = state.browser
     val agent = state.agent
     val colors = CursorTheme.colors

@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.cursorforandroid.domain.Capabilities
@@ -58,7 +60,9 @@ class SectionHeaderAlignmentTest {
         // Extended, with side chats: every section is there and every one has a hint, of a different length each.
         val state = PanelFixtures.withSideChats().copy(expandedSections = PanelSectionId.entries.associateWith { false })
         show(state)
-        val shown = PanelRegistry.default().shown(Capabilities.EXTENDED, state)
+        // Changes, the pull request and Files are tabs of the strip, not folds of the Overview.
+        val tabbed = setOf(PanelSectionId.Changes, PanelSectionId.PullRequest, PanelSectionId.Files)
+        val shown = PanelRegistry.default().shown(Capabilities.EXTENDED, state).filterNot { it.id in tabbed }
         assertThat(shown.map { it.hint(state) }).doesNotContain(null)
         // The header's node is the tappable row, padding included: the hint stops one gap, one chevron and the row's
         // end padding short of its end edge — and the row spans the panel.
@@ -71,27 +75,26 @@ class SectionHeaderAlignmentTest {
             hint.right
         }
         assertThat(rightEdges.max() - rightEdges.min()).isAtMost(1.5f)
-        // A header without a hint puts its chevron in the same place: nothing sits between the title and the edge.
-        val bare = state.copy(usage = RemoteLoad.Idle)
-        assertThat(PanelRegistry.default()[PanelSectionId.Usage]!!.hint(bare)).isNull()
     }
 
     @Test
     fun `a long hint is capped and ellipsised, the title keeps its room, and the end edge still holds`() {
         val long = PanelSection(
-            id = PanelSectionId.Header,
+            id = PanelSectionId.Artifacts,
             icon = CursorIcons.Layers,
             hint = { "Open · checks running · 14 of 16 checks passed · review requested from four teammates" },
             content = { _, _ -> },
         )
-        val state = PanelFixtures.loaded().copy(expandedSections = mapOf(PanelSectionId.Header to false))
+        val state = PanelFixtures.loaded().copy(expandedSections = mapOf(PanelSectionId.Artifacts to false))
         show(state, PanelRegistry(listOf(long)))
-        val header = bounds("section-Header")
-        val hint = bounds("section-hint-Header")
+        val header = bounds("section-Artifacts")
+        val hint = bounds("section-hint-Artifacts")
         assertThat(hint.width).isWithin(1.5f).of(px(HintMaxWidth.value))
         assertThat(header.right - hint.right).isWithin(1.5f).of(px((HeaderEndPadding + HintChevronGap + ChevronSize).value))
-        compose.onNodeWithText("Overview", useUnmergedTree = true).assertIsDisplayed()
-        val title = compose.onNodeWithText("Overview", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val sectionTitle = hasText("Artifacts") and hasAnyAncestor(hasTestTag("section-Artifacts"))
+        val titleNode = compose.onNode(sectionTitle, useUnmergedTree = true)
+        titleNode.assertIsDisplayed()
+        val title = titleNode.fetchSemanticsNode().boundsInRoot
         assertThat(title.width).isGreaterThan(px(60f))
         assertThat(title.right).isAtMost(hint.left)
     }

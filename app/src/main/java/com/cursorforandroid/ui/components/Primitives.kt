@@ -81,6 +81,8 @@ import com.cursorforandroid.domain.ProjectAppearance
 import com.cursorforandroid.domain.PullRequestState
 import com.cursorforandroid.ui.theme.CursorDimens
 import com.cursorforandroid.ui.theme.CursorTheme
+import com.cursorforandroid.ui.theme.Motion
+import com.cursorforandroid.ui.theme.pressBounce
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -116,9 +118,15 @@ fun Modifier.hitTestBoundary(): Modifier = this.pointerInput(Unit) {
 }
 
 @Composable
-fun Modifier.pressable(onClick: () -> Unit, shape: Shape, enabled: Boolean = true, role: Role? = Role.Button): Modifier {
+fun Modifier.pressable(
+    onClick: () -> Unit,
+    shape: Shape,
+    enabled: Boolean = true,
+    role: Role? = Role.Button,
+    pressScale: Float = Motion.PRESS_ROW,
+): Modifier {
     val interaction = remember { MutableInteractionSource() }
-    return this.clip(shape).clickable(
+    return this.pressBounce(interaction, pressScale).clip(shape).clickable(
         interactionSource = interaction,
         indication = ripple(color = CursorTheme.colors.base, bounded = true),
         enabled = enabled,
@@ -184,6 +192,7 @@ fun TouchTarget(
         Box(
             Modifier
                 .size(size)
+                .pressBounce(interaction, Motion.PRESS_ICON)
                 .clip(shape)
                 .indication(interaction, ripple(color = CursorTheme.colors.base, bounded = true)),
             contentAlignment = Alignment.Center,
@@ -354,13 +363,14 @@ fun CursorToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier:
     val colors = CursorTheme.colors
     val haptics = rememberHaptics()
     val track by animateColorAsState(if (checked) colors.green else colors.fillMedium, tween(160), label = "track")
-    val knobOffset by animateDpAsState(if (checked) 18.dp else 2.dp, label = "knob")
+    // The knob springs across and overshoots a touch before settling: the switch is felt to flip, not to slide.
+    val knobOffset by animateDpAsState(if (checked) 18.dp else 2.dp, Motion.bouncy(), label = "knob")
     Box(
         modifier
             .size(width = 36.dp, height = 20.dp)
             .alpha(if (enabled) 1f else 0.4f)
             .background(track, CircleShape)
-            .pressable({ haptics.toggle(!checked); onCheckedChange(!checked) }, CircleShape, enabled = enabled, role = Role.Switch)
+            .pressable({ haptics.toggle(!checked); onCheckedChange(!checked) }, CircleShape, enabled = enabled, role = Role.Switch, pressScale = Motion.PRESS_BUTTON)
             // On / off for TalkBack (and for tests that wait for the switch itself, not the preference behind it).
             .semantics { toggleableState = ToggleableState(checked) },
     ) {
@@ -709,10 +719,14 @@ fun CursorButton(
         enabled -> colors.textPrimary
         else -> colors.textQuaternary
     }
+    val interaction = remember { MutableInteractionSource() }
     Row(
         modifier
+            // The whole button gives under the finger, its surface with it, and bounces back on release.
+            .pressBounce(interaction, Motion.PRESS_BUTTON)
             .cursorSurface(fill, border, shape)
-            .pressable(onClick, shape, enabled = enabled)
+            .clip(shape)
+            .clickable(interactionSource = interaction, indication = ripple(color = colors.base, bounded = true), enabled = enabled, role = Role.Button, onClick = onClick)
             .height(height)
             .padding(horizontal = 14.dp),
         horizontalArrangement = Arrangement.Center,

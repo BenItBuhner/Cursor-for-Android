@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import com.cursorforandroid.AppGraph
 import com.cursorforandroid.data.api.userMessage
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.ui.components.CursorIcons
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -56,7 +57,7 @@ fun SendDiagnosticsRow(graph: AppGraph, enabled: Boolean = true, send: (suspend 
 }
 
 object SendDiagnosticsCopy {
-    const val TITLE = "Send to the Grok Build for Android Project"
+    val TITLE: String get() = "Send to the ${Brand.name} for Android Project"
     const val SUBTITLE = "Writes both exports to its shared context."
     const val SENT = "Sent to the Project: "
     const val FAILED = "Not sent: "

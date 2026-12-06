@@ -394,7 +394,7 @@ private class TopClip(private val height: Float) : Shape {
 @Composable
 private fun StackHandle(count: Int, collapsed: Boolean, visible: Boolean, turn: () -> Float, onToggle: () -> Unit) {
     val colors = CursorTheme.colors
-    val end = composerDockInset(CursorTheme.shapes.xl).end + CursorDimens.composerPadding - 6.dp
+    val end = composerDockInset(CursorTheme.shapes.xl).end + CursorDimens.dockedCardPadding - 6.dp
     val action = if (collapsed) "Show all $count queued follow-ups" else "Stack queued follow-ups"
     Box(Modifier.padding(end = end)) {
         if (!visible) return@Box

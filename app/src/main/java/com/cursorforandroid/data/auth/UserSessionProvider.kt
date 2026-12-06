@@ -3,6 +3,7 @@ package com.cursorforandroid.data.auth
 import com.cursorforandroid.data.api.ConnectRpc
 import com.cursorforandroid.data.api.CursorJson
 import com.cursorforandroid.data.api.await
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.util.AppClock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -58,7 +59,7 @@ class UserSessionProvider(
 
     override suspend fun accessToken(): String {
         if (!sessionAllowed()) {
-            throw SessionUnavailableException("Extended mode is off, so Grok Build's account service isn't used.", SessionUnavailableException.EXTENDED_MODE_OFF)
+            throw SessionUnavailableException("Extended mode is off, so ${Brand.name}'s account service isn't used.", SessionUnavailableException.EXTENDED_MODE_OFF)
         }
         load()?.takeIf { it.isUsable() }?.let { return it.accessToken }
         return mutex.withLock {
@@ -89,14 +90,14 @@ class UserSessionProvider(
         val response = try {
             client.newCall(request).await()
         } catch (e: IOException) {
-            throw SessionUnavailableException("Couldn't reach Grok Build to renew your account session.", cause = e)
+            throw SessionUnavailableException("Couldn't reach ${Brand.name} to renew your account session.", cause = e)
         }
         response.use { r ->
             val text = r.body?.string().orEmpty()
             val dto = runCatching { CursorJson.decodeFromString(RefreshResponseDto.serializer(), text) }.getOrNull()
             if (dto?.shouldLogout == true || r.code in REFUSED_CODES) throw ended()
             val access = dto?.accessToken?.takeIf { it.isNotBlank() }
-                ?: throw SessionUnavailableException("Grok Build couldn't renew your account session (HTTP ${r.code}).")
+                ?: throw SessionUnavailableException("${Brand.name} couldn't renew your account session (HTTP ${r.code}).")
             // The desktop's rule: a refresh that names no new refresh token leaves the access token as the next one.
             val next = Stored(access, dto.refreshToken?.takeIf { it.isNotBlank() } ?: access)
             refused = null
@@ -108,13 +109,13 @@ class UserSessionProvider(
     private fun ended(): SessionUnavailableException {
         clear()
         return SessionUnavailableException(
-            "Your Grok Build account needs to be connected again for calls.",
+            "Your ${Brand.name} account needs to be connected again for calls.",
             SessionUnavailableException.NO_ACCOUNT_SESSION,
         )
     }
 
     private fun notConnected() = SessionUnavailableException(
-        "Calls use your Grok Build account. Connect it once in the browser.",
+        "Calls use your ${Brand.name} account. Connect it once in the browser.",
         SessionUnavailableException.NO_ACCOUNT_SESSION,
     )
 

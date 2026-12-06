@@ -3,6 +3,7 @@ package com.cursorforandroid.data.api
 import com.cursorforandroid.data.auth.SessionTokenProvider
 import com.cursorforandroid.domain.AgentMode
 import com.cursorforandroid.domain.AgentSource
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.Goal
 import com.cursorforandroid.domain.GoalStatus
 import com.cursorforandroid.domain.InteractionResolution
@@ -340,7 +341,7 @@ class SteeringApi(
      */
     private fun OutcomeDto.require(method: String) {
         val refused = success == false || !errorMessage.isNullOrBlank()
-        if (refused) throw ConnectRpcException(200, null, errorMessage?.takeIf { it.isNotBlank() } ?: "Grok Build refused $method.")
+        if (refused) throw ConnectRpcException(200, null, errorMessage?.takeIf { it.isNotBlank() } ?: "${Brand.name} refused $method.")
     }
 
     // Request fields carry no defaults on purpose where the wire needs them: CursorJson does not encode defaults.

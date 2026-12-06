@@ -15,6 +15,7 @@ import com.cursorforandroid.data.api.PullRequestCreationApi
 import com.cursorforandroid.data.api.ScmPullRequestApi
 import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.data.auth.SessionUnavailableException
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.AgentUsage
 import com.cursorforandroid.domain.Capabilities
@@ -158,7 +159,7 @@ class ReviewRepository(
             when {
                 created.succeeded -> Result.success(created)
                 !created.hasCommits -> Result.failure(IOException("The branch has no commits yet, so there is nothing to open a pull request from."))
-                else -> Result.failure(IOException(created.error ?: "Grok Build opened no pull request."))
+                else -> Result.failure(IOException(created.error ?: "${Brand.name} opened no pull request."))
             }
         } catch (e: CancellationException) {
             throw e
@@ -225,11 +226,11 @@ class ReviewRepository(
     }
 
     private fun failure(t: Throwable): PullRequestLoad = when (t) {
-        is SessionUnavailableException -> PullRequestLoad.Failed(if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "Grok Build couldn't start a session for this key.", notFound = t.isPermanent)
+        is SessionUnavailableException -> PullRequestLoad.Failed(if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "${Brand.name} couldn't start a session for this key.", notFound = t.isPermanent)
         is ConnectRpcException -> when {
             t.httpCode == 404 || t.code == "unimplemented" -> PullRequestLoad.Failed(ENDPOINT_CHANGED, notFound = true)
-            t.code == "not_found" -> PullRequestLoad.Failed("Grok Build has no record of this pull request.", notFound = true)
-            else -> PullRequestLoad.Failed("Grok Build refused (${t.message}).")
+            t.code == "not_found" -> PullRequestLoad.Failed("${Brand.name} has no record of this pull request.", notFound = true)
+            else -> PullRequestLoad.Failed("${Brand.name} refused (${t.message}).")
         }
         is OriginTokenMissingException -> PullRequestLoad.Unsupported(ScmHost.Origin, "Origin pull requests open in the browser.")
         is OriginApiException -> if (t.isUnauthorized) PullRequestLoad.Unsupported(ScmHost.Origin, "Origin refused the token this app holds.") else PullRequestLoad.Failed(t.message ?: "Origin could not be read.", notFound = t.isNotFound)
@@ -282,8 +283,8 @@ class ReviewRepository(
 
     /** What the message of a failed usage or contents read should say. */
     fun describe(t: Throwable): String = when (t) {
-        is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "Grok Build couldn't start a session for this key."
-        is ConnectRpcException -> if (t.httpCode == 404 || t.code == "unimplemented") ENDPOINT_CHANGED else "Grok Build refused (${t.message})."
+        is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "${Brand.name} couldn't start a session for this key."
+        is ConnectRpcException -> if (t.httpCode == 404 || t.code == "unimplemented") ENDPOINT_CHANGED else "${Brand.name} refused (${t.message})."
         is OriginTokenMissingException -> "Origin repositories open in the browser."
         is GitHubApiException -> when {
             t.isRateLimited -> "Too many requests right now. Try again in a few minutes."

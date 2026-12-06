@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.test.espresso.Espresso
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -25,6 +26,8 @@ import com.cursorforandroid.domain.ModelVariant
 import com.cursorforandroid.domain.ProjectAppearance
 import com.cursorforandroid.domain.Repository
 import com.cursorforandroid.ui.icons.ProjectIcons
+import com.cursorforandroid.ui.projects.NewProjectCopy
+import com.cursorforandroid.ui.projects.NewProjectTags
 import com.cursorforandroid.ui.projects.ProjectEditorSheet
 import com.cursorforandroid.ui.projects.ProjectEditorTarget
 import com.cursorforandroid.ui.theme.CursorTheme
@@ -105,7 +108,8 @@ class ProjectEditorScreenshotTest {
                 )
             }
         }
-        compose.waitUntil(10_000) { compose.onAllNodesWithText("New Project").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodesWithText(NewProjectCopy.TITLE).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
     }
 
     private fun waitFor(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
@@ -113,7 +117,7 @@ class ProjectEditorScreenshotTest {
     private fun waitGone(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isEmpty() }
 
     /** The sheet as it opens, then with a name but no repository, then ready; [picker] also takes the repository picker. */
-    private fun createFlow(mode: ThemeMode, empty: String, needsRepository: String, ready: String, picker: String? = null) {
+    private fun createFlow(mode: ThemeMode, empty: String, needsRepository: String, ready: String, picker: String? = null, look: String? = null) {
         showCreate(mode)
         capture(empty)
 
@@ -121,14 +125,20 @@ class ProjectEditorScreenshotTest {
         compose.waitForIdle()
         capture(needsRepository)
 
+        // The look is a tap on the icon beside the name away.
+        compose.onNodeWithTag(NewProjectTags.ICON_BUTTON).performClick()
+        waitFor(NewProjectCopy.ICON_SHEET)
         compose.onNodeWithContentDescription("Colour Purple").performScrollTo().performClick()
         compose.onNodeWithTag("browse-icons").performScrollTo().performClick()
         waitFor("All icons")
         compose.onNodeWithText("Search ${ProjectIcons.ids.size} icons").performTextInput("rocket")
         compose.onNodeWithContentDescription("Icon Rocket").performClick()
         waitGone("All icons")
+        look?.let(::capture)
+        Espresso.pressBack()
+        waitGone(NewProjectCopy.ICON_SHEET)
 
-        compose.onNodeWithText("Choose repositories").performScrollTo().performClick()
+        compose.onNodeWithText("Choose repositories").performClick()
         waitFor("Search repositories")
         compose.onNodeWithText("web").performClick()
         compose.onNodeWithText("billing").performClick()
@@ -136,12 +146,11 @@ class ProjectEditorScreenshotTest {
         picker?.let(::capture)
         compose.onNodeWithText("Done").performClick()
         waitGone("Search repositories")
-        compose.onNodeWithContentDescription("Project name").performScrollTo()
         capture(ready)
     }
 
     @Test
-    fun createProjectSheetDark() = createFlow(ThemeMode.Dark, "165_project_create_empty", "166_project_create_needs_repository", "76_project_create_sheet", picker = "167_project_repository_picker")
+    fun createProjectSheetDark() = createFlow(ThemeMode.Dark, "165_project_create_empty", "166_project_create_needs_repository", "76_project_create_sheet", picker = "167_project_repository_picker", look = "1174_new_project_icon_sheet")
 
     @Test
     fun createProjectSheetLight() = createFlow(ThemeMode.Light, "168_project_create_empty_light", "169_project_create_needs_repository_light", "170_project_create_sheet_light")
@@ -149,6 +158,8 @@ class ProjectEditorScreenshotTest {
     @Test
     fun iconCatalog() {
         showCreate(ThemeMode.Dark)
+        compose.onNodeWithTag(NewProjectTags.ICON_BUTTON).performClick()
+        waitFor(NewProjectCopy.ICON_SHEET)
         compose.onNodeWithTag("browse-icons").performScrollTo().performClick()
         waitFor("All icons")
         capture("171_project_icon_catalog")

@@ -1,5 +1,6 @@
 package com.cursorforandroid.ui.panel
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -19,7 +20,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -41,6 +42,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -52,11 +55,13 @@ import com.cursorforandroid.ui.components.HairlineDivider
 import com.cursorforandroid.ui.components.TouchTarget
 import com.cursorforandroid.ui.components.horizontalScrollEdgeFade
 import com.cursorforandroid.ui.theme.CursorTheme
+import com.cursorforandroid.ui.theme.Motion
+import com.cursorforandroid.ui.theme.pressBounce
 
 /**
- * The panel's tabs, as cursor.com's right panel keeps them: two that are always there — the Project ([Project], a
- * chat inside a Project only) and the chat's own sections ([Details]) — and one per thing opened from them, each
- * closable: an agent's transcript ([Agent]), a Context document ([Document]), a file the agent touched or the
+ * The panel's tabs, as the desktop's right panel keeps them: the apps list under them all ([Details], no chip of its
+ * own), the Project ([Project], a chat inside a Project only, open to begin with) and one per thing opened, each
+ * closable and opened again from the strip's "+": an agent's transcript ([Agent]), a Context document ([Document]), a file the agent touched or the
  * repository holds ([File]), a picture or a recording ([Media]). [key] is a tab's identity for the strip and the view
  * model; opening what is already open selects its tab.
  */
@@ -67,13 +72,40 @@ sealed interface PanelTab {
     /** The Project: its notes (`notes.md` in its Context) under its icon and name, or its files (All Files). */
     data object Project : PanelTab {
         override val key: String get() = "project"
-        override val closable: Boolean get() = false
+        override val closable: Boolean get() = true
     }
 
-    /** The chat's own sections: Overview, Changes, Pull request, Files, Artifacts, Side chats, Project, Usage. */
+    /**
+     * The panel with no tab open, as the desktop's apps list: what can be opened here — the changes, each pull request,
+     * the files, the side chats — a row each. Not a chip on the strip; back from the last tab returns here.
+     */
     data object Details : PanelTab {
         override val key: String get() = "details"
         override val closable: Boolean get() = false
+    }
+
+    /**
+     * The chat's changes, the way the desktop's diff tab lays them out: "N Files Changed +a −d" over a card per file
+     * that unfolds onto its patch. Opened from the strip's "+" like the desktop's, and closed like any other tab.
+     */
+    data object Changes : PanelTab {
+        override val key: String get() = "changes"
+        override val closable: Boolean get() = true
+    }
+
+    /**
+     * The pull request as the desktop's review pane shows it: its state, title and branches over Description, Changes,
+     * Checks and Reviews, the primary button pinned under them. Opened from the strip's "+".
+     */
+    data object PullRequest : PanelTab {
+        override val key: String get() = "pull-request"
+        override val closable: Boolean get() = true
+    }
+
+    /** The files the agent touched, the repository at the branch and (Extended) the live workspace. */
+    data object Files : PanelTab {
+        override val key: String get() = "files"
+        override val closable: Boolean get() = true
     }
 
     /** Another chat — a worker, a subagent, a side chat, the Project's coordinator — read beside this one. */
@@ -99,11 +131,22 @@ sealed interface PanelTab {
     }
 }
 
-/** The tabs opened this session, in the order they were opened, and the key of the one showing (null: the panel's home tab). */
+/**
+ * The tabs opened this session, in the order they were opened, and the key of the one showing (null: the panel's home
+ * tab). The Project's tab is not among [open]: in a Project it leads the strip until closed ([projectClosed]).
+ */
 data class PanelTabsState(
     val open: List<PanelTab> = emptyList(),
     val selectedKey: String? = null,
+    val projectClosed: Boolean = false,
 )
+
+/** These tabs with [tab] showing, opened onto the strip first if it is closable and not open yet (the Project at the front). */
+internal fun PanelTabsState.selecting(tab: PanelTab): PanelTabsState = when {
+    tab == PanelTab.Project -> copy(selectedKey = tab.key, projectClosed = false)
+    !tab.closable || open.any { it.key == tab.key } -> copy(selectedKey = tab.key)
+    else -> copy(open = open + tab, selectedKey = tab.key)
+}
 
 /**
  * Whether the host lets the panel widen over the chat, and whether it is widened: the strip's expand control, which
@@ -115,7 +158,8 @@ class PanelExpand(val available: Boolean, val expanded: Boolean, val toggle: () 
 val LocalPanelExpand = compositionLocalOf<PanelExpand?> { null }
 
 /** An entry of the strip's `+` menu. */
-internal class StripAction(val label: String, val icon: ImageVector, val onClick: () -> Unit)
+/** One row of the strip's "+" menu or a tab's held-down menu; [key] tags it `panel-menu-<key>`. */
+internal class StripAction(val label: String, val icon: ImageVector, val key: String, val onClick: () -> Unit)
 
 /**
  * The strip along the top of the panel, as cursor.com draws it: the tabs, each its glyph and name, the selected one
@@ -133,6 +177,8 @@ internal fun PanelTabStrip(
     menu: List<StripAction>,
     onClosePanel: () -> Unit,
     modifier: Modifier = Modifier,
+    badge: (PanelTab) -> String? = { null },
+    tabMenu: (PanelTab) -> List<StripAction> = { emptyList() },
 ) {
     val colors = CursorTheme.colors
     val expand = LocalPanelExpand.current
@@ -153,12 +199,14 @@ internal fun PanelTabStrip(
                         val isSelected = tab.key == selected.key
                         TabChip(
                             label = label(tab),
+                            badge = badge(tab),
                             selected = isSelected,
                             closable = tab.closable,
                             italic = tab is PanelTab.Agent,
                             leading = { leading(tab, isSelected) },
                             onSelect = { onSelect(tab) },
                             onClose = { onClose(tab) },
+                            menu = tabMenu(tab),
                             modifier = Modifier.testTag("panel-tab-${tab.key}"),
                         )
                     }
@@ -167,7 +215,9 @@ internal fun PanelTabStrip(
                     Box {
                         FlatIconButton(CursorIcons.Plus, "Open a tab", onClick = { menuOpen = true }, size = 28.dp, iconSize = 14.dp, tint = colors.iconSecondary, touchHeight = StripHeight, modifier = Modifier.testTag("panel-tab-add"))
                         CursorMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                            menu.forEach { action -> CursorMenuItem(action.label, action.icon) { menuOpen = false; action.onClick() } }
+                            menu.forEach { action ->
+                    CursorMenuItem(action.label, action.icon, Modifier.testTag("panel-menu-${action.key}")) { menuOpen = false; action.onClick() }
+                }
                         }
                     }
                 }
@@ -201,17 +251,20 @@ internal fun PanelTabStrip(
 @Composable
 private fun TabChip(
     label: String,
+    badge: String?,
     selected: Boolean,
     closable: Boolean,
     italic: Boolean,
     leading: @Composable () -> Unit,
     onSelect: () -> Unit,
     onClose: () -> Unit,
+    menu: List<StripAction>,
     modifier: Modifier = Modifier,
 ) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
     val shape = CursorTheme.shapes.base
+    var menuOpen by remember { mutableStateOf(false) }
     val interaction = remember { MutableInteractionSource() }
     val requester = remember { BringIntoViewRequester() }
     LaunchedEffect(selected) {
@@ -220,18 +273,36 @@ private fun TabChip(
         withFrameNanos { }
         requester.bringIntoView()
     }
+    // The chip's fill eases in as the tab is picked, and the chip gives a little under the finger.
+    val fill by animateColorAsState(if (selected) colors.fillSoft else colors.fillSoft.copy(alpha = 0f), Motion.snappy(), label = "tab-fill")
     Box(
         modifier
             .bringIntoViewRequester(requester)
             .height(StripHeight)
-            .selectable(selected = selected, interactionSource = interaction, indication = null, role = Role.Tab, onClick = onSelect),
+            .semantics { this.selected = selected }
+            .combinedClickable(
+                interactionSource = interaction,
+                indication = null,
+                role = Role.Tab,
+                onLongClick = if (menu.isEmpty()) null else ({ menuOpen = true }),
+                onLongClickLabel = if (menu.isEmpty()) null else "More actions",
+                onClick = onSelect,
+            ),
         contentAlignment = Alignment.Center,
     ) {
+        if (menu.isNotEmpty()) {
+            CursorMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                menu.forEach { action ->
+                    CursorMenuItem(action.label, action.icon, Modifier.testTag("panel-menu-${action.key}")) { menuOpen = false; action.onClick() }
+                }
+            }
+        }
         Row(
             Modifier
+                .pressBounce(interaction, Motion.PRESS_BUTTON)
                 .height(ChipHeight)
                 .clip(shape)
-                .background(if (selected) colors.fillSoft else Color.Transparent)
+                .background(fill)
                 .indication(interaction, ripple(color = colors.base, bounded = true))
                 .padding(start = 8.dp, end = if (closable && selected) 3.dp else 9.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -246,6 +317,10 @@ private fun TabChip(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = TabLabelMaxWidth),
             )
+            if (badge != null) {
+                Spacer(Modifier.width(5.dp))
+                Text(badge, style = type.small.copy(fontFeatureSettings = "tnum"), color = if (selected) colors.textTertiary else colors.textQuaternary, maxLines = 1)
+            }
             if (closable && selected) {
                 Spacer(Modifier.width(2.dp))
                 TouchTarget(size = 20.dp, touchSize = 36.dp, shape = CircleShape, onClick = onClose, contentDescription = "Close $label") {

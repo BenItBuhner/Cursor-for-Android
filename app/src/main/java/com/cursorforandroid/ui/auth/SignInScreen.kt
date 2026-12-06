@@ -50,6 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cursorforandroid.AppGraph
 import com.cursorforandroid.data.api.CursorEndpoints
 import com.cursorforandroid.data.repo.LoginProgress
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.ui.components.CursorButton
 import com.cursorforandroid.ui.components.CursorCard
 import com.cursorforandroid.ui.components.CursorIcons
@@ -67,7 +68,7 @@ import kotlinx.coroutines.launch
 
 /** The one line under the sign-in title, quoted by the tests. The unofficial-client notice lives at the foot of Settings. */
 object SignInCopy {
-    const val LEAD = "Use your Grok Build account (formerly Cursor)."
+    val LEAD: String get() = "Use your ${Brand.name} account${Brand.formerly}."
 }
 
 /**
@@ -119,13 +120,13 @@ fun SignInScreen(graph: AppGraph) {
                 )
                 LoginProgress.Finishing -> LoginInProgress(
                     title = "Setting up this device…",
-                    detail = "Creating an API key for this app and checking it against Grok Build.",
+                    detail = "Creating an API key for this app and checking it against ${Brand.name}.",
                     onCancel = graph.session::cancelCursorLogin,
                     onReopen = null,
                 )
                 LoginProgress.Idle, is LoginProgress.Failed -> {
                     CursorButton(
-                        "Continue with Grok Build",
+                        "Continue with ${Brand.name}",
                         onClick = ::continueWithCursor,
                         primary = true,
                         icon = CursorIcons.Cube,
@@ -152,7 +153,7 @@ fun SignInScreen(graph: AppGraph) {
             val scope = rememberCoroutineScope()
             CursorButton("Try the demo", onClick = { scope.launch { graph.session.enterDemo() } }, icon = CursorIcons.Sparkle)
             Spacer(Modifier.height(20.dp))
-            Text("Signing in adds an API key for this phone. Revoke it any time from the Grok Build dashboard.", style = type.small, color = colors.textQuaternary)
+            Text("Signing in adds an API key for this phone. Revoke it any time from the ${Brand.name} dashboard.", style = type.small, color = colors.textQuaternary)
         }
     }
 }
@@ -236,7 +237,7 @@ private fun ApiKeySection(graph: AppGraph) {
     }
     AnimatedVisibility(expanded, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
         Column(Modifier.padding(bottom = 10.dp)) {
-            Text("A user API key from the Grok Build dashboard, or a service account key.", style = type.small, color = colors.textTertiary)
+            Text("A user API key from the ${Brand.name} dashboard, or a service account key.", style = type.small, color = colors.textTertiary)
             Spacer(Modifier.height(10.dp))
             Row(
                 Modifier
