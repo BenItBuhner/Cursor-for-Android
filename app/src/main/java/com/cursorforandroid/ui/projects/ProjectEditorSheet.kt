@@ -131,6 +131,8 @@ fun ProjectEditorHost(graph: AppGraph, target: ProjectEditorTarget, onOpenAgent:
     val repositories by graph.catalog.repositories.collectAsStateWithLifecycle()
     val models by graph.catalog.models.collectAsStateWithLifecycle()
     val pinnedModelIds by graph.prefs.pinnedModelIds.collectAsStateWithLifecycle(initialValue = emptyList())
+    // Read once as the page opens: the pitch shows until it has been passed once, and passing it doesn't close it under the reader.
+    val introSeen by graph.prefs.newProjectIntroSeen.collectAsStateWithLifecycle(initialValue = null)
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -177,8 +179,12 @@ fun ProjectEditorHost(graph: AppGraph, target: ProjectEditorTarget, onOpenAgent:
     val defaultModel = remember(models, remembered, newestAccountModel) {
         ModelResolution.forNewChat(models, listOfNotNull(remembered, newestAccountModel), settleOnAuto = true)?.choice
     }
+    // A new Project waits for the pitch's flag, so the page opens on the right step rather than switching under the reader.
+    if (target is ProjectEditorTarget.Create && introSeen == null) return
     ProjectEditorSheet(
         target = target,
+        showIntro = introSeen == false,
+        onIntroSeen = { scope.launch { graph.prefs.setNewProjectIntroSeen() } },
         initialName = project?.name?.takeIf { target is ProjectEditorTarget.Edit }.orEmpty(),
         initialAppearance = if (target is ProjectEditorTarget.Create) suggestedLook else project?.projectAppearance,
         repositories = repositories,
@@ -262,6 +268,9 @@ fun ProjectEditorSheet(
     pinnedModelIds: List<String> = emptyList(),
     onTogglePinnedModel: (String) -> Unit = {},
     onRefreshModels: () -> Unit = {},
+    /** A new Project's page opens on the desktop's pitch first (see [NewProjectPage]); off, straight on the form. */
+    showIntro: Boolean = false,
+    onIntroSeen: () -> Unit = {},
 ) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
@@ -285,7 +294,24 @@ fun ProjectEditorSheet(
     val trimmed = name.trim()
     // Create and Save stay off until there is something to send; the disabled button says so without a caption.
     val ready = trimmed.isNotEmpty() && (if (creating) repos.isNotEmpty() else trimmed != initialName.trim() || restyled)
-    CursorSheet(onDismiss = onDismiss) { dismiss ->
+    if (creating) {
+        NewProjectPage(
+            showIntro = showIntro,
+            onIntroSeen = onIntroSeen,
+            initialAppearance = initialAppearance,
+            repositories = repositories,
+            repositoriesLoading = repositoriesLoading,
+            busy = busy,
+            error = error,
+            onRefreshRepositories = onRefreshRepositories,
+            onConfirm = onConfirm,
+            onDismiss = onDismiss,
+            model = model,
+            modelsLoading = modelsLoading,
+            modelsUnavailable = modelsUnavailable,
+            onOpenModels = { modelSheetOpen = true },
+        )
+    } else CursorSheet(onDismiss = onDismiss) { dismiss ->
         SheetHeader(if (creating) "New Project" else "Edit Project")
         Column(
             Modifier
@@ -410,7 +436,7 @@ fun ProjectEditorSheet(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RepositoryPickerSheet(
+internal fun RepositoryPickerSheet(
     repositories: List<Repository>,
     chosen: List<String>,
     loading: Boolean,
@@ -468,7 +494,7 @@ private fun RepositoryPickerSheet(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun IconCatalogSheet(selected: String, tone: Color, onPick: (String) -> Unit, onDismiss: () -> Unit) {
+internal fun IconCatalogSheet(selected: String, tone: Color, onPick: (String) -> Unit, onDismiss: () -> Unit) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
     var query by rememberSaveable { mutableStateOf("") }
@@ -527,7 +553,7 @@ private fun StepHeader(title: String, helper: String? = null, status: String? = 
 
 /** A step's surface: a soft lift off the sheet, no stroke, its rows inset so their corners are concentric with its own. */
 @Composable
-private fun StepCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun StepCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier.fillMaxWidth().padding(horizontal = CardGutter).background(CursorTheme.colors.fillSoft, CardShape).padding(CardPadding),
         content = content,
@@ -592,7 +618,7 @@ private fun SearchField(value: String, onValueChange: (String) -> Unit, placehol
 
 /** A row inside a step's surface: a glyph, a title and an optional line under it, a chevron when it opens a picker. */
 @Composable
-private fun CardRow(
+internal fun CardRow(
     icon: ImageVector,
     title: String,
     subtitle: String?,
@@ -627,7 +653,7 @@ private fun CardRow(
 
 /** A repository the Project has: its name and owner, with the accent check while it is a new Project's confirmed pick. */
 @Composable
-private fun RepositoryLine(repo: Repository, confirmed: Boolean) {
+internal fun RepositoryLine(repo: Repository, confirmed: Boolean) {
     val colors = CursorTheme.colors
     CardRow(CursorIcons.Repo, repo.shortName, repo.slug.substringBeforeLast('/', "").ifEmpty { null }, onClick = null) {
         if (confirmed) {
@@ -675,7 +701,7 @@ private fun RepositoryChoice(repo: Repository, on: Boolean, onToggle: () -> Unit
  * trailing edge — on the sidebar's own surface, so the look is judged where it will be seen.
  */
 @Composable
-private fun ProjectRowPreview(name: String, look: ProjectAppearance, repo: String?) {
+internal fun ProjectRowPreview(name: String, look: ProjectAppearance, repo: String?) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
     Row(
@@ -703,13 +729,13 @@ private fun ProjectRowPreview(name: String, look: ProjectAppearance, repo: Strin
 }
 
 @Composable
-private fun CardLabel(text: String) {
+internal fun CardLabel(text: String) {
     Text(text, style = CursorTheme.typography.small, color = CursorTheme.colors.textTertiary, modifier = Modifier.padding(start = 10.dp, bottom = 8.dp))
 }
 
 /** The ten tones across the step's width, as large as the width allows up to 32dp; the chosen one ringed. */
 @Composable
-private fun ColourSwatches(colorId: String, onPick: (String) -> Unit) {
+internal fun ColourSwatches(colorId: String, onPick: (String) -> Unit) {
     val colors = CursorTheme.colors
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 10.dp)) {
         val gap = 6.dp
@@ -737,7 +763,7 @@ private fun ColourSwatches(colorId: String, onPick: (String) -> Unit) {
  * always among them, first when it came from the full catalog.
  */
 @Composable
-private fun IconSuggestions(selected: String, tone: Color, onPick: (String) -> Unit) {
+internal fun IconSuggestions(selected: String, tone: Color, onPick: (String) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
         val perRow = ((maxWidth + 4.dp) / (IconCellSize + 4.dp)).toInt().coerceAtLeast(4)
         val shown = perRow * SUGGESTED_ROWS
@@ -768,7 +794,7 @@ private fun LookIconCell(candidate: String, selected: Boolean, tone: Color, onPi
     }
 }
 
-private const val MAX_NAME = 100
+internal const val MAX_NAME = 100
 private const val NAME_PLACEHOLDER = "Project name"
 private const val SUGGESTED_ROWS = 2
 
