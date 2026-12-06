@@ -41,8 +41,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.cursorforandroid.data.repo.ProjectEditor
 import com.cursorforandroid.ui.components.CursorMenu
+import com.cursorforandroid.ui.components.StylusTextInput
 import com.cursorforandroid.ui.components.pressable
 import com.cursorforandroid.ui.components.scrollEdgeFade
+import com.cursorforandroid.ui.components.stylusWriting
 import com.cursorforandroid.ui.components.CursorIcons
 import com.cursorforandroid.ui.icons.ProjectIcons
 import com.cursorforandroid.ui.theme.CursorTheme
@@ -126,6 +128,7 @@ private fun PanelSearch(value: String, onValueChange: (String) -> Unit) {
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 6.dp)
+            .stylusWriting()
             .background(colors.fillSoft, CursorTheme.shapes.base)
             .heightIn(min = 34.dp)
             .padding(horizontal = 10.dp),
@@ -133,21 +136,23 @@ private fun PanelSearch(value: String, onValueChange: (String) -> Unit) {
     ) {
         Icon(CursorIcons.Search, null, tint = colors.iconTertiary, modifier = Modifier.size(14.dp))
         Spacer(Modifier.width(8.dp))
-        BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
-            singleLine = true,
-            textStyle = type.base.copy(color = colors.textPrimary),
-            cursorBrush = SolidColor(colors.textPrimary),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            modifier = Modifier.weight(1f).testTag(IconColorTags.SEARCH),
-            decorationBox = { inner ->
-                Box {
-                    if (value.isEmpty()) Text("Search icons", style = type.base, color = colors.textQuaternary)
-                    inner()
-                }
-            },
-        )
+        StylusTextInput {
+            BasicTextField(
+                value = value,
+                onValueChange = onValueChange,
+                singleLine = true,
+                textStyle = type.base.copy(color = colors.textPrimary),
+                cursorBrush = SolidColor(colors.textPrimary),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                modifier = Modifier.weight(1f).testTag(IconColorTags.SEARCH),
+                decorationBox = { inner ->
+                    Box {
+                        if (value.isEmpty()) Text("Search icons", style = type.base, color = colors.textQuaternary)
+                        inner()
+                    }
+                },
+            )
+        }
     }
 }
 
