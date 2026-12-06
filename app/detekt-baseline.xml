@@ -6903,7 +6903,6 @@
     <ID>MaxLineLength:DockedCardsScreenshotTest.kt:DockedCardsScreenshotTest$private val fallback = RecordFallback("getLatestAgentConversationState has been removed", sinceMillis = now, readMillis = 640L, retryAfterMillis = null, path = "/aiserver.v1.BackgroundComposerService/GetLatestAgentConversationState", httpCode = 404, code = "unimplemented")</ID>
     <ID>MaxLineLength:DockedCardsTest.kt:DockedCardsTest$("queued follow-up" to compose.onNodeWithContentDescription("Queued follow-up 1 of 1").fetchSemanticsNode().boundsInRoot)</ID>
     <ID>MaxLineLength:DockedCardsTest.kt:DockedCardsTest$/** The surfaces of the docked cards, as drawn (each tag or description sits on the card's surface), top to bottom. */</ID>
-    <ID>MaxLineLength:DockedCardsTest.kt:DockedCardsTest$// The cards' corners: the theme's docked shape (a pill as tall as its row), resolved as the modifier resolves it.</ID>
     <ID>MaxLineLength:DockedCardsTest.kt:DockedCardsTest$Column</ID>
     <ID>MaxLineLength:DockedCardsTest.kt:DockedCardsTest$GoalStrip(goal = Goal("Ship the light theme", GoalStatus.ACTIVE, accruingSinceMillis = t0), clock = { t0 + 1_000L }, modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp))</ID>
     <ID>MaxLineLength:DockedCardsTest.kt:DockedCardsTest$LoadErrorRow("Couldn't refresh the transcript: Grok Build took too long to respond.", onRetry = {}, onShareDiagnostics = {}, onDismiss = {}, modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp))</ID>
@@ -6925,7 +6924,7 @@
     <ID>MaxLineLength:DockedJumpButtonTest.kt:DockedJumpButtonTest$private fun card(position: Int): Rect</ID>
     <ID>MaxLineLength:DockedJumpButtonTest.kt:DockedJumpButtonTest$private val goal = Goal("Ship the docked jump button and its motion", GoalStatus.ACTIVE, accruingSinceMillis = 0L, continuationCount = 1, source = Goal.Source.Account)</ID>
     <ID>MaxLineLength:DockedJumpButtonTest.kt:DockedJumpButtonTest${ GoalStrip(goal, expanded = false, onExpandedChange = {}, clock = { 60_000L }, animate = { animate }, modifier = Modifier.widthIn(max = CursorDimens.composerMaxWidth).padding(bottom = 4.dp)) }</ID>
-    <ID>MaxLineLength:DockedJumpButtonTest.kt:DockedJumpButtonTest.Companion$/** The composer's radius less a strip's corner: how far in from the composer's sides every docked strip stands: 28dp less 20dp. */</ID>
+    <ID>MaxLineLength:DockedJumpButtonTest.kt:DockedJumpButtonTest.Companion$/** The composer's radius less a strip's corner: how far in from the composer's sides every docked strip stands. */</ID>
     <ID>MaxLineLength:DockedJumpScreenshotTest.kt:DockedJumpScreenshotTest$/** The chat's bottom as the screen lays it out: the transcript over the dock, the strips and the button over the box. */</ID>
     <ID>MaxLineLength:DockedJumpScreenshotTest.kt:DockedJumpScreenshotTest$/** The screen's arrangement: a following lazy transcript lifted by the pull, with its reach, the indicator over its edge. */</ID>
     <ID>MaxLineLength:DockedJumpScreenshotTest.kt:DockedJumpScreenshotTest$@Test fun alonePhoneDark()</ID>
@@ -7959,11 +7958,12 @@
     <ID>MaxLineLength:GoalRecordShapesTest.kt:GoalRecordShapesTest$val doneCall = second.filterIsInstance&lt;ActivityGroup&gt;().flatMap { it.calls }.single { GoalTranscript.isGoalCall(it) }</ID>
     <ID>MaxLineLength:GoalRecordShapesTest.kt:GoalRecordShapesTest$val setCall = first.filterIsInstance&lt;ActivityGroup&gt;().flatMap { it.calls }.single { GoalTranscript.isGoalCall(it) }</ID>
     <ID>MaxLineLength:GoalStrip.kt:*</ID>
+    <ID>MaxLineLength:GoalStrip.kt:.</ID>
     <ID>MaxLineLength:GoalStrip.kt:/** The jump button coming and going beside the cards, and their end edge with it: settling with no bounce past either end. */</ID>
     <ID>MaxLineLength:GoalStrip.kt:Column(Modifier.layoutId(DockSlot.Below), horizontalAlignment = Alignment.CenterHorizontally, content = below)</ID>
     <ID>MaxLineLength:GoalStrip.kt:GoalStrip(goal = goal, expanded = expanded, onExpandedChange = { expanded = it }, modifier = modifier, clock = clock)</ID>
     <ID>MaxLineLength:GoalStrip.kt:Icon(CursorIcons.ChevronDown, null, tint = colors.iconQuaternary, modifier = Modifier.padding(top = if (expanded) 1.dp else 0.dp).size(14.dp).rotate(chevron))</ID>
-    <ID>MaxLineLength:GoalStrip.kt:Modifier.padding(start = CursorDimens.dockedCardStart, end = CursorDimens.dockedCardStart, top = 8.dp, bottom = 10.dp).testTag("goal-details")</ID>
+    <ID>MaxLineLength:GoalStrip.kt:Modifier.padding(start = CursorDimens.dockedCardPadding + CursorDimens.composerTextInset, end = CursorDimens.dockedCardPadding, top = 8.dp, bottom = 10.dp).testTag("goal-details")</ID>
     <ID>MaxLineLength:GoalStrip.kt:Text(" · $elapsed", style = type.small, color = colors.textQuaternary, maxLines = 1, modifier = Modifier.testTag("goal-elapsed"))</ID>
     <ID>MaxLineLength:GoalStrip.kt:Text(goal.label, style = type.small, color = colors.textTertiary, maxLines = 1, modifier = Modifier.testTag("goal-label"))</ID>
     <ID>MaxLineLength:GoalStrip.kt:asidePlaceable</ID>
@@ -14481,6 +14481,7 @@
     <ID>MaxLineLength:ShapeFixtures.kt:ShapeFixtures$/** What stands in for each character of a string the dump gave as a length: never a letter, so no key reads it as a token. */</ID>
     <ID>MaxLineLength:ShapeFixtures.kt:ShapeFixtures$/** `&lt;index&gt; &lt;branch&gt;[&lt;detail with spaces&gt;] {&lt;shape&gt;}`: the branch's bracket may hold spaces (`tool_call[id=toolCallId name=name args=piece]`). */</ID>
     <ID>MaxLineLength:ShapeFixtures.kt:ShapeFixtures$fun</ID>
+    <ID>MaxLineLength:Shapes.kt:CursorDimens$*</ID>
     <ID>MaxLineLength:Shapes.kt:CursorDimens$/** A menu or picker row on a phone, where a finger is the pointer: the platform's least touch target. A second line grows it. */</ID>
     <ID>MaxLineLength:Shapes.kt:CursorDimens$/** A menu row's text and glyph stand this far in from its press highlight, [menuInset] + this from the menu's edge. */</ID>
     <ID>MaxLineLength:Shapes.kt:CursorDimens$/** A row of a type-ahead list over the keyboard (the composer's `/` menu), where rows shown matter more than reach. */</ID>
@@ -17651,6 +17652,7 @@
     <ID>MaxLineLength:VoiceCallService.kt:VoiceCallService$runCatching { getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification(l, calls.state.value)) }</ID>
     <ID>MaxLineLength:VoiceCallSettings.kt:VoiceCallSettings.Companion$val</ID>
     <ID>MaxLineLength:VoiceCallSettings.kt:VoiceSettingsStore.Prefs$language = prefs.getString("language", null)?.takeIf { t -&gt; VoiceCallSettings.Languages.any { it.tag == t } } ?: VoiceCallSettings.AutoLanguage</ID>
+    <ID>MaxLineLength:VoiceCallViews.kt:.</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:/** Cursor's settings menu on the call tray: Voice, Speed and Language, each opening onto its choices with the current one ticked. */</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:Choice(VoiceChatCopy.DefaultVoice, settings.voice == null) { onChange(settings.copy(voice = null)); onDismiss() }</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:Choice(speed.label, settings.speed == speed.value) { onChange(settings.copy(speed = speed.value)); onDismiss() }</ID>
@@ -17658,8 +17660,7 @@
     <ID>MaxLineLength:VoiceCallViews.kt:CursorMenu</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:FlatIconButton(CursorIcons.CallClose, VoiceChatCopy.Dismiss, onClick = onHangUp, modifier = Modifier.testTag(VoiceChatTags.End))</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:Icon(CursorIcons.ChevronRight, null, tint = CursorTheme.colors.iconQuaternary, modifier = Modifier.size(CursorDimens.menuIcon))</ID>
-    <ID>MaxLineLength:VoiceCallViews.kt:Modifier.fillMaxWidth().heightIn(min = DockedRowHeight).padding(start = start, end = CursorDimens.dockedCardEnd).padding(vertical = 6.dp)</ID>
-    <ID>MaxLineLength:VoiceCallViews.kt:Modifier.fillMaxWidth().padding(start = start, end = CursorDimens.dockedCardEnd + 2.dp, top = 2.dp, bottom = 6.dp)</ID>
+    <ID>MaxLineLength:VoiceCallViews.kt:Modifier.fillMaxWidth().heightIn(min = DockedRowHeight).padding(start = start, end = 6.dp).padding(vertical = 8.dp)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:MuteButton(muted = state.muted, enabled = VoiceChatCopy.canMute(state), onMute = onMute, size = ReturnButton)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:MuteButton(muted = state.muted, enabled = VoiceChatCopy.canMute(state), onMute = onMute, size = TrayButton)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:SettingsRow(VoiceChatCopy.Language, VoiceCallSettings.languageLabel(settings.language)) { page = SettingsPage.Language }</ID>

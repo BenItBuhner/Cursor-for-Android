@@ -19,7 +19,7 @@ import com.cursorforandroid.ui.theme.CursorTheme
 
 /**
  * How far in from the composer's sides a card docked over it stands, so that the card's corners are concentric with
- * the composer's. The composer bends [CursorDimens.composerRadius] (24dp) in from each side; a card with [shape]'s
+ * the composer's. The composer bends [CursorDimens.composerRadius] (22dp) in from each side; a card with [shape]'s
  * smaller corners set flush with the composer's sides would bend only its own radius in, and the two straight runs —
  * the flat top of the composer and the flat bottom of the card — would end at different points, one curve starting
  * inside the other (Bennett's 2026-09-20 frame: three queued cards over the composer, each corner pinching in
@@ -57,7 +57,7 @@ data class DockInset(val start: Dp, val end: Dp)
  */
 @Composable
 fun Modifier.dockedCard(
-    shape: CornerBasedShape = CursorTheme.shapes.docked,
+    shape: CornerBasedShape = CursorTheme.shapes.xl,
     fill: Color = CursorTheme.colors.elevated,
     border: Color = CursorTheme.colors.strokeSubtle,
     surface: Modifier = Modifier,
@@ -79,7 +79,7 @@ fun DockedJumpButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled
         modifier
             .dockedCard()
             .size(DockedRowHeight)
-            .pressable(onClick, CursorTheme.shapes.docked, enabled = enabled)
+            .pressable(onClick, CursorTheme.shapes.xl, enabled = enabled)
             .testTag(DOCKED_JUMP_BUTTON_TAG),
         contentAlignment = Alignment.Center,
     ) {
@@ -88,7 +88,7 @@ fun DockedJumpButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled
 }
 
 /** One line of composer text plus the composer's vertical padding: a queued follow-up's row, and the jump button. */
-val DockedRowHeight = CursorDimens.dockedRowHeight
+val DockedRowHeight = 40.dp
 
 /** Between two cards docked over the composer, and between the lowest of them and the composer. */
 val DockGap = 4.dp

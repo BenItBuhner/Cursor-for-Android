@@ -314,7 +314,7 @@ fun VoiceCallTray(
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
     val phase = state.phase
-    val start = CursorDimens.dockedCardStart
+    val start = CursorDimens.dockedCardPadding + CursorDimens.composerTextInset
     Column(
         modifier
             .fillMaxWidth()
@@ -323,7 +323,7 @@ fun VoiceCallTray(
     ) {
         if (phase is VoiceChatPhase.Failed) {
             Row(
-                Modifier.fillMaxWidth().heightIn(min = DockedRowHeight).padding(start = start, end = CursorDimens.dockedCardEnd).padding(vertical = 6.dp),
+                Modifier.fillMaxWidth().heightIn(min = DockedRowHeight).padding(start = start, end = 6.dp).padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
@@ -345,13 +345,13 @@ fun VoiceCallTray(
             }
             return@Column
         }
-        Row(Modifier.fillMaxWidth().padding(start = start, end = CursorDimens.dockedCardStart, top = 8.dp)) {
+        Row(Modifier.fillMaxWidth().padding(start = start, end = CursorDimens.dockedCardPadding, top = 8.dp)) {
             Text(VoiceChatCopy.Title, style = type.small, color = colors.textTertiary, maxLines = 1)
             // Cursor hides the clock until the line is up.
             if (phase != VoiceChatPhase.Connecting) Text(" · $elapsed", style = type.small, color = colors.textQuaternary, maxLines = 1)
         }
         Row(
-            Modifier.fillMaxWidth().padding(start = start, end = CursorDimens.dockedCardEnd + 2.dp, top = 2.dp, bottom = 6.dp),
+            Modifier.fillMaxWidth().padding(start = start, end = 8.dp, top = 2.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.weight(1f).height(TrayButton), contentAlignment = Alignment.CenterStart) {
@@ -438,7 +438,7 @@ fun VoiceCallReturnTray(
             .fillMaxWidth()
             .dockedCard()
             .heightIn(min = DockedRowHeight)
-            .padding(start = CursorDimens.dockedCardStart, end = CursorDimens.dockedCardEnd, top = 4.dp, bottom = 4.dp)
+            .padding(start = CursorDimens.dockedCardPadding + CursorDimens.composerTextInset, end = 6.dp, top = 6.dp, bottom = 6.dp)
             .testTag(VoiceChatTags.ReturnTray),
         verticalAlignment = Alignment.CenterVertically,
     ) {

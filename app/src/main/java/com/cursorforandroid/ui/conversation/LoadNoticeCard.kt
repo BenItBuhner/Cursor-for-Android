@@ -81,7 +81,7 @@ internal fun LoadNoticeCard(
     val discRise = (DismissDisc - titleLine) / 2
     val targetMargin = (CursorDimens.touchTarget - DismissDisc) / 2
     val topPadding = if (onDismiss != null) maxOf(CardPadding, targetMargin + discRise) else CardPadding
-    val endPadding = if (onDismiss != null) targetMargin else CursorDimens.dockedCardStart
+    val endPadding = if (onDismiss != null) targetMargin else CursorDimens.dockedCardPadding
     Box(modifier.fillMaxWidth()) {
         Row(
             Modifier
@@ -89,7 +89,7 @@ internal fun LoadNoticeCard(
                 .then(surface)
                 .testTag("load-notice")
                 // The text starts where the composer's and the queue's does; the glyph sits in that margin's place.
-                .padding(start = CursorDimens.dockedCardStart, end = endPadding, top = topPadding, bottom = CardPadding),
+                .padding(start = CursorDimens.dockedCardPadding + CursorDimens.composerTextInset, end = endPadding, top = topPadding, bottom = CardPadding),
         ) {
             // Centred on the first line of the title, whatever the title wraps to.
             Icon(CursorIcons.Warning, null, tint = tint, modifier = Modifier.padding(top = 2.dp).size(14.dp))

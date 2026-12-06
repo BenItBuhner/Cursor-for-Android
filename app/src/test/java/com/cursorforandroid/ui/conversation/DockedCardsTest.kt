@@ -116,8 +116,8 @@ class DockedCardsTest {
         val density = compose.density
         val composer = compose.onNodeWithTag("composer").fetchSemanticsNode().boundsInRoot
         val composerRadius = with(density) { CursorDimens.composerRadius.toPx() }
-        // The cards' corners: the theme's docked shape (a pill as tall as its row), resolved as the modifier resolves it.
-        val cardRadius = CursorShapes().docked.bottomStart.toPx(Size(200f, 200f), density)
+        // The cards' corners: the theme's xl shape, resolved as the modifier resolves it.
+        val cardRadius = CursorShapes().xl.bottomStart.toPx(Size(200f, 200f), density)
         assertThat(cardRadius).isLessThan(composerRadius)
         val cards = cards()
         assertThat(cards).hasSize(5)
@@ -144,23 +144,19 @@ class DockedCardsTest {
     @Test
     fun `the inset is the composer's radius less the card's, read from the tokens, and never negative`() {
         var xl: DockInset? = null
-        var docked: DockInset? = null
         var flush: DockInset? = null
         var rounder: DockInset? = null
         compose.setContent {
             CursorTheme(mode = ThemeMode.Dark) {
                 xl = composerDockInset(CursorTheme.shapes.xl)
-                docked = composerDockInset(CursorTheme.shapes.docked)
                 flush = composerDockInset(RoundedCornerShape(CursorDimens.composerRadius))
                 rounder = composerDockInset(RoundedCornerShape(CursorDimens.composerRadius + 8.dp))
             }
         }
         compose.waitForIdle()
-        // The current tokens: the composer's 28dp (its footer disc's 12dp, its 12dp padding and a 4dp ease) less the
-        // docked cards' 20dp, and less xl's 12dp for a card that keeps that shape.
-        assertThat(CursorDimens.composerRadius).isEqualTo(28.dp)
-        assertThat(docked).isEqualTo(DockInset(8.dp, 8.dp))
-        assertThat(xl).isEqualTo(DockInset(16.dp, 16.dp))
+        // The current tokens: the composer's 22dp (its footer disc's 12dp plus its 10dp padding) less xl's 12dp.
+        assertThat(CursorDimens.composerRadius).isEqualTo(22.dp)
+        assertThat(xl).isEqualTo(DockInset(10.dp, 10.dp))
         // A card as round as the box, or rounder, stands flush rather than hanging past its sides.
         assertThat(flush).isEqualTo(DockInset(0.dp, 0.dp))
         assertThat(rounder).isEqualTo(DockInset(0.dp, 0.dp))
