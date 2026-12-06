@@ -9,6 +9,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performCustomAccessibilityActionWithLabel
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -210,9 +211,10 @@ class ModelSheetTest {
     }
 
     private fun hasCustomAction(label: String) = SemanticsMatcher("has custom action $label") { node ->
-        node.config.getOrNull(SemanticsActions.CustomActions).orEmpty().any { it.label == label }
+        node.config.getOrElse(SemanticsActions.CustomActions) { emptyList() }.any { it.label == label }
     }
 
+    @OptIn(ExperimentalTestApi::class)
     @Test
     fun `pinning a model reports it and an already-pinned model can be unpinned`() {
         show(listOf(composer, grok), pinnedIds = listOf(composer.id))
