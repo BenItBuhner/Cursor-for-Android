@@ -630,11 +630,13 @@ class AppScreenshotTest {
         compose.waitUntil(20_000) { compose.onAllNodesWithTag("agent-composer").fetchSemanticsNodes().isNotEmpty() }
         val transcript = hasTestTag("agent-transcript") or hasTestTag("agent-transcript-empty")
         compose.waitUntil(20_000) { compose.onAllNodes(transcript).fetchSemanticsNodes().isNotEmpty() }
-        // Once the transcript has loaded, the newest message in view, so the frame does not depend on where the list
-        // settled.
-        val lastMessage = hasText("idempotent backfill", substring = true)
-        compose.waitUntil(20_000) {
-            compose.onAllNodes(lastMessage, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        // Once the transcript has loaded — the prompt and the reply, which can arrive a beat apart — the newest message
+        // in view, so the frame does not depend on where the list settled.
+        for (message in listOf("Roll the usage events", "idempotent backfill")) {
+            compose.waitUntil(20_000) {
+                val shown = compose.onAllNodes(hasText(message, substring = true), useUnmergedTree = true)
+                shown.fetchSemanticsNodes().isNotEmpty()
+            }
         }
         compose.onNodeWithTag("agent-transcript").performScrollToIndex(0)
         compose.waitForIdle()
