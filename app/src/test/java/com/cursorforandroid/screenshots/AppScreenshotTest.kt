@@ -628,7 +628,8 @@ class AppScreenshotTest {
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("project-primary"))
         compose.onAllNodesWithTag("project-primary")[0].performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithTag("agent-composer").fetchSemanticsNodes().isNotEmpty() }
-        compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("agent-transcript") or hasTestTag("agent-transcript-empty")).fetchSemanticsNodes().isNotEmpty() }
+        val transcript = hasTestTag("agent-transcript") or hasTestTag("agent-transcript-empty")
+        compose.waitUntil(20_000) { compose.onAllNodes(transcript).fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle()
         capture("1181_panel_agent_tab_app")
         Espresso.pressBack()
