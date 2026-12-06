@@ -27,8 +27,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextInput
@@ -48,7 +52,8 @@ import com.cursorforandroid.ui.panel.PanelFixtures
 import com.cursorforandroid.ui.panel.PanelState
 import com.cursorforandroid.ui.panel.PanelTab
 import com.cursorforandroid.ui.panel.PanelTabsState
-import com.cursorforandroid.ui.projects.NewProjectPage
+import com.cursorforandroid.ui.panel.selecting
+import com.cursorforandroid.ui.projects.NewProjectDialog
 import com.cursorforandroid.ui.settings.SegmentedSwitch
 import com.cursorforandroid.ui.theme.CursorTheme
 import com.cursorforandroid.ui.theme.ThemeMode
@@ -70,7 +75,7 @@ import java.time.Duration
 /**
  * Review clips for the polish pass, drawn a frame at a time (16 ms of the clock each) and written under
  * `app/build/outputs/roborazzi/motion-demo/<scenario>/frame-NNN.png`, a tap marked on the frames it lasts: the right
- * pane's tabs, the agent tab's composer, the springier controls, and the New Project page. Asserts nothing; it is the
+ * pane's tabs, the agent tab's composer, the springier controls, and the New Project dialog. Asserts nothing; it is the
  * camera for the clips the pull request shows, and goes before it merges.
  */
 @RunWith(AndroidJUnit4::class)
@@ -124,8 +129,10 @@ class MotionDemoScreenshotTest {
     private fun frames(n: Int) = repeat(n) { frame() }
 
     /** A finger on [tag]'s centre, held for a few frames so the press shows, then lifted. */
-    private fun tapOn(tag: String, hold: Int = 5, after: Int = 36) {
-        val node = compose.onAllNodesWithTag(tag, useUnmergedTree = true)[0]
+    private fun tapOn(tag: String, hold: Int = 5, after: Int = 36) = tapOn(hasTestTag(tag), hold, after)
+
+    private fun tapOn(matcher: SemanticsMatcher, hold: Int = 5, after: Int = 36) {
+        val node = compose.onAllNodes(matcher, useUnmergedTree = true)[0]
         tap = node.fetchSemanticsNode().boundsInRoot.center
         tapFrames = hold + 8
         node.performTouchInput { down(center) }
@@ -150,8 +157,11 @@ class MotionDemoScreenshotTest {
         var state by mutableStateOf(initial)
         val actions = object : PanelActions by PanelActions.None {
             override fun selectTab(tab: PanelTab) {
-                val open = if (tab.closable && state.tabs.open.none { it.key == tab.key }) state.tabs.open + tab else state.tabs.open
-                state = state.copy(tabs = PanelTabsState(open, tab.key))
+                state = state.copy(tabs = state.tabs.selecting(tab))
+            }
+            override fun closeTab(tab: PanelTab) {
+                val tabs = state.tabs
+                state = state.copy(tabs = PanelTabsState(tabs.open.filterNot { it.key == tab.key }, tabs.selectedKey.takeUnless { it == tab.key }))
             }
         }
         compose.setContent {
@@ -169,17 +179,21 @@ class MotionDemoScreenshotTest {
         showPanel(PanelFixtures.loaded().copy(capabilities = Capabilities.EXTENDED))
         begin("panel-tabs")
         frames(30)
-        tapOn("glance-changes", after = 48)
+        tapOn("app-changes", after = 48)
         frames(12)
         tapOn("changed-file-header", after = 40)
         tapOn("changed-file-header", after = 44)
-        tapOn("panel-tab-pull-request", after = 52)
+        tapOn("panel-tab-add", after = 40)
+        tapOn("panel-menu-pull-request", after = 52)
         tapOn("pr-pane-Changes", after = 40)
         tapOn("pr-pane-Checks", after = 40)
         tapOn("pr-pane-Reviews", after = 40)
-        tapOn("panel-tab-files", after = 44)
+        tapOn("panel-tab-add", after = 40)
+        tapOn("panel-menu-files", after = 44)
         tapOn("files-tab-Repository", after = 40)
-        tapOn("panel-tab-details", after = 50)
+        tapOn(hasContentDescription("Close Files"), after = 44)
+        tapOn(hasContentDescription("Close PR", substring = true), after = 44)
+        tapOn(hasContentDescription("Close Changes"), after = 50)
     }
 
     @Test
@@ -189,10 +203,11 @@ class MotionDemoScreenshotTest {
         showPanel(PanelFixtures.loaded().copy(tabs = PanelTabsState(open = listOf(tab), selectedKey = tab.key), tabAgents = mapOf(side.id to side)))
         begin("agent-composer")
         frames(30)
-        tapOn("agent-composer-field", after = 12)
-        compose.onNodeWithTag("agent-composer-field").performTextInput("Also cover the widget, please")
+        val field = hasSetTextAction() and hasAnyAncestor(hasTestTag("agent-composer"))
+        tapOn(field, after = 12)
+        compose.onNode(field).performTextInput("Also cover the widget, please")
         frames(40)
-        tapOn("agent-composer-send", after = 50)
+        tapOn(hasTestTag("composer-main") and hasAnyAncestor(hasTestTag("agent-composer")), after = 50)
     }
 
     @OptIn(ExperimentalMaterial3Api::class)
@@ -244,9 +259,7 @@ class MotionDemoScreenshotTest {
         compose.setContent {
             CursorTheme(mode = ThemeMode.Dark) {
                 CompositionLocalProvider(LocalRippleConfiguration provides null) {
-                    NewProjectPage(
-                        showIntro = true,
-                        onIntroSeen = {},
+                    NewProjectDialog(
                         initialName = "",
                         initialAppearance = null,
                         repositories = emptyList(),
@@ -266,8 +279,9 @@ class MotionDemoScreenshotTest {
         }
         compose.mainClock.autoAdvance = false
         begin("new-project")
-        frames(150)
-        tapOn("new-project-start", after = 60)
+        frames(30)
+        compose.onNodeWithTag("project-name").performTextInput("Billing launch")
+        frames(30)
         tapOn("new-project-icon", after = 60)
     }
 

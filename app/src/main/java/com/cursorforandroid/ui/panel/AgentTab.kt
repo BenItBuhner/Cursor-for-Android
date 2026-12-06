@@ -64,6 +64,7 @@ import com.cursorforandroid.domain.RunStatus
 import com.cursorforandroid.domain.StorePath
 import com.cursorforandroid.domain.SubagentPlacement
 import com.cursorforandroid.domain.TranscriptPresenter
+import com.cursorforandroid.ui.components.ComposerBox
 import com.cursorforandroid.ui.components.CursorIcons
 import com.cursorforandroid.ui.components.FlatIconButton
 import com.cursorforandroid.ui.components.LocalMarkdownMedia
@@ -81,6 +82,7 @@ import com.cursorforandroid.ui.conversation.TranscriptControls
 import com.cursorforandroid.ui.conversation.TranscriptRowView
 import com.cursorforandroid.ui.conversation.workingCaption
 import com.cursorforandroid.ui.media.ConversationMedia
+import com.cursorforandroid.ui.theme.CursorDimens
 import com.cursorforandroid.ui.theme.CursorTheme
 import com.cursorforandroid.ui.theme.Motion
 import com.cursorforandroid.ui.theme.pressBounce
@@ -95,16 +97,15 @@ import kotlinx.coroutines.withContext
 
 /**
  * Another chat — a worker, a subagent, a side chat, the Project's coordinator — beside this one, as its own tab, the
- * way the desktop opens a subagent in a pane: a row with back, the chat's name and where it stands, and the way to
- * open it as the conversation; under it the chat's transcript as its own screen draws it, the newest turn at the
- * bottom; and along the bottom its own composer, to message it or stop it without leaving this chat.
+ * way the desktop opens a subagent in a pane: the chat's transcript as its own screen draws it, the newest turn at the
+ * bottom, and along the bottom the same composer the chat docks, to message it or stop it without leaving this chat.
+ * The tab's chip already names it, so there is no title row.
  */
 @Composable
 internal fun AgentTab(tab: PanelTab.Agent, state: PanelState, actions: PanelActions, modifier: Modifier = Modifier) {
     val graph = LocalPanelGraph.current
     val agent = state.tabAgents[tab.agentId]
     Column(modifier.fillMaxSize().testTag("agent-tab")) {
-        AgentTabBar(agent, onBack = actions::back, onOpenChat = { actions.openAgentAsChat(tab.agentId) })
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (graph == null) {
                 PanelNote("The transcript opens here inside a running conversation.", Modifier.padding(vertical = 8.dp))
@@ -114,7 +115,7 @@ internal fun AgentTab(tab: PanelTab.Agent, state: PanelState, actions: PanelActi
         }
         AgentComposer(
             agentId = tab.agentId,
-            name = agent?.name,
+            modelLabel = agent?.modelName,
             running = agent?.isRunning == true,
             onSend = { actions.sendToAgent(tab.agentId, it) },
             onStop = { actions.stopAgent(tab.agentId) },
@@ -123,121 +124,34 @@ internal fun AgentTab(tab: PanelTab.Agent, state: PanelState, actions: PanelActi
 }
 
 /**
- * The tab's composer: one line that grows to a few, "Message <name>", and the round button at its end — send while
- * there is text, stop while the chat is working and there is none. A message sent mid-turn waits its turn, as the
- * chat's own composer queues one.
+ * The tab's composer: the chat's own composer box, the same one the conversation docks, so a message to another chat
+ * reads and sends the way one to this chat does; stop while that chat is working and nothing is typed.
  */
 @Composable
-private fun AgentComposer(agentId: String, name: String?, running: Boolean, onSend: (String) -> Unit, onStop: () -> Unit) {
-    val colors = CursorTheme.colors
-    val type = CursorTheme.typography
+private fun AgentComposer(agentId: String, modelLabel: String?, running: Boolean, onSend: (String) -> Unit, onStop: () -> Unit) {
     var text by rememberSaveable(agentId) { mutableStateOf("") }
-    val canSend = text.isNotBlank()
-    val shape = RoundedCornerShape(ComposerRadius)
-    Box(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 6.dp, bottom = 10.dp).testTag("agent-composer")) {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = ComposerHeight).cursorSurface(colors.elevated, colors.strokeSubtle, shape),
-            verticalAlignment = Alignment.Bottom,
-        ) {
-            Box(Modifier.weight(1f).heightIn(min = ComposerHeight).stylusWriting().padding(start = 16.dp, end = 8.dp, top = 11.dp, bottom = 11.dp)) {
-                StylusTextInput {
-                    BasicTextField(
-                        value = text,
-                        onValueChange = { text = it },
-                        textStyle = type.base.copy(color = colors.textPrimary),
-                        cursorBrush = SolidColor(colors.textPrimary),
-                        maxLines = 5,
-                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Message ${name ?: "agent"}" }.testTag("agent-composer-field"),
-                        decorationBox = { field ->
-                            Box {
-                                if (text.isEmpty()) {
-                                    Text(
-                                        if (running) "Queue a message for ${name ?: "the agent"}" else "Message ${name ?: "the agent"}",
-                                        style = type.base,
-                                        color = colors.textQuaternary,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                }
-                                field()
-                            }
-                        },
-                    )
-                }
+    ComposerBox(
+        value = text,
+        onValueChange = { text = it },
+        placeholder = "Add a follow-up",
+        onSend = {
+            val message = text.trim()
+            if (message.isNotEmpty()) {
+                onSend(message)
+                text = ""
             }
-            val stop = running && !canSend
-            val fill by animateColorAsState(
-                when {
-                    stop -> colors.fillMedium
-                    canSend -> colors.textPrimary
-                    else -> colors.fillSoft
-                },
-                Motion.snappy(),
-                label = "agent-send",
-            )
-            val interaction = remember { MutableInteractionSource() }
-            Box(
-                Modifier
-                    .padding(ComposerInset)
-                    .size(ComposerButton)
-                    .pressBounce(interaction, Motion.PRESS_ICON)
-                    .clip(CircleShape)
-                    .background(fill)
-                    .clickable(
-                        interactionSource = interaction,
-                        indication = null,
-                        enabled = stop || canSend,
-                        role = Role.Button,
-                        onClickLabel = if (stop) "Stop" else "Send",
-                    ) {
-                        if (stop) {
-                            onStop()
-                        } else {
-                            onSend(text.trim())
-                            text = ""
-                        }
-                    }
-                    .testTag(if (stop) "agent-composer-stop" else "agent-composer-send"),
-                contentAlignment = Alignment.Center,
-            ) {
-                AnimatedContent(stop, transitionSpec = { (scaleIn(Motion.bouncy()) + fadeIn()) togetherWith (scaleOut() + fadeOut()) }, label = "agent-send-glyph") { stopping ->
-                    if (stopping) {
-                        Box(Modifier.size(10.dp).background(colors.textPrimary, RoundedCornerShape(2.dp)))
-                    } else {
-                        Icon(CursorIcons.ArrowUp, null, tint = if (canSend) colors.canvas else colors.iconQuaternary, modifier = Modifier.size(16.dp))
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** The tab composer's measures: a 44dp line whose round button sits concentric in its end, as the chat's does. */
-private val ComposerHeight = 44.dp
-private val ComposerButton = 32.dp
-private val ComposerInset = (ComposerHeight - ComposerButton) / 2
-private val ComposerRadius = ComposerHeight / 2
-
-@Composable
-private fun AgentTabBar(agent: Agent?, onBack: () -> Unit, onOpenChat: () -> Unit) {
-    val colors = CursorTheme.colors
-    val type = CursorTheme.typography
-    TabBar(
-        onBack = onBack,
-        height = AgentBarHeight,
-        trailing = {
-            FlatIconButton(PanelIcons.ArrowUpRight, "Open chat", onClick = onOpenChat, size = 32.dp, iconSize = 15.dp, tint = colors.iconSecondary, modifier = Modifier.testTag("agent-tab-open"))
         },
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(agent?.name ?: "Agent", style = type.baseMedium, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("agent-tab-title"))
-            agentCaption(agent)?.let { caption ->
-                Text(caption, style = type.small, color = colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-        }
-    }
+        isRunning = running,
+        onStop = onStop,
+        modelLabel = modelLabel,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = CursorDimens.composerGutter)
+            .padding(top = 6.dp, bottom = CursorDimens.composerGutter)
+            .testTag("agent-composer"),
+    )
 }
+
 
 /** Where the chat stands, then its repository and branch: "Running · cursor-for-android · cursor/icons-c930". */
 internal fun agentCaption(agent: Agent?): String? {
@@ -391,5 +305,3 @@ private fun rememberLinkedAgents(agents: AgentRepository): LinkedAgents {
     return remember(agents, asked, rows) { LinkedAgents(agents, asked, rows) }
 }
 
-/** The agent tab's second row, a line taller than a file's: the chat's name over where it stands. */
-private val AgentBarHeight = 48.dp

@@ -131,8 +131,6 @@ fun ProjectEditorHost(graph: AppGraph, target: ProjectEditorTarget, onOpenAgent:
     val repositories by graph.catalog.repositories.collectAsStateWithLifecycle()
     val models by graph.catalog.models.collectAsStateWithLifecycle()
     val pinnedModelIds by graph.prefs.pinnedModelIds.collectAsStateWithLifecycle(initialValue = emptyList())
-    // Read once as the page opens: the pitch shows until it has been passed once, and passing it doesn't close it under the reader.
-    val introSeen by graph.prefs.newProjectIntroSeen.collectAsStateWithLifecycle(initialValue = null)
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -179,12 +177,8 @@ fun ProjectEditorHost(graph: AppGraph, target: ProjectEditorTarget, onOpenAgent:
     val defaultModel = remember(models, remembered, newestAccountModel) {
         ModelResolution.forNewChat(models, listOfNotNull(remembered, newestAccountModel), settleOnAuto = true)?.choice
     }
-    // A new Project waits for the pitch's flag, so the page opens on the right step rather than switching under the reader.
-    if (target is ProjectEditorTarget.Create && introSeen == null) return
     ProjectEditorSheet(
         target = target,
-        showIntro = introSeen == false,
-        onIntroSeen = { scope.launch { graph.prefs.setNewProjectIntroSeen() } },
         initialName = project?.name?.takeIf { target is ProjectEditorTarget.Edit }.orEmpty(),
         initialAppearance = if (target is ProjectEditorTarget.Create) suggestedLook else project?.projectAppearance,
         repositories = repositories,
@@ -268,9 +262,6 @@ fun ProjectEditorSheet(
     pinnedModelIds: List<String> = emptyList(),
     onTogglePinnedModel: (String) -> Unit = {},
     onRefreshModels: () -> Unit = {},
-    /** A new Project's page opens on the desktop's pitch first (see [NewProjectPage]); off, straight on the form. */
-    showIntro: Boolean = false,
-    onIntroSeen: () -> Unit = {},
 ) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
@@ -295,9 +286,7 @@ fun ProjectEditorSheet(
     // Create and Save stay off until there is something to send; the disabled button says so without a caption.
     val ready = trimmed.isNotEmpty() && (if (creating) repos.isNotEmpty() else trimmed != initialName.trim() || restyled)
     if (creating) {
-        NewProjectPage(
-            showIntro = showIntro,
-            onIntroSeen = onIntroSeen,
+        NewProjectDialog(
             initialName = initialName,
             initialAppearance = initialAppearance,
             repositories = repositories,

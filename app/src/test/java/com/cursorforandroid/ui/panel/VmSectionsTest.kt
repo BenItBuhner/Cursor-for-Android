@@ -53,7 +53,7 @@ class VmSectionsTest {
         override fun openWorkspaceFile(path: String) { asked += "open:$path" }
         override fun createPullRequest() { asked += "create-pr" }
         override fun openUrl(url: String) { asked += "url:$url" }
-        override fun selectTab(tab: PanelTab) { state = state.copy(tabs = state.tabs.copy(selectedKey = tab.key)) }
+        override fun selectTab(tab: PanelTab) { state = state.copy(tabs = state.tabs.selecting(tab)) }
     }
 
     private fun show() {
@@ -63,7 +63,7 @@ class VmSectionsTest {
     private fun scrollTo(tag: String) = compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag(tag))
 
     private fun open(section: PanelSectionId) {
-        // Changes, the pull request and Files are tabs of the strip, not folds of the Overview.
+        // Changes, the pull request and Files are tabs, opened from the strip's "+" or the apps list.
         val tab = when (section) {
             PanelSectionId.Changes -> PanelTab.Changes
             PanelSectionId.PullRequest -> PanelTab.PullRequest
@@ -71,8 +71,7 @@ class VmSectionsTest {
             else -> null
         }
         if (tab != null) {
-            compose.onNodeWithTag("panel-tab-${tab.key}").performClick()
-            compose.waitForIdle()
+            compose.pickPanelTab(tab)
             return
         }
         scrollTo("section-${section.name}")
@@ -183,8 +182,8 @@ class VmSectionsTest {
         show()
         compose.waitForIdle()
         assertThat(asked).contains("diff")
-        // The Overview's card and the strip count the branch's files.
-        assertThat(shown("4 files changed")).isTrue()
+        // The apps list offers the branch's changes.
+        compose.onNodeWithTag("app-changes").assertIsDisplayed()
         open(PanelSectionId.Changes)
         assertThat(shown("4 Files Changed")).isTrue()
         assertThat(shown("Branch · cursor/theme-toggle-4f2a → main")).isTrue()
@@ -258,18 +257,18 @@ class VmSectionsTest {
         // Off, with no pull request: nothing to offer, so no section. A chat without a branch: nothing to open one from.
         state = state.copy(capabilities = Capabilities.DOCUMENTED, pullRequestCreation = RemoteLoad.Idle)
         compose.waitForIdle()
-        assertThat(compose.onAllNodesWithTag("panel-tab-${PanelTab.PullRequest.key}").fetchSemanticsNodes()).isEmpty()
+        assertThat(compose.onAllNodesWithTag("app-${PanelTab.PullRequest.key}").fetchSemanticsNodes()).isEmpty()
         assertThat(shown("MakePRBackgroundComposer")).isFalse()
         state = state.copy(capabilities = Capabilities.EXTENDED, agent = state.agent!!.copy(branches = emptyList()))
         compose.waitForIdle()
-        assertThat(compose.onAllNodesWithTag("panel-tab-${PanelTab.PullRequest.key}").fetchSemanticsNodes()).isEmpty()
+        assertThat(compose.onAllNodesWithTag("app-${PanelTab.PullRequest.key}").fetchSemanticsNodes()).isEmpty()
     }
 
     // ---- Remote -----------------------------------------------------------------------------------------------------
 
     @Test
     fun `the agent's desktop is not a panel section, and the changes hint counts the branch's files`() {
-        // Remote left the panel: the desktop is opened from the chat's header menu, a machine's state is an Overview fact.
+        // Remote left the panel: the desktop is opened from the chat's header menu, a machine's state is a row of the apps list.
         assertThat(PanelRegistry.default().sections.map { it.title }).containsNoneOf("Remote", "Share", "Queue and steering", "Images and media")
         show()
         assertThat(shown("Remote")).isFalse()

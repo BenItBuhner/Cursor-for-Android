@@ -165,11 +165,9 @@ class ProjectEditorSheetTest {
         create().assertIsNotEnabled()
         assertThat(compose.onAllNodesWithText("infra").fetchSemanticsNodes()).isEmpty()
 
-        // Picked in order and confirmed: listed on the step, counted, and sent in that order.
+        // Picked in order and confirmed: named on the Workspace row, and sent in that order.
         confirmRepositories("web", "billing")
-        compose.onNodeWithText("2 selected").assertIsDisplayed()
-        compose.onNodeWithText("web").assertIsDisplayed()
-        compose.onNodeWithText("billing").assertIsDisplayed()
+        compose.onNodeWithText("web, billing").assertIsDisplayed()
         create().performClick()
         assertThat(results.single().repoUrls).containsExactly("https://github.com/acme/web", "https://github.com/acme/billing").inOrder()
 
@@ -291,7 +289,6 @@ class ProjectEditorSheetTest {
         confirmRepositories("web")
         compose.onNodeWithTag("project-model").performScrollTo()
         compose.onNodeWithText("Auto").assertIsDisplayed()
-        compose.onNodeWithText("Grok Build picks the model for each task").assertIsDisplayed()
         create().performClick()
         assertThat(results.single().model).isNull()
         assertThat(results.single().accountModel).isNull()

@@ -75,27 +75,23 @@ class SectionHeaderAlignmentTest {
             hint.right
         }
         assertThat(rightEdges.max() - rightEdges.min()).isAtMost(1.5f)
-        // A header without a hint puts its chevron in the same place: nothing sits between the title and the edge.
-        val bare = state.copy(usage = RemoteLoad.Idle)
-        assertThat(PanelRegistry.default()[PanelSectionId.Usage]!!.hint(bare)).isNull()
     }
 
     @Test
     fun `a long hint is capped and ellipsised, the title keeps its room, and the end edge still holds`() {
         val long = PanelSection(
-            id = PanelSectionId.Header,
+            id = PanelSectionId.Artifacts,
             icon = CursorIcons.Layers,
             hint = { "Open · checks running · 14 of 16 checks passed · review requested from four teammates" },
             content = { _, _ -> },
         )
-        val state = PanelFixtures.loaded().copy(expandedSections = mapOf(PanelSectionId.Header to false))
+        val state = PanelFixtures.loaded().copy(expandedSections = mapOf(PanelSectionId.Artifacts to false))
         show(state, PanelRegistry(listOf(long)))
-        val header = bounds("section-Header")
-        val hint = bounds("section-hint-Header")
+        val header = bounds("section-Artifacts")
+        val hint = bounds("section-hint-Artifacts")
         assertThat(hint.width).isWithin(1.5f).of(px(HintMaxWidth.value))
         assertThat(header.right - hint.right).isWithin(1.5f).of(px((HeaderEndPadding + HintChevronGap + ChevronSize).value))
-        // The section's own title, not the strip's Overview tab.
-        val sectionTitle = hasText("Overview") and hasAnyAncestor(hasTestTag("section-Header"))
+        val sectionTitle = hasText("Artifacts") and hasAnyAncestor(hasTestTag("section-Artifacts"))
         val titleNode = compose.onNode(sectionTitle, useUnmergedTree = true)
         titleNode.assertIsDisplayed()
         val title = titleNode.fetchSemanticsNode().boundsInRoot

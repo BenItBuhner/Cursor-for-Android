@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasContentDescription
@@ -20,9 +19,11 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.cursorforandroid.AppGraph
@@ -99,9 +100,26 @@ class ProjectNavigationTest {
     private fun waitForTab(tag: String) =
         compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag(tag) and isSelected()).fetchSemanticsNodes().isNotEmpty() }
 
-    /** The panel shows the chat named [name] as a tab of its own. */
-    private fun waitForAgentTab(name: String) =
-        compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("agent-tab-title") and hasText(name)).fetchSemanticsNodes().isNotEmpty() }
+    /** Closes the Project's tab, so the panel falls back to its apps list. */
+    private fun showApps() {
+        compose.onNodeWithContentDescription("Close Project").performClick()
+        waitForApps()
+    }
+
+    private fun waitForApps() =
+        compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("app-changes") or hasTestTag("apps-label")).fetchSemanticsNodes().isNotEmpty() }
+
+    /** The panel shows the chat named [name] as a tab of its own, selected on the strip. */
+    private fun waitForAgentTab(name: String) = compose.waitUntil(20_000) {
+        compose.onAllNodes(hasAnyAncestor(hasTestTag("panel-tabs")) and isSelected() and hasText(name, substring = true))
+            .fetchSemanticsNodes().isNotEmpty() && compose.onAllNodesWithTag("agent-tab").fetchSemanticsNodes().isNotEmpty()
+    }
+
+    /** Holds the selected chat tab down and picks "Open chat", which opens it as the conversation. */
+    private fun openSelectedAgentTabAsChat() {
+        compose.onNode(hasAnyAncestor(hasTestTag("panel-tabs")) and isSelected()).performTouchInput { longClick() }
+        compose.onNodeWithText("Open chat").performClick()
+    }
 
     @Test
     fun `the Project's row opens the coordinator's chat, whose panel carries the Project and opens a primary as a tab`() {
@@ -113,17 +131,16 @@ class ProjectNavigationTest {
         compose.onNode(hasText("Cesium billing launch") and hasAnyAncestor(sidebarList)).performClick()
         assertCoordinatorChatOpen()
 
-        // The panel opens on the Project tab. Under Details, right under the header: the primaries with their status,
-        // the coordinator's hands (the demo stands in for the account) and the shared context's named state.
+        // The panel opens on the Project tab. Closing it lands on the apps list, whose Project section holds the
+        // primaries with their status, the coordinator's hands (the demo stands in for the account) and the shared
+        // context's named state.
         compose.onNodeWithContentDescription("Open panel").performClick()
         waitForTab("panel-tab-project")
         compose.onNodeWithTag("project-notes-tab").assertExists()
-        compose.onNodeWithTag("panel-tab-details").performClick()
-        compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("section-Project")).fetchSemanticsNodes().isNotEmpty() }
+        showApps()
+        compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("section-Project"))
         waitForText("Stripe webhook handler")
         assertThat(compose.onAllNodesWithTag("project-primary").fetchSemanticsNodes()).hasSize(2)
-        val sections = compose.onAllNodes(hasTestTag("section-Header") or hasTestTag("section-Project")).fetchSemanticsNodes().sortedBy { it.boundsInRoot.top }
-        assertThat(sections.map { it.config[SemanticsProperties.TestTag] }).containsExactly("section-Header", "section-Project").inOrder()
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("project-new-primary"))
         assertThat(onScreen("New agent")).isTrue()
         assertThat(onScreen("Add a chat")).isTrue()
@@ -141,28 +158,27 @@ class ProjectNavigationTest {
         compose.onNode(hasTestTag("project-primary") and (hasText("Stripe webhook handler", substring = true) or hasAnyDescendant(hasText("Stripe webhook handler", substring = true)))).performClick()
         waitForAgentTab("Stripe webhook handler")
         waitForChat("Cesium billing launch")
-        compose.onNodeWithTag("agent-tab-open").performClick()
+        openSelectedAgentTabAsChat()
         compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("conversation-panel")).fetchSemanticsNodes().isEmpty() }
         waitForChat("Stripe webhook handler")
-        // Its own panel carries the same Project, and under Details points back to the coordinator.
+        // Its own panel carries the same Project, and its apps list points back to the coordinator.
         compose.onNodeWithContentDescription("Open panel").performClick()
         waitForTab("panel-tab-project")
-        compose.onNodeWithTag("panel-tab-details").performClick()
+        showApps()
+        compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("project-coordinator-link"))
         compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("project-coordinator-link")).fetchSemanticsNodes().isNotEmpty() }
         assertThat(onScreen("An agent in")).isTrue()
         // That link opens the coordinator as a tab too, and from there the way back: the coordinator's chat as it was
         // left, its panel still open on the primary's tab, not a second copy of it stacked over the primary.
         compose.onNodeWithTag("project-coordinator-link").performClick()
         waitForAgentTab("Cesium billing launch")
-        compose.onNodeWithTag("agent-tab-open").performClick()
+        openSelectedAgentTabAsChat()
         assertCoordinatorChatOpen()
         waitForAgentTab("Stripe webhook handler")
-        // Back walks the panel's tabs the way they were opened, Details then the Project, then shuts the panel.
+        // Back walks the panel the way it was opened, to the apps list (the Project's tab was closed), then shuts it.
         val dispatcher = compose.activity.onBackPressedDispatcher
         dispatcher.onBackPressed()
-        waitForTab("panel-tab-details")
-        dispatcher.onBackPressed()
-        waitForTab("panel-tab-project")
+        waitForApps()
         dispatcher.onBackPressed()
         compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("conversation-panel")).fetchSemanticsNodes().isEmpty() }
         waitForChat("Cesium billing launch")

@@ -130,7 +130,6 @@
     <ID>CyclomaticComplexMethod:AgentRowItem.kt:@Composable fun ChatOverflowMenu( row: AgentRow, expanded: Boolean, onDismiss: () -&gt; Unit, onRename: () -&gt; Unit, onSnooze: () -&gt; Unit, actions: AgentRowActions, at: IntOffset? = null, onDelete: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:AgentRowItem.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun AgentRowItem( row: AgentRow, selected: Boolean, prefs: ListPreferences, actions: AgentRowActions, haptics: Haptics = rememberHaptics(), modifier: Modifier = Modifier, nowMillis: Long = AppClock.now(), /** The share picker only opens a chat; the pin / archive / delete menu stays on the sidebar. */ showMenu: Boolean = true, /** How many parents the row sits under in the sidebar's tree; 0 for a chat of its own. */ depth: Int = 0, /** Whether the row's children are listed beneath it; null for a row without children, which has no toggle. */ childrenExpanded: Boolean? = null, onToggleChildren: () -&gt; Unit = {}, /** The digit Ctrl+digit opens this row with, shown in place of its glyph while Ctrl is held; null shows the glyph. */ shortcutNumber: Int? = null, )</ID>
     <ID>CyclomaticComplexMethod:AgentStartApi.kt:ConnectAgentStartApi$override suspend fun start(request: StartRequest): ComposerSnapshot</ID>
-    <ID>CyclomaticComplexMethod:AgentTab.kt:@Composable private fun AgentComposer(agentId: String, name: String?, running: Boolean, onSend: (String) -&gt; Unit, onStop: () -&gt; Unit)</ID>
     <ID>CyclomaticComplexMethod:AgentTab.kt:@Composable private fun AgentTranscript(graph: AppGraph, agentId: String, agent: Agent?, actions: PanelActions)</ID>
     <ID>CyclomaticComplexMethod:AgentsViewModel.kt:AgentListComputation$fun organize(list: AgentListState, newPrefs: ListPreferences, device: DeviceState, query: String, now: Long): OrganizedUi</ID>
     <ID>CyclomaticComplexMethod:AppCaches.kt:TraceCache$private fun trim(current: String)</ID>
@@ -166,7 +165,6 @@
     <ID>CyclomaticComplexMethod:ContextTabs.kt:private fun LazyListScope.allFilesItems(state: PanelState, actions: PanelActions, inset: Dp)</ID>
     <ID>CyclomaticComplexMethod:ConversationMedia.kt:ConversationMedia$fun of(items: List&lt;TimelineItem&gt;, artifacts: List&lt;Artifact&gt; = emptyList()): List&lt;MediaEntry&gt;</ID>
     <ID>CyclomaticComplexMethod:ConversationPanel.kt:@Composable fun ConversationPanel( state: PanelState, actions: PanelActions, onClose: () -&gt; Unit, modifier: Modifier = Modifier, registry: PanelRegistry = remember { PanelRegistry.default() }, tabStates: PanelTabStates = rememberPanelTabStates(), )</ID>
-    <ID>CyclomaticComplexMethod:ConversationPanel.kt:@Composable private fun GlanceCards(state: PanelState, actions: PanelActions)</ID>
     <ID>CyclomaticComplexMethod:ConversationRecordApi.kt:HeadlessConversationApi$override suspend fun state(agentId: String): RecordState</ID>
     <ID>CyclomaticComplexMethod:ConversationRecordApi.kt:HeadlessConversationApi.Companion$internal fun readToolCall(call: JsonObject): HeadlessToolCall?</ID>
     <ID>CyclomaticComplexMethod:ConversationRecordApi.kt:HeadlessConversationApi.ResponseDto$fun read(): Pair&lt;HeadlessStep, String&gt;</ID>
@@ -307,16 +305,17 @@
     <ID>CyclomaticComplexMethod:NewAgentViewModel.kt:NewAgentViewModel$fun launch(onOpen: (agentId: String) -&gt; Unit, awaitServer: Boolean = false): Boolean</ID>
     <ID>CyclomaticComplexMethod:NewAgentViewModel.kt:NewAgentViewModel$private suspend fun handle(request: NewChatDrafts.Request)</ID>
     <ID>CyclomaticComplexMethod:NewChatHomeContent.kt:internal fun homeBlocks(home: NewChatHome?, list: AgentListUiState, projectsAvailable: Boolean): List&lt;HomeBlock&gt;</ID>
-    <ID>CyclomaticComplexMethod:NewProjectPage.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun NewProjectForm( initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:NewProjectDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun NewProjectDialog( initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:NoRepoLaunchWireTest.kt:DocumentedCloudAgentsServer$private fun create(request: RecordedRequest): MockResponse</ID>
     <ID>CyclomaticComplexMethod:PaletteSearch.kt:PaletteSearch$fun search( query: String, entries: List&lt;PaletteEntry&gt;, transcripts: Map&lt;String, List&lt;TranscriptPassage&gt;&gt;, limit: Int = DEFAULT_LIMIT, ): List&lt;PaletteResult&gt;</ID>
     <ID>CyclomaticComplexMethod:PaneWidths.kt:PaneWidths.Companion$fun of(window: Dp, railExpanded: Boolean, railWidth: Dp, panelOpen: Boolean, panelFraction: Float?, hinge: Hinge? = null): PaneWidths</ID>
+    <ID>CyclomaticComplexMethod:PanelTabs.kt:@OptIn(ExperimentalFoundationApi::class) @Composable private fun TabChip( label: String, badge: String?, selected: Boolean, closable: Boolean, italic: Boolean, leading: @Composable () -&gt; Unit, onSelect: () -&gt; Unit, onClose: () -&gt; Unit, menu: List&lt;StripAction&gt;, modifier: Modifier = Modifier, )</ID>
     <ID>CyclomaticComplexMethod:PinRepository.kt:PinRepository$private suspend fun round(): Result&lt;Unit&gt;</ID>
     <ID>CyclomaticComplexMethod:PopoverKeys.kt:PopoverKeys$fun press(event: KeyEvent, open: Boolean, composing: Boolean): Press</ID>
     <ID>CyclomaticComplexMethod:ProjectDiagnostics.kt:ProjectDiagnostics$fun render(input: Input): String</ID>
     <ID>CyclomaticComplexMethod:ProjectEditor.kt:ProjectEditor$suspend fun update(projectId: String, name: String, appearance: ProjectAppearance?): Result&lt;Unit&gt;</ID>
     <ID>CyclomaticComplexMethod:ProjectEditorSheet.kt:@Composable fun ProjectEditorHost(graph: AppGraph, target: ProjectEditorTarget, onOpenAgent: (String) -&gt; Unit, onDismiss: () -&gt; Unit)</ID>
-    <ID>CyclomaticComplexMethod:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProjectEditorSheet( target: ProjectEditorTarget, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, ownedRepoUrls: List&lt;String&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, /** The catalog for the Model step of a new Project, and the model it opens on (see [ProjectEditorHost]). */ models: List&lt;ModelOption&gt; = emptyList(), defaultModel: ModelChoice? = null, modelsLoading: Boolean = false, modelsUnavailable: Boolean = false, pinnedModelIds: List&lt;String&gt; = emptyList(), onTogglePinnedModel: (String) -&gt; Unit = {}, onRefreshModels: () -&gt; Unit = {}, /** A new Project's page opens on the desktop's pitch first (see [NewProjectPage]); off, straight on the form. */ showIntro: Boolean = false, onIntroSeen: () -&gt; Unit = {}, )</ID>
+    <ID>CyclomaticComplexMethod:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProjectEditorSheet( target: ProjectEditorTarget, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, ownedRepoUrls: List&lt;String&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, /** The catalog for the Model step of a new Project, and the model it opens on (see [ProjectEditorHost]). */ models: List&lt;ModelOption&gt; = emptyList(), defaultModel: ModelChoice? = null, modelsLoading: Boolean = false, modelsUnavailable: Boolean = false, pinnedModelIds: List&lt;String&gt; = emptyList(), onTogglePinnedModel: (String) -&gt; Unit = {}, onRefreshModels: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:ProjectRepository.kt:ProjectRepository$private suspend fun readLineageMarked(rootId: String, token: Int, flow: MutableStateFlow&lt;Extras&gt;): Boolean</ID>
     <ID>CyclomaticComplexMethod:ProjectRepository.kt:ProjectRepository$private suspend fun scan(token: Int, attempt: Int, deep: Boolean, firstPage: AccountList?)</ID>
     <ID>CyclomaticComplexMethod:ProjectShortcutGrid.kt:@Composable internal fun ProjectShortcutGrid( rows: List&lt;AgentRow&gt;, modifier: Modifier = Modifier, hidden: Set&lt;String&gt; = emptySet(), onOpen: ((AgentRow) -&gt; Unit)? = null, actions: AgentRowActions? = null, state: ProjectGridState? = null, onArrange: ((ProjectArrangement) -&gt; Unit)? = null, )</ID>
@@ -481,8 +480,7 @@
     <ID>FunctionNaming:AgentRowItem.kt:@Composable private fun ShortcutKeycap(number: Int)</ID>
     <ID>FunctionNaming:AgentRowItem.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun AgentRowItem( row: AgentRow, selected: Boolean, prefs: ListPreferences, actions: AgentRowActions, haptics: Haptics = rememberHaptics(), modifier: Modifier = Modifier, nowMillis: Long = AppClock.now(), /** The share picker only opens a chat; the pin / archive / delete menu stays on the sidebar. */ showMenu: Boolean = true, /** How many parents the row sits under in the sidebar's tree; 0 for a chat of its own. */ depth: Int = 0, /** Whether the row's children are listed beneath it; null for a row without children, which has no toggle. */ childrenExpanded: Boolean? = null, onToggleChildren: () -&gt; Unit = {}, /** The digit Ctrl+digit opens this row with, shown in place of its glyph while Ctrl is held; null shows the glyph. */ shortcutNumber: Int? = null, )</ID>
     <ID>FunctionNaming:AgentTab.kt:@Composable internal fun AgentTab(tab: PanelTab.Agent, state: PanelState, actions: PanelActions, modifier: Modifier = Modifier)</ID>
-    <ID>FunctionNaming:AgentTab.kt:@Composable private fun AgentComposer(agentId: String, name: String?, running: Boolean, onSend: (String) -&gt; Unit, onStop: () -&gt; Unit)</ID>
-    <ID>FunctionNaming:AgentTab.kt:@Composable private fun AgentTabBar(agent: Agent?, onBack: () -&gt; Unit, onOpenChat: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:AgentTab.kt:@Composable private fun AgentComposer(agentId: String, modelLabel: String?, running: Boolean, onSend: (String) -&gt; Unit, onStop: () -&gt; Unit)</ID>
     <ID>FunctionNaming:AgentTab.kt:@Composable private fun AgentTranscript(graph: AppGraph, agentId: String, agent: Agent?, actions: PanelActions)</ID>
     <ID>FunctionNaming:AppNavHost.kt:@Composable fun AppNavHost( graph: AppGraph, user: CursorUser, isDemo: Boolean, deepLinkAgentId: String?, onDeepLinkConsumed: () -&gt; Unit, newChatRequested: Boolean = false, onNewChatConsumed: () -&gt; Unit = {}, searchRequested: Boolean = false, onSearchConsumed: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:AppNavHost.kt:@Composable internal fun AppShell( graph: AppGraph, user: CursorUser, isDemo: Boolean, wide: Boolean, deepLinkAgentId: String?, onDeepLinkConsumed: () -&gt; Unit, newChatRequested: Boolean = false, onNewChatConsumed: () -&gt; Unit = {}, searchRequested: Boolean = false, onSearchConsumed: () -&gt; Unit = {}, )</ID>
@@ -555,10 +553,9 @@
     <ID>FunctionNaming:ContextTabs.kt:@Composable private fun TreeRow( name: String, icon: ImageVector, depth: Int, detail: String?, onClick: () -&gt; Unit, inset: Dp, description: String, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:ConversationPanel.kt:@Composable fun ConversationPanel( state: PanelState, actions: PanelActions, onClose: () -&gt; Unit, modifier: Modifier = Modifier, registry: PanelRegistry = remember { PanelRegistry.default() }, tabStates: PanelTabStates = rememberPanelTabStates(), )</ID>
     <ID>FunctionNaming:ConversationPanel.kt:@Composable private fun AgentDot(agent: Agent?)</ID>
+    <ID>FunctionNaming:ConversationPanel.kt:@Composable private fun AppRow(app: PanelApp)</ID>
+    <ID>FunctionNaming:ConversationPanel.kt:@Composable private fun AppsLabel(text: String)</ID>
     <ID>FunctionNaming:ConversationPanel.kt:@Composable private fun DetailsTab(state: PanelState, actions: PanelActions, registry: PanelRegistry)</ID>
-    <ID>FunctionNaming:ConversationPanel.kt:@Composable private fun DetailsTitle(agent: Agent?)</ID>
-    <ID>FunctionNaming:ConversationPanel.kt:@Composable private fun GlanceCards(state: PanelState, actions: PanelActions)</ID>
-    <ID>FunctionNaming:ConversationPanel.kt:@Composable private fun GlanceRow( icon: androidx.compose.ui.graphics.vector.ImageVector, tint: androidx.compose.ui.graphics.Color, title: String, detail: String?, trailing: (@Composable () -&gt; Unit)?, onClick: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:ConversationPanel.kt:@Composable private fun PanelSectionView(section: PanelSection, state: PanelState, actions: PanelActions)</ID>
     <ID>FunctionNaming:ConversationPanel.kt:@Composable private fun TabGlyph(tab: PanelTab, selected: Boolean, state: PanelState)</ID>
     <ID>FunctionNaming:ConversationScreen.kt:@Composable internal fun LoadErrorRow(message: String, onRetry: () -&gt; Unit, onShareDiagnostics: () -&gt; Unit, modifier: Modifier = Modifier, docked: Boolean = true, onDismiss: (() -&gt; Unit)? = null)</ID>
@@ -711,15 +708,10 @@
     <ID>FunctionNaming:NewChatHomePicker.kt:@Composable private fun OptionRow(pageSize: DpSize, modifier: Modifier = Modifier, options: @Composable RowScope.(miniature: DpSize) -&gt; Unit)</ID>
     <ID>FunctionNaming:NewChatHomePicker.kt:@Composable private fun PickerOption( label: String, selected: Boolean, onClick: () -&gt; Unit, size: DpSize, modifier: Modifier = Modifier, miniature: @Composable (Modifier) -&gt; Unit, )</ID>
     <ID>FunctionNaming:NewChatPageMemory.kt:@Composable internal fun RememberNewChatPage( cache: NewChatPageCache, user: CursorUser, choice: NewChatHomeChoice?, extendedMode: Boolean?, list: AgentListUiState, projectsAvailable: Boolean, )</ID>
-    <ID>FunctionNaming:NewProjectPage.kt:@Composable internal fun NewProjectPage( showIntro: Boolean, onIntroSeen: () -&gt; Unit, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun FieldLabel(text: String, status: String? = null)</ID>
-    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun FormField(modifier: Modifier = Modifier, content: @Composable () -&gt; Unit)</ID>
-    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun LargeNameField(value: String, onValueChange: (String) -&gt; Unit, modifier: Modifier = Modifier)</ID>
-    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun NewProjectIntro(onStart: () -&gt; Unit)</ID>
-    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun OrchestratorStory(modifier: Modifier = Modifier)</ID>
-    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun PopIn(visible: Boolean, content: @Composable () -&gt; Unit)</ID>
-    <ID>FunctionNaming:NewProjectPage.kt:@Composable private fun PrimaryAction(text: String, onClick: () -&gt; Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true, busy: Boolean = false)</ID>
-    <ID>FunctionNaming:NewProjectPage.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun NewProjectForm( initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:NewProjectDialog.kt:@Composable private fun ProjectNameField(value: String, onValueChange: (String) -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:NewProjectDialog.kt:@Composable private fun SettingRow(label: String, picker: @Composable () -&gt; Unit)</ID>
+    <ID>FunctionNaming:NewProjectDialog.kt:@Composable private fun Trigger(label: String, placeholder: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:NewProjectDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun NewProjectDialog( initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:OlderPaging.kt:@Composable internal fun OlderPagingEffect( key: Any, list: LazyListState, rows: List&lt;TranscriptRow&gt;, canPage: Boolean, areaHeight: IntState? = null, loadOlder: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:OpenStretches.kt:@Composable internal fun StepRow(step: TranscriptRow.Step, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:PageCentring.kt:PageCentring$@Composable fun Lead()</ID>
@@ -745,9 +737,9 @@
     <ID>FunctionNaming:PanelPrimitives.kt:@Composable internal fun StateRow( icon: ImageVector, title: String, detail: String? = null, tint: Color = CursorTheme.colors.iconTertiary, actionLabel: String? = null, onAction: (() -&gt; Unit)? = null, secondaryLabel: String? = null, onSecondary: (() -&gt; Unit)? = null, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:PanelPrimitives.kt:@Composable internal fun UnsupportedRow(reason: String, url: String?, onOpen: (String) -&gt; Unit, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:PanelSections.kt:@Composable private fun LazyItemScope.SectionRowFrame(content: @Composable () -&gt; Unit)</ID>
-    <ID>FunctionNaming:PanelTabs.kt:@Composable internal fun PanelTabStrip( tabs: List&lt;PanelTab&gt;, selected: PanelTab, label: (PanelTab) -&gt; String, leading: @Composable (tab: PanelTab, selected: Boolean) -&gt; Unit, onSelect: (PanelTab) -&gt; Unit, onClose: (PanelTab) -&gt; Unit, menu: List&lt;StripAction&gt;, onClosePanel: () -&gt; Unit, modifier: Modifier = Modifier, badge: (PanelTab) -&gt; String? = { null }, )</ID>
+    <ID>FunctionNaming:PanelTabs.kt:@Composable internal fun PanelTabStrip( tabs: List&lt;PanelTab&gt;, selected: PanelTab, label: (PanelTab) -&gt; String, leading: @Composable (tab: PanelTab, selected: Boolean) -&gt; Unit, onSelect: (PanelTab) -&gt; Unit, onClose: (PanelTab) -&gt; Unit, menu: List&lt;StripAction&gt;, onClosePanel: () -&gt; Unit, modifier: Modifier = Modifier, badge: (PanelTab) -&gt; String? = { null }, tabMenu: (PanelTab) -&gt; List&lt;StripAction&gt; = { emptyList() }, )</ID>
     <ID>FunctionNaming:PanelTabs.kt:@Composable internal fun TabIcon(icon: ImageVector, selected: Boolean, tint: Color = Color.Unspecified)</ID>
-    <ID>FunctionNaming:PanelTabs.kt:@OptIn(ExperimentalFoundationApi::class) @Composable private fun TabChip( label: String, badge: String?, selected: Boolean, closable: Boolean, italic: Boolean, leading: @Composable () -&gt; Unit, onSelect: () -&gt; Unit, onClose: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:PanelTabs.kt:@OptIn(ExperimentalFoundationApi::class) @Composable private fun TabChip( label: String, badge: String?, selected: Boolean, closable: Boolean, italic: Boolean, leading: @Composable () -&gt; Unit, onSelect: () -&gt; Unit, onClose: () -&gt; Unit, menu: List&lt;StripAction&gt;, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:PopupBack.kt:@Composable internal fun PopupBackDispatcher(content: @Composable (backKeys: Modifier) -&gt; Unit)</ID>
     <ID>FunctionNaming:Primitives.kt:@Composable fun ComposerRoundButton( icon: ImageVector, contentDescription: String?, onClick: () -&gt; Unit, modifier: Modifier = Modifier, prominent: Boolean = false, enabled: Boolean = true, size: Dp = CursorDimens.roundButton, touchShift: Dp = 0.dp, )</ID>
     <ID>FunctionNaming:Primitives.kt:@Composable fun CursorButton( text: String, onClick: () -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, primary: Boolean = false, destructive: Boolean = false, icon: ImageVector? = null, height: Dp = CursorDimens.buttonHeight, )</ID>
@@ -782,7 +774,7 @@
     <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun RepositoryChoice(repo: Repository, on: Boolean, onToggle: () -&gt; Unit)</ID>
     <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun SearchField(value: String, onValueChange: (String) -&gt; Unit, placeholder: String)</ID>
     <ID>FunctionNaming:ProjectEditorSheet.kt:@Composable private fun StepHeader(title: String, helper: String? = null, status: String? = null)</ID>
-    <ID>FunctionNaming:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProjectEditorSheet( target: ProjectEditorTarget, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, ownedRepoUrls: List&lt;String&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, /** The catalog for the Model step of a new Project, and the model it opens on (see [ProjectEditorHost]). */ models: List&lt;ModelOption&gt; = emptyList(), defaultModel: ModelChoice? = null, modelsLoading: Boolean = false, modelsUnavailable: Boolean = false, pinnedModelIds: List&lt;String&gt; = emptyList(), onTogglePinnedModel: (String) -&gt; Unit = {}, onRefreshModels: () -&gt; Unit = {}, /** A new Project's page opens on the desktop's pitch first (see [NewProjectPage]); off, straight on the form. */ showIntro: Boolean = false, onIntroSeen: () -&gt; Unit = {}, )</ID>
+    <ID>FunctionNaming:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProjectEditorSheet( target: ProjectEditorTarget, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, ownedRepoUrls: List&lt;String&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, /** The catalog for the Model step of a new Project, and the model it opens on (see [ProjectEditorHost]). */ models: List&lt;ModelOption&gt; = emptyList(), defaultModel: ModelChoice? = null, modelsLoading: Boolean = false, modelsUnavailable: Boolean = false, pinnedModelIds: List&lt;String&gt; = emptyList(), onTogglePinnedModel: (String) -&gt; Unit = {}, onRefreshModels: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun IconCatalogSheet(selected: String, tone: Color, onPick: (String) -&gt; Unit, onDismiss: () -&gt; Unit)</ID>
     <ID>FunctionNaming:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun RepositoryPickerSheet( repositories: List&lt;Repository&gt;, chosen: List&lt;String&gt;, loading: Boolean, onRefresh: () -&gt; Unit, onConfirm: (List&lt;String&gt;) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ProjectSection.kt:@Composable internal fun ActionRow(icon: ImageVector, title: String, subtitle: String?, enabled: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
@@ -1095,7 +1087,6 @@
     <ID>LongMethod:AgentRowItem.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun AgentRowItem( row: AgentRow, selected: Boolean, prefs: ListPreferences, actions: AgentRowActions, haptics: Haptics = rememberHaptics(), modifier: Modifier = Modifier, nowMillis: Long = AppClock.now(), /** The share picker only opens a chat; the pin / archive / delete menu stays on the sidebar. */ showMenu: Boolean = true, /** How many parents the row sits under in the sidebar's tree; 0 for a chat of its own. */ depth: Int = 0, /** Whether the row's children are listed beneath it; null for a row without children, which has no toggle. */ childrenExpanded: Boolean? = null, onToggleChildren: () -&gt; Unit = {}, /** The digit Ctrl+digit opens this row with, shown in place of its glyph while Ctrl is held; null shows the glyph. */ shortcutNumber: Int? = null, )</ID>
     <ID>LongMethod:AgentStartApi.kt:ConnectAgentStartApi$override suspend fun start(request: StartRequest): ComposerSnapshot</ID>
     <ID>LongMethod:AgentStartApiTest.kt:AgentStartApiTest$@Test fun `a chat on a repository starts with its files as selected_documents beside the inline images, on the branch picked`()</ID>
-    <ID>LongMethod:AgentTab.kt:@Composable private fun AgentComposer(agentId: String, name: String?, running: Boolean, onSend: (String) -&gt; Unit, onStop: () -&gt; Unit)</ID>
     <ID>LongMethod:AgentTab.kt:@Composable private fun AgentTranscript(graph: AppGraph, agentId: String, agent: Agent?, actions: PanelActions)</ID>
     <ID>LongMethod:AppNavHost.kt:@Composable private fun AppShell( graph: AppGraph, user: CursorUser, isDemo: Boolean, window: ShellWindow, deepLinkAgentId: String?, onDeepLinkConsumed: () -&gt; Unit, newChatRequested: Boolean, onNewChatConsumed: () -&gt; Unit, searchRequested: Boolean, onSearchConsumed: () -&gt; Unit, )</ID>
     <ID>LongMethod:AppScreenshotTest.kt:AppScreenshotTest$@Test fun phoneWalkthrough()</ID>
@@ -1164,12 +1155,13 @@
     <ID>LongMethod:ModeChoiceScreen.kt:@Composable fun ModeChoiceScreen(graph: AppGraph)</ID>
     <ID>LongMethod:NetworkFanoutScaleBenchmarkTest.kt:NetworkFanoutScaleBenchmarkTest$private suspend fun runExtendedOpenBackstackAndBackground(fixture: ScaleFleetServer)</ID>
     <ID>LongMethod:NewAgentViewModel.kt:NewAgentViewModel$fun launch(onOpen: (agentId: String) -&gt; Unit, awaitServer: Boolean = false): Boolean</ID>
-    <ID>LongMethod:NewProjectPage.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun NewProjectForm( initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
+    <ID>LongMethod:NewProjectDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun NewProjectDialog( initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
     <ID>LongMethod:OutgoingMessages.kt:OutgoingMessages$private suspend fun run(message: Outgoing, ticket: Ticket)</ID>
     <ID>LongMethod:PaneResizeEdge.kt:@Composable fun PaneResizeEdge( side: PaneSide, paneWidth: () -&gt; Dp, onResize: (Dp) -&gt; Unit, onResizeDone: () -&gt; Unit, contentDescription: String, edges: BackGestureEdges?, modifier: Modifier = Modifier, onResizeCancelled: (from: Dp) -&gt; Unit = onResize, )</ID>
+    <ID>LongMethod:PanelTabs.kt:@OptIn(ExperimentalFoundationApi::class) @Composable private fun TabChip( label: String, badge: String?, selected: Boolean, closable: Boolean, italic: Boolean, leading: @Composable () -&gt; Unit, onSelect: () -&gt; Unit, onClose: () -&gt; Unit, menu: List&lt;StripAction&gt;, modifier: Modifier = Modifier, )</ID>
     <ID>LongMethod:ProjectDiagnostics.kt:ProjectDiagnostics$fun render(input: Input): String</ID>
     <ID>LongMethod:ProjectEditorSheet.kt:@Composable fun ProjectEditorHost(graph: AppGraph, target: ProjectEditorTarget, onOpenAgent: (String) -&gt; Unit, onDismiss: () -&gt; Unit)</ID>
-    <ID>LongMethod:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProjectEditorSheet( target: ProjectEditorTarget, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, ownedRepoUrls: List&lt;String&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, /** The catalog for the Model step of a new Project, and the model it opens on (see [ProjectEditorHost]). */ models: List&lt;ModelOption&gt; = emptyList(), defaultModel: ModelChoice? = null, modelsLoading: Boolean = false, modelsUnavailable: Boolean = false, pinnedModelIds: List&lt;String&gt; = emptyList(), onTogglePinnedModel: (String) -&gt; Unit = {}, onRefreshModels: () -&gt; Unit = {}, /** A new Project's page opens on the desktop's pitch first (see [NewProjectPage]); off, straight on the form. */ showIntro: Boolean = false, onIntroSeen: () -&gt; Unit = {}, )</ID>
+    <ID>LongMethod:ProjectEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProjectEditorSheet( target: ProjectEditorTarget, initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, ownedRepoUrls: List&lt;String&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, /** The catalog for the Model step of a new Project, and the model it opens on (see [ProjectEditorHost]). */ models: List&lt;ModelOption&gt; = emptyList(), defaultModel: ModelChoice? = null, modelsLoading: Boolean = false, modelsUnavailable: Boolean = false, pinnedModelIds: List&lt;String&gt; = emptyList(), onTogglePinnedModel: (String) -&gt; Unit = {}, onRefreshModels: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:ProjectPanelSection.kt:@Composable private fun projectBodyItems(graph: AppGraph, projectId: String, onOpenAgent: (String) -&gt; Unit, onNotify: (String) -&gt; Unit): LazyListScope.() -&gt; Unit</ID>
     <ID>LongMethod:ProjectSheets.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun AppearanceSheet(current: ProjectAppearance?, onPick: (ProjectAppearance) -&gt; Unit, onDismiss: () -&gt; Unit)</ID>
     <ID>LongMethod:ProjectShortcutGrid.kt:@Composable internal fun ProjectShortcutGrid( rows: List&lt;AgentRow&gt;, modifier: Modifier = Modifier, hidden: Set&lt;String&gt; = emptySet(), onOpen: ((AgentRow) -&gt; Unit)? = null, actions: AgentRowActions? = null, state: ProjectGridState? = null, onArrange: ((ProjectArrangement) -&gt; Unit)? = null, )</ID>
@@ -1891,11 +1883,6 @@
     <ID>MagicNumber:NewChatHomePicker.kt:0.9f</ID>
     <ID>MagicNumber:NewChatHomePicker.kt:1.75f</ID>
     <ID>MagicNumber:NewChatHomePicker.kt:160</ID>
-    <ID>MagicNumber:NewProjectPage.kt:0.4f</ID>
-    <ID>MagicNumber:NewProjectPage.kt:0.6f</ID>
-    <ID>MagicNumber:NewProjectPage.kt:12</ID>
-    <ID>MagicNumber:NewProjectPage.kt:120</ID>
-    <ID>MagicNumber:NewProjectPage.kt:220</ID>
     <ID>MagicNumber:OriginApi.kt:OriginApi$413</ID>
     <ID>MagicNumber:OriginApi.kt:OriginApiException$401</ID>
     <ID>MagicNumber:OriginApi.kt:OriginApiException$403</ID>
@@ -3287,24 +3274,15 @@
     <ID>MaxLineLength:AgentStoreRepositoryTest.kt:AgentStoreRepositoryTest.&lt;no name provided&gt;$project.storeId to "media" -&gt; listOf(ContextEntry("media/shot.png", isDirectory = false, sizeBytes = 40_000, updatedAtMillis = 950_000L))</ID>
     <ID>MaxLineLength:AgentStoreRepositoryTest.kt:AgentStoreRepositoryTest.&lt;no name provided&gt;$user.storeId to "" -&gt; listOf(ContextEntry("preferences.md", isDirectory = false, sizeBytes = 80, updatedAtMillis = 500_000L))</ID>
     <ID>MaxLineLength:AgentTab.kt:// A chat the list has not loaded — a worker of a large Project, a subagent — is read by its id, and the list keeps it.</ID>
-    <ID>MaxLineLength:AgentTab.kt:AnimatedContent</ID>
-    <ID>MaxLineLength:AgentTab.kt:Box</ID>
-    <ID>MaxLineLength:AgentTab.kt:FlatIconButton(PanelIcons.ArrowUpRight, "Open chat", onClick = onOpenChat, size = 32.dp, iconSize = 15.dp, tint = colors.iconSecondary, modifier = Modifier.testTag("agent-tab-open"))</ID>
-    <ID>MaxLineLength:AgentTab.kt:Icon(CursorIcons.ArrowUp, null, tint = if (canSend) colors.canvas else colors.iconQuaternary, modifier = Modifier.size(16.dp))</ID>
     <ID>MaxLineLength:AgentTab.kt:LinkedAgents$private</ID>
-    <ID>MaxLineLength:AgentTab.kt:Modifier.fillMaxWidth().heightIn(min = ComposerHeight).cursorSurface(colors.elevated, colors.strokeSubtle, shape)</ID>
     <ID>MaxLineLength:AgentTab.kt:OlderTurnsRow(isLoading = conversation.isLoadingOlder, onLoad = { graph.conversations.loadOlder(agentId) }, modifier = Modifier.fillMaxWidth())</ID>
     <ID>MaxLineLength:AgentTab.kt:PresentedTranscript(c, presenter.present(c.items, coordinatorMode = project || c.isProjectConversation, runActive = c.runStatus?.isActive == true || c.isStreaming))</ID>
-    <ID>MaxLineLength:AgentTab.kt:Text(agent?.name ?: "Agent", style = type.baseMedium, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("agent-tab-title"))</ID>
-    <ID>MaxLineLength:AgentTab.kt:Text(caption, style = type.small, color = colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:AgentTab.kt:combine(asked, agents.state) { ids, s -&gt; if (ids.isEmpty()) emptyMap() else s.agents.filter { it.id in ids }.associateBy { it.id } }.distinctUntilChanged()</ID>
     <ID>MaxLineLength:AgentTab.kt:combine(graph.conversations.state(agentId), graph.agents.state.map { s -&gt; s.agents.firstOrNull { it.id == agentId }?.looksLikeProject == true }.distinctUntilChanged()) { c, project -&gt; c to project }</ID>
     <ID>MaxLineLength:AgentTab.kt:else -&gt; PanelNote(if (conversation.transcriptUnavailable) "The transcript isn't available for this chat." else "Nothing here yet.", edge.testTag("agent-transcript-empty"))</ID>
-    <ID>MaxLineLength:AgentTab.kt:if (running) "Queue a message for ${name ?: "the agent"}" else "Message ${name ?: "the agent"}"</ID>
     <ID>MaxLineLength:AgentTab.kt:if (working) item(key = "working", contentType = "working") { ShimmerText(conversation.workingCaption(), style = type.base, color = colors.textTertiary) }</ID>
     <ID>MaxLineLength:AgentTab.kt:items(rows.asReversed(), key = { it.key }, contentType = { it::class }) { row -&gt; TranscriptRowView(row, Modifier.fillMaxWidth()) }</ID>
     <ID>MaxLineLength:AgentTab.kt:modifier = Modifier.fillMaxWidth().align(Alignment.TopCenter).scrollEdgeFade(listState, reverseLayout = true).testTag("agent-transcript")</ID>
-    <ID>MaxLineLength:AgentTab.kt:modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Message ${name ?: "agent"}" }.testTag("agent-composer-field")</ID>
     <ID>MaxLineLength:AgentTab.kt:onOpenAgentLink = { link -&gt; if (link.isDesktop) actions.openUrl(link.webUrl) else actions.openAgent(link.agentId) }</ID>
     <ID>MaxLineLength:AgentTab.kt:onOpenStorePath = { path -&gt; actions.openStorePath(path, agentId) { path.ownerId(agentId)?.let { actions.openUrl(StorePath.webUrl(it)) } } }</ID>
     <ID>MaxLineLength:AgentTab.kt:presented === initial &amp;&amp; conversation.items.isNotEmpty() || conversation.isLoading -&gt; LoadingRow("Loading…", edge)</ID>
@@ -3580,6 +3558,7 @@
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$*</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$/** The Chats menu on a wide screen, scrolled to its foot where Read all and Reset sit, before and after Read all. */</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$// Source: where each chat was started (the account's word), as on cursor.com/agents; Environment: where it runs.</ID>
+    <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$// The Project itself is the chat's panel: with its tab closed, the apps list's Project section — the primaries with their status and menus, New primary and Adopt a chat (the demo stands in for the</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$// The account sign-in is the one primary action; the pasted-key field sits folded behind "Use an API key instead".</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$// The switch in the OLED row (its row merges the label into its semantics) reads on once the screen has caught up.</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$// sidebar's own chats — the pinned ones stay whatever the filter says, the Editor-started machine chat among them.</ID>
@@ -3588,8 +3567,8 @@
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.onAllNodes(isOn() and hasAnyAncestor(hasText("OLED black", substring = true))).fetchSemanticsNodes().isNotEmpty()</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasText("OLED black", substring = true) and isNotEnabled()).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasText("Set a goal that Grok Build will pursue")).fetchSemanticsNodes().isEmpty() }</ID>
+    <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(20_000) { compose.onAllNodes(hasContentDescription("Close Project")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(20_000) { compose.onAllNodes(hasContentDescription("New chat")).fetchSemanticsNodes().isNotEmpty() }</ID>
-    <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("panel-tab-details")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(20_000) { compose.onAllNodes(hasText("In the Verity photoreal engine", substring = true)).fetchSemanticsNodes().size &gt;= 2 }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(20_000) { compose.onAllNodes(hasText(label) and isSelected()).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(20_000) { compose.onAllNodesWithText("cursor-for-android").fetchSemanticsNodes().isNotEmpty() }</ID>
@@ -3793,7 +3772,6 @@
     <ID>MaxLineLength:BackGestureEdges.kt:BackGestureEdges$gestureStartedInEdge = coordinates != null &amp;&amp; inEdge(coordinates.localToRoot(position).x, coordinates.findRootCoordinates().size.width)</ID>
     <ID>MaxLineLength:BackGestureEdges.kt:awaitEachGesture { edges.startGesture(awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial).position) }</ID>
     <ID>MaxLineLength:BackNavigationFlowTest.kt:BackNavigationFlowTest$/** Whether the chat named [name] is composed: its header's accessibility label, the header holding no title of its own. */</ID>
-    <ID>MaxLineLength:BackNavigationFlowTest.kt:BackNavigationFlowTest$// The coordinator's panel opens on its Project tab; the side chats are among the chat's own sections, under Details.</ID>
     <ID>MaxLineLength:BackNavigationFlowTest.kt:BackNavigationFlowTest$compose.onRoot().performTouchInput { swipeRight(startX = BackEdgeMinWidth.toPx() + 8.dp.toPx(), endX = width * 0.9f) }</ID>
     <ID>MaxLineLength:BackNavigationFlowTest.kt:BackNavigationFlowTest$compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("side-chat") and hasText(SIDE_CHAT, substring = true)).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:BackNavigationFlowTest.kt:BackNavigationFlowTest$compose.waitUntil(30_000) { graph.conversations.state(DemoData.PROJECT_ID).value.items.count { it is ActivityGroup } &gt;= 2 }</ID>
@@ -3802,6 +3780,7 @@
     <ID>MaxLineLength:BackNavigationFlowTest.kt:BackNavigationFlowTest$hasAnyDescendant(hasText(COORDINATOR_PROMPT, substring = true) or hasText(LATEST_REPLY, substring = true) or hasTestTag("subagent-row"))</ID>
     <ID>MaxLineLength:BackNavigationFlowTest.kt:BackNavigationFlowTest$private</ID>
     <ID>MaxLineLength:BackNavigationFlowTest.kt:BackNavigationFlowTest$private fun onScreen(text: String)</ID>
+    <ID>MaxLineLength:BackNavigationFlowTest.kt:BackNavigationFlowTest$shown("agent-tab") &amp;&amp; compose.onAllNodes(hasAnyAncestor(hasTestTag("panel-tabs")) and isSelected() and hasText(name, substring = true)).fetchSemanticsNodes().isNotEmpty()</ID>
     <ID>MaxLineLength:BackNavigationFlowTest.kt:BackNavigationFlowTest$val notes = WhatsNewFixtures.repository(PreferencesStore(context), folder.newFolder(), versionName = VERSION, notes = WhatsNewFixtures.notes(VERSION))</ID>
     <ID>MaxLineLength:BackgroundComposerApi.kt:/** The account's agent list and its pins, the ones the desktop Agents window and the iOS app share. An interface so the repositories can be faked. */</ID>
     <ID>MaxLineLength:BackgroundComposerApi.kt:AccountList$/** The newest page ([PinsApi.list]), which the root discovery pass would read first (see [RootScanApi.scanRoots]). */</ID>
@@ -4891,6 +4870,7 @@
     <ID>MaxLineLength:ConversationPanel.kt:(fadeIn(tween(TAB_FADE_IN_MS, delayMillis = TAB_FADE_DELAY_MS)) + slideInHorizontally(Motion.gentle()) { direction * it / TAB_SLIDE_FRACTION })</ID>
     <ID>MaxLineLength:ConversationPanel.kt:(fadeOut(tween(TAB_FADE_OUT_MS)) + slideOutHorizontally(Motion.snappy()) { -direction * it / TAB_SLIDE_FRACTION })</ID>
     <ID>MaxLineLength:ConversationPanel.kt:*</ID>
+    <ID>MaxLineLength:ConversationPanel.kt:/** The tab's name on the strip: "Project", "Changes", "PR #97", another chat's name as the list has it, a file's name. */</ID>
     <ID>MaxLineLength:ConversationPanel.kt:&lt;no name provided&gt;$/** One account-service control: its outcome shows where it lands (the run, the card); only the reason it did not happen goes on the screen's snackbar. */</ID>
     <ID>MaxLineLength:ConversationPanel.kt:&lt;no name provided&gt;$override fun answerQuestion(callId: String, answers: List&lt;ToolPayload.Question.Answer&gt;)</ID>
     <ID>MaxLineLength:ConversationPanel.kt:&lt;no name provided&gt;$override fun askToCopyFile(path: String)</ID>
@@ -4900,55 +4880,45 @@
     <ID>MaxLineLength:ConversationPanel.kt:&lt;no name provided&gt;$override fun setSectionExpanded(id: PanelSectionId, expanded: Boolean)</ID>
     <ID>MaxLineLength:ConversationPanel.kt:&lt;no name provided&gt;$runCatching { context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }</ID>
     <ID>MaxLineLength:ConversationPanel.kt:&lt;no name provided&gt;$runCatching { uriHandler.openUri(url) }.onFailure { onToast("Nothing on this device can open that link.") }</ID>
-    <ID>MaxLineLength:ConversationPanel.kt:Column</ID>
+    <ID>MaxLineLength:ConversationPanel.kt:FadingLazyColumn</ID>
     <ID>MaxLineLength:ConversationPanel.kt:LaunchedEffect</ID>
     <ID>MaxLineLength:ConversationPanel.kt:SectionHeader(section, hint, expanded, onToggle = { expanded = !expanded; actions.setSectionExpanded(section.id, expanded) })</ID>
     <ID>MaxLineLength:ConversationPanel.kt:SectionHeader(section, hintOf(section, availability, state), expanded, onToggle = { expanded = !expanded; actions.setSectionExpanded(section.id, expanded) })</ID>
-    <ID>MaxLineLength:ConversationPanel.kt:Text(agent?.name ?: "Chat", style = PanelType.title(), color = colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })</ID>
-    <ID>MaxLineLength:ConversationPanel.kt:Text(caption, style = CursorTheme.typography.small, color = colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))</ID>
-    <ID>MaxLineLength:ConversationPanel.kt:agent?.let { a -&gt; listOfNotNull(a.repoShortName, a.branchName).joinToString(" · ") }?.ifBlank { null }</ID>
-    <ID>MaxLineLength:ConversationPanel.kt:detail = pr?.let { listOfNotNull(it.details.state.label, it.checksSummary.takeIf { s -&gt; s.total &gt; 0 }?.label).joinToString(" · ") }</ID>
+    <ID>MaxLineLength:ConversationPanel.kt:Text(app.label, style = CursorTheme.typography.base, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:ConversationPanel.kt:add(0, StripAction("Project", PanelIcons.Kanban, PanelTab.Project.key) { actions.selectTab(PanelTab.Project) })</ID>
+    <ID>MaxLineLength:ConversationPanel.kt:add(PanelApp("changes", CursorIcons.Code, "Changes", { actions.selectTab(PanelTab.Changes) }, trailing = { LineCounts(added, removed) }))</ID>
+    <ID>MaxLineLength:ConversationPanel.kt:add(PanelApp("pull-request", CursorIcons.GitPullRequest, details?.let { "#${it.number} ${it.title}" } ?: "Pull request", { actions.selectTab(PanelTab.PullRequest) }, tint = pullRequestGlyphTint(state)))</ID>
     <ID>MaxLineLength:ConversationPanel.kt:else</ID>
     <ID>MaxLineLength:ConversationPanel.kt:else -&gt; Box(Modifier.size(6.dp).background(if (agent?.runStatus == RunStatus.ERROR) colors.red else colors.iconQuaternary, CircleShape))</ID>
     <ID>MaxLineLength:ConversationPanel.kt:if</ID>
-    <ID>MaxLineLength:ConversationPanel.kt:if (!detail.isNullOrEmpty()) Text(detail, style = type.small, color = colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
-    <ID>MaxLineLength:ConversationPanel.kt:if (DefaultPanelSections.canStartSideChat(state.capabilities, state)) add(StripAction("New side chat", CursorIcons.Ask) { actions.startSideChat(null) })</ID>
-    <ID>MaxLineLength:ConversationPanel.kt:if (state.hasProjectTab) add(StripAction("All files", CursorIcons.Folder) { actions.openProject(allFiles = true) })</ID>
+    <ID>MaxLineLength:ConversationPanel.kt:if (DefaultPanelSections.canStartSideChat(state.capabilities, state)) add(PanelApp("new-side-chat", CursorIcons.Ask, "New side chat", { actions.startSideChat(null) }))</ID>
+    <ID>MaxLineLength:ConversationPanel.kt:if (state.agent?.envType == EnvType.MACHINE) add(PanelApp("machine", CursorIcons.Desktop, machineLabel(state), { actions.loadMachine(force = true) }))</ID>
     <ID>MaxLineLength:ConversationPanel.kt:is PanelTab.Document -&gt; if (isMarkdownName(tab.name)) PanelIcons.Markdown else iconForExtension(extensionOf(tab.name))</ID>
     <ID>MaxLineLength:ConversationPanel.kt:is SectionAvailability.NotForThisChat -&gt; EmptyRow(availability.reason, modifier = Modifier.padding(bottom = 4.dp))</ID>
-    <ID>MaxLineLength:ConversationPanel.kt:modifier.fillMaxWidth().pressable(onClick, CursorTheme.shapes.xl).heightIn(min = 48.dp).padding(start = 14.dp, end = 10.dp, top = 8.dp, bottom = 8.dp)</ID>
     <ID>MaxLineLength:ConversationPanel.kt:onOpenAgentLink = { link -&gt; if (link.isDesktop) actions.openUrl(link.webUrl) else actions.openAgent(link.agentId) }</ID>
     <ID>MaxLineLength:ConversationPanel.kt:parent.onOpenStorePath?.invoke(path) ?: path.ownerId(agentId)?.let { actions.openUrl(StorePath.webUrl(it)) }</ID>
     <ID>MaxLineLength:ConversationPanel.kt:private</ID>
     <ID>MaxLineLength:ConversationPanel.kt:sectionRow("${section.id.name}-unavailable") { EmptyRow(availability.reason, modifier = Modifier.padding(bottom = 4.dp)) }</ID>
-    <ID>MaxLineLength:ConversationPanel.kt:title = pr?.details?.let { "#${it.number} ${it.title}" } ?: if (state.hasPullRequest) "Pull request" else "No pull request yet"</ID>
-    <ID>MaxLineLength:ConversationPanel.kt:val</ID>
     <ID>MaxLineLength:ConversationPanel.kt:val added = files.sumOf { it.additions }.takeIf { files.isNotEmpty() } ?: state.content.changes.sumOf { it.linesAdded ?: 0 }</ID>
     <ID>MaxLineLength:ConversationPanel.kt:val expanded = rememberSaveable("panel-section-${section.id.name}") { mutableStateOf(state.expandedSections[section.id] ?: section.expandedByDefault) }</ID>
     <ID>MaxLineLength:ConversationPanel.kt:val removed = files.sumOf { it.deletions }.takeIf { files.isNotEmpty() } ?: state.content.changes.sumOf { it.linesRemoved ?: 0 }</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$/** Whether the panel draws [id]'s header, scrolling the list to it: a section past the fold is not composed until it is. */</ID>
-    <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$// A brand-new chat: nothing touched, no repository, no pull request, no artifacts — its facts and its (empty) changes alone.</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$// A side chat is in a Project only when the chat it branched from is one; a side chat of an ordinary chat is not.</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$// A worker the coordinator's create_agent named (default mode's word for the record's managerAgentId) is placed like one.</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$// Extended mode can start one off any chat, so the section is there to do it from; not for an archived chat, nor in the demo,</ID>
-    <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$// In the coordinator's chat the Project follows the Overview, open; in a primary's it keeps the registry's place.</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$// The Project section: a coordinator, or a chat the account placed under one — never a chat of the account's own, in either mode.</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$// The recording from the stream and the artifact of the same path show once; the generated image without kept pixels is not a tile.</ID>
-    <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$assertThat(PanelRegistry.default().sections.map { it.title }).isEqualTo(listOf("Overview", "Pending question", "Changes", "Pull request", "Files", "Artifacts", "Side chats", "Project", "Usage"))</ID>
-    <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$assertThat(titles(PanelFixtures.loaded())).isEqualTo(listOf("Overview", "Changes", "Pull request", "Files", "Artifacts", "Usage"))</ID>
-    <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$assertThat(titles(PanelFixtures.projectRoot())).isEqualTo(listOf("Overview", "Project", "Changes", "Pull request", "Files", "Artifacts", "Usage"))</ID>
+    <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$assertThat(PanelRegistry.default().sections.map { it.title }).isEqualTo(listOf("Pending question", "Changes", "Pull request", "Files", "Artifacts", "Side chats", "Project"))</ID>
+    <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$assertThat(titles(PanelFixtures.projectRoot())).isEqualTo(listOf("Project", "Changes", "Pull request", "Files", "Artifacts"))</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$assertThat(titles(bare.copy(artifacts = RemoteLoad.Loaded(PanelFixtures.artifacts.take(1))))).contains("Artifacts")</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$assertThat(titles(noPr.copy(agent = PanelFixtures.agent.copy(branches = emptyList())), Capabilities.EXTENDED)).doesNotContain("Pull request")</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$assertThat(titles(plain.copy(agent = PanelFixtures.agent.copy(lifecycle = AgentLifecycle.ARCHIVED)), Capabilities.EXTENDED)).doesNotContain("Side chats")</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$assertThat(titles(plain.copy(agent = PanelFixtures.sideChats[0], agentId = "bc-side-1"), Capabilities.EXTENDED)).doesNotContain("Side chats")</ID>
-    <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$assertThat(titles(worker)).isEqualTo(listOf("Overview", "Changes", "Pull request", "Files", "Artifacts", "Project", "Usage"))</ID>
-    <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$compose.setContent { CursorTheme(mode = ThemeMode.Dark) { ConversationPanel(state, object : PanelActions by PanelActions.None { override fun openAgent(agentId: String) { opened += agentId } }, onClose = {}) } }</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$compose.setContent { CursorTheme(mode = ThemeMode.Dark) { if (panelOpen) ConversationPanel(state, actions, onClose = {}) } }</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$fun</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$private</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$private fun hasTab(tab: PanelTab)</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$private fun shown(text: String)</ID>
-    <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$state = PanelFixtures.loaded().copy(agent = PanelFixtures.sideChats[0], agentId = "bc-side-1", parentAgent = PanelFixtures.agent)</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$state = PanelFixtures.loaded().copy(pullRequest = RemoteLoad.Idle, agent = PanelFixtures.agent.copy(branches = emptyList()))</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$state = state.copy(pullRequest = RemoteLoad.Failed("GitHub would not show this pull request anonymously.", retryable = false))</ID>
     <ID>MaxLineLength:ConversationPanelTest.kt:ConversationPanelTest$state = state.copy(pullRequest = RemoteLoad.Unsupported("This pull request opens in the browser.", "https://origin.cursor.com/a/r/pulls/1"))</ID>
@@ -6522,7 +6492,6 @@
     <ID>MaxLineLength:DefaultPanelSections.kt:DefaultPanelSections$hint = { state -&gt; state.agent?.let { if (it.looksLikeProject) "Coordinator" else it.parent?.let { "In a Project" } } }</ID>
     <ID>MaxLineLength:DefaultPanelSections.kt:DefaultPanelSections$hint = { state -&gt; state.usage.valueOrNull?.total?.total?.takeIf { it &gt; 0 }?.let { TokenUsage.format(it) + " tokens" } }</ID>
     <ID>MaxLineLength:DefaultPanelSections.kt:DefaultPanelSections$return capabilities.projects &amp;&amp; !state.isDemo &amp;&amp; !agent.isArchived &amp;&amp; agent.parent?.kind != AgentParentKind.SIDE_CHAT</ID>
-    <ID>MaxLineLength:DefaultPanelSections.kt:DefaultPanelSections$val all: List&lt;PanelSection&gt; = listOf(header, pendingQuestion, changes, pullRequest, files, artifacts, sideChats, project, usage)</ID>
     <ID>MaxLineLength:DefaultPanelSections.kt:DefaultPanelSections${ sectionRow("project-no-graph") { EmptyRow("The Project section needs the app to render", "Nothing to show outside a running chat.") } }</ID>
     <ID>MaxLineLength:DeferredStartup.kt:DeferredStartup$// The launcher's long-press menu names the pinned chats and Projects; kept in step for as long as the process lives.</ID>
     <ID>MaxLineLength:DeferredStartupTest.kt:DeferredStartupTest$*</ID>
@@ -10097,7 +10066,7 @@
     <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest$Text("OLED black", style = CursorTheme.typography.base, color = CursorTheme.colors.textPrimary, modifier = Modifier.weight(1f))</ID>
     <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest$Text("Springier controls", style = CursorTheme.typography.title, color = CursorTheme.colors.textPrimary)</ID>
     <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest$showPanel(PanelFixtures.loaded().copy(tabs = PanelTabsState(open = listOf(tab), selectedKey = tab.key), tabAgents = mapOf(side.id to side)))</ID>
-    <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest.&lt;no name provided&gt;$val open = if (tab.closable &amp;&amp; state.tabs.open.none { it.key == tab.key }) state.tabs.open + tab else state.tabs.open</ID>
+    <ID>MaxLineLength:MotionDemoScreenshotTest.kt:MotionDemoScreenshotTest.&lt;no name provided&gt;$state = state.copy(tabs = PanelTabsState(tabs.open.filterNot { it.key == tab.key }, tabs.selectedKey.takeUnless { it == tab.key }))</ID>
     <ID>MaxLineLength:NavStack.kt:NavStack$*</ID>
     <ID>MaxLineLength:NavStack.kt:NavStack.Companion$return if (distinct.size &lt;= MAX_DEPTH) distinct else listOf(distinct.first()) + distinct.takeLast(MAX_DEPTH - 1)</ID>
     <ID>MaxLineLength:NavStack.kt:NavStack.Companion$val distinct = rooted.filterIndexed { index, entry -&gt; index == 0 || rooted[index - 1].screen != entry.screen }</ID>
@@ -10386,6 +10355,20 @@
     <ID>MaxLineLength:NewChatPageFirstFrameTest.kt:NewChatPageFirstFrameTest$writer.graph.caches.newChatPage.save(NewChatPageSnapshot.of(writer.user, NewChatHomeChoice(null), extendedMode = true, projects = rows, hidden = hidden))</ID>
     <ID>MaxLineLength:NewChatPageMemory.kt:val</ID>
     <ID>MaxLineLength:NewChatPageMemory.kt:val block = homeBlocks(NewChatHome.PROJECTS, list, projectsAvailable).firstNotNullOfOrNull { it as? HomeBlock.Projects }</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:.</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:CardRow(CursorIcons.Search, "Search all ${ProjectIcons.ids.size} icons", null, onClick = { browsingIcons = true }, chevron = true, modifier = Modifier.testTag("browse-icons"))</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:CursorButton(NewProjectCopy.CREATE, onClick = { onConfirm(ProjectEditorResult(name, look, repos, model)) }, enabled = ready, primary = true)</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:Row</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:Text("Couldn't load models. Close and try again.", style = type.small, color = colors.red, modifier = Modifier.padding(horizontal = Gutter, vertical = 4.dp))</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:Text(NewProjectCopy.TITLE, style = type.title, color = colors.textPrimary, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:Trigger(label, placeholder = false, onClick = onOpenModels, modifier = Modifier.testTag("project-model"))</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:Trigger(label, placeholder = repos.isEmpty(), onClick = { pickingRepos = true }, modifier = Modifier.testTag("project-repos"))</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:if (value.isEmpty()) Text(NewProjectCopy.NAME_PLACEHOLDER, style = style, color = colors.textQuaternary, maxLines = 1)</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done)</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:model != null -&gt; listOfNotNull(model.label, model.variant?.takeIf { !it.isDefault &amp;&amp; model.model.variants.size &gt; 1 }?.displayName).joinToString(" · ")</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:modifier = Modifier.fillMaxWidth().focusRequester(focus).semantics { contentDescription = "Project name" }.testTag("project-name")</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = !busy, dismissOnClickOutside = !busy)</ID>
+    <ID>MaxLineLength:NewProjectDialog.kt:val startIcon = ProjectIcons.canonical(initialAppearance?.icon) ?: initialAppearance?.icon ?: ProjectIcons.DEFAULT_ICON</ID>
     <ID>MaxLineLength:NewProjectFirstOpenTest.kt:NewProjectFirstOpenTest$*</ID>
     <ID>MaxLineLength:NewProjectFirstOpenTest.kt:NewProjectFirstOpenTest$/** The server's own trouble naming a wait (#545) is said as what it is, if it is said at all — never as a rate limit. */</ID>
     <ID>MaxLineLength:NewProjectFirstOpenTest.kt:NewProjectFirstOpenTest$FaultRig(server.baseUrl, folder.newFolder("rig"), readTimeoutMs = 8_000L, extended = true, engine = TranscriptEngine.BETA)</ID>
@@ -10403,31 +10386,6 @@
     <ID>MaxLineLength:NewProjectFirstOpenTest.kt:NewProjectFirstOpenTest$private suspend</ID>
     <ID>MaxLineLength:NewProjectFirstOpenTest.kt:NewProjectFirstOpenTest$val (errors, _) = rig.createAndOpen { id -&gt; conversations.state(id).value.error != null || said(id).contains(reply) }</ID>
     <ID>MaxLineLength:NewProjectFirstOpenTest.kt:NewProjectFirstOpenTest$val runsInside = seen.count { it.route == Route.ListRuns &amp;&amp; it.atMillis in (refusedAt + 1) until (refusedAt + 11_000) }</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:(fadeIn(tween(220, delayMillis = 60)) + slideInVertically(Motion.gentle()) { it / 12 }) togetherWith fadeOut(tween(120))</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:.</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:Box</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:CardRow(CursorIcons.Search, "Search all ${ProjectIcons.ids.size} icons", null, onClick = { browsingIcons = true }, chevron = true, modifier = Modifier.testTag("browse-icons"))</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:CardRow(CursorIcons.Sparkle, label, detail, onClick = onOpenModels, chevron = true, modifier = Modifier.testTag("project-model"))</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:Column</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:Column(modifier.fillMaxWidth().cursorSurface(CursorTheme.colors.elevated, CursorTheme.colors.strokeSubtle, CursorTheme.shapes.xl).padding(4.dp)) { content() }</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:FieldLabel(NewProjectCopy.STARTING_REPOSITORY, status = if (repos.size &gt; 1) "${repos.size} selected" else null)</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:Modifier.cursorSurface(colors.fillFaint, colors.strokeSubtle, CircleShape).padding(horizontal = 10.dp, vertical = 5.dp)</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:Modifier.fillMaxSize().fadingVerticalScroll(rememberScrollState(), surface = colors.canvas).padding(horizontal = PageGutter).testTag(NewProjectTags.INTRO)</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:Modifier.fillMaxWidth().background(colors.red.copy(alpha = 0.1f), CursorTheme.shapes.xl).padding(12.dp).testTag("project-editor-error")</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:NewProjectCopy$const</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:PrimaryAction(NewProjectCopy.NEW_PROJECT, icon = CursorIcons.Plus, onClick = onStart, modifier = Modifier.testTag(NewProjectTags.START))</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:ProjectRowPreview(name = trimmed, look = look, repo = repos.firstOrNull()?.let { Repository(it).shortName })</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:Row</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:Text("${Brand.name} didn't create the Project", style = type.baseMedium, color = colors.textPrimary)</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:Text(text, style = type.title, color = if (enabled || busy) colors.onAccent else colors.onAccent.copy(alpha = 0.7f), maxLines = 1)</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:Text(text, style = type.title.copy(fontWeight = FontWeight.Normal), color = colors.textSecondary, modifier = Modifier.weight(1f))</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:if (status != null) Text(status, style = type.small, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done)</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:modifier = Modifier.fillMaxWidth().focusRequester(focus).semantics { contentDescription = "Project name" }.testTag("project-name")</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:modifier = Modifier.widthIn(max = 260.dp).background(colors.fillFaint, CursorTheme.shapes.xl).padding(horizontal = 12.dp, vertical = 8.dp)</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:private</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:private val HeadingStyle = androidx.compose.ui.text.TextStyle(fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.Medium, letterSpacing = (-0.3).sp)</ID>
-    <ID>MaxLineLength:NewProjectPage.kt:val startIcon = ProjectIcons.canonical(initialAppearance?.icon) ?: initialAppearance?.icon ?: ProjectIcons.DEFAULT_ICON</ID>
     <ID>MaxLineLength:NoRepoFilesLaunchWireTest.kt:AccountServer$"ListEnvironments" -&gt; environmentsBody?.let { json(200, it) } ?: json(200, buildJsonObject { put("environments", buildJsonArray { environments.forEach { add(it) } }) }.toString())</ID>
     <ID>MaxLineLength:NoRepoFilesLaunchWireTest.kt:AccountServer$if (path == "/auth/exchange_user_api_key") return json(200, """{"accessToken":"session-token","refreshToken":"rt"}""")</ID>
     <ID>MaxLineLength:NoRepoFilesLaunchWireTest.kt:AccountServer$json(200, buildJsonObject { putJsonObject("composer") { put("bcId", bcId); put("name", RECORD_NAME); put("status", "BACKGROUND_COMPOSER_STATUS_CREATING") } }.toString())</ID>
@@ -10895,17 +10853,16 @@
     <ID>MaxLineLength:PanelStoreMediaTest.kt:PanelStoreMediaTest$val bytes = CoordinatorFixtures::class.java.classLoader!!.getResourceAsStream("fixtures/coordinator/tab-landscape-icon-only-project.png")!!.readBytes()</ID>
     <ID>MaxLineLength:PanelStoreMediaTest.kt:PanelStoreMediaTest.&lt;no name provided&gt;$override fun openDocument(store: AgentStoreRef, path: String)</ID>
     <ID>MaxLineLength:PanelStoreMediaTest.kt:PanelStoreMediaTest.&lt;no name provided&gt;$override fun openMedia(src: String, name: String, isVideo: Boolean)</ID>
-    <ID>MaxLineLength:PanelTabs.kt:.</ID>
+    <ID>MaxLineLength:PanelTabs.kt:/** These tabs with [tab] showing, opened onto the strip first if it is closable and not open yet (the Project at the front). */</ID>
+    <ID>MaxLineLength:PanelTabs.kt:CursorMenuItem(action.label, action.icon, Modifier.testTag("panel-menu-${action.key}")) { menuOpen = false; action.onClick() }</ID>
     <ID>MaxLineLength:PanelTabs.kt:FlatIconButton(CursorIcons.Plus, "Open a tab", onClick = { menuOpen = true }, size = 28.dp, iconSize = 14.dp, tint = colors.iconSecondary, touchHeight = StripHeight, modifier = Modifier.testTag("panel-tab-add"))</ID>
     <ID>MaxLineLength:PanelTabs.kt:FlatIconButton(PanelIcons.PanelRight, "Close panel", onClick = onClosePanel, size = 28.dp, iconSize = 15.dp, tint = colors.iconSecondary, touchHeight = StripHeight, modifier = Modifier.testTag("panel-close"))</ID>
     <ID>MaxLineLength:PanelTabs.kt:Icon(icon, null, tint = if (tint != Color.Unspecified) tint else if (selected) colors.iconPrimary else colors.iconSecondary, modifier = Modifier.size(13.dp))</ID>
     <ID>MaxLineLength:PanelTabs.kt:Modifier.weight(1f).horizontalScrollEdgeFade(scroll.canScrollBackward, scroll.canScrollForward).horizontalScroll(scroll)</ID>
-    <ID>MaxLineLength:PanelTabs.kt:PanelTab.Details$/** The chat at a glance, as the strip names it "Overview": its facts, a card each for its changes and pull request, then Artifacts, Side chats, Project, Usage. */</ID>
+    <ID>MaxLineLength:PanelTabs.kt:PanelTab$*</ID>
     <ID>MaxLineLength:PanelTabs.kt:PanelTab.File$/** A file named by the transcript, the repository, the workspace or the branch diff; what it shows is [PanelState.files]. */</ID>
-    <ID>MaxLineLength:PanelTabs.kt:PanelTabsState$/** The tabs opened this session, in the order they were opened, and the key of the one showing (null: the panel's home tab). */</ID>
     <ID>MaxLineLength:PanelTabs.kt:Text(badge, style = type.small.copy(fontFeatureSettings = "tnum"), color = if (selected) colors.textTertiary else colors.textQuaternary, maxLines = 1)</ID>
     <ID>MaxLineLength:PanelTabs.kt:TouchTarget</ID>
-    <ID>MaxLineLength:PanelTabs.kt:menu.forEach { action -&gt; CursorMenuItem(action.label, action.icon) { menuOpen = false; action.onClick() } }</ID>
     <ID>MaxLineLength:PanelTabs.kt:val fill by animateColorAsState(if (selected) colors.fillSoft else colors.fillSoft.copy(alpha = 0f), Motion.snappy(), label = "tab-fill")</ID>
     <ID>MaxLineLength:PanelTabsScreenshotTest.kt:PanelTabsScreenshotTest$/** A file of the repository opened from a worker's sections: the path down to it, where the copy came from, the source. */</ID>
     <ID>MaxLineLength:PanelTabsScreenshotTest.kt:PanelTabsScreenshotTest$/** All Files: the Project's tree and the user's, each entry with when it was written, then Recents with its thumbnails (reference 03). */</ID>
@@ -10940,12 +10897,8 @@
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(PanelLinks.resolve("See [the plan](plan.md), [the web](https://cursor.com) and ![a shot](shot.png).", base))</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(agentCaption(PanelFixtures.agent)).isEqualTo("Finished · cursor-for-android · cursor/theme-toggle-4f2a")</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(fileCaption(FileView.Transcript(PanelFixtures.themeRead))).isEqualTo("As the agent read it · 141 lines")</ID>
-    <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(state.stripTabs).containsExactly(PanelTab.Details, PanelTab.Changes, PanelTab.PullRequest, PanelTab.Files).inOrder()</ID>
-    <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(state.stripTabs.map { it.key }).containsExactly("project", "details", "changes", "pull-request", "files", specTab.key, agentTab.key).inOrder()</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(writtenAt(now - 72 * hour, now, utc)).startsWith(DayOfWeek.SUNDAY.getDisplayName(DateTextStyle.FULL, Locale.getDefault()) + " at ")</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$compose.onAllNodes(hasText("theme-toggle.png") and hasAnyAncestor(hasTestTag("media-tab")))[0].assertIsDisplayed()</ID>
-    <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$compose.onNode(hasText("cursor-for-android · cursor/theme-toggle-4f2a") and hasAnyAncestor(hasTestTag("details-title"))).assertIsDisplayed()</ID>
-    <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$compose.onNode(hasText(PanelFixtures.agent.name) and hasAnyAncestor(hasTestTag("details-title"))).assertIsDisplayed()</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$expandedFolders = setOf(ContextPanelState.folderKey(projectStore, ""), ContextPanelState.folderKey(userStore, ""))</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$fun</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$private</ID>
@@ -10962,7 +10915,6 @@
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$val sideChatOfPlainChat = PanelFixtures.loaded().copy(agent = PanelFixtures.agent.copy(parent = AgentParent("bc-other", AgentParentKind.SIDE_CHAT)), parentAgent = PanelFixtures.agent.copy(id = "bc-other"))</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$val worker = PanelFixtures.loaded().copy(agent = PanelFixtures.agent.copy(parent = AgentParent("bc-root", AgentParentKind.PROJECT_WORKER)), parentAgent = coordinator)</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest.&lt;no name provided&gt;$state = state.copy(context = state.context.copy(sourceTabs = if (source) state.context.sourceTabs + tab.key else state.context.sourceTabs - tab.key))</ID>
-    <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest.&lt;no name provided&gt;$state = state.copy(tabs = PanelTabsState(tabs.open.filterNot { it.key == tab.key }, tabs.selectedKey.takeUnless { it == tab.key }))</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest.&lt;no name provided&gt;$state = state.copy(tabs = state.tabs.copy(selectedKey = PanelTab.Project.key), context = state.context.copy(allFiles = allFiles))</ID>
     <ID>MaxLineLength:PanelViewModel.kt:ContextPanelState$fun listing(store: AgentStoreRef, path: String): RemoteLoad&lt;List&lt;ContextEntry&gt;&gt;</ID>
     <ID>MaxLineLength:PanelViewModel.kt:DesktopState.Failed$/** A step before the viewer failed; the viewer shows which, with the trace, a retry and the diagnostics to share. */</ID>
@@ -10972,9 +10924,10 @@
     <ID>MaxLineLength:PanelViewModel.kt:FileView.Workspace$/** A file of the agent's live workspace (`ReadBinaryFile`), typed like a repository file so the same viewer shows it. */</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelState$*</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelState$/** Everything the panel's sections read. Derived from the repositories the conversation already keeps, plus the reads the panel asks for. */</ID>
-    <ID>MaxLineLength:PanelViewModel.kt:PanelState$/** The Changes tab is on the strip once there is something to show in it: a change, or a pull request's files to read. */</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelState$/** The branch's diff against its base from the account (Extended); [RemoteLoad.Unsupported] names why not, otherwise. */</ID>
+    <ID>MaxLineLength:PanelViewModel.kt:PanelState$/** The strip, left to right: the Project in a Project, then the tabs in the order they were opened, as the desktop's. */</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelState$/** What the account has said about the chat's controls (Extended mode): its queue, the last steer, what was held or answered from here. */</ID>
+    <ID>MaxLineLength:PanelViewModel.kt:PanelState$get() = tabs.selectedKey?.let { key -&gt; if (key == PanelTab.Details.key) PanelTab.Details else stripTabs.firstOrNull { it.key == key } } ?: homeTab</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelState$return if (parent.kind == AgentParentKind.PROJECT_WORKER || parentAgent?.looksLikeProject == true) parent.id else null</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelState$val</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$(path.mount == StorePath.USER &amp;&amp; store.kind == AgentStoreKind.USER)</ID>
@@ -11007,6 +10960,7 @@
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$context.update { it.copy(stores = RemoteLoad.Unsupported(read.reason), notes = RemoteLoad.Unsupported(read.reason), recents = RemoteLoad.Unsupported(read.reason)) }</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$else -&gt; RemoteLoad.Failed(status.exceptionOrNull()?.userMessage() ?: "Couldn't read the machine's state.")</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$else -&gt; showFile(path, FileView.Failed(path, AgentFileRepository.outsideNeedsExtended(path), title = NO_COPY))</ID>
+    <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$if (tab.closable &amp;&amp; openTabs.value.none { it.key == tab.key }) openTabs.update { if (tab == PanelTab.Project) listOf(tab) + it else it + tab }</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$inRepository &amp;&amp; current.browser.canBrowse &amp;&amp; !current.isDemo -&gt; openRepoFile(AgentFileRepository.relativeGuess(path))</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$inRepository -&gt; showFile(path, FileView.Failed(path, "The repository can't be browsed from here, and reading the agent's workspace needs Extended mode.", title = NO_COPY))</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$is FileRead.Loaded -&gt; if (read.source == FileRead.Source.Repository) FileView.Repository(read.file) else FileView.Workspace(read.file)</ID>
@@ -11018,7 +10972,7 @@
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$private fun promptImagesOf(items: List&lt;TimelineItem&gt;): List&lt;MessageAttachment&gt;</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$private val _state = MutableStateFlow(PanelState(agentId, agent = graph.agents.agent(agentId), isDemo = graph.session.isDemo))</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$private val capabilities: StateFlow&lt;Capabilities&gt; = graph.extendedMode.capabilities.stateIn(viewModelScope, SharingStarted.Eagerly, Capabilities.DOCUMENTED)</ID>
-    <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$return PanelState(agentId, agent = current, parentAgent = current?.parent?.id?.let(graph.agents::agent), tabs = PanelTabsState(openTabs.value, selectedTabKey.value))</ID>
+    <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$return PanelState(agentId, agent = current, parentAgent = current?.parent?.id?.let(graph.agents::agent), tabs = tabsState(openTabs.value, selectedTabKey.value))</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$suspend</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$suspend fun wake(): Result&lt;String?&gt;</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$val busy = graph.agents.agent(target)?.isRunning == true || graph.conversations.state(target).value.let { it.runStatus?.isActive == true || it.isStreaming }</ID>
@@ -11549,6 +11503,7 @@
     <ID>MaxLineLength:ProjectEditor.kt:ProjectEditor.Companion$"target"</ID>
     <ID>MaxLineLength:ProjectEditor.kt:ProjectEditor.Companion$val</ID>
     <ID>MaxLineLength:ProjectEditorScreenshotTest.kt:ProjectEditorScreenshotTest$/** The sheet as it opens, then with a name but no repository, then ready; [picker] also takes the repository picker. */</ID>
+    <ID>MaxLineLength:ProjectEditorScreenshotTest.kt:ProjectEditorScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText(NewProjectCopy.TITLE).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectEditorScreenshotTest.kt:ProjectEditorScreenshotTest$fun</ID>
     <ID>MaxLineLength:ProjectEditorScreenshotTest.kt:ProjectEditorScreenshotTest$private</ID>
     <ID>MaxLineLength:ProjectEditorScreenshotTest.kt:ProjectEditorScreenshotTest$private fun waitFor(text: String)</ID>
@@ -11557,8 +11512,6 @@
     <ID>MaxLineLength:ProjectEditorSheet.kt:.</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:/** A repository the Project has: its name and owner, with the accent check while it is a new Project's confirmed pick. */</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:/** A step's surface: a soft lift off the sheet, no stroke, its rows inset so their corners are concentric with its own. */</ID>
-    <ID>MaxLineLength:ProjectEditorSheet.kt:// A new Project waits for the pitch's flag, so the page opens on the right step rather than switching under the reader.</ID>
-    <ID>MaxLineLength:ProjectEditorSheet.kt:// Read once as the page opens: the pitch shows until it has been passed once, and passing it doesn't close it under the reader.</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:// The look the desktop would give a new Project at random, drawn up front so the preview shows it and it can be changed.</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:// The model: the picker's choice once one is made, else what the sheet opened on (which can settle late, as the list loads).</ID>
     <ID>MaxLineLength:ProjectEditorSheet.kt:Box { if (value.isEmpty()) Text(NAME_PLACEHOLDER, style = type.base, color = colors.textQuaternary); inner() }</ID>
@@ -11762,21 +11715,20 @@
     <ID>MaxLineLength:ProjectLeakRegressionTest.kt:ProjectLeakRegressionTest$val agents = AgentRepository(session, prefs, AttachmentStore(context), cache = null, scope = scope, persistDelayMs = 10, capabilities = capabilities, runningScanPages = 1)</ID>
     <ID>MaxLineLength:ProjectLeakRegressionTest.kt:ProjectLeakRegressionTest$val fields = com.cursorforandroid.data.api.RecordFields(managerAgentId = "bc-p", sideChatParentId = "bc-s", subagentParentId = "bc-sub")</ID>
     <ID>MaxLineLength:ProjectLeakRegressionTest.kt:ProjectLeakRegressionTest$val watching = launch(start = CoroutineStart.UNDISPATCHED) { agents.state.drop(1).collect { published += it.agents } }</ID>
+    <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$.</ID>
     <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$/** The coordinator's chat is open: its name on the header, its follow-up composer, no Project view's coordinator row. */</ID>
     <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$/** What a notification or a link handed the activity: the id of a chat — or of a Project, which is its coordinator's. */</ID>
-    <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$assertThat(sections.map { it.config[SemanticsProperties.TestTag] }).containsExactly("section-Header", "section-Project").inOrder()</ID>
+    <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$compose.onAllNodes(hasAnyAncestor(hasTestTag("panel-tabs")) and isSelected() and hasText(name, substring = true))</ID>
     <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$compose.onNode(hasTestTag("project-primary") and (hasText("Stripe webhook handler", substring = true) or hasAnyDescendant(hasText("Stripe webhook handler", substring = true)))).performClick()</ID>
-    <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("agent-tab-title") and hasText(name)).fetchSemanticsNodes().isNotEmpty() }</ID>
+    <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("app-changes") or hasTestTag("apps-label")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("conversation-panel")).fetchSemanticsNodes().isEmpty() }</ID>
     <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("project-coordinator-link")).fetchSemanticsNodes().isNotEmpty() }</ID>
-    <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("section-Project")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag(tag) and isSelected()).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$compose.waitUntil(timeoutMillis) { compose.onAllNodes(hasTestTag("chat-header") and hasContentDescription(name)).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$fun</ID>
     <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$private fun onScreen(text: String)</ID>
     <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$private fun waitForText(text: String, timeoutMillis: Long = 30_000)</ID>
     <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$val graph = AppGraph(context, SecureKeyStore(context) { context.getSharedPreferences("stand-in-secure", Context.MODE_PRIVATE) })</ID>
-    <ID>MaxLineLength:ProjectNavigationTest.kt:ProjectNavigationTest$val sections = compose.onAllNodes(hasTestTag("section-Header") or hasTestTag("section-Project")).fetchSemanticsNodes().sortedBy { it.boundsInRoot.top }</ID>
     <ID>MaxLineLength:ProjectNotesFirstFrameTest.kt:ProjectNotesFirstFrameTest$append("The coordinator's running notes for this part: what shipped, what the workers are on, and what is blocked. ".repeat(2)).append("\n\n")</ID>
     <ID>MaxLineLength:ProjectNotesFirstFrameTest.kt:ProjectNotesFirstFrameTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("document-preview")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectNotesFirstFrameTest.kt:ProjectNotesFirstFrameTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("project-notes-body")).fetchSemanticsNodes().isNotEmpty() }</ID>
@@ -13548,7 +13500,6 @@
     <ID>MaxLineLength:ReviewTabs.kt:Column</ID>
     <ID>MaxLineLength:ReviewTabs.kt:CursorButton("Open on ${details.host.label}", { actions.openUrl(details.url) }, icon = CursorIcons.ExternalLink, height = 36.dp, modifier = Modifier.weight(1f))</ID>
     <ID>MaxLineLength:ReviewTabs.kt:CursorButton(action.label, { actions.pullRequestAction(action) }, primary = true, icon = CursorIcons.GitPullRequest, height = 36.dp, modifier = Modifier.weight(1f).testTag("pull-request-action"))</ID>
-    <ID>MaxLineLength:ReviewTabs.kt:EmptyState(CursorIcons.GitPullRequest, "No pull request yet", "Open one from the chat's branch to review it here.")</ID>
     <ID>MaxLineLength:ReviewTabs.kt:FadingLazyColumn</ID>
     <ID>MaxLineLength:ReviewTabs.kt:FlatIconButton(CursorIcons.ExternalLink, "Open in browser", onClick = { actions.openUrl(details.url) }, size = 36.dp, iconSize = 15.dp, tint = colors.iconSecondary)</ID>
     <ID>MaxLineLength:ReviewTabs.kt:FlatIconButton(CursorIcons.Refresh, "Refresh", onClick = onRefresh, size = 30.dp, iconSize = 14.dp, tint = colors.iconTertiary)</ID>
@@ -13581,7 +13532,6 @@
     <ID>MaxLineLength:ReviewTabs.kt:if (view.missing.isNotEmpty()) item(key = "pr-missing") { PanelNote("Could not read the ${view.missing.sorted().joinToString(", ")} from ${view.details.host.label}.") }</ID>
     <ID>MaxLineLength:ReviewTabs.kt:if (view.threads.isNotEmpty()) item(key = "threads-caption") { PanelCaption("Review threads · ${view.threads.size}") }</ID>
     <ID>MaxLineLength:ReviewTabs.kt:if (where.isNotEmpty()) Text(where, style = type.code, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
-    <ID>MaxLineLength:ReviewTabs.kt:item(key = "pr-no-checks") { EmptyState(CursorIcons.Check, "No checks", "Nothing reported on the head commit.") }</ID>
     <ID>MaxLineLength:ReviewTabs.kt:items(view.checks, key = { "check:${it.name}:${it.source}" }) { check -&gt; CheckRow(check, onOpen = check.detailsUrl?.let { url -&gt; { actions.openUrl(url) } }) }</ID>
     <ID>MaxLineLength:ReviewTabs.kt:line.startsWith("+++") || line.startsWith("---") || line.startsWith("diff ") || line.startsWith("index ") -&gt; null</ID>
     <ID>MaxLineLength:ReviewTabs.kt:listOf(summary.passed to colors.green, summary.pending to colors.orange, summary.failed to colors.red)</ID>
@@ -14040,7 +13990,7 @@
     <ID>MaxLineLength:SectionViews.kt:CursorButton(if (busy) "$label…" else label, onClick, icon = icon, enabled = enabled &amp;&amp; !busy, height = 28.dp, modifier = Modifier.testTag("control-$label"))</ID>
     <ID>MaxLineLength:SectionViews.kt:DiffBlock(ToolPayload.FileDiff(file.path, file.patch.orEmpty(), file.additions, file.deletions), Modifier.padding(horizontal = PanelGutter, vertical = 4.dp), showHeader = false)</ID>
     <ID>MaxLineLength:SectionViews.kt:EnvType.MACHINE -&gt; listOfNotNull("Remote Control", agent.envName?.substringBefore('#')?.trim()?.takeIf { it.isNotEmpty() }).joinToString(" · ")</ID>
-    <ID>MaxLineLength:SectionViews.kt:FactRow("Machine", value, onClick = { actions.loadMachine(force = true) }, modifier = Modifier.testTag("machine-fact"))</ID>
+    <ID>MaxLineLength:SectionViews.kt:FactRow("Machine", machineLabel(state), onClick = { actions.loadMachine(force = true) }, modifier = Modifier.testTag("machine-fact"))</ID>
     <ID>MaxLineLength:SectionViews.kt:FactRow("Run ${usage.runs.size - index}", "${TokenUsage.format(run.usage.total)} · in ${TokenUsage.format(run.usage.inputTokens)} · out ${TokenUsage.format(run.usage.outputTokens)}")</ID>
     <ID>MaxLineLength:SectionViews.kt:FactRow("Side chat of", state.parentAgent?.name ?: "another chat", onClick = { actions.openAgent(parent.id) }, modifier = Modifier.testTag("parent-fact"))</ID>
     <ID>MaxLineLength:SectionViews.kt:FlowRow</ID>
@@ -17617,10 +17567,9 @@
     <ID>MaxLineLength:VmSectionViews.kt:subtitle = listOfNotNull(file.previousPath?.let { "was $it" }, file.path.takeIf { it != file.name }).firstOrNull()</ID>
     <ID>MaxLineLength:VmSectionViews.kt:trailing = if (entry.isDirectory) ({ Icon(CursorIcons.ChevronRight, null, tint = colors.iconQuaternary, modifier = Modifier.size(14.dp)) }) else null</ID>
     <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$// Off, with no pull request: nothing to offer, so no section. A chat without a branch: nothing to open one from.</ID>
-    <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$// Remote left the panel: the desktop is opened from the chat's header menu, a machine's state is an Overview fact.</ID>
+    <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$// Remote left the panel: the desktop is opened from the chat's header menu, a machine's state is a row of the apps list.</ID>
     <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$assertThat(PanelRegistry.default().sections.map { it.title }).containsNoneOf("Remote", "Share", "Queue and steering", "Images and media")</ID>
     <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$private fun shown(text: String)</ID>
-    <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$state = PanelFixtures.extended().copy(capabilities = Capabilities.DOCUMENTED, diff = RemoteLoad.Unsupported("Needs Extended mode"))</ID>
     <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$state = PanelFixtures.loaded().copy(capabilities = Capabilities.EXTENDED, diff = RemoteLoad.Loaded(PanelFixtures.branchDiff))</ID>
     <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$state = PanelFixtures.withFile(state, FileView.Workspace(RepoFile("app/build.gradle.kts", text.toByteArray(), text.length.toLong())))</ID>
     <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$state = state.copy(pullRequestCreation = RemoteLoad.Loaded("https://github.com/bennett/cursor-for-android/pull/98"))</ID>
@@ -18955,9 +18904,6 @@
     <ID>TopLevelPropertyNaming:ModePills.kt:/** How much of its tint a pill's wash carries over the surface, dark or light: the desktop's `color-mix(… 12%, transparent)`. */ private const val PillWashAlpha = 0.12f</ID>
     <ID>TopLevelPropertyNaming:NewChatHomeContent.kt:private const val MiniatureBlocks = 12</ID>
     <ID>TopLevelPropertyNaming:NewChatHomeContent.kt:private const val MiniatureShortcuts = 12</ID>
-    <ID>TopLevelPropertyNaming:NewProjectPage.kt:private const val StoryBeatMs = 260L</ID>
-    <ID>TopLevelPropertyNaming:NewProjectPage.kt:private const val StoryStartMs = 350L</ID>
-    <ID>TopLevelPropertyNaming:NewProjectPage.kt:private const val StoryTypeMs = 28L</ID>
     <ID>TopLevelPropertyNaming:PaneResizeEdge.kt:/** How much of touch slop a mouse has to clear: it holds still where a finger wobbles. */ private const val MouseSlopRatio = 0.125f / 18f</ID>
     <ID>TopLevelPropertyNaming:PaneResizeEdge.kt:private const val DimMillis = 180</ID>
     <ID>TopLevelPropertyNaming:PaneResizeEdge.kt:private const val HighlightAlpha = 0.6f</ID>

@@ -86,7 +86,7 @@ class ProjectEditorScreenshotTest {
     private val sonnet = ModelOption("claude-4.5-sonnet", "Claude 4.5 Sonnet", variants = listOf(ModelVariant("Default", emptyList(), isDefault = true), ModelVariant("High effort", listOf(ModelParam("effort", "high")), isDefault = false)))
     private val models = listOf(auto, sonnet, ModelOption("gpt-5.6", "GPT-5.6"))
 
-    private fun showCreate(mode: ThemeMode, intro: Boolean = false) {
+    private fun showCreate(mode: ThemeMode) {
         compose.setContent {
             Scene(mode) {
                 ProjectEditorSheet(
@@ -105,13 +105,11 @@ class ProjectEditorScreenshotTest {
                     models = models,
                     // The composer's default: the model this device last launched with, as the row opens on it.
                     defaultModel = ModelChoice(sonnet, sonnet.variants.last()),
-                    showIntro = intro,
                 )
             }
         }
-        compose.waitUntil(10_000) { compose.onAllNodesWithText("New Project").fetchSemanticsNodes().isNotEmpty() }
-        // The page rises into place and the pitch's story plays out; the frame is the page at rest.
-        compose.mainClock.advanceTimeBy(5_000)
+        compose.waitUntil(10_000) { compose.onAllNodesWithText(NewProjectCopy.TITLE).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
     }
 
     private fun waitFor(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
@@ -157,19 +155,6 @@ class ProjectEditorScreenshotTest {
 
     @Test
     fun createProjectSheetLight() = createFlow(ThemeMode.Light, "168_project_create_empty_light", "169_project_create_needs_repository_light", "170_project_create_sheet_light")
-
-    /** The first New Project page: Grok Build's pitch, with its orchestrator story played out. */
-    @Test
-    fun newProjectIntroDark() {
-        showCreate(ThemeMode.Dark, intro = true)
-        capture("1175_new_project_intro")
-    }
-
-    @Test
-    fun newProjectIntroLight() {
-        showCreate(ThemeMode.Light, intro = true)
-        capture("1176_new_project_intro_light")
-    }
 
     @Test
     fun iconCatalog() {

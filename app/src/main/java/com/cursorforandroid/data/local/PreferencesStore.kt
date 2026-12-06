@@ -117,7 +117,6 @@ class PreferencesStore(
         /** Settings › "Cursor naming": the app's copy says Cursor rather than Grok Build. Absent is off. */
         val cursorNaming = booleanPreferencesKey("cursor_naming")
         /** The New Project page's pitch was read and passed ("New Project" tapped); it opens on the form since. */
-        val newProjectIntroSeen = booleanPreferencesKey("new_project_intro_seen")
         val listPrefs = stringPreferencesKey("list_prefs")
         val pinned = stringSetPreferencesKey("pinned_ids")
         val readMarkers = stringPreferencesKey("read_markers")
@@ -696,11 +695,6 @@ class PreferencesStore(
     suspend fun setOledBlack(enabled: Boolean) = edit { it[Keys.oledBlack] = enabled }
 
     suspend fun setCursorNaming(enabled: Boolean) = edit { it[Keys.cursorNaming] = enabled }
-
-    /** Whether the New Project page has been past its pitch once. */
-    val newProjectIntroSeen: Flow<Boolean> = data.map { it[Keys.newProjectIntroSeen] ?: false }.distinctUntilChanged()
-
-    suspend fun setNewProjectIntroSeen() = edit { it[Keys.newProjectIntroSeen] = true }
 
     /**
      * Changes the list preferences in one transaction against what is stored, not against a snapshot a screen holds:

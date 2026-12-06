@@ -15,6 +15,8 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -114,12 +116,18 @@ class PanelTabsTest {
     private val actions = object : PanelActions by PanelActions.None {
         override fun selectTab(tab: PanelTab) {
             asked += "select:${tab.key}"
-            state = state.copy(tabs = state.tabs.copy(selectedKey = tab.key))
+            state = state.copy(tabs = state.tabs.selecting(tab))
         }
         override fun closeTab(tab: PanelTab) {
             asked += "close:${tab.key}"
             val tabs = state.tabs
-            state = state.copy(tabs = PanelTabsState(tabs.open.filterNot { it.key == tab.key }, tabs.selectedKey.takeUnless { it == tab.key }))
+            state = state.copy(
+                tabs = PanelTabsState(
+                    tabs.open.filterNot { it.key == tab.key },
+                    tabs.selectedKey.takeUnless { it == tab.key },
+                    projectClosed = tabs.projectClosed || tab == PanelTab.Project,
+                ),
+            )
         }
         override fun back() {
             asked += "back"
@@ -192,30 +200,36 @@ class PanelTabsTest {
     )
 
     @Test
-    fun `a chat of its own opens on its sections, and only a Project's chats get the Project tab`() {
+    fun `a chat of its own opens on its apps list, and only a Project's chats get the Project tab`() {
         state = PanelFixtures.loaded()
         show()
-        compose.onNodeWithTag("panel-tab-details").assertIsSelected()
+        // No chip stands for the apps list: the strip holds open tabs only, and this chat has none yet.
+        assertThat(hasTab("details")).isFalse()
         assertThat(hasTab("project")).isFalse()
-        compose.onNode(hasText(PanelFixtures.agent.name) and hasAnyAncestor(hasTestTag("details-title"))).assertIsDisplayed()
-        compose.onNode(hasText("cursor-for-android · cursor/theme-toggle-4f2a") and hasAnyAncestor(hasTestTag("details-title"))).assertIsDisplayed()
         compose.onNodeWithTag("panel-sections").assertIsDisplayed()
-        // The pinned tabs carry no cross, and without Extended mode the strip has nothing to open from its plus.
-        assertThat(compose.onAllNodesWithContentDescription("Close Overview").fetchSemanticsNodes()).isEmpty()
-        assertThat(compose.onAllNodesWithTag("panel-tab-add").fetchSemanticsNodes()).isEmpty()
+        compose.onNodeWithText("On cursor-for-android").assertIsDisplayed()
+        compose.onNodeWithTag("app-changes").assertIsDisplayed()
+        compose.onNodeWithTag("app-pull-request").assertIsDisplayed()
+        compose.onNodeWithTag("app-files").assertIsDisplayed()
+        // No title, caption or overview over the list.
+        assertThat(compose.onAllNodesWithTag("details-title").fetchSemanticsNodes()).isEmpty()
+        assertThat(shown("Overview")).isFalse()
         // At home back is the host's, which shuts the panel; so does the strip's own control.
         assertThat(dispatcher.hasEnabledCallbacks()).isFalse()
         compose.onNodeWithTag("panel-close").performClick()
         assertThat(closes).isEqualTo(1)
 
         assertThat(state.homeTab).isEqualTo(PanelTab.Details)
-        // The chat's changes, its pull request and its files follow the Overview, each a tab of its own.
-        assertThat(state.stripTabs).containsExactly(PanelTab.Details, PanelTab.Changes, PanelTab.PullRequest, PanelTab.Files).inOrder()
-        assertThat(PanelFixtures.empty().stripTabs).containsExactly(PanelTab.Details)
+        assertThat(state.stripTabs).isEmpty()
         val root = PanelFixtures.loaded().copy(agentId = coordinator.id, agent = coordinator)
         assertThat(root.projectRootId).isEqualTo("bc-root")
         assertThat(root.homeTab).isEqualTo(PanelTab.Project)
-        assertThat(root.stripTabs.take(2)).containsExactly(PanelTab.Project, PanelTab.Details).inOrder()
+        assertThat(root.stripTabs).containsExactly(PanelTab.Project)
+        // Closed, the Project's tab leaves the strip and the apps list is home.
+        val closed = root.copy(tabs = PanelTabsState(projectClosed = true))
+        assertThat(closed.stripTabs).isEmpty()
+        assertThat(closed.homeTab).isEqualTo(PanelTab.Details)
+        assertThat(closed.tabs.selecting(PanelTab.Project).projectClosed).isFalse()
         val worker = PanelFixtures.loaded().copy(agent = PanelFixtures.agent.copy(parent = AgentParent("bc-root", AgentParentKind.PROJECT_WORKER)), parentAgent = coordinator)
         assertThat(worker.projectRootId).isEqualTo("bc-root")
         assertThat(worker.projectRoot).isEqualTo(coordinator)
@@ -225,12 +239,25 @@ class PanelTabsTest {
     }
 
     @Test
-    fun `the strip lists the pinned tabs then the opened ones, and back walks to the home tab without closing any`() {
+    fun `an app row opens its tab onto the strip, and closing it returns to the list`() {
+        state = PanelFixtures.loaded()
+        show()
+        compose.onNodeWithTag("app-changes").performClick()
+        assertThat(asked).contains("select:changes")
+        compose.onNodeWithTag("panel-tab-changes").assertIsSelected()
+        compose.onNodeWithContentDescription("Close Changes").performClick()
+        assertThat(asked).contains("close:changes")
+        assertThat(hasTab("changes")).isFalse()
+        compose.onNodeWithTag("app-changes").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the strip lists the Project then the opened tabs, and back walks to the home tab without closing any`() {
         val agentTab = PanelTab.Agent(sideChat.id)
         state = projectPanel(open = listOf(specTab, agentTab)).copy(tabAgents = mapOf(sideChat.id to sideChat))
         show()
         compose.onNodeWithTag("panel-tab-project").assertIsSelected()
-        assertThat(state.stripTabs.map { it.key }).containsExactly("project", "details", "changes", "pull-request", "files", specTab.key, agentTab.key).inOrder()
+        assertThat(state.stripTabs.map { it.key }).containsExactly("project", specTab.key, agentTab.key).inOrder()
         val lefts = state.stripTabs.map { tab -> compose.onNodeWithTag("panel-tab-${tab.key}").fetchSemanticsNode().positionInRoot.x }
         assertThat(lefts).isInStrictOrder()
         // Another chat's tab goes by the chat's name; only the tab showing carries its cross.
@@ -393,10 +420,13 @@ class PanelTabsTest {
     }
 
     @Test
-    fun `the strip's plus opens All Files in a Project and starts a side chat`() {
+    fun `the strip's plus offers the Project, opens All Files in a Project and starts a side chat`() {
         state = projectPanel()
         show()
         compose.onNodeWithTag("panel-tab-add").performScrollTo().performClick()
+        // The desktop's menu: the Project first, then what this chat can open.
+        compose.onNodeWithTag("panel-menu-project").assertIsDisplayed()
+        compose.onNodeWithTag("panel-menu-changes").assertIsDisplayed()
         compose.onNodeWithText("All files").performClick()
         assertThat(asked).contains("project:true")
         compose.onNodeWithTag("all-files-tab").assertIsDisplayed()
@@ -404,27 +434,32 @@ class PanelTabsTest {
         compose.onNodeWithText("New side chat").performClick()
         assertThat(asked).contains("start-side-chat")
 
-        // A chat of its own has no Project's files to list: its plus only starts a side chat.
+        // A chat of its own has no Project or Project's files to list.
         state = PanelFixtures.withSideChats()
         compose.onNodeWithTag("panel-tab-add").performScrollTo().performClick()
         compose.onNodeWithText("New side chat").assertIsDisplayed()
         assertThat(compose.onAllNodesWithText("All files").fetchSemanticsNodes()).isEmpty()
+        assertThat(compose.onAllNodesWithTag("panel-menu-project").fetchSemanticsNodes()).isEmpty()
     }
 
     @Test
-    fun `another chat's tab names it and where it stands, opens it as the conversation, and goes back`() {
+    fun `another chat's tab is its transcript over the chat's own composer, held down opens it as the conversation`() {
         val tab = PanelTab.Agent(sideChat.id)
         state = PanelFixtures.withSideChats().copy(tabs = PanelTabsState(listOf(tab), tab.key), tabAgents = mapOf(sideChat.id to sideChat))
         show()
         compose.onNodeWithTag("agent-tab").assertIsDisplayed()
-        compose.onNodeWithTag("agent-tab-title").assertTextEquals(sideChat.name)
-        assertThat(shown("Running · cursor-for-android")).isTrue()
-        // Rendered without the app, the tab has no transcript to attach and says where it would be.
-        assertThat(shown("The transcript opens here inside a running conversation.")).isTrue()
+        compose.onNodeWithTag("panel-tab-${tab.key}").assertTextContains(sideChat.name)
+        // No header over it: no back arrow, title, caption or open button; the strip's chip names it.
+        assertThat(shown("Running · cursor-for-android")).isFalse()
+        assertThat(compose.onAllNodesWithContentDescription("Open chat").fetchSemanticsNodes()).isEmpty()
+        // The same composer as the chat's own.
+        compose.onNodeWithTag("agent-composer").assertIsDisplayed()
+        assertThat(shown("Add a follow-up")).isTrue()
 
-        compose.onNodeWithTag("agent-tab-open").performClick()
+        compose.onNodeWithTag("panel-tab-${tab.key}").performTouchInput { longClick() }
+        compose.onNodeWithTag("panel-menu-open-chat").performClick()
         assertThat(asked).contains("chat:${sideChat.id}")
-        compose.onNodeWithTag("panel-back").performClick()
+        pressBack()
         assertThat(asked).contains("back")
         compose.onNodeWithTag("panel-sections").assertIsDisplayed()
         assertThat(hasTab(tab.key)).isTrue()
@@ -440,9 +475,8 @@ class PanelTabsTest {
         compose.onAllNodesWithTag("side-chat")[0].performClick()
         assertThat(asked).contains("agent:${sideChat.id}")
         compose.onNodeWithTag("agent-tab").assertIsDisplayed()
-        compose.onNodeWithTag("panel-tab-agent:${sideChat.id}").assertIsSelected()
-        compose.onNodeWithTag("agent-tab-title").assertTextEquals(sideChat.name)
-        // A chat of its own: the tab sits beside Details, with no Project tab.
+        compose.onNodeWithTag("panel-tab-agent:${sideChat.id}").assertIsSelected().assertTextContains(sideChat.name)
+        // A chat of its own: the tab is alone on the strip, with no Project tab.
         assertThat(hasTab("project")).isFalse()
     }
 
@@ -486,8 +520,8 @@ class PanelTabsTest {
         compose.onNodeWithTag("document-preview").performScrollToNode(hasText("Paragraph 80 of the long document."))
         assertThat(documentScrolled()).isGreaterThan(0f)
 
-        compose.onNodeWithTag("panel-tab-details").performClick()
-        compose.onNodeWithTag("panel-sections").assertIsDisplayed()
+        compose.onNodeWithTag("panel-tab-project").performClick()
+        compose.onNodeWithTag("project-notes-tab").assertIsDisplayed()
         compose.onNodeWithTag("panel-tab-${tab.key}").performClick()
         compose.onNodeWithTag("document-preview").assertIsDisplayed()
         assertThat(documentScrolled()).isGreaterThan(0f)
@@ -507,17 +541,17 @@ class PanelTabsTest {
         assertThat(specTab.key).isEqualTo("doc:st-project:docs/spec.md")
         assertThat(PanelTab.File("a/b.kt").key).isEqualTo("file:a/b.kt")
         assertThat(PanelTab.Media("https://x/y.png", "y.png").key).isEqualTo("media:https://x/y.png")
-        assertThat(PanelTab.Project.closable).isFalse()
+        assertThat(PanelTab.Project.closable).isTrue()
         assertThat(PanelTab.Details.closable).isFalse()
         assertThat(specTab.closable).isTrue()
 
         val plain = PanelFixtures.loaded()
         assertThat(tabLabel(PanelTab.Project, plain)).isEqualTo("Project")
-        assertThat(tabLabel(PanelTab.Details, plain)).isEqualTo("Overview")
+        assertThat(tabLabel(PanelTab.Details, plain)).isEqualTo("Apps")
         assertThat(tabLabel(PanelTab.Changes, plain)).isEqualTo("Changes")
         assertThat(tabBadge(PanelTab.Changes, plain)).isEqualTo("3")
         assertThat(tabLabel(PanelTab.PullRequest, plain)).isEqualTo("PR #97")
-        assertThat(PanelTab.Changes.closable).isFalse()
+        assertThat(PanelTab.Changes.closable).isTrue()
         assertThat(tabLabel(PanelTab.Agent("bc-unknown"), plain)).isEqualTo("Agent")
         assertThat(tabLabel(specTab, plain)).isEqualTo("spec.md")
         assertThat(tabLabel(PanelTab.File(PanelFixtures.toggleWrite.path), plain)).isEqualTo("ThemeToggle.kt")

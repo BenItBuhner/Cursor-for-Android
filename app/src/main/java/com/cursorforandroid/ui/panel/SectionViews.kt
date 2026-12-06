@@ -161,13 +161,15 @@ private fun environmentLabel(agent: Agent): String = when (agent.envType) {
  */
 @Composable
 private fun MachineFact(state: PanelState, actions: PanelActions) {
-    val value = when (val machine = state.machine) {
-        RemoteLoad.Idle, RemoteLoad.Loading -> "Checking the machine…"
-        is RemoteLoad.Failed -> "Couldn't read the machine: ${machine.message}"
-        is RemoteLoad.Unsupported -> machine.reason
-        is RemoteLoad.Loaded -> machine.value.label(state.agentId)
-    }
-    FactRow("Machine", value, onClick = { actions.loadMachine(force = true) }, modifier = Modifier.testTag("machine-fact"))
+    FactRow("Machine", machineLabel(state), onClick = { actions.loadMachine(force = true) }, modifier = Modifier.testTag("machine-fact"))
+}
+
+/** What the fleet endpoint says of a Remote Control chat's machine, as its row in the panel reads. */
+internal fun machineLabel(state: PanelState): String = when (val machine = state.machine) {
+    RemoteLoad.Idle, RemoteLoad.Loading -> "Checking the machine…"
+    is RemoteLoad.Failed -> "Couldn't read the machine: ${machine.message}"
+    is RemoteLoad.Unsupported -> machine.reason
+    is RemoteLoad.Loaded -> machine.value.label(state.agentId)
 }
 
 /**

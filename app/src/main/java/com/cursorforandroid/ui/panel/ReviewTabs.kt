@@ -190,7 +190,7 @@ private fun ChangesEmpty(state: PanelState, actions: PanelActions) {
         state.hasPullRequest && pr is RemoteLoad.Unsupported -> UnsupportedRow(pr.reason, pr.url, actions::openUrl)
         branch is RemoteLoad.Loading -> LoadingRow("Reading the branch's diff…")
         branch is RemoteLoad.Failed -> FailedRow(branch.message, onRetry = if (branch.retryable) ({ actions.loadDiff(force = true) }) else null)
-        else -> EmptyState(CursorIcons.Code, "No changes yet", "Files the agent changes show up here.")
+        else -> EmptyState(CursorIcons.Code, "No changes yet", null)
     }
 }
 
@@ -450,7 +450,7 @@ internal fun PullRequestTab(state: PanelState, actions: PanelActions, modifier: 
     Column(modifier.fillMaxSize().testTag("pull-request-tab")) {
         if (url == null) {
             Column(Modifier.fillMaxSize().fadingVerticalScroll().testTag(PanelBodyTag)) {
-                EmptyState(CursorIcons.GitPullRequest, "No pull request yet", "Open one from the chat's branch to review it here.")
+                EmptyState(CursorIcons.GitPullRequest, "No pull request yet", null)
                 CreatePullRequestRow(state, actions)
             }
             return@Column
@@ -611,7 +611,7 @@ private fun LazyListScope.changesPane(view: PullRequestView, expanded: SnapshotS
 
 private fun LazyListScope.checksPane(view: PullRequestView, actions: PanelActions) {
     if (view.checks.isEmpty()) {
-        item(key = "pr-no-checks") { EmptyState(CursorIcons.Check, "No checks", "Nothing reported on the head commit.") }
+        item(key = "pr-no-checks") { EmptyState(CursorIcons.Check, "No checks", null) }
         return
     }
     item(key = "pr-checks-summary") { ChecksSummaryBar(view) }

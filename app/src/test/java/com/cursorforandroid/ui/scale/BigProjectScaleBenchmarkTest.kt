@@ -146,10 +146,10 @@ class BigProjectScaleBenchmarkTest {
         rig.framesUntilStill(null, hasContentDescription("Open panel"))
         val panel = rig.phase("big-panel-open")
         meter.measured(panel) { compose.onNode(hasContentDescription("Open panel")).performClick() }
-        val slideFrames = rig.framesUntilStill(panel, hasTestTag("panel-tab-details"))
-        meter.measured(panel) { compose.onNode(hasTestTag("panel-tab-details")).performClick() }
+        val slideFrames = rig.framesUntilStill(panel, hasContentDescription("Close Project"))
+        meter.measured(panel) { compose.onNode(hasContentDescription("Close Project")).performClick() }
         rig.framesUntil(panel, maxMillis = 10_000) { rig.shown(hasTestTag("panel-sections")) }
-        check(rig.shown(hasTestTag("panel-sections"))) { "the panel's Details tab did not open" }
+        check(rig.shown(hasTestTag("panel-sections"))) { "the panel's apps list did not open" }
         val (primaryFrames, primaryRealMs) = rig.framesUntil(panel, maxMillis = 30_000) { rig.shown(hasTestTag("project-primary")) }
         panel.extra["slideFrames"] = slideFrames
         meter.settle(panel, quiet = 10, max = 240)

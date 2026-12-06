@@ -260,8 +260,8 @@ class PanelRegistry(val sections: List<PanelSection>) {
      * The sections the panel draws for this chat, in order: each one that has something to show ([PanelSection.visible])
      * and is not waiting on a mode that is off. A section a private surface gates is left out while the surface is
      * off rather than shown as an "Extended mode" placeholder; turning the mode on in Settings brings it in. In a
-     * Project coordinator's chat the Project section — the Project's one surface — follows the Overview, ahead of
-     * the code sections a coordinator, which delegates rather than writes, rarely fills.
+     * Project coordinator's chat the Project section — the Project's one surface — leads (after an Overview, where a
+     * registry has one), ahead of the code sections a coordinator, which delegates rather than writes, rarely fills.
      */
     fun shown(capabilities: Capabilities, state: PanelState): List<PanelSection> {
         val shown = sections.filter { it.isShown(capabilities, state) }

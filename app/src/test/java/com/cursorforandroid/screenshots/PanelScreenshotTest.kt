@@ -35,6 +35,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
@@ -62,6 +63,8 @@ import com.cursorforandroid.ui.panel.PanelActions
 import com.cursorforandroid.ui.panel.PanelFixtures
 import com.cursorforandroid.ui.panel.PanelSectionId
 import com.cursorforandroid.ui.panel.PanelTab
+import com.cursorforandroid.ui.panel.pickPanelTab
+import com.cursorforandroid.ui.panel.selecting
 import com.cursorforandroid.ui.panel.PanelTabsState
 import com.cursorforandroid.ui.panel.PullRequestPane
 import com.cursorforandroid.ui.panel.PanelState
@@ -145,7 +148,7 @@ class PanelScreenshotTest {
         val actions = remember(state) {
             object : PanelActions by PanelActions.None {
                 override fun selectTab(tab: PanelTab) {
-                    shown = shown.copy(tabs = shown.tabs.copy(selectedKey = tab.key))
+                    shown = shown.copy(tabs = shown.tabs.selecting(tab))
                 }
             }
         }
@@ -188,7 +191,7 @@ class PanelScreenshotTest {
     }
 
     private fun toggle(section: PanelSectionId) {
-        // Changes, the pull request and Files are tabs of their own now, not folds of the Overview.
+        // Changes, the pull request and Files are tabs of their own, opened from the apps list.
         if (section in TabbedSections) return
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("section-${section.name}"))
         compose.onNodeWithTag("section-${section.name}").performClick()
@@ -196,13 +199,10 @@ class PanelScreenshotTest {
     }
 
     /** Picks a tab on the strip and waits for its body to settle. */
-    private fun selectTab(tab: PanelTab) {
-        compose.onNodeWithTag("panel-tab-${tab.key}").performClick()
-        compose.waitForIdle()
-    }
+    private fun selectTab(tab: PanelTab) = compose.pickPanelTab(tab)
 
     private fun scrollToTop() {
-        compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("details-title"))
+        compose.onNodeWithTag("panel-sections").performScrollToIndex(0)
         compose.waitForIdle()
     }
 
@@ -295,14 +295,12 @@ class PanelScreenshotTest {
         capture("1173_panel_pull_request_merge")
     }
 
-    /** The Artifacts section: the gallery of what the chat produced, the files under it, and the usage below. */
+    /** The Artifacts section: the gallery of what the chat produced and the files under it. */
     @Test
     fun artifactsUsage() {
         compose.setContent { Panel(PanelFixtures.loaded(generatedImage())) }
-        toggle(PanelSectionId.Header)
         toggle(PanelSectionId.Changes)
         toggle(PanelSectionId.Artifacts)
-        toggle(PanelSectionId.Usage)
         compose.waitUntil(20_000) { compose.onAllNodes(hasContentDescription("The new toggle")).fetchSemanticsNodes().isNotEmpty() }
         compose.waitUntil(20_000) { compose.onAllNodes(hasContentDescription("settings-dark.png")).fetchSemanticsNodes().isNotEmpty() }
         scrollToTop()
@@ -318,11 +316,9 @@ class PanelScreenshotTest {
             usage = RemoteLoad.Loading,
         )
         compose.setContent { Panel(state) }
-        toggle(PanelSectionId.Header)
         toggle(PanelSectionId.Changes)
         toggle(PanelSectionId.PullRequest)
         toggle(PanelSectionId.Artifacts)
-        toggle(PanelSectionId.Usage)
         scrollToTop()
         capture("43_panel_degraded_states")
     }
@@ -338,11 +334,11 @@ class PanelScreenshotTest {
         capture("49_panel_workspace_files")
     }
 
-    /** Default mode: a Remote Control chat, its machine's state from the fleet endpoint among the Overview's facts. */
+    /** Default mode: a Remote Control chat, its machine's state from the fleet endpoint as a row of the apps list. */
     @Test
     fun remoteControl() {
         compose.setContent { Panel(PanelFixtures.remoteControl()) }
-        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("machine-fact")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("app-machine")).fetchSemanticsNodes().isNotEmpty() }
         scrollToTop()
         capture("50_panel_remote_control")
     }
@@ -371,7 +367,6 @@ class PanelScreenshotTest {
     @Test
     fun sideChats() {
         compose.setContent { Panel(PanelFixtures.withSideChats()) }
-        toggle(PanelSectionId.Header)
         toggle(PanelSectionId.Changes)
         toggle(PanelSectionId.SideChats)
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("new-side-chat")).fetchSemanticsNodes().isNotEmpty() }

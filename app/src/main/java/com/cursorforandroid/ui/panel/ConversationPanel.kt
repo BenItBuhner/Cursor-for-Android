@@ -66,6 +66,7 @@ import com.cursorforandroid.AppGraph
 import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.Agent
+import com.cursorforandroid.domain.EnvType
 import com.cursorforandroid.domain.AgentDiffFile
 import com.cursorforandroid.domain.AgentStoreRef
 import com.cursorforandroid.domain.Artifact
@@ -116,10 +117,13 @@ fun ConversationPanel(
     BackHandler(enabled = !LocalPanelPinned.current && current.key != state.homeTab.key, onBack = actions::back)
     val keys = strip.map { it.key }
     LaunchedEffect(keys) { tabStates.keepOnly(keys.toSet()) }
-    val menu = remember(state.hasProjectTab, DefaultPanelSections.canStartSideChat(state.capabilities, state), actions) {
-        buildList {
-            if (state.hasProjectTab) add(StripAction("All files", CursorIcons.Folder) { actions.openProject(allFiles = true) })
-            if (DefaultPanelSections.canStartSideChat(state.capabilities, state)) add(StripAction("New side chat", CursorIcons.Ask) { actions.startSideChat(null) })
+    // The desktop's "+": what this chat can open as a tab, then a Project's files.
+    val apps = panelApps(state, actions)
+    val menu = buildList {
+        apps.filterNot { it.key == "machine" }.forEach { add(StripAction(it.label, it.icon, it.key, it.onClick)) }
+        if (state.hasProjectTab) {
+            add(0, StripAction("Project", PanelIcons.Kanban, PanelTab.Project.key) { actions.selectTab(PanelTab.Project) })
+            add(StripAction("All files", CursorIcons.Folder, "all-files") { actions.openProject(allFiles = true) })
         }
     }
     val edge = colors.strokeSubtle
@@ -147,6 +151,7 @@ fun ConversationPanel(
             onClose = actions::closeTab,
             menu = menu,
             onClosePanel = onClose,
+            tabMenu = { tab -> agentTabMenu(tab, actions) },
         )
         CompositionLocalProvider(LocalMarkdownMedia provides rememberPanelMedia(state.agentId, actions)) {
             // A tab slides in from the side it sits on along the strip, over a quick fade, and settles with a spring.
@@ -231,10 +236,10 @@ private fun rememberPanelMedia(agentId: String, actions: PanelActions): Markdown
     }
 }
 
-/** The tab's name on the strip: "Project", "Details", another chat's name as the list has it, a file's name. */
+/** The tab's name on the strip: "Project", "Changes", "PR #97", another chat's name as the list has it, a file's name. */
 internal fun tabLabel(tab: PanelTab, state: PanelState): String = when (tab) {
     PanelTab.Project -> "Project"
-    PanelTab.Details -> "Overview"
+    PanelTab.Details -> "Apps"
     PanelTab.Changes -> "Changes"
     PanelTab.PullRequest -> state.pullRequest.valueOrNull?.details?.number?.let { "PR #$it" } ?: "Pull request"
     PanelTab.Files -> "Files"
@@ -288,24 +293,33 @@ private fun AgentDot(agent: Agent?) {
 }
 
 /**
- * The chat's own sections ([PanelRegistry.shown]) under its name and repo · branch, as collapsible groups set apart by
- * their headers and air alone. A section whose read is under way or failed says so under its header; one with nothing
- * to show is not there.
+ * The panel with no tab open, as the desktop's apps list ("On <workspace>"): a row for each thing that opens as a tab
+ * here — the changes with their line counts, the pull request, the files, a new side chat — then what this chat has
+ * that is not a tab of its own: a question waiting on the reader, its artifacts, its side chats.
  */
 @Composable
 private fun DetailsTab(state: PanelState, actions: PanelActions, registry: PanelRegistry) {
-    // Changes, the pull request and Files are tabs of their own now (see ReviewTabs); the Overview carries a card for
-    // the first two instead, a tap from them.
-    val sections = registry.shown(state.capabilities, state).filterNot { it.id in PromotedSections }
+    val shown = registry.shown(state.capabilities, state)
+    val question = shown.filter { it.id == PanelSectionId.PendingQuestion }
+    val sections = shown.filter { it.id in HomeSections }
+    val apps = panelApps(state, actions)
+    val onMachine = state.agent?.envType == EnvType.MACHINE
+    LaunchedEffect(onMachine) { if (onMachine) actions.loadMachine() }
     // A section whose rows are the list's own items (PanelSection.items) is composed beside the list and laid out
     // by it as its rows come on screen; the rest draw as one item each.
-    val lazySections = sections.mapNotNull { section ->
+    val lazySections = (question + sections).mapNotNull { section ->
         val items = section.items ?: return@mapNotNull null
         section.id to key(section.id) { lazySection(section, items, state, actions) }
     }.toMap()
-    FadingLazyColumn(Modifier.fillMaxSize().testTag("panel-sections"), contentPadding = PaddingValues(bottom = 16.dp)) {
-        item(key = "details-title") { DetailsTitle(state.agent) }
-        if (state.hasChangesTab || state.hasPullRequestTab) item(key = "details-glance") { GlanceCards(state, actions) }
+    FadingLazyColumn(Modifier.fillMaxSize().testTag("panel-sections"), contentPadding = PaddingValues(top = 6.dp, bottom = 16.dp)) {
+        for (section in question) {
+            val rows = lazySections[section.id]
+            if (rows != null) rows() else item(key = section.id.name) { PanelSectionView(section, state, actions) }
+        }
+        if (apps.isNotEmpty()) {
+            item(key = "apps-label") { AppsLabel("On ${state.agent?.repoShortName ?: "workspace"}") }
+            apps.forEach { app -> item(key = "app-${app.key}") { AppRow(app) } }
+        }
         for (section in sections) {
             val rows = lazySections[section.id]
             if (rows != null) rows() else item(key = section.id.name) { PanelSectionView(section, state, actions) }
@@ -313,13 +327,66 @@ private fun DetailsTab(state: PanelState, actions: PanelActions, registry: Panel
     }
 }
 
+/** One thing the panel can open, as the desktop's apps list and its "+" menu show it. */
+internal class PanelApp(
+    val key: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector,
+    val label: String,
+    val onClick: () -> Unit,
+    val tint: androidx.compose.ui.graphics.Color? = null,
+    val trailing: (@Composable () -> Unit)? = null,
+)
+
+/** What this chat can open, in the desktop's order: Changes, the pull request, Files, the machine, a new side chat. */
 @Composable
-private fun DetailsTitle(agent: Agent?) {
+internal fun panelApps(state: PanelState, actions: PanelActions): List<PanelApp> = buildList {
+    if (state.hasChangesTab) {
+        val files = state.changedFiles
+        val added = files.sumOf { it.additions }.takeIf { files.isNotEmpty() } ?: state.content.changes.sumOf { it.linesAdded ?: 0 }
+        val removed = files.sumOf { it.deletions }.takeIf { files.isNotEmpty() } ?: state.content.changes.sumOf { it.linesRemoved ?: 0 }
+        add(PanelApp("changes", CursorIcons.Code, "Changes", { actions.selectTab(PanelTab.Changes) }, trailing = { LineCounts(added, removed) }))
+    }
+    if (state.hasPullRequestTab) {
+        val details = state.pullRequest.valueOrNull?.details
+        add(PanelApp("pull-request", CursorIcons.GitPullRequest, details?.let { "#${it.number} ${it.title}" } ?: "Pull request", { actions.selectTab(PanelTab.PullRequest) }, tint = pullRequestGlyphTint(state)))
+    }
+    if (state.hasFilesTab) add(PanelApp("files", CursorIcons.Folder, "Files", { actions.selectTab(PanelTab.Files) }))
+    // A Remote Control chat's machine, as the desktop's Desktop row: whether the fleet lists it; a tap asks again.
+    if (state.agent?.envType == EnvType.MACHINE) add(PanelApp("machine", CursorIcons.Desktop, machineLabel(state), { actions.loadMachine(force = true) }))
+    if (DefaultPanelSections.canStartSideChat(state.capabilities, state)) add(PanelApp("new-side-chat", CursorIcons.Ask, "New side chat", { actions.startSideChat(null) }))
+}
+
+@Composable
+private fun AppsLabel(text: String) {
+    Text(
+        text,
+        style = CursorTheme.typography.small,
+        color = CursorTheme.colors.textQuaternary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.padding(start = PanelGutter, end = PanelGutter, top = 8.dp, bottom = 4.dp),
+    )
+}
+
+@Composable
+private fun AppRow(app: PanelApp) {
     val colors = CursorTheme.colors
-    Column(Modifier.fillMaxWidth().padding(start = PanelGutter, end = PanelGutter, top = 18.dp, bottom = 10.dp).testTag("details-title")) {
-        Text(agent?.name ?: "Chat", style = PanelType.title(), color = colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
-        agent?.let { a -> listOfNotNull(a.repoShortName, a.branchName).joinToString(" · ") }?.ifBlank { null }?.let { caption ->
-            Text(caption, style = CursorTheme.typography.small, color = colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp)
+            .pressable(app.onClick, CursorTheme.shapes.lg)
+            .heightIn(min = 40.dp)
+            .padding(horizontal = PanelGutter - 8.dp)
+            .testTag("app-${app.key}"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(app.icon, null, tint = app.tint ?: colors.iconSecondary, modifier = Modifier.size(15.dp))
+        Spacer(Modifier.width(10.dp))
+        Text(app.label, style = CursorTheme.typography.base, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        app.trailing?.let {
+            Spacer(Modifier.width(8.dp))
+            it()
         }
     }
 }
@@ -373,90 +440,13 @@ private fun lazySection(
     }
 }
 
-/** The sections the strip shows as tabs of their own, left out of the Overview's list. */
-private val PromotedSections = setOf(PanelSectionId.Changes, PanelSectionId.PullRequest, PanelSectionId.Files)
+/** The sections the apps list keeps below its rows: what this chat has that is not a tab of its own. */
+private val HomeSections = setOf(PanelSectionId.Artifacts, PanelSectionId.SideChats, PanelSectionId.Project)
 
 private const val TAB_FADE_IN_MS = 180
 private const val TAB_FADE_DELAY_MS = 40
 private const val TAB_FADE_OUT_MS = 110
 private const val TAB_SLIDE_FRACTION = 12
-
-/**
- * The Overview's way into the review tabs, as one grouped card: the changes ("3 files · +61 −12") and the pull request
- * (its state, number and title, where its checks stand), each row opening its tab.
- */
-@Composable
-private fun GlanceCards(state: PanelState, actions: PanelActions) {
-    val colors = CursorTheme.colors
-    val type = CursorTheme.typography
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 6.dp)
-            .cursorSurface(colors.fillFaint, colors.strokeSubtle, CursorTheme.shapes.xl)
-            .testTag("details-glance"),
-    ) {
-        if (state.hasChangesTab) {
-            val files = state.changedFiles
-            val added = files.sumOf { it.additions }.takeIf { files.isNotEmpty() } ?: state.content.changes.sumOf { it.linesAdded ?: 0 }
-            val removed = files.sumOf { it.deletions }.takeIf { files.isNotEmpty() } ?: state.content.changes.sumOf { it.linesRemoved ?: 0 }
-            val count = state.changeCount
-            GlanceRow(
-                icon = CursorIcons.Code,
-                tint = colors.iconSecondary,
-                title = if (count > 0) "$count ${if (count == 1) "file" else "files"} changed" else "Changes",
-                detail = null,
-                trailing = { LineCounts(added, removed) },
-                onClick = { actions.selectTab(PanelTab.Changes) },
-                modifier = Modifier.testTag("glance-changes"),
-            )
-        }
-        if (state.hasChangesTab && state.hasPullRequestTab) HairlineDivider(Modifier.padding(start = 40.dp))
-        if (state.hasPullRequestTab) {
-            val pr = state.pullRequest.valueOrNull
-            GlanceRow(
-                icon = CursorIcons.GitPullRequest,
-                tint = pullRequestGlyphTint(state),
-                title = pr?.details?.let { "#${it.number} ${it.title}" } ?: if (state.hasPullRequest) "Pull request" else "No pull request yet",
-                detail = pr?.let { listOfNotNull(it.details.state.label, it.checksSummary.takeIf { s -> s.total > 0 }?.label).joinToString(" · ") },
-                trailing = null,
-                onClick = { actions.selectTab(PanelTab.PullRequest) },
-                modifier = Modifier.testTag("glance-pull-request"),
-            )
-        }
-    }
-}
-
-@Composable
-private fun GlanceRow(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    tint: androidx.compose.ui.graphics.Color,
-    title: String,
-    detail: String?,
-    trailing: (@Composable () -> Unit)?,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = CursorTheme.colors
-    val type = CursorTheme.typography
-    Row(
-        modifier.fillMaxWidth().pressable(onClick, CursorTheme.shapes.xl).heightIn(min = 48.dp).padding(start = 14.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(icon, null, tint = tint, modifier = Modifier.size(15.dp))
-        Spacer(Modifier.width(11.dp))
-        Column(Modifier.weight(1f)) {
-            Text(title, style = type.base, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (!detail.isNullOrEmpty()) Text(detail, style = type.small, color = colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-        if (trailing != null) {
-            Spacer(Modifier.width(8.dp))
-            trailing()
-        }
-        Spacer(Modifier.width(4.dp))
-        Icon(CursorIcons.ChevronRight, null, tint = colors.iconQuaternary, modifier = Modifier.size(14.dp))
-    }
-}
 
 /** The air under an open section, before the next one's header: what the web parts its groups by in place of a rule. */
 private val SectionEndGap = 8.dp
@@ -589,3 +579,11 @@ fun rememberPanelActions(
         }
     }
 }
+
+/** A chat's tab, held down: open it as the conversation, or close it. */
+private fun agentTabMenu(tab: PanelTab, actions: PanelActions): List<StripAction> =
+    if (tab !is PanelTab.Agent) emptyList()
+    else listOf(
+        StripAction("Open chat", PanelIcons.ArrowUpRight, "open-chat") { actions.openAgentAsChat(tab.agentId) },
+        StripAction("Close tab", CursorIcons.Close, "close-tab") { actions.closeTab(tab) },
+    )
