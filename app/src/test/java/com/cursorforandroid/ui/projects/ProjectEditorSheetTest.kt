@@ -171,8 +171,8 @@ class ProjectEditorSheetTest {
         create().performClick()
         assertThat(results.single().repoUrls).containsExactly("https://github.com/acme/web", "https://github.com/acme/billing").inOrder()
 
-        // Reopened, the picker starts on what was confirmed; the list searches, refreshes, and unpicks.
-        compose.onNode(hasText("Change repositories") and hasClickAction()).performScrollTo().performClick()
+        // Reopened from the Workspace row, the picker starts on what was confirmed; it searches, refreshes, and unpicks.
+        compose.onNodeWithTag("project-repos").performClick()
         waitFor("Search repositories")
         choice("web").assertIsSelected()
         choice("infra").assertIsNotSelected()
@@ -196,14 +196,14 @@ class ProjectEditorSheetTest {
         // The look is a tap on the icon beside the name away, as on the desktop's form.
         compose.onNodeWithContentDescription("Edit project icon: Code icon in Blue").performClick()
         waitFor("Project icon")
-        compose.onNodeWithContentDescription("Preview: Code icon in Blue").assertExists()
+        compose.onNodeWithContentDescription("Edit project icon: Code icon in Blue").assertExists()
         compose.onNodeWithContentDescription("Colour Blue").assertIsSelected()
         compose.onNodeWithContentDescription("Icon Code").assertIsSelected()
 
         compose.onNodeWithContentDescription("Colour Purple").performScrollTo().performClick()
         compose.onNodeWithContentDescription("Colour Purple").assertIsSelected()
         compose.onNodeWithContentDescription("Icon Terminal").performScrollTo().performClick()
-        compose.onNodeWithContentDescription("Preview: Terminal icon in Purple").assertExists()
+        compose.onNodeWithContentDescription("Edit project icon: Terminal icon in Purple").assertExists()
 
         // Not among the suggestions: found in the catalog, and then shown first among them, chosen.
         assertThat(compose.onAllNodes(hasContentDescription("Icon Rocket")).fetchSemanticsNodes()).isEmpty()
@@ -213,7 +213,6 @@ class ProjectEditorSheetTest {
         compose.onNodeWithContentDescription("Icon Rocket").performClick()
         waitGone("All icons")
         compose.onNodeWithContentDescription("Icon Rocket").assertIsSelected()
-        compose.onNodeWithContentDescription("Preview: Rocket icon in Purple").assertExists()
         compose.onNodeWithContentDescription("Edit project icon: Rocket icon in Purple").assertExists()
 
         create().performClick()
