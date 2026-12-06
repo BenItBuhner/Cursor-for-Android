@@ -482,6 +482,7 @@
     <ID>FunctionNaming:AgentTab.kt:@Composable internal fun AgentTab(tab: PanelTab.Agent, state: PanelState, actions: PanelActions, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:AgentTab.kt:@Composable private fun AgentComposer(agentId: String, modelLabel: String?, running: Boolean, onSend: (String) -&gt; Unit, onStop: () -&gt; Unit)</ID>
     <ID>FunctionNaming:AgentTab.kt:@Composable private fun AgentTranscript(graph: AppGraph, agentId: String, agent: Agent?, actions: PanelActions)</ID>
+    <ID>FunctionNaming:AgentTab.kt:@Composable private fun ChatComposer(graph: AppGraph, agentId: String, onStop: () -&gt; Unit)</ID>
     <ID>FunctionNaming:AppNavHost.kt:@Composable fun AppNavHost( graph: AppGraph, user: CursorUser, isDemo: Boolean, deepLinkAgentId: String?, onDeepLinkConsumed: () -&gt; Unit, newChatRequested: Boolean = false, onNewChatConsumed: () -&gt; Unit = {}, searchRequested: Boolean = false, onSearchConsumed: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:AppNavHost.kt:@Composable internal fun AppShell( graph: AppGraph, user: CursorUser, isDemo: Boolean, wide: Boolean, deepLinkAgentId: String?, onDeepLinkConsumed: () -&gt; Unit, newChatRequested: Boolean = false, onNewChatConsumed: () -&gt; Unit = {}, searchRequested: Boolean = false, onSearchConsumed: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:AppNavHost.kt:@Composable private fun AppShell( graph: AppGraph, user: CursorUser, isDemo: Boolean, window: ShellWindow, deepLinkAgentId: String?, onDeepLinkConsumed: () -&gt; Unit, newChatRequested: Boolean, onNewChatConsumed: () -&gt; Unit, searchRequested: Boolean, onSearchConsumed: () -&gt; Unit, )</ID>
@@ -1088,6 +1089,7 @@
     <ID>LongMethod:AgentStartApi.kt:ConnectAgentStartApi$override suspend fun start(request: StartRequest): ComposerSnapshot</ID>
     <ID>LongMethod:AgentStartApiTest.kt:AgentStartApiTest$@Test fun `a chat on a repository starts with its files as selected_documents beside the inline images, on the branch picked`()</ID>
     <ID>LongMethod:AgentTab.kt:@Composable private fun AgentTranscript(graph: AppGraph, agentId: String, agent: Agent?, actions: PanelActions)</ID>
+    <ID>LongMethod:AgentTab.kt:@Composable private fun ChatComposer(graph: AppGraph, agentId: String, onStop: () -&gt; Unit)</ID>
     <ID>LongMethod:AppNavHost.kt:@Composable private fun AppShell( graph: AppGraph, user: CursorUser, isDemo: Boolean, window: ShellWindow, deepLinkAgentId: String?, onDeepLinkConsumed: () -&gt; Unit, newChatRequested: Boolean, onNewChatConsumed: () -&gt; Unit, searchRequested: Boolean, onSearchConsumed: () -&gt; Unit, )</ID>
     <ID>LongMethod:AppScreenshotTest.kt:AppScreenshotTest$@Test fun phoneWalkthrough()</ID>
     <ID>LongMethod:BackgroundComposerApiTest.kt:BackgroundComposerApiTest$@Test fun `reads the account's pinned ids, pull request states and sources with the status, pinned state and hidden sources requested`()</ID>
@@ -3288,7 +3290,10 @@
     <ID>MaxLineLength:AgentTab.kt:presented === initial &amp;&amp; conversation.items.isNotEmpty() || conversation.isLoading -&gt; LoadingRow("Loading…", edge)</ID>
     <ID>MaxLineLength:AgentTab.kt:private</ID>
     <ID>MaxLineLength:AgentTab.kt:val</ID>
+    <ID>MaxLineLength:AgentTab.kt:val pickFiles = rememberFilePicker(counts = counts, onPickedFiles = viewModel::addFiles, onError = viewModel::showMessage)</ID>
+    <ID>MaxLineLength:AgentTab.kt:val plusMenu = rememberComposerMenuActions(graph, onPickMedia = pickMedia, onPickFiles = if (extendedFiles) pickFiles else null)</ID>
     <ID>MaxLineLength:AgentTab.kt:val presented = if (presenter.isWarm &amp;&amp; now.items.isNotEmpty()) presenter.present(now.items, project || now.isProjectConversation, now.runStatus?.isActive == true || now.isStreaming) else TranscriptPresenter.Presented.EMPTY</ID>
+    <ID>MaxLineLength:AgentTab.kt:val viewModel: ConversationViewModel = viewModel(key = "conversation-$agentId", factory = ConversationViewModel.Factory(graph, agentId))</ID>
     <ID>MaxLineLength:AgentTabListFollowTest.kt:AgentTabListFollowTest$private fun shown(text: String)</ID>
     <ID>MaxLineLength:AgentTabListFollowTest.kt:AgentTabListFollowTest$val graph = AppGraph(context, SecureKeyStore(context) { context.getSharedPreferences("stand-in-secure", Context.MODE_PRIVATE) })</ID>
     <ID>MaxLineLength:AgentTabListFollowTest.kt:AgentTabListFollowTest$val state = PanelState("bc-demo-0021", tabs = PanelTabsState(listOf(tab), tab.key), tabAgents = mapOf(coordinator.id to coordinator))</ID>
@@ -10817,11 +10822,10 @@
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$DesktopScreen(DesktopState.Opening(opening), agentName = PanelFixtures.agent.name, onViewOnlyChange = {}, onRetry = {}, onFail = {}, onShare = {}, onClose = {}, modifier = Modifier.weight(1f).fillMaxHeight())</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$agent = PanelFixtures.agent.copy(branches = listOf(PanelFixtures.agent.branches.single().copy(prUrl = "https://origin.cursor.com/bennett/cursor-for-android/pulls/97")))</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.setContent { Panel(PanelFixtures.withSideChats().copy(expandedSections = PanelSectionId.entries.associateWith { false })) }</ID>
-    <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("agent-composer-stop")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("branch-diff-file")).fetchSemanticsNodes().isNotEmpty() }</ID>
+    <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("composer-main") and hasAnyAncestor(hasTestTag("agent-composer"))).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("desktop-connection")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("desktop-share-diagnostics")).fetchSemanticsNodes().isNotEmpty() }</ID>
-    <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("details-glance")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("section-SideChats")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasText("fun ThemeToggle", substring = true)).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(20_000) { compose.onAllNodes(hasContentDescription("The new toggle")).fetchSemanticsNodes().isNotEmpty() }</ID>

@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -220,7 +221,7 @@ class PanelScreenshotTest {
     fun underTheSystemBars() {
         compose.setContent { Panel(PanelFixtures.loaded(), systemBars = true) }
         dispatchSystemBars()
-        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("details-glance")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("app-changes")).fetchSemanticsNodes().isNotEmpty() }
         scrollToTop()
         capture("87_panel_under_system_bars")
     }
@@ -229,7 +230,7 @@ class PanelScreenshotTest {
     @Test
     fun decluttered() {
         compose.setContent { Panel(PanelFixtures.loaded()) }
-        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("details-glance")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("app-changes")).fetchSemanticsNodes().isNotEmpty() }
         scrollToTop()
         capture("62_panel_decluttered")
     }
@@ -281,7 +282,7 @@ class PanelScreenshotTest {
         val tab = PanelTab.Agent(side.id)
         val state = PanelFixtures.loaded().copy(tabs = PanelTabsState(open = listOf(tab), selectedKey = tab.key), tabAgents = mapOf(side.id to side))
         compose.setContent { Panel(state) }
-        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("agent-composer-stop")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("composer-main") and hasAnyAncestor(hasTestTag("agent-composer"))).fetchSemanticsNodes().isNotEmpty() }
         capture("1180_panel_agent_composer")
     }
 

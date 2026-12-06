@@ -192,7 +192,9 @@ class MotionDemoScreenshotTest {
         tapOn("panel-menu-files", after = 44)
         tapOn("files-tab-Repository", after = 40)
         tapOn(hasContentDescription("Close Files"), after = 44)
+        tapOn("panel-tab-pull-request", after = 30)
         tapOn(hasContentDescription("Close PR", substring = true), after = 44)
+        tapOn("panel-tab-changes", after = 30)
         tapOn(hasContentDescription("Close Changes"), after = 50)
     }
 

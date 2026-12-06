@@ -57,6 +57,15 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.cursorforandroid.ui.components.AttachmentCounts
+import com.cursorforandroid.ui.components.rememberFilePicker
+import com.cursorforandroid.ui.components.rememberMediaPicker
+import com.cursorforandroid.ui.components.rememberPopoverAnchor
+import com.cursorforandroid.ui.compose.rememberComposerMenuActions
+import com.cursorforandroid.ui.compose.rememberComposerVoice
+import com.cursorforandroid.ui.conversation.ConversationViewModel
+import com.cursorforandroid.ui.home.ModelSheet
 import com.cursorforandroid.AppGraph
 import com.cursorforandroid.data.repo.AgentRepository
 import com.cursorforandroid.domain.Agent
@@ -113,17 +122,111 @@ internal fun AgentTab(tab: PanelTab.Agent, state: PanelState, actions: PanelActi
                 AgentTranscript(graph, tab.agentId, agent, actions)
             }
         }
-        AgentComposer(
-            agentId = tab.agentId,
-            modelLabel = agent?.modelName,
-            running = agent?.isRunning == true,
-            onSend = { actions.sendToAgent(tab.agentId, it) },
-            onStop = { actions.stopAgent(tab.agentId) },
+        if (graph == null) {
+            AgentComposer(
+                agentId = tab.agentId,
+                modelLabel = agent?.modelName,
+                running = agent?.isRunning == true,
+                onSend = { actions.sendToAgent(tab.agentId, it) },
+                onStop = { actions.stopAgent(tab.agentId) },
+            )
+        } else {
+            ChatComposer(graph, tab.agentId, onStop = { actions.stopAgent(tab.agentId) })
+        }
+    }
+}
+
+/**
+ * The composer the chat's own screen docks, on that chat's own view model: its draft, "+" with its pickers, the
+ * model chip and its sheet, the mode pill, `/` commands, dictation and Stop, so writing to a subagent here is writing
+ * to it in its chat.
+ */
+@Composable
+private fun ChatComposer(graph: AppGraph, agentId: String, onStop: () -> Unit) {
+    val viewModel: ConversationViewModel = viewModel(key = "conversation-$agentId", factory = ConversationViewModel.Factory(graph, agentId))
+    val draft by viewModel.draftText.collectAsStateWithLifecycle()
+    val presented by viewModel.presented.collectAsStateWithLifecycle()
+    val attachments by viewModel.pendingAttachments.collectAsStateWithLifecycle()
+    val files by viewModel.pendingFiles.collectAsStateWithLifecycle()
+    val fileUploads by viewModel.fileUploads.collectAsStateWithLifecycle()
+    val uploadHint by viewModel.uploadHint.collectAsStateWithLifecycle()
+    val picker by viewModel.modelPicker.collectAsStateWithLifecycle()
+    val commands by viewModel.commands.collectAsStateWithLifecycle()
+    val capabilities by viewModel.capabilities.collectAsStateWithLifecycle()
+    val agent by viewModel.agent.collectAsStateWithLifecycle()
+    val isDemo = graph.session.isDemo
+    val archived = agent?.isArchived == true
+    val running = presented.state.let { it.runStatus?.isActive == true || it.isStreaming }
+    val extendedFiles = capabilities.promptFiles && !isDemo
+    val counts = AttachmentCounts.of(attachments, files)
+    val pickMedia = rememberMediaPicker(
+        extended = extendedFiles,
+        counts = counts,
+        onPickedImages = viewModel::addAttachments,
+        onPickedFiles = viewModel::addFiles,
+        onError = viewModel::showMessage,
+    )
+    val pickFiles = rememberFilePicker(counts = counts, onPickedFiles = viewModel::addFiles, onError = viewModel::showMessage)
+    val plusMenu = rememberComposerMenuActions(graph, onPickMedia = pickMedia, onPickFiles = if (extendedFiles) pickFiles else null)
+    val voice = rememberComposerVoice(graph)
+    val modelAnchor = rememberPopoverAnchor()
+    var modelSheet by rememberSaveable(agentId) { mutableStateOf(false) }
+    ComposerBox(
+        value = draft,
+        onValueChange = viewModel::setDraft,
+        placeholder = if (archived) "Unarchive to follow up" else "Add a follow-up",
+        onSend = { viewModel.submit() },
+        canSend = (draft.isNotBlank() || attachments.isNotEmpty() || files.isNotEmpty()) && !archived,
+        isRunning = running,
+        onStop = onStop,
+        plusMenu = plusMenu,
+        commands = commands,
+        attachments = attachments,
+        onRemoveAttachment = viewModel::removeAttachment,
+        onAddAttachments = viewModel::addAttachments,
+        onAttachmentError = viewModel::showMessage,
+        files = files,
+        onRemoveFile = viewModel::removeFile,
+        fileUploads = fileUploads,
+        onRetryFile = viewModel::retryFile,
+        sendHint = uploadHint,
+        mediaAgentId = agentId,
+        media = graph.media,
+        modelLabel = picker.chipLabel,
+        onModel = if (archived) null else ({ modelSheet = true }),
+        modelAnchor = modelAnchor,
+        modePill = picker.modePill,
+        onModePill = viewModel::setModePill,
+        extendedModes = capabilities.agentModes && !isDemo,
+        models = picker.models,
+        currentModel = picker.selected,
+        onPickModel = if (archived) null else ({ viewModel.selectModel(it.model, it.variant) }),
+        voice = voice.takeUnless { archived },
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = CursorDimens.composerGutter)
+            .padding(top = 6.dp, bottom = CursorDimens.composerGutter)
+            .testTag("agent-composer"),
+    )
+    if (modelSheet) {
+        ModelSheet(
+            models = picker.models,
+            selectedModel = picker.selected?.model,
+            selectedVariant = picker.selected?.variant,
+            loading = picker.isLoading,
+            unavailable = picker.unavailable,
+            onRefresh = viewModel::refreshModels,
+            onSelect = viewModel::selectModel,
+            onDismiss = { modelSheet = false },
+            pinnedIds = picker.pinnedModelIds,
+            onTogglePin = viewModel::togglePinnedModel,
+            anchor = modelAnchor,
         )
     }
 }
 
 /**
+ * Without the app's graph (a test's panel alone), the same composer box over the panel's own send and stop.
  * The tab's composer: the chat's own composer box, the same one the conversation docks, so a message to another chat
  * reads and sends the way one to this chat does; stop while that chat is working and nothing is typed.
  */

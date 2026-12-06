@@ -27,6 +27,7 @@ import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -620,6 +621,17 @@ class AppScreenshotTest {
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("section-Project"))
         compose.waitForIdle()
         capture("38_project_panel_section")
+        // The apps list from its top, then a primary opened as a tab: its transcript over the chat's own composer.
+        compose.onNodeWithTag("panel-sections").performScrollToIndex(0)
+        compose.waitForIdle()
+        capture("1182_panel_apps_list")
+        compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("project-primary"))
+        compose.onAllNodesWithTag("project-primary")[0].performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithTag("agent-composer").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
+        capture("1181_panel_agent_tab_app")
+        Espresso.pressBack()
+        compose.waitForIdle()
         Espresso.pressBack()
         compose.waitForIdle()
         Espresso.pressBack()
