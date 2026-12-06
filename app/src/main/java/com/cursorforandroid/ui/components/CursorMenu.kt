@@ -100,6 +100,11 @@ fun CursorMenu(
     at: IntOffset? = null,
     /** Narrower for a menu of a few short choices (the viewer's speeds); rows never make it narrower than they need. */
     minWidth: Dp = CursorDimens.menuMinWidth,
+    /**
+     * A set width for a popover whose content cannot be measured for its widest row (a lazy grid: the icon and colour
+     * picker); left null, the menu is as wide as its widest row.
+     */
+    fixedWidth: Dp? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val state = remember { MutableTransitionState(false) }
@@ -154,8 +159,10 @@ fun CursorMenu(
                     .menuShadow(colors.elevated, colors.shadow)
                     .cursorSurface(colors.elevated, colors.strokeSubtle, CursorTheme.shapes.menu)
                     .heightIn(max = maxHeight)
-                    .widthIn(min = minWidth, max = CursorDimens.menuMaxWidth)
-                    .width(IntrinsicSize.Max)
+                    .then(
+                        if (fixedWidth != null) Modifier.width(fixedWidth)
+                        else Modifier.widthIn(min = minWidth, max = CursorDimens.menuMaxWidth).width(IntrinsicSize.Max),
+                    )
                     .fadingVerticalScroll(surface = colors.elevated)
                     .padding(vertical = CursorDimens.menuInset),
                 content = content,

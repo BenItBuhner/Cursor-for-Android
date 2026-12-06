@@ -284,7 +284,10 @@ class MotionDemoScreenshotTest {
         frames(30)
         compose.onNodeWithTag("project-name").performTextInput("Billing launch")
         frames(30)
-        tapOn("new-project-icon", after = 60)
+        tapOn("new-project-icon", after = 40)
+        tapOn(hasContentDescription("Colour Purple"), after = 30)
+        tapOn(hasContentDescription("Colour Orange"), after = 30)
+        tapOn(hasContentDescription("Icon Bug"), after = 50)
     }
 
     private companion object {

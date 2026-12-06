@@ -10,6 +10,8 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -32,7 +34,6 @@ import com.cursorforandroid.domain.ModelVariant
 import com.cursorforandroid.domain.ProjectAppearance
 import com.cursorforandroid.domain.Repository
 import com.cursorforandroid.ui.home.MODEL_PICKER_TAG
-import com.cursorforandroid.ui.icons.ProjectIcons
 import com.cursorforandroid.ui.theme.CursorTheme
 import com.cursorforandroid.ui.theme.ThemeMode
 import com.google.common.truth.Truth.assertThat
@@ -101,6 +102,12 @@ class ProjectEditorSheetTest {
     }
 
     private fun waitFor(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun waitForTag(tag: String) =
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun waitForTagGone(tag: String) =
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isEmpty() }
 
     private fun waitGone(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isEmpty() }
 
@@ -190,29 +197,28 @@ class ProjectEditorSheetTest {
     }
 
     @Test
-    fun `the look opens on the suggested one, the preview follows each pick, and the catalog finds any icon`() {
+    fun `the look drops down from the icon, a colour keeps it open, an icon closes it, and the search finds any icon`() {
         show(ProjectEditorTarget.Create, name = "Billing launch")
         confirmRepositories("web")
-        // The look is a tap on the icon beside the name away, as on the desktop's form.
+        // The look is a dropdown off the icon beside the name, as on the desktop's form.
         compose.onNodeWithContentDescription("Edit project icon: Code icon in Blue").performClick()
-        waitFor("Project icon")
-        compose.onNodeWithContentDescription("Edit project icon: Code icon in Blue").assertExists()
+        waitForTag(IconColorTags.PANEL)
         compose.onNodeWithContentDescription("Colour Blue").assertIsSelected()
         compose.onNodeWithContentDescription("Icon Code").assertIsSelected()
 
-        compose.onNodeWithContentDescription("Colour Purple").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Colour Purple").performClick()
         compose.onNodeWithContentDescription("Colour Purple").assertIsSelected()
-        compose.onNodeWithContentDescription("Icon Terminal").performScrollTo().performClick()
+        compose.onNodeWithTag(IconColorTags.GRID).performScrollToNode(hasContentDescription("Icon Terminal"))
+        compose.onNodeWithContentDescription("Icon Terminal").performClick()
+        waitForTagGone(IconColorTags.PANEL)
         compose.onNodeWithContentDescription("Edit project icon: Terminal icon in Purple").assertExists()
 
-        // Not among the suggestions: found in the catalog, and then shown first among them, chosen.
-        assertThat(compose.onAllNodes(hasContentDescription("Icon Rocket")).fetchSemanticsNodes()).isEmpty()
-        compose.onNodeWithTag("browse-icons").performScrollTo().performClick()
-        waitFor("All icons")
-        compose.onNodeWithText("Search ${ProjectIcons.ids.size} icons").performTextInput("rocket")
+        // Any icon, by searching.
+        compose.onNodeWithContentDescription("Edit project icon: Terminal icon in Purple").performClick()
+        waitForTag(IconColorTags.PANEL)
+        compose.onNodeWithTag(IconColorTags.SEARCH).performTextInput("rocket")
         compose.onNodeWithContentDescription("Icon Rocket").performClick()
-        waitGone("All icons")
-        compose.onNodeWithContentDescription("Icon Rocket").assertIsSelected()
+        waitForTagGone(IconColorTags.PANEL)
         compose.onNodeWithContentDescription("Edit project icon: Rocket icon in Purple").assertExists()
 
         create().performClick()

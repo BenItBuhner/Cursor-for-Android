@@ -49,13 +49,10 @@ import com.cursorforandroid.domain.ProjectAppearance
 import com.cursorforandroid.domain.Repository
 import com.cursorforandroid.ui.components.CursorButton
 import com.cursorforandroid.ui.components.CursorIcons
-import com.cursorforandroid.ui.components.CursorSheet
 import com.cursorforandroid.ui.components.FlatIconButton
-import com.cursorforandroid.ui.components.SheetHeader
 import com.cursorforandroid.ui.components.SpinnerRing
 import com.cursorforandroid.ui.components.StylusTextInput
 import com.cursorforandroid.ui.components.cursorSurface
-import com.cursorforandroid.ui.components.fadingVerticalScroll
 import com.cursorforandroid.ui.components.pressable
 import com.cursorforandroid.ui.components.stylusWriting
 import com.cursorforandroid.ui.icons.ProjectIcons
@@ -73,7 +70,13 @@ object NewProjectCopy {
     const val CREATING = "Creating…"
     const val CHOOSE_REPOSITORIES = "Choose repositories"
     const val EDIT_ICON = "Edit project icon"
-    const val ICON_SHEET = "Project icon"
+}
+
+/** Test tags of the icon and colour dropdown. */
+object IconColorTags {
+    const val PANEL = "icon-color-panel"
+    const val SEARCH = "icon-color-search"
+    const val GRID = "icon-color-grid"
 }
 
 /** Test tags of the dialog. */
@@ -86,7 +89,7 @@ object NewProjectTags {
  * A new Project the way Grok Build's desktop makes one (`create-project-dialog.react.js`): a modal titled "Create
  * Project" with its close button; the Project's icon beside its name; a "Workspace" row and a "Model" row, each a
  * label on the left and its picker on the right; and "Create Project" at the foot. Nothing else: no pitch, no
- * captions under the fields. The icon and colour are a tap on the icon away.
+ * captions under the fields. The icon and colour drop down from the icon, as the desktop's do.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -115,7 +118,6 @@ internal fun NewProjectDialog(
     var repos by rememberSaveable { mutableStateOf(ArrayList<String>()) }
     var pickingRepos by rememberSaveable { mutableStateOf(false) }
     var lookOpen by rememberSaveable { mutableStateOf(false) }
-    var browsingIcons by rememberSaveable { mutableStateOf(false) }
     val look = ProjectAppearance(icon, colorId)
     val trimmed = name.trim()
     val ready = trimmed.isNotEmpty() && repos.isNotEmpty()
@@ -137,16 +139,26 @@ internal fun NewProjectDialog(
                 FlatIconButton(CursorIcons.Close, "Close", onClick = onDismiss, enabled = !busy)
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = Gutter).padding(top = 8.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier
-                        .size(40.dp)
-                        .cursorSurface(tone.copy(alpha = 0.14f), colors.strokeSubtle, IconShape)
-                        .pressable({ lookOpen = true }, IconShape, pressScale = Motion.PRESS_ICON)
-                        .semantics { contentDescription = "${NewProjectCopy.EDIT_ICON}: ${ProjectIcons.label(look.icon)} icon in ${ProjectPalette.label(look.colorId)}" }
-                        .testTag(NewProjectTags.ICON_BUTTON),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(CursorIcons.project(icon), null, tint = tone, modifier = Modifier.size(18.dp))
+                Box {
+                    Box(
+                        Modifier
+                            .size(40.dp)
+                            .cursorSurface(tone.copy(alpha = 0.14f), colors.strokeSubtle, IconShape)
+                            .pressable({ lookOpen = true }, IconShape, pressScale = Motion.PRESS_ICON)
+                            .semantics { contentDescription = "${NewProjectCopy.EDIT_ICON}: ${ProjectIcons.label(look.icon)} icon in ${ProjectPalette.label(look.colorId)}" }
+                            .testTag(NewProjectTags.ICON_BUTTON),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(CursorIcons.project(icon), null, tint = tone, modifier = Modifier.size(18.dp))
+                    }
+                    IconColorDropdown(
+                        expanded = lookOpen,
+                        icon = icon,
+                        colorId = colorId,
+                        onIcon = { icon = it },
+                        onColor = { colorId = it },
+                        onDismiss = { lookOpen = false },
+                    )
                 }
                 Spacer(Modifier.width(12.dp))
                 ProjectNameField(name, onValueChange = { name = it.take(MAX_NAME) }, modifier = Modifier.weight(1f))
@@ -199,21 +211,6 @@ internal fun NewProjectDialog(
             onConfirm = { repos = ArrayList(it) },
             onDismiss = { pickingRepos = false },
         )
-    }
-    if (lookOpen) {
-        CursorSheet(onDismiss = { lookOpen = false }) {
-            SheetHeader(NewProjectCopy.ICON_SHEET)
-            Column(Modifier.fillMaxWidth().fadingVerticalScroll().padding(horizontal = 16.dp).padding(bottom = 20.dp)) {
-                ColourSwatches(colorId = colorId, onPick = { colorId = it })
-                Spacer(Modifier.height(14.dp))
-                IconSuggestions(selected = icon, tone = tone, onPick = { icon = it })
-                Spacer(Modifier.height(4.dp))
-                CardRow(CursorIcons.Search, "Search all ${ProjectIcons.ids.size} icons", null, onClick = { browsingIcons = true }, chevron = true, modifier = Modifier.testTag("browse-icons"))
-            }
-        }
-    }
-    if (browsingIcons) {
-        IconCatalogSheet(selected = icon, tone = tone, onPick = { icon = it }, onDismiss = { browsingIcons = false })
     }
 }
 
