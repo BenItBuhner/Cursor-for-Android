@@ -37,7 +37,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The panel's Extended-mode controls: the Overview's run controls and the Pending question section answering — each
+ * The panel's Extended-mode controls: the apps list's run controls and the Pending question section answering — each
  * reaching the panel's actions, and each read-only or absent with the surface off. The queue is not here: queued
  * follow-ups live above the composer (see `AccountQueueRowsTest`).
  */
@@ -70,7 +70,7 @@ class PanelControlsTest {
     private fun shown(text: String) = compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
 
     @Test
-    fun `the Overview's controls hold, stop and wake the run, and follow its state`() {
+    fun `the run controls hold, stop and wake the run, and follow its state`() {
         show()
         // Running: pause and stop are offered, wake is not.
         scrollTo("run-controls")

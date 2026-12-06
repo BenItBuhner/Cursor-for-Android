@@ -431,13 +431,13 @@ class PanelTabsTest {
         assertThat(asked).contains("project:true")
         compose.onNodeWithTag("all-files-tab").assertIsDisplayed()
         compose.onNodeWithTag("panel-tab-add").performScrollTo().performClick()
-        compose.onNodeWithText("New side chat").performClick()
+        compose.onNodeWithTag("panel-menu-new-side-chat").performClick()
         assertThat(asked).contains("start-side-chat")
 
         // A chat of its own has no Project or Project's files to list.
         state = PanelFixtures.withSideChats()
         compose.onNodeWithTag("panel-tab-add").performScrollTo().performClick()
-        compose.onNodeWithText("New side chat").assertIsDisplayed()
+        compose.onNodeWithTag("panel-menu-new-side-chat").assertIsDisplayed()
         assertThat(compose.onAllNodesWithText("All files").fetchSemanticsNodes()).isEmpty()
         assertThat(compose.onAllNodesWithTag("panel-menu-project").fetchSemanticsNodes()).isEmpty()
     }

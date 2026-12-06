@@ -320,6 +320,8 @@ private fun DetailsTab(state: PanelState, actions: PanelActions, registry: Panel
             item(key = "apps-label") { AppsLabel("On ${state.agent?.repoShortName ?: "workspace"}") }
             apps.forEach { app -> item(key = "app-${app.key}") { AppRow(app) } }
         }
+        // Extended mode: the run's own controls (pause or resume, stop, wake) under what it can open.
+        if (state.capabilities.steering && !state.isDemo) item(key = "run-controls") { RunControlsRow(state, actions) }
         for (section in sections) {
             val rows = lazySections[section.id]
             if (rows != null) rows() else item(key = section.id.name) { PanelSectionView(section, state, actions) }
