@@ -190,7 +190,7 @@ class SendAnimationFlowTest {
         assertThat(flown.flight.text).isEqualTo(FOLLOW_UP)
         waitForText(FOLLOW_UP)
         // The composer is empty and says so again; the message is the transcript's.
-        compose.waitUntil(10_000) { onScreen("Follow up") }
+        compose.waitUntil(10_000) { onScreen("Add a follow-up") }
         val field = compose.onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag(FOLLOW_UP_COMPOSER))).fetchSemanticsNode()
         assertThat(field.config.getOrNull(SemanticsProperties.EditableText)?.text.orEmpty()).isEmpty()
     }
@@ -201,7 +201,7 @@ class SendAnimationFlowTest {
         val agentId = checkNotNull(flown.flight.agentId) { "$label: the flight was never bound to the chat it started" }
         val first = graph.conversations.state(agentId).value.items.filterIsInstance<UserMessage>().first()
         assertThat(first.text).isEqualTo(NEW_CHAT)
-        compose.waitUntil(10_000) { onScreen("Follow up") }
+        compose.waitUntil(10_000) { onScreen("Add a follow-up") }
         assertThat(onScreen(NewChatHomeCopy.PLACEHOLDER)).isFalse()
     }
 

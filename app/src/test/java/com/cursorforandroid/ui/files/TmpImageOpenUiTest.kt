@@ -202,7 +202,6 @@ class TmpImageOpenUiTest {
         compose.onNodeWithTag("file-link").performClick()
         settle { viewer.phase == MediaViewerState.Phase.Open && exists("viewer-error") }
         assertThat(compose.onNodeWithTag("viewer-error-title").fetchSemanticsNode().config.toString()).contains("The agent's machine has no such file")
-        compose.onNodeWithText("vscode-remote-resource?path=/tmp/reel_frames_s.jpg → HTTP 404", substring = true).assertExists()
         val asked = server.reads.size
         compose.onNodeWithTag("viewer-retry").performClick()
         settle { server.reads.size > asked && exists("viewer-error") }

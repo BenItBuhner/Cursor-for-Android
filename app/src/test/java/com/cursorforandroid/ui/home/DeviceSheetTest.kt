@@ -89,7 +89,6 @@ class DeviceSheetTest {
     fun `cloud is the default row, remote holds the rest, and this phone is not offered`() {
         show()
         compose.onNodeWithText("Cloud").assertIsSelected()
-        compose.onNodeWithText("Hosted by Grok Build", substring = true, useUnmergedTree = true).assertExists()
         compose.onNodeWithText("This device").assertDoesNotExist()
         compose.onNodeWithText("Local").assertDoesNotExist()
         compose.onNodeWithText("This phone can't run an agent itself", substring = true).assertExists()

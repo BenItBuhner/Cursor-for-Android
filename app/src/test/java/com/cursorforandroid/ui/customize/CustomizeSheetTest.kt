@@ -126,8 +126,7 @@ class CustomizeSheetTest {
     @Test
     fun `Read all sits at the foot, marks every chat read, and then goes off`() {
         val viewModel = open()
-        // The foot of a long menu on a phone: below the fold until scrolled to.
-        compose.onNodeWithTag(PickerTags.List).performScrollToNode(hasTestTag(READ_ALL_TAG))
+        // The foot of the menu: pinned under the list, so in view without scrolling.
         awaitOnScreen { readAllSays("$repoCount unread chats") }
         val readAll = compose.onNodeWithTag(READ_ALL_TAG)
         readAll.assertIsDisplayed().assertIsEnabled()
@@ -137,7 +136,6 @@ class CustomizeSheetTest {
         viewModel.setShowRuntime(true)
         awaitOnScreen { compose.runOnIdle { viewModel.uiState.value.prefs.showRuntime } }
         compose.waitForIdle()
-        compose.onNodeWithTag(PickerTags.List).performScrollToNode(hasTestTag(RESET_TAG))
         awaitOnScreen { composed("Reset") }
         val reset = compose.onNodeWithTag(RESET_TAG).fetchSemanticsNode().boundsInRoot
         assertThat(readAll.fetchSemanticsNode().boundsInRoot.bottom).isAtMost(reset.top)

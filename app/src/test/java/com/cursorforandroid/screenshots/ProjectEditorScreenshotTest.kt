@@ -173,7 +173,7 @@ class ProjectEditorScreenshotTest {
             }
         }
         waitFor("Edit Project")
-        compose.onNodeWithText("Repositories can't be changed after a Project is created.").assertExists()
+        compose.onNodeWithText("Can't be changed after a Project is created.").assertExists()
         capture(name)
     }
 

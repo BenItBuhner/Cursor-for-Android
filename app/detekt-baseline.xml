@@ -7849,6 +7849,7 @@
     <ID>MaxLineLength:GoalPanelHarness.kt:GoalPanelHarness$queue = listOf(PendingFollowup("fu-1", "Then add a test for the light theme", 1_000L, AgentSource.GLASS))</ID>
     <ID>MaxLineLength:GoalPanelHarness.kt:GoalPanelHarness.Companion$"Build hands, forearms, upper arms, thighs, shanks and feet from anthropometric tables, every landmark placed where the literature puts it."</ID>
     <ID>MaxLineLength:GoalPanelHarness.kt:GoalPanelHarness.Companion$"Iterate visually, render after render, until the limbs read as genuinely real to someone who was not told they are procedural."</ID>
+    <ID>MaxLineLength:GoalPanelHarness.kt:GoalPanelHarness.Companion$"Keep a changelog of every tuning pass, with the before and after renders side by side and the parameters each one moved."</ID>
     <ID>MaxLineLength:GoalPanelHarness.kt:GoalPanelHarness.Companion$"Keep the frame budget under four seconds per still on the CI runner and document every parameter that trades quality for time."</ID>
     <ID>MaxLineLength:GoalPanelHarness.kt:GoalPanelHarness.Companion$"Publish every render into demo/, commit, push, and open a pull request with the renders embedded so they can be reviewed in place."</ID>
     <ID>MaxLineLength:GoalPanelHarness.kt:GoalPanelHarness.Companion$"Render stills and clips of the limbs gripping a mug, a pen, a keyboard and a railing, and walking barefoot over sand, tile and grass."</ID>
@@ -7930,9 +7931,7 @@
     <ID>MaxLineLength:GoalStripTest.kt:GoalStripTest$GoalStrip(goal = Goal(objective, GoalStatus.ACTIVE, accruingSinceMillis = t0), clock = { t0 + 1_000L }, modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp))</ID>
     <ID>MaxLineLength:GoalStripTest.kt:GoalStripTest$GoalStrip(goal = Goal(objective, GoalStatus.ACTIVE, accruingSinceMillis = t0, lastChange = Goal.Change.Updated), clock = { t0 + 5_000L }, modifier = Modifier.fillMaxWidth())</ID>
     <ID>MaxLineLength:GoalStripTest.kt:GoalStripTest$assertThat(details(Goal("x", GoalStatus.COMPLETE, activeDurationMs = 60_000L, continuationCount = 1), "1m 0s").first()).isEqualTo("Complete after 1m 0s of work.")</ID>
-    <ID>MaxLineLength:GoalStripTest.kt:GoalStripTest$assertThat(details(Goal("x", GoalStatus.COMPLETE, continuationCount = 1), null)).contains("1 turn started by Grok Build for it.")</ID>
-    <ID>MaxLineLength:GoalStripTest.kt:GoalStripTest$assertThat(details(Goal("x", GoalStatus.PAUSED), null)).containsExactly("Held: Grok Build starts no new turn for this goal until it is resumed.", "From the goal calls and continuations in this chat's transcript.").inOrder()</ID>
-    <ID>MaxLineLength:GoalStripTest.kt:GoalStripTest$compose.onNodeWithText("Grok Build keeps working toward this goal between turns until it is complete.", useUnmergedTree = true).assertIsDisplayed()</ID>
+    <ID>MaxLineLength:GoalStripTest.kt:GoalStripTest$compose.onNodeWithText("Keeps working between turns until it is complete.", useUnmergedTree = true).assertIsDisplayed()</ID>
     <ID>MaxLineLength:GoalStripTest.kt:GoalStripTest$private val objective = "Ship the 0.3.10 release: every open PR of the panel worker merged, CI green on main, the tag pushed and the release notes published with screenshots of the new goal strip."</ID>
     <ID>MaxLineLength:GoalStripTest.kt:GoalStripTest$queue = listOf(PendingFollowup("fu-1", "Then add a test for the light theme", 1_000L, AgentSource.GLASS))</ID>
     <ID>MaxLineLength:GoalStripTest.kt:GoalStripTest$show(Goal(objective, GoalStatus.ACTIVE, accruingSinceMillis = t0, continuationCount = 3, source = Goal.Source.Account), clock = { t0 + 65_000L })</ID>
@@ -8167,6 +8166,7 @@
     <ID>MaxLineLength:HomeScreen.kt:// The web composer's source for a chat without a repository; on a machine or pool the worker's own checkout stands in.</ID>
     <ID>MaxLineLength:HomeScreen.kt:Box(Modifier.listedUnder(keyboardFocus)) { HomeBlockView(block, nowMillis = listState.nowMillis, actions = blockActions) }</ID>
     <ID>MaxLineLength:HomeScreen.kt:Column</ID>
+    <ID>MaxLineLength:HomeScreen.kt:ComposerErrorCopy$return "github" in lower &amp;&amp; "extended mode" !in lower &amp;&amp; listOf("app", "connect", "access", "install", "integration").any { it in lower }</ID>
     <ID>MaxLineLength:HomeScreen.kt:CursorCard</ID>
     <ID>MaxLineLength:HomeScreen.kt:NewChatSelectors(state, onRepo = { repoSheet = true }, onBranch = { branchSheet = true }, onDevice = { deviceSheet = true }, anchors = pickerAnchors)</ID>
     <ID>MaxLineLength:HomeScreen.kt:Text(TimeFormat.relativeShort(agent.listedAtMillis, nowMillis), style = type.small, color = colors.textQuaternary)</ID>
@@ -9979,6 +9979,7 @@
     <ID>MaxLineLength:ModelSheet.kt:modelEntries(query, ordered, selectedModel, selectedVariant, loading, unavailable, pinnedIds, noModelRow, onSelect, onTogglePin, onRefresh)</ID>
     <ID>MaxLineLength:ModelSheetTest.kt:ModelSheetTest$ModelParameter("effort", "Effort", listOf(ModelParameterValue("low", "Low"), ModelParameterValue("high", "High")))</ID>
     <ID>MaxLineLength:ModelSheetTest.kt:ModelSheetTest$ModelVariant("Cursor Grok 4.6", listOf(ModelParam("effort", effort), ModelParam("fast", fast)), isDefault = effort == "high" &amp;&amp; fast == "true")</ID>
+    <ID>MaxLineLength:ModelSheetTest.kt:ModelSheetTest$compose.onNode(hasCustomAction("Pin Cursor Grok 4.6")).performCustomAccessibilityActionWithLabel("Pin Cursor Grok 4.6")</ID>
     <ID>MaxLineLength:ModelSheetTest.kt:ModelSheetTest$private fun ModelOption.variant(vararg params: Pair&lt;String, String&gt;): ModelVariant</ID>
     <ID>MaxLineLength:ModelSheetTest.kt:ModelSheetTest$private fun assertAbsent(text: String)</ID>
     <ID>MaxLineLength:ModelSheetTest.kt:ModelSheetTest$private fun top(text: String): Float</ID>
@@ -11012,7 +11013,7 @@
     <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$/** A Project's row in the sidebar, long-pressed: Edit Project where a chat has Pin and Rename; no pin, even one the account holds. */</ID>
     <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$/** The composer where a conversation docks it: along the bottom, [CursorDimens.composerGutter] in from the sides. */</ID>
     <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$AgentRow(agent = agent, indicator = indicator, isPinned = pinned, isUnread = indicator == AgentIndicator.Unread, launchedFromThisDevice = false, children = emptyList())</ID>
-    <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$AgentRowItem(row, selected = false, prefs = ListPreferences(), actions = AgentRowActions({}, {}, {}, {}, { _, _ -&gt; }, { _, _ -&gt; }, {}), nowMillis = NOW)</ID>
+    <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$AgentRowItem(row, selected = false, prefs = ListPreferences(), actions = withReadAndDelete, nowMillis = NOW)</ID>
     <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$CompositionLocalProvider</ID>
     <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$DockedComposer(files = listOf(photo(), spec), uploads = mapOf("f0" to FileUploadState(failed = true), "f1" to FileUploadState.DONE))</ID>
     <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$DraftRow("draft-1", "Rewrite the sign-in screen's copy for the browser login", "cursor-for-android", NOW - 3 * 60_000L, failed = false)</ID>
@@ -13389,7 +13390,7 @@
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$if (load !is PullRequestLoad.Failed || load.notFound) synchronized(pullRequests) { pullRequests[key] = Cached(load, now()) }</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is ConnectRpcException -&gt; if (t.httpCode == 404 || t.code == "unimplemented") ENDPOINT_CHANGED else "Grok Build refused (${t.message})."</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is OriginApiException -&gt; if (t.isUnauthorized) PullRequestLoad.Unsupported(ScmHost.Origin, "Origin refused the token this app holds.") else PullRequestLoad.Failed(t.message ?: "Origin could not be read.", notFound = t.isNotFound)</ID>
-    <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is OriginTokenMissingException -&gt; PullRequestLoad.Unsupported(ScmHost.Origin, "This pull request opens in the browser.")</ID>
+    <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is OriginTokenMissingException -&gt; PullRequestLoad.Unsupported(ScmHost.Origin, "Origin pull requests open in the browser.")</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is SessionUnavailableException -&gt; PullRequestLoad.Failed(if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "Grok Build couldn't start a session for this key.", notFound = t.isPermanent)</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$is SessionUnavailableException -&gt; if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "Grok Build couldn't start a session for this key."</ID>
     <ID>MaxLineLength:ReviewRepository.kt:ReviewRepository$return PullRequestLoad.Unsupported(ScmHost.of(url), "This pull request is on ${ScmHost.of(url).label}, which this app cannot read without Extended mode.")</ID>
@@ -16151,7 +16152,6 @@
     <ID>MaxLineLength:TmpImageOpenUiTest.kt:TmpImageOpenUiTest$assertThat(compose.onNodeWithTag("viewer-error-title").fetchSemanticsNode().config.toString()).contains("The agent's machine is asleep")</ID>
     <ID>MaxLineLength:TmpImageOpenUiTest.kt:TmpImageOpenUiTest$assertThat(compose.onNodeWithTag("viewer-error-title").fetchSemanticsNode().config.toString()).contains("outside the agent's workspace")</ID>
     <ID>MaxLineLength:TmpImageOpenUiTest.kt:TmpImageOpenUiTest$assertThat(handed).isEqualTo(MediaEntry(picture, MediaEntry.Kind.Image, fileName = "frame", mimeType = "image/png"))</ID>
-    <ID>MaxLineLength:TmpImageOpenUiTest.kt:TmpImageOpenUiTest$compose.onNodeWithText("vscode-remote-resource?path=/tmp/reel_frames_s.jpg → HTTP 404", substring = true).assertExists()</ID>
     <ID>MaxLineLength:TmpImageOpenUiTest.kt:TmpImageOpenUiTest$content = TranscriptContent(listOf(TranscriptContent.TouchedFile("/tmp/v02_mid.png", setOf(TranscriptContent.Touch.Read), carried = picture)), emptyList(), emptyList(), emptyList(), pendingQuestion = null)</ID>
     <ID>MaxLineLength:TmpImageOpenUiTest.kt:TmpImageOpenUiTest$fun</ID>
     <ID>MaxLineLength:TmpImageOpenUiTest.kt:TmpImageOpenUiTest$private</ID>
@@ -17675,7 +17675,6 @@
     <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$row(agent("codex", "Codex-Poly-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running)</ID>
     <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$row(agent("revenue", "Revenue Scaling Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread)</ID>
     <ID>MaxLineLength:WidgetConfigureActivity.kt:Column</ID>
-    <ID>MaxLineLength:WidgetConfigureActivity.kt:WidgetConfigureActivity$WidgetConfigureScreen</ID>
     <ID>MaxLineLength:WidgetConfigureActivity.kt:WidgetConfigureActivity$if (glanceId != null) return Bound(glanceId, WidgetKinds.forReceiver(info.provider.className) ?: ChatsWidgetKind)</ID>
     <ID>MaxLineLength:WidgetConfigureActivity.kt:WidgetConfigureActivity$val</ID>
     <ID>MaxLineLength:WidgetConfigureActivity.kt:WidgetConfigureActivity$val appearance by remember { combine(graph.prefs.themeMode, graph.prefs.oledBlack, ::Pair) }.collectAsStateWithLifecycle(initialValue = null)</ID>

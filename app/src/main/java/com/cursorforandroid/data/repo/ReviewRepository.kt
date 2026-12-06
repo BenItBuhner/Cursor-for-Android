@@ -231,7 +231,7 @@ class ReviewRepository(
             t.code == "not_found" -> PullRequestLoad.Failed("Grok Build has no record of this pull request.", notFound = true)
             else -> PullRequestLoad.Failed("Grok Build refused (${t.message}).")
         }
-        is OriginTokenMissingException -> PullRequestLoad.Unsupported(ScmHost.Origin, "This pull request opens in the browser.")
+        is OriginTokenMissingException -> PullRequestLoad.Unsupported(ScmHost.Origin, "Origin pull requests open in the browser.")
         is OriginApiException -> if (t.isUnauthorized) PullRequestLoad.Unsupported(ScmHost.Origin, "Origin refused the token this app holds.") else PullRequestLoad.Failed(t.message ?: "Origin could not be read.", notFound = t.isNotFound)
         is GitHubApiException -> when {
             t.isRateLimited -> PullRequestLoad.Failed("Too many requests right now. Try again in a few minutes.", rateLimitedUntilMillis = t.rateLimitResetAtMs)
@@ -284,7 +284,7 @@ class ReviewRepository(
     fun describe(t: Throwable): String = when (t) {
         is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: "Grok Build couldn't start a session for this key."
         is ConnectRpcException -> if (t.httpCode == 404 || t.code == "unimplemented") ENDPOINT_CHANGED else "Grok Build refused (${t.message})."
-        is OriginTokenMissingException -> "This opens in the browser."
+        is OriginTokenMissingException -> "Origin repositories open in the browser."
         is GitHubApiException -> when {
             t.isRateLimited -> "Too many requests right now. Try again in a few minutes."
             t.isNotFound -> "GitHub would not show this anonymously."

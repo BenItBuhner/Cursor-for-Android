@@ -136,7 +136,7 @@ class ReviewRepositoryTest {
 
         val origin = repo.pullRequest("https://origin.cursor.com/acme/rocket/pulls/17") as PullRequestLoad.Unsupported
         assertThat(origin.host).isEqualTo(ScmHost.Origin)
-        assertThat(origin.reason).contains("Origin access token")
+        assertThat(origin.reason).contains("browser")
         assertThat(server.requestCount).isEqualTo(0)
     }
 
@@ -170,7 +170,7 @@ class ReviewRepositoryTest {
         assertThat(other.isFailure).isTrue()
         assertThat(repo.describe(other.exceptionOrNull()!!)).contains("Extended mode")
         val origin = repo.contents("https://origin.cursor.com/acme/rocket", null, "")
-        assertThat(repo.describe(origin.exceptionOrNull()!!)).contains("access token")
+        assertThat(repo.describe(origin.exceptionOrNull()!!)).contains("browser")
     }
 
     // ---- the account's SCM view (Extended) ---------------------------------------------------------------------------

@@ -107,7 +107,7 @@ class GoalPanelTest {
     fun `its content scrolls inside the panel, to the last detail and back`() {
         val harness = GoalPanelHarness(open = true)
         show(harness)
-        val last = "From the goal Grok Build keeps on the chat."
+        val last = "4 turns so far."
         // Semantics bounds are clipped to the panel's viewport: a line wholly inside keeps its own height.
         fun lastLineInside(): Boolean {
             val node = compose.onNodeWithText(last, useUnmergedTree = true).fetchSemanticsNode()

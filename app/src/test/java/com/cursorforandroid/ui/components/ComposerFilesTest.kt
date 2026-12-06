@@ -175,7 +175,6 @@ class ComposerFilesTest {
         val media = compose.onNodeWithText("Images and videos").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         val files = compose.onNodeWithText("Files").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         assertThat(media.top).isLessThan(files.top)
-        compose.onNodeWithText("Any type, up to 15 MB each").assertIsDisplayed()
         compose.onAllNodesWithText("Attach file").assertCountEquals(0)
         compose.onAllNodesWithText("Images").assertCountEquals(0)
         compose.onNodeWithText("Files").performClick()

@@ -241,7 +241,7 @@ class ComposerPillsTest {
         show(extended = true)
 
         compose.onNodeWithContentDescription("Add to prompt").performClick()
-        val planRow = hasText(ModePills.Pill.Plan.description)
+        val planRow = hasText(ModePills.Pill.Plan.label)
         compose.onNode(planRow).assertIsDisplayed()
         // First, over the pickers, as the desktop's menu opens on its modes; and the only mode, Extended or not.
         assertThat(bounds(planRow).bottom).isLessThan(bounds(hasText(MEDIA_LABEL_IMAGES)).top)

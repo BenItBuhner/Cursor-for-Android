@@ -75,7 +75,7 @@ class PickerRefreshScreenshotTest {
         compose.waitUntil(30_000) { compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty() }
 
     private fun toTheFoot() {
-        compose.onNodeWithTag(PickerTags.List).performScrollToNode(hasText("Refresh models"))
+        // Refresh sits in the pinned footer, always in view; only settle.
         compose.waitForIdle()
     }
 

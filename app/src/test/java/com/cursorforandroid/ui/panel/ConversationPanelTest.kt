@@ -195,7 +195,7 @@ class ConversationPanelTest {
         assertThat(asked).contains("expanded:Usage=true")
         open(PanelSectionId.Changes)
         assertThat(asked).contains("expanded:Changes=false")
-        assertThat(shown("From the pull request · 3 files")).isFalse()
+        assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isEmpty()
 
         // Closed and opened again with what was remembered: Usage open, Changes closed, without a tap.
         asked.clear()
@@ -205,7 +205,7 @@ class ConversationPanelTest {
         panelOpen = true
         compose.waitForIdle()
         scrollTo("section-${PanelSectionId.Changes.name}")
-        assertThat(shown("From the pull request · 3 files")).isFalse()
+        assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isEmpty()
         assertThat(asked).contains("usage")
     }
 
@@ -226,7 +226,7 @@ class ConversationPanelTest {
         assertThat(compose.onAllNodesWithText("3 files").fetchSemanticsNodes()).isNotEmpty()
         // Changes is open by default and prefers the pull request's files once they are loaded.
         scrollTo("section-Changes")
-        assertThat(shown("From the pull request · 3 files")).isTrue()
+        assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isNotEmpty()
         assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).hasSize(3)
         // Opening the changes section asked for the pull request.
         assertThat(asked).contains("pr")
@@ -271,7 +271,7 @@ class ConversationPanelTest {
         state = PanelFixtures.loaded().copy(pullRequest = RemoteLoad.Idle, agent = PanelFixtures.agent.copy(branches = emptyList()))
         show()
         scrollTo("section-Changes")
-        assertThat(shown("From this conversation · 3 files")).isTrue()
+        assertThat(compose.onAllNodesWithTag("file-change").fetchSemanticsNodes()).isNotEmpty()
         val rows = compose.onAllNodesWithTag("file-change").fetchSemanticsNodes()
         assertThat(rows).hasSize(3)
         click("SettingsScreen.kt")

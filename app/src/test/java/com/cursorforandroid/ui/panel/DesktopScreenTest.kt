@@ -117,8 +117,7 @@ class DesktopScreenTest {
         compose.onNodeWithTag("desktop-screen").assertIsDisplayed()
         assertThat(shown("In control")).isTrue()
         // Under Robolectric the page never loads, so the viewer sits on its first step and says so.
-        assertThat(shown("Loading the viewer")).isTrue()
-        assertThat(shown("Viewer page")).isTrue()
+        assertThat(shown("Connecting…")).isTrue()
         compose.onNodeWithTag("desktop-control-toggle").performClick()
         assertThat(asked).contains("viewonly:true")
         compose.onNodeWithContentDescription("Reconnect").performClick()

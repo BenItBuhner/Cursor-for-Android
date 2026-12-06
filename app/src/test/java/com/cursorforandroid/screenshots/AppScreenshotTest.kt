@@ -319,7 +319,7 @@ class AppScreenshotTest {
         // Conversation with a live-streamed run.
         scrollListTo("Cesium Revenue Strategy")
         compose.onAllNodesWithText("Cesium Revenue Strategy").onFirst().performClick()
-        waitForText("Follow up")
+        waitForText("Add a follow-up")
         val cesiumId = graph.agents.state.value.agents.first { it.name == "Cesium Revenue Strategy" }.id
         compose.waitUntil(90_000) { graph.conversations.state(cesiumId).value.items.any { it is RunFooter } }
         // The screen follows the repository a beat later, through the view model on the main dispatcher; wait for
@@ -338,7 +338,7 @@ class AppScreenshotTest {
         compose.waitForIdle()
         scrollListTo("Android mobile experience")
         compose.onAllNodesWithText("Android mobile experience").onFirst().performClick()
-        waitForText("Follow up")
+        waitForText("Add a follow-up")
         // The finished run's trace is replayed a beat after the transcript; wait for it too, so what is captured is
         // the settled list rather than whichever of the trace and the media happened to land first.
         val mobileId = graph.agents.state.value.agents.first { it.name == "Android mobile experience" }.id
@@ -400,7 +400,7 @@ class AppScreenshotTest {
 
         scrollListTo("Hyper-realistic human limbs")
         compose.onAllNodesWithText("Hyper-realistic human limbs").onFirst().performClick()
-        waitForText("Follow up")
+        waitForText("Add a follow-up")
         val limbsId = graph.agents.state.value.agents.first { it.name == "Hyper-realistic human limbs" }.id
         compose.waitUntil(90_000) {
             val items = graph.conversations.state(limbsId).value.items
@@ -527,7 +527,6 @@ class AppScreenshotTest {
         waitForSidebarSections()
         compose.onNodeWithContentDescription("Filter and group chats").performClick()
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag(PickerTags.List)).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag(PickerTags.List).performScrollToNode(hasText("Reset"))
         awaitReadAll(enabled = true)
         capture("903_chats_filter_wide")
 

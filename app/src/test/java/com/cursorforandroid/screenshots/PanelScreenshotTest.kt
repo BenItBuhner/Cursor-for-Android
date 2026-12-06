@@ -39,6 +39,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.data.FakeCursorApi
 import com.cursorforandroid.data.api.dto.DownloadArtifactResponseDto
 import com.cursorforandroid.data.media.MediaLoader
@@ -243,6 +244,19 @@ class PanelScreenshotTest {
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("pull-request")).fetchSemanticsNodes().isNotEmpty() }
         scrollToTop()
         capture("41_panel_pull_request")
+    }
+
+    /** Extended mode: the pull request's primary button (Merge here) beside Open in browser. */
+    @Test
+    fun pullRequestMergeButton() {
+        compose.setContent { Panel(PanelFixtures.loaded().copy(capabilities = Capabilities.EXTENDED)) }
+        toggle(PanelSectionId.Header)
+        toggle(PanelSectionId.Changes)
+        toggle(PanelSectionId.PullRequest)
+        val button = hasTestTag("pull-request-action")
+        compose.waitUntil(10_000) { compose.onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("panel-sections").performScrollToNode(button)
+        capture("1173_panel_pull_request_merge")
     }
 
     /** The Artifacts section: the gallery of what the chat produced, the files under it, and the usage below. */

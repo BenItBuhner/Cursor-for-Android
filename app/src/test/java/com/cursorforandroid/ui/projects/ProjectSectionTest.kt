@@ -279,7 +279,7 @@ class ProjectSectionTest {
         current = ProjectViewState(projectId = "bc-p", root = root, hasSynced = false)
         compose.waitForIdle()
         compose.onNodeWithText("Loading\u2026").assertIsDisplayed()
-        compose.onNodeWithText("0 primaries \u00B7 updated 10m").assertIsDisplayed()
+        compose.onNodeWithText("0 agents \u00B7 updated 10m").assertIsDisplayed()
     }
 
     private fun dialogShown() = compose.onAllNodes(hasTestTag(RunStopTags.DIALOG)).fetchSemanticsNodes().isNotEmpty()

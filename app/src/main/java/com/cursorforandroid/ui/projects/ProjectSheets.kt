@@ -221,7 +221,7 @@ internal fun AppearanceSheet(current: ProjectAppearance?, onPick: (ProjectAppear
         ProjectIcons.groups.map { group -> group.copy(ids = ProjectIcons.search(query, within = group.ids)) }.filter { it.ids.isNotEmpty() }
     }
     CursorSheet(onDismiss = onDismiss) { dismiss ->
-        SheetHeader("Icon and colour")
+        SheetHeader("Icon and color")
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(44.dp).background(tone.copy(alpha = 0.14f), CircleShape), contentAlignment = Alignment.Center) {
                 Icon(CursorIcons.project(icon), "Chosen icon", tint = tone, modifier = Modifier.size(22.dp))

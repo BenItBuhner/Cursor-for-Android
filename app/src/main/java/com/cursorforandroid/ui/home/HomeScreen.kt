@@ -556,7 +556,8 @@ internal object ComposerErrorCopy {
 
     fun needsGitHub(error: String): Boolean {
         val lower = error.lowercase()
-        return "github" in lower && listOf("app", "connect", "access", "install", "integration").any { it in lower }
+        // A refusal Extended mode answers says so itself; the link is for one only the integration can fix.
+        return "github" in lower && "extended mode" !in lower && listOf("app", "connect", "access", "install", "integration").any { it in lower }
     }
 }
 

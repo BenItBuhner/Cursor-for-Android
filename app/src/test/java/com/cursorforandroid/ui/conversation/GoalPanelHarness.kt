@@ -115,6 +115,7 @@ class GoalPanelHarness(open: Boolean = false, keyboard: Dp = 0.dp) {
                 "Keep the frame budget under four seconds per still on the CI runner and document every parameter that trades quality for time.",
                 "Write the regression suite: silhouettes, joint limits, contact penetration depth and skin tone histograms, all checked on every push.",
                 "Report back with a summary of what changed, what is still weak, and which references were used for each part of the body.",
+                "Keep a changelog of every tuning pass, with the before and after renders side by side and the parameters each one moved.",
             ).forEachIndexed { index, line -> append("(${index + 1}) ").append(line).append(' ') }
             append("Nothing is done until every requirement above is demonstrably met and the pull request is green.")
         }
