@@ -1,6 +1,12 @@
 package com.cursorforandroid.ui.projects
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -124,80 +130,102 @@ internal fun NewProjectDialog(
     val tone = colors.projectTone(colorId)
     Dialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = !busy, dismissOnClickOutside = !busy),
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            dismissOnBackPress = !busy,
+            dismissOnClickOutside = false,
+        ),
     ) {
-        Column(
+        // The dialog's window is the screen and the card sits at its centre, so the icon's dropdown has the room below
+        // it that a menu has anywhere else; a tap off the card closes the dialog, as a tap outside a dialog does.
+        var card by remember { mutableStateOf(Rect.Zero) }
+        Box(
             Modifier
-                .padding(horizontal = 16.dp)
-                .widthIn(max = DialogMaxWidth)
-                .fillMaxWidth()
-                .cursorSurface(colors.elevated, colors.strokeSubtle, DialogShape)
-                .testTag(NewProjectTags.DIALOG),
+                .fillMaxSize()
+                .pointerInput(busy) { detectTapGestures { if (!busy && !card.contains(it)) onDismiss() } },
+            contentAlignment = Alignment.Center,
         ) {
-            Row(Modifier.fillMaxWidth().padding(start = Gutter, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(NewProjectCopy.TITLE, style = type.title, color = colors.textPrimary, modifier = Modifier.weight(1f))
-                FlatIconButton(CursorIcons.Close, "Close", onClick = onDismiss, enabled = !busy)
-            }
-            Row(Modifier.fillMaxWidth().padding(horizontal = Gutter).padding(top = 8.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box {
-                    Box(
-                        Modifier
-                            .size(40.dp)
-                            .cursorSurface(tone.copy(alpha = 0.14f), colors.strokeSubtle, IconShape)
-                            .pressable({ lookOpen = true }, IconShape, pressScale = Motion.PRESS_ICON)
-                            .semantics { contentDescription = "${NewProjectCopy.EDIT_ICON}: ${ProjectIcons.label(look.icon)} icon in ${ProjectPalette.label(look.colorId)}" }
-                            .testTag(NewProjectTags.ICON_BUTTON),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(CursorIcons.project(icon), null, tint = tone, modifier = Modifier.size(18.dp))
+            Column(
+                Modifier
+                    .padding(horizontal = 16.dp)
+                    .widthIn(max = DialogMaxWidth)
+                    .fillMaxWidth()
+                    .onGloballyPositioned { card = it.boundsInRoot() }
+                    .cursorSurface(colors.elevated, colors.strokeSubtle, DialogShape)
+                    .testTag(NewProjectTags.DIALOG),
+            ) {
+                Row(Modifier.fillMaxWidth().padding(start = Gutter, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(NewProjectCopy.TITLE, style = type.title, color = colors.textPrimary, modifier = Modifier.weight(1f))
+                    FlatIconButton(CursorIcons.Close, "Close", onClick = onDismiss, enabled = !busy)
+                }
+                Row(Modifier.fillMaxWidth().padding(horizontal = Gutter).padding(top = 8.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box {
+                        Box(
+                            Modifier
+                                .size(40.dp)
+                                .cursorSurface(tone.copy(alpha = 0.14f), colors.strokeSubtle, IconShape)
+                                .pressable({ lookOpen = true }, IconShape, pressScale = Motion.PRESS_ICON)
+                                .semantics { contentDescription = "${NewProjectCopy.EDIT_ICON}: ${ProjectIcons.label(look.icon)} icon in ${ProjectPalette.label(look.colorId)}" }
+                                .testTag(NewProjectTags.ICON_BUTTON),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(CursorIcons.project(icon), null, tint = tone, modifier = Modifier.size(18.dp))
+                        }
+                        IconColorDropdown(
+                            expanded = lookOpen,
+                            icon = icon,
+                            colorId = colorId,
+                            onIcon = { icon = it },
+                            onColor = { colorId = it },
+                            onDismiss = { lookOpen = false },
+                        )
                     }
-                    IconColorDropdown(
-                        expanded = lookOpen,
-                        icon = icon,
-                        colorId = colorId,
-                        onIcon = { icon = it },
-                        onColor = { colorId = it },
-                        onDismiss = { lookOpen = false },
+                    Spacer(Modifier.width(12.dp))
+                    ProjectNameField(name, onValueChange = { name = it.take(MAX_NAME) }, modifier = Modifier.weight(1f))
+                }
+                SettingRow(NewProjectCopy.WORKSPACE) {
+                    val label = when (repos.size) {
+                        0 -> NewProjectCopy.CHOOSE_REPOSITORIES
+                        else -> repos.joinToString(", ") { Repository(it).shortName }
+                    }
+                    Trigger(label, placeholder = repos.isEmpty(), onClick = { pickingRepos = true }, modifier = Modifier.testTag("project-repos"))
+                }
+                SettingRow(NewProjectCopy.MODEL) {
+                    val label = when {
+                        model != null -> listOfNotNull(model.label, model.variant?.takeIf { !it.isDefault && model.model.variants.size > 1 }?.displayName).joinToString(" · ")
+                        modelsLoading -> "Loading models…"
+                        else -> AccountModel.AUTO_LABEL
+                    }
+                    Trigger(label, placeholder = false, onClick = onOpenModels, modifier = Modifier.testTag("project-model"))
+                }
+                if (modelsUnavailable && model == null) {
+                    Text("Couldn't load models. Close and try again.", style = type.small, color = colors.red, modifier = Modifier.padding(horizontal = Gutter, vertical = 4.dp))
+                }
+                error?.let {
+                    Text(
+                        "${Brand.name} didn't create the Project: $it",
+                        style = type.small,
+                        color = colors.red,
+                        modifier = Modifier
+                            .padding(horizontal = Gutter, vertical = 4.dp)
+                            .testTag("project-editor-error"),
                     )
                 }
-                Spacer(Modifier.width(12.dp))
-                ProjectNameField(name, onValueChange = { name = it.take(MAX_NAME) }, modifier = Modifier.weight(1f))
-            }
-            SettingRow(NewProjectCopy.WORKSPACE) {
-                val label = when (repos.size) {
-                    0 -> NewProjectCopy.CHOOSE_REPOSITORIES
-                    else -> repos.joinToString(", ") { Repository(it).shortName }
-                }
-                Trigger(label, placeholder = repos.isEmpty(), onClick = { pickingRepos = true }, modifier = Modifier.testTag("project-repos"))
-            }
-            SettingRow(NewProjectCopy.MODEL) {
-                val label = when {
-                    model != null -> listOfNotNull(model.label, model.variant?.takeIf { !it.isDefault && model.model.variants.size > 1 }?.displayName).joinToString(" · ")
-                    modelsLoading -> "Loading models…"
-                    else -> AccountModel.AUTO_LABEL
-                }
-                Trigger(label, placeholder = false, onClick = onOpenModels, modifier = Modifier.testTag("project-model"))
-            }
-            if (modelsUnavailable && model == null) {
-                Text("Couldn't load models. Close and try again.", style = type.small, color = colors.red, modifier = Modifier.padding(horizontal = Gutter, vertical = 4.dp))
-            }
-            error?.let {
-                Text(
-                    "${Brand.name} didn't create the Project: $it",
-                    style = type.small,
-                    color = colors.red,
-                    modifier = Modifier.padding(horizontal = Gutter, vertical = 4.dp).testTag("project-editor-error"),
-                )
-            }
-            Row(Modifier.fillMaxWidth().padding(Gutter).padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
-                if (busy) {
-                    Row(Modifier.heightIn(min = 32.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        SpinnerRing(size = 14.dp)
-                        Spacer(Modifier.width(8.dp))
-                        Text(NewProjectCopy.CREATING, style = type.baseMedium, color = colors.textSecondary)
+                Row(Modifier.fillMaxWidth().padding(Gutter).padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
+                    if (busy) {
+                        Row(Modifier.heightIn(min = 32.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            SpinnerRing(size = 14.dp)
+                            Spacer(Modifier.width(8.dp))
+                            Text(NewProjectCopy.CREATING, style = type.baseMedium, color = colors.textSecondary)
+                        }
+                    } else {
+                        CursorButton(
+                            NewProjectCopy.CREATE,
+                            onClick = { onConfirm(ProjectEditorResult(name, look, repos, model)) },
+                            enabled = ready,
+                            primary = true,
+                        )
                     }
-                } else {
-                    CursorButton(NewProjectCopy.CREATE, onClick = { onConfirm(ProjectEditorResult(name, look, repos, model)) }, enabled = ready, primary = true)
                 }
             }
         }
