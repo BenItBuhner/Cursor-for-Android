@@ -138,7 +138,7 @@ class ProjectEditorScreenshotTest {
         Espresso.pressBack()
         waitGone(NewProjectCopy.ICON_SHEET)
 
-        compose.onNodeWithText("Choose repositories").performScrollTo().performClick()
+        compose.onNodeWithText("Choose repositories").performClick()
         waitFor("Search repositories")
         compose.onNodeWithText("web").performClick()
         compose.onNodeWithText("billing").performClick()
@@ -146,7 +146,6 @@ class ProjectEditorScreenshotTest {
         picker?.let(::capture)
         compose.onNodeWithText("Done").performClick()
         waitGone("Search repositories")
-        compose.onNodeWithContentDescription("Project name").performScrollTo()
         capture(ready)
     }
 
