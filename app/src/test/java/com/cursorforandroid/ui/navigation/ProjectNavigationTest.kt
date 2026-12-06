@@ -107,7 +107,7 @@ class ProjectNavigationTest {
     }
 
     private fun waitForApps() =
-        compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("panel-sections")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(20_000) { compose.onAllNodesWithTag("panel-sections").fetchSemanticsNodes().isNotEmpty() }
 
     /** The panel shows the chat named [name] as a tab of its own, selected on the strip. */
     private fun waitForAgentTab(name: String) = compose.waitUntil(20_000) {
