@@ -154,9 +154,9 @@ class DockedCardsTest {
             }
         }
         compose.waitForIdle()
-        // The current tokens: the composer's 24dp (its footer disc's 12dp plus its 12dp padding) less xl's 12dp.
-        assertThat(CursorDimens.composerRadius).isEqualTo(24.dp)
-        assertThat(xl).isEqualTo(DockInset(12.dp, 12.dp))
+        // The current tokens: the composer's 22dp (its footer disc's 12dp plus its 10dp padding) less xl's 12dp.
+        assertThat(CursorDimens.composerRadius).isEqualTo(22.dp)
+        assertThat(xl).isEqualTo(DockInset(10.dp, 10.dp))
         // A card as round as the box, or rounder, stands flush rather than hanging past its sides.
         assertThat(flush).isEqualTo(DockInset(0.dp, 0.dp))
         assertThat(rounder).isEqualTo(DockInset(0.dp, 0.dp))

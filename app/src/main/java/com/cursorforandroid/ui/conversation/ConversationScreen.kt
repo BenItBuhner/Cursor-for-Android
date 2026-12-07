@@ -68,6 +68,7 @@ import com.cursorforandroid.data.repo.TraceStatus
 import com.cursorforandroid.data.repo.RecordFallback
 import com.cursorforandroid.domain.AgentListOrganizer
 import com.cursorforandroid.domain.AssistantMessage
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.CarriedFile
 import com.cursorforandroid.domain.FileOpenRequest
 import com.cursorforandroid.domain.NoticeCard
@@ -1148,8 +1149,8 @@ internal const val TRANSCRIPT_REFRESH_DETAIL = "The agent isn't affected."
  * a 5xx — Bennett's frame of 2026-09-23, a bare `HTTP 502` from the load balancer on one blob — or, with no answer
  * at all, a connection that kept dropping. The chat is not gone and the row does not say it is.
  */
-internal const val RECORD_SERVER_ERROR_TITLE = "Grok Build's server errored"
-internal const val RECORD_UNREACHABLE_TITLE = "Couldn't reach Grok Build's server"
+internal val RECORD_SERVER_ERROR_TITLE: String get() = "${Brand.name}'s server errored"
+internal val RECORD_UNREACHABLE_TITLE: String get() = "Couldn't reach ${Brand.name}'s server"
 internal const val RECORD_SERVER_ERROR_DETAIL = "Your chat is safe. Showing what this device has until it loads."
 internal const val RECORD_UNREACHABLE_DETAIL = "Your chat is safe. Showing what this device has until it loads."
 
@@ -1173,7 +1174,7 @@ internal fun TraceStatusRow(status: TraceStatus, onRetry: () -> Unit, modifier: 
             }
         }
         if (status.expired > 0) {
-            Text("Grok Build no longer has the activity of ${turns(status.expired)}; their replies are shown.", style = type.small, color = colors.textQuaternary, modifier = Modifier.padding(top = if (status.pending > 0) 4.dp else 0.dp))
+            Text("${Brand.name} no longer has the activity of ${turns(status.expired)}; their replies are shown.", style = type.small, color = colors.textQuaternary, modifier = Modifier.padding(top = if (status.pending > 0) 4.dp else 0.dp))
         }
         if (status.failed > 0) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = if (status.pending + status.expired > 0) 4.dp else 0.dp)) {

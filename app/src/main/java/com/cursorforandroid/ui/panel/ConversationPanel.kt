@@ -4,6 +4,22 @@ import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
+import com.cursorforandroid.ui.components.HairlineDivider
+import com.cursorforandroid.ui.components.cursorSurface
+import com.cursorforandroid.ui.components.pressable
+import com.cursorforandroid.ui.conversation.LineCounts
+import com.cursorforandroid.ui.theme.Motion
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,6 +66,7 @@ import com.cursorforandroid.AppGraph
 import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.Agent
+import com.cursorforandroid.domain.EnvType
 import com.cursorforandroid.domain.AgentDiffFile
 import com.cursorforandroid.domain.AgentStoreRef
 import com.cursorforandroid.domain.Artifact
@@ -87,6 +104,11 @@ fun ConversationPanel(
     // Whether the chat has artifacts decides whether the Artifacts section is there at all, so the list is asked for
     // as the panel opens rather than when a section is; the view model asks once.
     LaunchedEffect(state.agentId) { actions.loadArtifacts() }
+    // The strip's Changes and pull request tabs, and the Overview's cards for them, count what those reads bring.
+    LaunchedEffect(state.agentId, state.prUrl, state.capabilities) {
+        actions.loadPullRequest()
+        actions.loadDiff()
+    }
     val colors = CursorTheme.colors
     val strip = state.stripTabs
     val current = state.currentTab
@@ -95,10 +117,13 @@ fun ConversationPanel(
     BackHandler(enabled = !LocalPanelPinned.current && current.key != state.homeTab.key, onBack = actions::back)
     val keys = strip.map { it.key }
     LaunchedEffect(keys) { tabStates.keepOnly(keys.toSet()) }
-    val menu = remember(state.hasProjectTab, DefaultPanelSections.canStartSideChat(state.capabilities, state), actions) {
-        buildList {
-            if (state.hasProjectTab) add(StripAction("All files", CursorIcons.Folder) { actions.openProject(allFiles = true) })
-            if (DefaultPanelSections.canStartSideChat(state.capabilities, state)) add(StripAction("New side chat", CursorIcons.Ask) { actions.startSideChat(null) })
+    // The desktop's "+": what this chat can open as a tab, then a Project's files.
+    val apps = panelApps(state, actions)
+    val menu = buildList {
+        apps.filterNot { it.key == "machine" }.forEach { add(StripAction(it.label, it.icon, it.key, it.onClick)) }
+        if (state.hasProjectTab) {
+            add(0, StripAction("Project", PanelIcons.Kanban, PanelTab.Project.key) { actions.selectTab(PanelTab.Project) })
+            add(StripAction("All files", CursorIcons.Folder, "all-files") { actions.openProject(allFiles = true) })
         }
     }
     val edge = colors.strokeSubtle
@@ -120,22 +145,40 @@ fun ConversationPanel(
             tabs = strip,
             selected = current,
             label = { tabLabel(it, state) },
+            badge = { tabBadge(it, state) },
             leading = { tab, selected -> TabGlyph(tab, selected, state) },
             onSelect = actions::selectTab,
             onClose = actions::closeTab,
             menu = menu,
             onClosePanel = onClose,
+            tabMenu = { tab -> agentTabMenu(tab, actions) },
         )
         CompositionLocalProvider(LocalMarkdownMedia provides rememberPanelMedia(state.agentId, actions)) {
-            Box(Modifier.fillMaxSize()) {
-                tabStates.holder.SaveableStateProvider(current.key) {
-                    when (current) {
+            // A tab slides in from the side it sits on along the strip, over a quick fade, and settles with a spring.
+            AnimatedContent(
+                targetState = current,
+                contentKey = { it.key },
+                transitionSpec = {
+                    val from = strip.indexOfFirst { it.key == initialState.key }
+                    val to = strip.indexOfFirst { it.key == targetState.key }
+                    val direction = if (to >= from) 1 else -1
+                    (fadeIn(tween(TAB_FADE_IN_MS, delayMillis = TAB_FADE_DELAY_MS)) + slideInHorizontally(Motion.gentle()) { direction * it / TAB_SLIDE_FRACTION }) togetherWith
+                        (fadeOut(tween(TAB_FADE_OUT_MS)) + slideOutHorizontally(Motion.snappy()) { -direction * it / TAB_SLIDE_FRACTION })
+                },
+                modifier = Modifier.fillMaxSize(),
+                label = "panel-tab",
+            ) { tab ->
+                tabStates.holder.SaveableStateProvider(tab.key) {
+                    when (tab) {
                         PanelTab.Project -> ProjectTabContent(state, actions)
                         PanelTab.Details -> DetailsTab(state, actions, registry)
-                        is PanelTab.Agent -> AgentTab(current, state, actions)
-                        is PanelTab.Document -> DocumentTab(current, state, actions)
-                        is PanelTab.File -> FileTab(current, state, actions)
-                        is PanelTab.Media -> MediaTab(current, actions)
+                        PanelTab.Changes -> ChangesTab(state, actions)
+                        PanelTab.PullRequest -> PullRequestTab(state, actions)
+                        PanelTab.Files -> FilesTabContent(state, actions)
+                        is PanelTab.Agent -> AgentTab(tab, state, actions)
+                        is PanelTab.Document -> DocumentTab(tab, state, actions)
+                        is PanelTab.File -> FileTab(tab, state, actions)
+                        is PanelTab.Media -> MediaTab(tab, actions)
                     }
                 }
             }
@@ -193,10 +236,13 @@ private fun rememberPanelMedia(agentId: String, actions: PanelActions): Markdown
     }
 }
 
-/** The tab's name on the strip: "Project", "Details", another chat's name as the list has it, a file's name. */
+/** The tab's name on the strip: "Project", "Changes", "PR #97", another chat's name as the list has it, a file's name. */
 internal fun tabLabel(tab: PanelTab, state: PanelState): String = when (tab) {
     PanelTab.Project -> "Project"
-    PanelTab.Details -> "Details"
+    PanelTab.Details -> "Apps"
+    PanelTab.Changes -> "Changes"
+    PanelTab.PullRequest -> state.pullRequest.valueOrNull?.details?.number?.let { "PR #$it" } ?: "Pull request"
+    PanelTab.Files -> "Files"
     is PanelTab.Agent -> state.tabAgents[tab.agentId]?.name ?: "Agent"
     is PanelTab.Document -> tab.name
     is PanelTab.File -> tab.name
@@ -207,6 +253,9 @@ internal fun tabLabel(tab: PanelTab, state: PanelState): String = when (tab) {
 internal fun tabIcon(tab: PanelTab): androidx.compose.ui.graphics.vector.ImageVector? = when (tab) {
     PanelTab.Project -> PanelIcons.Kanban
     PanelTab.Details -> PanelIcons.Details
+    PanelTab.Changes -> CursorIcons.Code
+    PanelTab.PullRequest -> CursorIcons.GitPullRequest
+    PanelTab.Files -> CursorIcons.Folder
     is PanelTab.Agent -> null
     is PanelTab.Document -> if (isMarkdownName(tab.name)) PanelIcons.Markdown else iconForExtension(extensionOf(tab.name))
     is PanelTab.File -> iconForExtension(extensionOf(tab.name))
@@ -217,10 +266,18 @@ private fun extensionOf(name: String): String = name.substringAfterLast('.', "")
 
 private fun isMarkdownName(name: String): Boolean = extensionOf(name) in setOf("md", "markdown")
 
+/** The count a tab carries after its name: the files changed, the files touched. */
+internal fun tabBadge(tab: PanelTab, state: PanelState): String? = when (tab) {
+    PanelTab.Changes -> state.changeCount.takeIf { it > 0 }?.toString()
+    PanelTab.Files -> state.content.touched.size.takeIf { it > 0 }?.toString()
+    else -> null
+}
+
 @Composable
 private fun TabGlyph(tab: PanelTab, selected: Boolean, state: PanelState) {
     val icon = tabIcon(tab)
-    if (icon != null) TabIcon(icon, selected) else AgentDot((tab as? PanelTab.Agent)?.let { state.tabAgents[it.agentId] })
+    if (tab == PanelTab.PullRequest && state.pullRequest.valueOrNull != null) TabIcon(CursorIcons.GitPullRequest, selected, tint = pullRequestGlyphTint(state))
+    else if (icon != null) TabIcon(icon, selected) else AgentDot((tab as? PanelTab.Agent)?.let { state.tabAgents[it.agentId] })
 }
 
 /** Another chat's mark on the strip, as the web's: a small dot — a spinner while it runs, red when its run failed. */
@@ -236,21 +293,35 @@ private fun AgentDot(agent: Agent?) {
 }
 
 /**
- * The chat's own sections ([PanelRegistry.shown]) under its name and repo · branch, as collapsible groups set apart by
- * their headers and air alone. A section whose read is under way or failed says so under its header; one with nothing
- * to show is not there.
+ * The panel with no tab open, as the desktop's apps list ("On <workspace>"): a row for each thing that opens as a tab
+ * here — the changes with their line counts, the pull request, the files, a new side chat — then what this chat has
+ * that is not a tab of its own: a question waiting on the reader, its artifacts, its side chats.
  */
 @Composable
 private fun DetailsTab(state: PanelState, actions: PanelActions, registry: PanelRegistry) {
-    val sections = registry.shown(state.capabilities, state)
+    val shown = registry.shown(state.capabilities, state)
+    val question = shown.filter { it.id == PanelSectionId.PendingQuestion }
+    val sections = shown.filter { it.id in HomeSections }
+    val apps = panelApps(state, actions)
+    val onMachine = state.agent?.envType == EnvType.MACHINE
+    LaunchedEffect(onMachine) { if (onMachine) actions.loadMachine() }
     // A section whose rows are the list's own items (PanelSection.items) is composed beside the list and laid out
     // by it as its rows come on screen; the rest draw as one item each.
-    val lazySections = sections.mapNotNull { section ->
+    val lazySections = (question + sections).mapNotNull { section ->
         val items = section.items ?: return@mapNotNull null
         section.id to key(section.id) { lazySection(section, items, state, actions) }
     }.toMap()
-    FadingLazyColumn(Modifier.fillMaxSize().testTag("panel-sections"), contentPadding = PaddingValues(bottom = 16.dp)) {
-        item(key = "details-title") { DetailsTitle(state.agent) }
+    FadingLazyColumn(Modifier.fillMaxSize().testTag("panel-sections"), contentPadding = PaddingValues(top = 6.dp, bottom = 16.dp)) {
+        for (section in question) {
+            val rows = lazySections[section.id]
+            if (rows != null) rows() else item(key = section.id.name) { PanelSectionView(section, state, actions) }
+        }
+        if (apps.isNotEmpty()) {
+            item(key = "apps-label") { AppsLabel("On ${state.agent?.repoShortName ?: "workspace"}") }
+            apps.forEach { app -> item(key = "app-${app.key}") { AppRow(app) } }
+        }
+        // Extended mode: the run's own controls (pause or resume, stop, wake) under what it can open.
+        if (state.capabilities.steering && !state.isDemo) item(key = "run-controls") { RunControlsRow(state, actions) }
         for (section in sections) {
             val rows = lazySections[section.id]
             if (rows != null) rows() else item(key = section.id.name) { PanelSectionView(section, state, actions) }
@@ -258,13 +329,66 @@ private fun DetailsTab(state: PanelState, actions: PanelActions, registry: Panel
     }
 }
 
+/** One thing the panel can open, as the desktop's apps list and its "+" menu show it. */
+internal class PanelApp(
+    val key: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector,
+    val label: String,
+    val onClick: () -> Unit,
+    val tint: androidx.compose.ui.graphics.Color? = null,
+    val trailing: (@Composable () -> Unit)? = null,
+)
+
+/** What this chat can open, in the desktop's order: Changes, the pull request, Files, the machine, a new side chat. */
 @Composable
-private fun DetailsTitle(agent: Agent?) {
+internal fun panelApps(state: PanelState, actions: PanelActions): List<PanelApp> = buildList {
+    if (state.hasChangesTab) {
+        val files = state.changedFiles
+        val added = files.sumOf { it.additions }.takeIf { files.isNotEmpty() } ?: state.content.changes.sumOf { it.linesAdded ?: 0 }
+        val removed = files.sumOf { it.deletions }.takeIf { files.isNotEmpty() } ?: state.content.changes.sumOf { it.linesRemoved ?: 0 }
+        add(PanelApp("changes", CursorIcons.Code, "Changes", { actions.selectTab(PanelTab.Changes) }, trailing = { LineCounts(added, removed) }))
+    }
+    if (state.hasPullRequestTab) {
+        val details = state.pullRequest.valueOrNull?.details
+        add(PanelApp("pull-request", CursorIcons.GitPullRequest, details?.let { "#${it.number} ${it.title}" } ?: "Pull request", { actions.selectTab(PanelTab.PullRequest) }, tint = pullRequestGlyphTint(state)))
+    }
+    if (state.hasFilesTab) add(PanelApp("files", CursorIcons.Folder, "Files", { actions.selectTab(PanelTab.Files) }))
+    // A Remote Control chat's machine, as the desktop's Desktop row: whether the fleet lists it; a tap asks again.
+    if (state.agent?.envType == EnvType.MACHINE) add(PanelApp("machine", CursorIcons.Desktop, machineLabel(state), { actions.loadMachine(force = true) }))
+    if (DefaultPanelSections.canStartSideChat(state.capabilities, state)) add(PanelApp("new-side-chat", CursorIcons.Ask, "New side chat", { actions.startSideChat(null) }))
+}
+
+@Composable
+private fun AppsLabel(text: String) {
+    Text(
+        text,
+        style = CursorTheme.typography.small,
+        color = CursorTheme.colors.textQuaternary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.padding(start = PanelGutter, end = PanelGutter, top = 8.dp, bottom = 4.dp),
+    )
+}
+
+@Composable
+private fun AppRow(app: PanelApp) {
     val colors = CursorTheme.colors
-    Column(Modifier.fillMaxWidth().padding(start = PanelGutter, end = PanelGutter, top = 18.dp, bottom = 10.dp).testTag("details-title")) {
-        Text(agent?.name ?: "Chat", style = PanelType.title(), color = colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
-        agent?.let { a -> listOfNotNull(a.repoShortName, a.branchName).joinToString(" · ") }?.ifBlank { null }?.let { caption ->
-            Text(caption, style = CursorTheme.typography.small, color = colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp)
+            .pressable(app.onClick, CursorTheme.shapes.lg)
+            .heightIn(min = 40.dp)
+            .padding(horizontal = PanelGutter - 8.dp)
+            .testTag("app-${app.key}"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(app.icon, null, tint = app.tint ?: colors.iconSecondary, modifier = Modifier.size(15.dp))
+        Spacer(Modifier.width(10.dp))
+        Text(app.label, style = CursorTheme.typography.base, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        app.trailing?.let {
+            Spacer(Modifier.width(8.dp))
+            it()
         }
     }
 }
@@ -317,6 +441,14 @@ private fun lazySection(
         if (expanded) item(key = "${section.id.name}-end") { Spacer(Modifier.height(SectionEndGap)) }
     }
 }
+
+/** The sections the apps list keeps below its rows: what this chat has that is not a tab of its own. */
+private val HomeSections = setOf(PanelSectionId.Artifacts, PanelSectionId.SideChats, PanelSectionId.Project)
+
+private const val TAB_FADE_IN_MS = 180
+private const val TAB_FADE_DELAY_MS = 40
+private const val TAB_FADE_OUT_MS = 110
+private const val TAB_SLIDE_FRACTION = 12
 
 /** The air under an open section, before the next one's header: what the web parts its groups by in place of a rule. */
 private val SectionEndGap = 8.dp
@@ -431,6 +563,8 @@ fun rememberPanelActions(
             override fun pullRequestAction(action: PullRequestAction) = control { viewModel.pullRequestAction(action) }
             override fun resumeRun() = control { viewModel.resumeRun() }
             override fun stopRun() = control { viewModel.stopRun() }
+            override fun sendToAgent(agentId: String, text: String) = viewModel.sendToAgent(agentId, text)
+            override fun stopAgent(agentId: String) = control { viewModel.stopAgent(agentId) }
             override fun wake() = control { viewModel.wake() }
 
             override fun selectTab(tab: PanelTab) = viewModel.selectTab(tab)
@@ -447,3 +581,11 @@ fun rememberPanelActions(
         }
     }
 }
+
+/** A chat's tab, held down: open it as the conversation, or close it. */
+private fun agentTabMenu(tab: PanelTab, actions: PanelActions): List<StripAction> =
+    if (tab !is PanelTab.Agent) emptyList()
+    else listOf(
+        StripAction("Open chat", PanelIcons.ArrowUpRight, "open-chat") { actions.openAgentAsChat(tab.agentId) },
+        StripAction("Close tab", CursorIcons.Close, "close-tab") { actions.closeTab(tab) },
+    )

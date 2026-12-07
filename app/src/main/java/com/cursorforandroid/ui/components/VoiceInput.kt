@@ -87,6 +87,7 @@ import com.cursorforandroid.data.api.TranscriptionApi
 import com.cursorforandroid.data.auth.SessionUnavailableException
 import com.cursorforandroid.data.media.AudioCapture
 import com.cursorforandroid.data.media.MediaRecorderCapture
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.ui.theme.CursorDimens
 import com.cursorforandroid.ui.theme.CursorTheme
 import java.io.IOException
@@ -304,12 +305,12 @@ class VoiceInput(
 
         /** A failed transcription in the footer's few words; the server's own text only when it names the problem. */
         internal fun messageFor(e: Throwable): String = when {
-            e is SessionUnavailableException -> e.message ?: "Couldn't start a Grok Build session."
-            e is ConnectRpcException && e.isUnauthenticated -> "Grok Build didn't accept the session. Sign in again."
+            e is SessionUnavailableException -> e.message ?: "Couldn't start a ${Brand.name} session."
+            e is ConnectRpcException && e.isUnauthenticated -> "${Brand.name} didn't accept the session. Sign in again."
             e is ConnectRpcException && e.isRateLimited -> "Too many transcriptions just now. Try again shortly."
             e is ConnectRpcException && e.httpCode == 413 -> "That recording is too long to transcribe."
-            e is ConnectRpcException -> "Grok Build couldn't transcribe that (${e.code ?: "HTTP ${e.httpCode}"})."
-            e is IOException -> "Couldn't reach Grok Build. Check the connection and try again."
+            e is ConnectRpcException -> "${Brand.name} couldn't transcribe that (${e.code ?: "HTTP ${e.httpCode}"})."
+            e is IOException -> "Couldn't reach ${Brand.name}. Check the connection and try again."
             else -> "Transcription failed. Try again."
         }
     }

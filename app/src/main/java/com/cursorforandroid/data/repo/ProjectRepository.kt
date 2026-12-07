@@ -15,6 +15,7 @@ import com.cursorforandroid.domain.AgentLifecycle
 import com.cursorforandroid.domain.AgentListOrganizer
 import com.cursorforandroid.domain.AgentParent
 import com.cursorforandroid.domain.AgentParentKind
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.LineageSignal
 import com.cursorforandroid.domain.ContextEntry
@@ -925,14 +926,14 @@ class ProjectRepository(
 
     private fun describeLineageFailure(t: Throwable): String = when (t) {
         is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: NO_SESSION
-        is ConnectRpcException -> if (t.isNotOffered) ENDPOINT_CHANGED else "Grok Build refused the Project's memberships (${t.message})."
+        is ConnectRpcException -> if (t.isNotOffered) ENDPOINT_CHANGED else "${Brand.name} refused the Project's memberships (${t.message})."
         is IOException -> t.userMessage()
         else -> t.message ?: "Couldn't read the Project's memberships."
     }
 
     private fun describeFailure(t: Throwable): String = when (t) {
         is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: NO_SESSION
-        is ConnectRpcException -> if (t.isNotOffered) ENDPOINT_CHANGED else "Grok Build refused (${t.message})."
+        is ConnectRpcException -> if (t.isNotOffered) ENDPOINT_CHANGED else "${Brand.name} refused (${t.message})."
         is IOException -> t.userMessage()
         else -> t.message ?: "Something went wrong."
     }
@@ -972,6 +973,6 @@ class ProjectRepository(
         const val NOT_IN_DEMO = "Not available in the demo."
         const val ENDPOINT_CHANGED = "This part of Projects is unavailable until the app is updated."
         private const val NOT_WIRED = "Projects are not wired to the account service in this build."
-        private const val NO_SESSION = "Grok Build couldn't start a session for this key."
+        private val NO_SESSION: String get() = "${Brand.name} couldn't start a session for this key."
     }
 }

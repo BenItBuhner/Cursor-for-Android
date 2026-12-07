@@ -10,12 +10,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.test.espresso.Espresso
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.cursorforandroid.domain.ModelChoice
@@ -24,7 +25,9 @@ import com.cursorforandroid.domain.ModelParam
 import com.cursorforandroid.domain.ModelVariant
 import com.cursorforandroid.domain.ProjectAppearance
 import com.cursorforandroid.domain.Repository
-import com.cursorforandroid.ui.icons.ProjectIcons
+import com.cursorforandroid.ui.projects.NewProjectCopy
+import com.cursorforandroid.ui.projects.IconColorTags
+import com.cursorforandroid.ui.projects.NewProjectTags
 import com.cursorforandroid.ui.projects.ProjectEditorSheet
 import com.cursorforandroid.ui.projects.ProjectEditorTarget
 import com.cursorforandroid.ui.theme.CursorTheme
@@ -105,15 +108,22 @@ class ProjectEditorScreenshotTest {
                 )
             }
         }
-        compose.waitUntil(10_000) { compose.onAllNodesWithText("New Project").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodesWithText(NewProjectCopy.TITLE).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
     }
 
     private fun waitFor(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
 
+    private fun waitForTag(tag: String) =
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun waitForTagGone(tag: String) =
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isEmpty() }
+
     private fun waitGone(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isEmpty() }
 
     /** The sheet as it opens, then with a name but no repository, then ready; [picker] also takes the repository picker. */
-    private fun createFlow(mode: ThemeMode, empty: String, needsRepository: String, ready: String, picker: String? = null) {
+    private fun createFlow(mode: ThemeMode, empty: String, needsRepository: String, ready: String, picker: String? = null, look: String? = null) {
         showCreate(mode)
         capture(empty)
 
@@ -121,14 +131,17 @@ class ProjectEditorScreenshotTest {
         compose.waitForIdle()
         capture(needsRepository)
 
-        compose.onNodeWithContentDescription("Colour Purple").performScrollTo().performClick()
-        compose.onNodeWithTag("browse-icons").performScrollTo().performClick()
-        waitFor("All icons")
-        compose.onNodeWithText("Search ${ProjectIcons.ids.size} icons").performTextInput("rocket")
+        // The look drops down from the icon beside the name; a colour keeps it open, an icon closes it.
+        compose.onNodeWithTag(NewProjectTags.ICON_BUTTON).performClick()
+        waitForTag(IconColorTags.PANEL)
+        compose.onNodeWithContentDescription("Colour Purple").performClick()
+        compose.waitForIdle()
+        look?.let(::capture)
+        compose.onNodeWithTag(IconColorTags.SEARCH).performTextInput("rocket")
         compose.onNodeWithContentDescription("Icon Rocket").performClick()
-        waitGone("All icons")
+        waitForTagGone(IconColorTags.PANEL)
 
-        compose.onNodeWithText("Choose repositories").performScrollTo().performClick()
+        compose.onNodeWithText("Choose repositories").performClick()
         waitFor("Search repositories")
         compose.onNodeWithText("web").performClick()
         compose.onNodeWithText("billing").performClick()
@@ -136,22 +149,23 @@ class ProjectEditorScreenshotTest {
         picker?.let(::capture)
         compose.onNodeWithText("Done").performClick()
         waitGone("Search repositories")
-        compose.onNodeWithContentDescription("Project name").performScrollTo()
         capture(ready)
     }
 
     @Test
-    fun createProjectSheetDark() = createFlow(ThemeMode.Dark, "165_project_create_empty", "166_project_create_needs_repository", "76_project_create_sheet", picker = "167_project_repository_picker")
+    fun createProjectSheetDark() = createFlow(ThemeMode.Dark, "165_project_create_empty", "166_project_create_needs_repository", "76_project_create_sheet", picker = "167_project_repository_picker", look = "1183_new_project_icon_dropdown")
 
     @Test
     fun createProjectSheetLight() = createFlow(ThemeMode.Light, "168_project_create_empty_light", "169_project_create_needs_repository_light", "170_project_create_sheet_light")
 
     @Test
-    fun iconCatalog() {
+    fun iconSearch() {
         showCreate(ThemeMode.Dark)
-        compose.onNodeWithTag("browse-icons").performScrollTo().performClick()
-        waitFor("All icons")
-        capture("171_project_icon_catalog")
+        compose.onNodeWithTag(NewProjectTags.ICON_BUTTON).performClick()
+        waitForTag(IconColorTags.PANEL)
+        compose.onNodeWithTag(IconColorTags.SEARCH).performTextInput("chart")
+        compose.waitForIdle()
+        capture("1184_new_project_icon_search")
     }
 
     private fun edit(mode: ThemeMode, name: String) {

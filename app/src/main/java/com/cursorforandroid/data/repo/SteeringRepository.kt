@@ -8,6 +8,7 @@ import com.cursorforandroid.data.api.InteractionApi
 import com.cursorforandroid.data.api.RunControlApi
 import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.data.auth.SessionUnavailableException
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.ConversationControls
 import com.cursorforandroid.domain.InteractionResolution
@@ -438,7 +439,7 @@ class SteeringRepository(
 
     private fun describe(t: Throwable): String = when (t) {
         is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: NO_SESSION
-        is ConnectRpcException -> if (t.isNotOffered) ENDPOINT_CHANGED else "Grok Build refused (${t.message})."
+        is ConnectRpcException -> if (t.isNotOffered) ENDPOINT_CHANGED else "${Brand.name} refused (${t.message})."
         is IOException -> t.userMessage()
         else -> t.message ?: "Something went wrong."
     }
@@ -458,9 +459,9 @@ class SteeringRepository(
         const val NOT_IN_DEMO = "Not available in the demo."
         const val ENDPOINT_CHANGED = "This is unavailable until the app is updated."
         private const val NOT_WIRED = "The chat's controls are not wired to the account service in this build."
-        private const val NO_SESSION = "Grok Build couldn't start a session for this key."
+        private val NO_SESSION: String get() = "${Brand.name} couldn't start a session for this key."
         /** Under a row whose steer the account refused, the message still in its queue. */
-        const val STEER_REFUSED_NOTE = "Not steered: Grok Build kept it queued for when this turn ends."
+        val STEER_REFUSED_NOTE: String get() = "Not steered: ${Brand.name} kept it queued for when this turn ends."
         /** Under a row whose steer the account held for the next turn. */
         const val STEER_HELD_NOTE = "Held for the agent's next turn."
     }

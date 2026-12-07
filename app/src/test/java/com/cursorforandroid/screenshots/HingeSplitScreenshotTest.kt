@@ -190,7 +190,7 @@ class HingeSplitScreenshotTest {
     private val inPanel: SemanticsMatcher = hasAnyAncestor(hasTestTag("conversation-panel"))
 
     private fun waitForPanel() {
-        compose.waitUntil(30_000) { exists(inPanel and hasText("Overview")) }
+        compose.waitUntil(30_000) { exists(inPanel and hasTestTag("panel-tabs")) }
         compose.waitUntil(30_000) { !exists(inPanel and hasText("Loading", substring = true)) }
         compose.waitForIdle()
     }

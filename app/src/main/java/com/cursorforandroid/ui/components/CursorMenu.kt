@@ -63,6 +63,7 @@ import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import com.cursorforandroid.ui.theme.CursorDimens
 import com.cursorforandroid.ui.theme.CursorTheme
+import com.cursorforandroid.ui.theme.Motion
 import kotlin.math.max
 import kotlin.math.min
 
@@ -99,6 +100,11 @@ fun CursorMenu(
     at: IntOffset? = null,
     /** Narrower for a menu of a few short choices (the viewer's speeds); rows never make it narrower than they need. */
     minWidth: Dp = CursorDimens.menuMinWidth,
+    /**
+     * A set width for a popover whose content cannot be measured for its widest row (a lazy grid: the icon and colour
+     * picker); left null, the menu is as wide as its widest row.
+     */
+    fixedWidth: Dp? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val state = remember { MutableTransitionState(false) }
@@ -123,7 +129,8 @@ fun CursorMenu(
     Popup(popupPositionProvider = provider, onDismissRequest = onDismissRequest, properties = properties) {
         val transition = rememberTransition(state, label = "menu")
         val progress by transition.animateFloat(
-            transitionSpec = { if (targetState) tween(MENU_ENTER_MILLIS, easing = MenuEnterEasing) else tween(MENU_EXIT_MILLIS, easing = MenuExitEasing) },
+            // Opening pops a hair past full size and settles; closing is a quick, flat fade.
+            transitionSpec = { if (targetState) Motion.bouncy() else tween(MENU_EXIT_MILLIS, easing = MenuExitEasing) },
             label = "menu-progress",
         ) { open -> if (open) 1f else 0f }
         val room = CursorDimens.menuShadowRoom
@@ -135,7 +142,7 @@ fun CursorMenu(
                     val scale = MENU_ENTER_SCALE + (1f - MENU_ENTER_SCALE) * p
                     scaleX = scale
                     scaleY = scale
-                    alpha = p
+                    alpha = p.coerceIn(0f, 1f)
                     transformOrigin = placement.origin
                     translationY = (if (placement.below) -1f else 1f) * CursorDimens.menuGap.toPx() * (1f - p)
                 }
@@ -152,8 +159,10 @@ fun CursorMenu(
                     .menuShadow(colors.elevated, colors.shadow)
                     .cursorSurface(colors.elevated, colors.strokeSubtle, CursorTheme.shapes.menu)
                     .heightIn(max = maxHeight)
-                    .widthIn(min = minWidth, max = CursorDimens.menuMaxWidth)
-                    .width(IntrinsicSize.Max)
+                    .then(
+                        if (fixedWidth != null) Modifier.width(fixedWidth)
+                        else Modifier.widthIn(min = minWidth, max = CursorDimens.menuMaxWidth).width(IntrinsicSize.Max),
+                    )
                     .fadingVerticalScroll(surface = colors.elevated)
                     .padding(vertical = CursorDimens.menuInset),
                 content = content,
@@ -361,6 +370,6 @@ internal class MenuPositionProvider(
 
 internal const val MENU_ENTER_MILLIS = 180
 internal const val MENU_EXIT_MILLIS = 120
-internal const val MENU_ENTER_SCALE = 0.95f
+internal const val MENU_ENTER_SCALE = 0.9f
 internal val MenuEnterEasing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
 internal val MenuExitEasing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)

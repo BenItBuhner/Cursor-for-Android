@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cursorforandroid.AppGraph
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.ui.components.CursorButton
 import com.cursorforandroid.ui.components.CursorIcons
 import com.cursorforandroid.ui.components.cursorSurface
@@ -54,12 +55,12 @@ object ModeChoiceCopy {
     const val TITLE = "Choose a mode"
 
     const val SDK_ONLY_TITLE = "Standard"
-    const val SDK_ONLY_BODY = "Uses only Grok Build's documented API. No risk to your account."
+    val SDK_ONLY_BODY: String get() = "Uses only ${Brand.name}'s documented API. No risk to your account."
 
     const val EXTENDED_TITLE = "Extended mode"
-    const val EXTENDED_BODY =
+    val EXTENDED_BODY: String get() =
         "Adds Projects, steering, the queue, workspace files and remote desktop through undocumented endpoints. " +
-            "Against Grok Build's Terms of Service; accounts can be restricted."
+            "Against ${Brand.name}'s Terms of Service; accounts can be restricted."
 
     const val CONTINUE = "Continue"
 }

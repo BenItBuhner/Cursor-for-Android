@@ -124,6 +124,7 @@ import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import com.cursorforandroid.ui.theme.CursorDimens
 import com.cursorforandroid.ui.theme.CursorTheme
+import com.cursorforandroid.ui.theme.Motion
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -780,12 +781,12 @@ private fun AnchoredPickerWindow(
     }
     val transition = rememberTransition(state.visible, label = "picker")
     val progress by transition.animateFloat(
-        transitionSpec = { if (targetState) tween(MENU_ENTER_MILLIS, easing = MenuEnterEasing) else tween(MENU_EXIT_MILLIS, easing = MenuExitEasing) },
+        transitionSpec = { if (targetState) Motion.bouncy() else tween(MENU_EXIT_MILLIS, easing = MenuExitEasing) },
         label = "picker-progress",
     ) { if (it) 1f else 0f }
     val subTransition = rememberTransition(state.submenuVisible, label = "picker-submenu")
     val subProgress by subTransition.animateFloat(
-        transitionSpec = { if (targetState) tween(MENU_ENTER_MILLIS, easing = MenuEnterEasing) else tween(MENU_EXIT_MILLIS, easing = MenuExitEasing) },
+        transitionSpec = { if (targetState) Motion.bouncy() else tween(MENU_EXIT_MILLIS, easing = MenuExitEasing) },
         label = "picker-submenu-progress",
     ) { if (it) 1f else 0f }
     var subOrigin by remember { mutableStateOf(TransformOrigin(0f, 0f)) }
@@ -821,7 +822,7 @@ private fun AnchoredPickerWindow(
                         val scale = (MENU_ENTER_SCALE + (1f - MENU_ENTER_SCALE) * p) * backScale(if (backOnSubmenu) 0f else backProgress.value)
                         scaleX = scale
                         scaleY = scale
-                        alpha = p
+                        alpha = p.coerceIn(0f, 1f)
                         transformOrigin = state.rootOrigin
                         translationY = (if (state.below) -1f else 1f) * CursorDimens.menuGap.toPx() * (1f - p)
                     }
@@ -832,7 +833,7 @@ private fun AnchoredPickerWindow(
                 rememberTransition(pageState.transition, label = "picker-page").AnimatedContent(
                     transitionSpec = {
                         val forward = targetState != null
-                        val slide = tween<IntOffset>(PAGE_MILLIS, easing = MenuEnterEasing)
+                        val slide = Motion.gentle<IntOffset>()
                         val pages = if (forward) {
                             (slideInHorizontally(slide) { it / 3 } + fadeIn(tween(PAGE_MILLIS))) togetherWith (slideOutHorizontally(slide) { -it / 3 } + fadeOut(tween(PAGE_MILLIS / 2)))
                         } else {
@@ -865,7 +866,7 @@ private fun AnchoredPickerWindow(
                             val scale = (MENU_ENTER_SCALE + (1f - MENU_ENTER_SCALE) * p) * backScale(if (backOnSubmenu) backProgress.value else 0f)
                             scaleX = scale
                             scaleY = scale
-                            alpha = p
+                            alpha = p.coerceIn(0f, 1f)
                             transformOrigin = subOrigin
                         }
                         .menuShadow(CursorTheme.colors.elevated, CursorTheme.colors.shadow)
@@ -957,7 +958,7 @@ private fun SheetPicker(state: PickerState, modifier: Modifier, testTag: String)
         ) {
             rememberTransition(pageState.transition, label = "picker-sheet-page").AnimatedContent(
                 transitionSpec = {
-                    val slide = tween<IntOffset>(PAGE_MILLIS, easing = MenuEnterEasing)
+                    val slide = Motion.gentle<IntOffset>()
                     val pages = if (targetState != null) slideInHorizontally(slide) { it } togetherWith slideOutHorizontally(slide) { -it }
                     else slideInHorizontally(slide) { -it } togetherWith slideOutHorizontally(slide) { it }
                     pages using SizeTransform { _, _ -> tween(PAGE_MILLIS, easing = MenuEnterEasing) }

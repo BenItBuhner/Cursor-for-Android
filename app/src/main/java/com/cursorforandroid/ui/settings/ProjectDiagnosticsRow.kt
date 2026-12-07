@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.core.content.FileProvider
 import com.cursorforandroid.AppGraph
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.ui.components.CursorIcons
 import kotlinx.coroutines.launch
 import java.io.File
@@ -39,7 +40,7 @@ fun ProjectDiagnosticsRow(graph: AppGraph, share: ((String) -> Unit)? = null) {
         val uri = file?.let { runCatching { FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", it) }.getOrNull() }
         val intent = Intent(Intent.ACTION_SEND).apply {
             setType("text/plain")
-            putExtra(Intent.EXTRA_SUBJECT, "Grok Build for Android · Project diagnostics")
+            putExtra(Intent.EXTRA_SUBJECT, "${Brand.name} for Android · Project diagnostics")
             putExtra(Intent.EXTRA_TEXT, report)
             if (uri != null) {
                 putExtra(Intent.EXTRA_STREAM, uri)

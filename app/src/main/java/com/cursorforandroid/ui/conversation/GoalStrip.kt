@@ -138,7 +138,7 @@ fun GoalStrip(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = DockedRowHeight)
-                .padding(start = CursorDimens.composerPadding + CursorDimens.composerTextInset, end = CursorDimens.composerPadding - 2.dp)
+                .padding(start = CursorDimens.dockedCardPadding + CursorDimens.composerTextInset, end = CursorDimens.dockedCardPadding - 2.dp)
                 .padding(vertical = 6.dp),
             // Opened, the glyphs stay on the label's line rather than centring on an objective of any length.
             verticalAlignment = if (expanded) Alignment.Top else Alignment.CenterVertically,
@@ -166,9 +166,9 @@ fun GoalStrip(
             Icon(CursorIcons.ChevronDown, null, tint = colors.iconQuaternary, modifier = Modifier.padding(top = if (expanded) 1.dp else 0.dp).size(14.dp).rotate(chevron))
         }
         if (expanded) {
-            HairlineDivider(Modifier.padding(horizontal = CursorDimens.composerPadding))
+            HairlineDivider(Modifier.padding(horizontal = CursorDimens.dockedCardPadding))
             Column(
-                Modifier.padding(start = CursorDimens.composerPadding + CursorDimens.composerTextInset, end = CursorDimens.composerPadding, top = 8.dp, bottom = 10.dp).testTag("goal-details"),
+                Modifier.padding(start = CursorDimens.dockedCardPadding + CursorDimens.composerTextInset, end = CursorDimens.dockedCardPadding, top = 8.dp, bottom = 10.dp).testTag("goal-details"),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 details(goal, elapsed).forEach { line -> Text(line, style = type.small, color = colors.textTertiary) }

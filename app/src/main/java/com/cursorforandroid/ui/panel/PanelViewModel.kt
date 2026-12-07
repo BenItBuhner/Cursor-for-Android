@@ -15,9 +15,12 @@ import com.cursorforandroid.data.repo.VmRead
 import com.cursorforandroid.domain.Agent
 import com.cursorforandroid.domain.AgentDiff
 import com.cursorforandroid.domain.AgentDiffFile
+import com.cursorforandroid.domain.ChangedFile
+import com.cursorforandroid.ui.conversation.OutgoingMessages
 import com.cursorforandroid.domain.AgentStoreKind
 import com.cursorforandroid.domain.AgentStoreRef
 import com.cursorforandroid.domain.AgentUsage
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.ContextDocument
 import com.cursorforandroid.domain.ContextEntry
 import com.cursorforandroid.domain.ContextStores
@@ -235,11 +238,27 @@ data class PanelState(
     /** Whether the panel has a Project tab: a Project's coordinator, or a chat inside one. */
     val hasProjectTab: Boolean get() = projectRootId != null
     /** The tab the panel opens on and back returns to: the Project in a Project, the chat's sections anywhere else. */
-    val homeTab: PanelTab get() = if (hasProjectTab) PanelTab.Project else PanelTab.Details
-    /** The strip, left to right: the pinned tabs, then the rest in the order they were opened. */
-    val stripTabs: List<PanelTab> get() = listOfNotNull(PanelTab.Project.takeIf { hasProjectTab }, PanelTab.Details) + tabs.open
+    val homeTab: PanelTab get() = if (hasProjectTab && !tabs.projectClosed) PanelTab.Project else PanelTab.Details
+    /** The strip, left to right: the Project in a Project, then the tabs in the order they were opened, as the desktop's. */
+    val stripTabs: List<PanelTab>
+        get() = listOfNotNull(PanelTab.Project.takeIf { hasProjectTab && !tabs.projectClosed }) + tabs.open
+    /** Changes is offered once there is something to show in it: a change, or a pull request's files to read. */
+    val hasChangesTab: Boolean get() = hasPullRequest || changeCount > 0
+    /** The pull request is offered while the chat has one, or Extended mode can open one from here. */
+    val hasPullRequestTab: Boolean get() = hasPullRequest || DefaultPanelSections.canCreatePullRequest(capabilities, this)
+    /** Files is offered while one of its views has something (see [filesTabs]). */
+    val hasFilesTab: Boolean get() = filesTabs(capabilities, this).isNotEmpty()
+    /**
+     * The files the Changes tab lists, one shape for all three sources: the pull request's when it has them, else the
+     * branch's diff against its base (Extended); empty when only the stream's own edits are known (see [TranscriptContent.changes]).
+     */
+    val changedFiles: List<ChangedFile>
+        get() = pullRequest.valueOrNull?.files?.takeIf { it.isNotEmpty() } ?: branchDiffFiles.map { it.asChangedFile() }
+    /** How many files changed, whichever source knows. */
+    val changeCount: Int get() = changedFiles.size.takeIf { it > 0 } ?: content.changes.size
     /** The tab showing: the one the reader picked while it is on the strip, else the home tab. */
-    val currentTab: PanelTab get() = tabs.selectedKey?.let { key -> stripTabs.firstOrNull { it.key == key } } ?: homeTab
+    val currentTab: PanelTab
+        get() = tabs.selectedKey?.let { key -> if (key == PanelTab.Details.key) PanelTab.Details else stripTabs.firstOrNull { it.key == key } } ?: homeTab
     fun file(tab: PanelTab.File): FileView? = files[tab.key]
     val hasPullRequest: Boolean get() = prUrl != null
     /** The files the Changes section lists: the pull request's when it has them, else the branch diff's (Extended). */
@@ -269,7 +288,8 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
     private val sideChatCreation = MutableStateFlow<RemoteLoad<String>>(RemoteLoad.Idle)
     private val expandedSections = MutableStateFlow<Map<PanelSectionId, Boolean>>(emptyMap())
     /** The tabs opened this session, in order, and the key of the one the reader picked (null: the home tab). */
-    private val openTabs = MutableStateFlow<List<PanelTab>>(emptyList())
+    /** The open tabs, the Project's among them while it is open (see [tabsState]). */
+    private val openTabs = MutableStateFlow<List<PanelTab>>(listOf(PanelTab.Project))
     private val selectedTabKey = MutableStateFlow<String?>(null)
     /** The keys of the tabs the reader was on before the one showing, oldest first, each once: what back walks. */
     private val trail = ArrayList<String>()
@@ -337,7 +357,7 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
     /** The chat's kin — its parent, its side chats and the reads and writes about them — folded for the same reason. */
     private val sideChatLoads = combine(parentAgent, sideChats, sideChatsLoad, sideChatCreation) { parent, chats, load, creation -> SideChatLoads(parent, chats, load, creation) }
     /** The panel's tabs as the reader left them, what they show and the Context tabs' reads, folded for the same reason. */
-    private val tabLoads = combine(openTabs, selectedTabKey, files, tabAgents, context) { open, selected, shown, agents, ctx -> TabLoads(PanelTabsState(open, selected), shown, agents, ctx) }
+    private val tabLoads = combine(openTabs, selectedTabKey, files, tabAgents, context) { open, selected, shown, agents, ctx -> TabLoads(tabsState(open, selected), shown, agents, ctx) }
     /** [vmLoads] with what the account has said about the chat's controls, its side chats, the reader's expanded sections and tabs. */
     private val extendedLoads = combine(vmLoads, graph.steering.state(agentId), sideChatLoads, expandedSections, tabLoads) { vm, controls, side, expanded, tabs -> ExtendedLoads(vm, controls, side, expanded, tabs) }
 
@@ -380,7 +400,7 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
             graph.steering.state(agentId).value,
             SideChatLoads(parentOf(list), sideChatsOf(list), sideChatsLoad.value, sideChatCreation.value),
             expandedSections.value,
-            TabLoads(PanelTabsState(open, selectedTabKey.value), files.value, tabAgentsOf(open, list), context.value),
+            TabLoads(tabsState(open, selectedTabKey.value), files.value, tabAgentsOf(open, list), context.value),
         )
         val loads = Loads(pullRequest.value, artifacts.value, usage.value, browser.value, extended)
         return stateOf(list.agent(agentId), conversation, contentOf(conversation.items), capabilities.value, loads)
@@ -497,15 +517,19 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
      */
     private fun tabsNow(): PanelState {
         val current = graph.agents.agent(agentId)
-        return PanelState(agentId, agent = current, parentAgent = current?.parent?.id?.let(graph.agents::agent), tabs = PanelTabsState(openTabs.value, selectedTabKey.value))
+        return PanelState(agentId, agent = current, parentAgent = current?.parent?.id?.let(graph.agents::agent), tabs = tabsState(openTabs.value, selectedTabKey.value))
     }
 
     /** The key of the tab showing, as the strip has it. */
     private fun currentKey(): String = tabsNow().currentTab.key
 
     /** Shows [tab], opening it first when it is not on the strip; the tab left goes on the trail back walks. */
+    private fun tabsState(open: List<PanelTab>, selected: String?) =
+        PanelTabsState(open.filterNot { it == PanelTab.Project }, selected, projectClosed = PanelTab.Project !in open)
+
     fun selectTab(tab: PanelTab) {
-        if (tab.closable && openTabs.value.none { it.key == tab.key }) openTabs.update { it + tab }
+        // The Project's tab, opened again, goes back to the front of the strip, where it began.
+        if (tab.closable && openTabs.value.none { it.key == tab.key }) openTabs.update { if (tab == PanelTab.Project) listOf(tab) + it else it + tab }
         val from = currentKey()
         if (from != tab.key) {
             trail.remove(from)
@@ -530,7 +554,7 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
         val strip = tabsNow().stripTabs
         while (trail.isNotEmpty()) {
             val key = trail.removeAt(trail.lastIndex)
-            if (strip.any { it.key == key }) {
+            if (key == PanelTab.Details.key || strip.any { it.key == key }) {
                 selectedTabKey.value = key
                 return
             }
@@ -712,6 +736,26 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
     suspend fun pauseRun(): Result<String?> = graph.steering.pause(agentId).map { "Paused; resume when you're ready." }
     suspend fun resumeRun(): Result<String?> = graph.steering.resume(agentId).map { "Resumed." }
     suspend fun stopRun(): Result<String?> = graph.conversations.cancelActiveRun(agentId).map { null }
+
+    /**
+     * Another chat's tab sends a message, as that chat's own composer sends a plain one: mid-turn into the account's
+     * queue (Extended) or this device's, otherwise the documented run request at once. Its bubble and where the send
+     * stands show in the tab's transcript, which reads the same conversation.
+     */
+    fun sendToAgent(target: String, text: String) {
+        val message = text.trim().takeIf { it.isNotEmpty() } ?: return
+        val busy = graph.agents.agent(target)?.isRunning == true || graph.conversations.state(target).value.let { it.runStatus?.isActive == true || it.isStreaming }
+        val accountQueue = state.value.capabilities.accountQueue && !graph.session.isDemo
+        val draft = OutgoingMessages.Draft(text = message, typed = message, images = emptyList(), files = emptyList(), mode = null, planMode = null, override = null)
+        val waiting = graph.followUps.state(target).value.queue.isNotEmpty()
+        when {
+            busy && accountQueue -> graph.outgoing.forAgent(target).send(draft, graph.outgoing.accountRoute(target, draft, queued = true))
+            busy || waiting -> graph.followUps.enqueue(target, message)
+            else -> graph.outgoing.forAgent(target).send(draft, graph.outgoing.documentedRoute())
+        }
+    }
+
+    suspend fun stopAgent(target: String): Result<String?> = graph.conversations.cancelActiveRun(target).map { null }
     suspend fun wake(): Result<String?> = graph.steering.wake(agentId).map { if (it) "Waking the agent's machine." else "The machine was already awake." }
 
     // -- side chats ----------------------------------------------------------------------------------------------------
@@ -966,7 +1010,7 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
                     created.url?.let { readPullRequest(it, force = true) }
                     RemoteLoad.Loaded(created.url.orEmpty())
                 },
-                onFailure = { RemoteLoad.Failed(it.message ?: "Grok Build could not open the pull request.", retryable = it !is IllegalStateException) },
+                onFailure = { RemoteLoad.Failed(it.message ?: "${Brand.name} could not open the pull request.", retryable = it !is IllegalStateException) },
             )
         }
     }

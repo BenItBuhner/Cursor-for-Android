@@ -1,5 +1,7 @@
 package com.cursorforandroid.ui.quick
 
+import androidx.compose.runtime.SideEffect
+import com.cursorforandroid.domain.Brand
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -43,6 +45,9 @@ class QuickComposerActivity : ComponentActivity() {
         setContent {
             val themeMode by graph.prefs.themeMode.collectAsStateWithLifecycle(initialValue = ThemeMode.System)
             val oledBlack by graph.prefs.oledBlack.collectAsStateWithLifecycle(initialValue = false)
+            // The name the copy gives the service follows Settings › Appearance › Cursor naming (see Brand).
+            val cursorNaming by graph.prefs.cursorNaming.collectAsStateWithLifecycle(initialValue = Brand.cursorNaming)
+            SideEffect { Brand.cursorNaming = cursorNaming }
             // The window stays translucent: the launcher shows through the scrim around the sheet.
             val shortcutBindings by graph.prefs.shortcutBindings.collectAsStateWithLifecycle(initialValue = ShortcutBindings.Defaults)
             CursorTheme(mode = themeMode, oledBlack = oledBlack, paintWindow = false) {

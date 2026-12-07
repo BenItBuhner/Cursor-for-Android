@@ -114,6 +114,9 @@ class PreferencesStore(
     private object Keys {
         val theme = stringPreferencesKey("theme_mode")
         val oledBlack = booleanPreferencesKey("oled_black")
+        /** Settings › "Cursor naming": the app's copy says Cursor rather than Grok Build. Absent is off. */
+        val cursorNaming = booleanPreferencesKey("cursor_naming")
+        /** The New Project page's pitch was read and passed ("New Project" tapped); it opens on the form since. */
         val listPrefs = stringPreferencesKey("list_prefs")
         val pinned = stringSetPreferencesKey("pinned_ids")
         val readMarkers = stringPreferencesKey("read_markers")
@@ -566,6 +569,9 @@ class PreferencesStore(
     /** True-black surfaces while the resolved theme is dark (Cursor Dark, or Match system at night). Off by default. */
     val oledBlack: Flow<Boolean> = data.map { it[Keys.oledBlack] ?: false }.distinctUntilChanged()
 
+    /** Whether the app's copy names the service Cursor, as before the Grok Build rename (see [com.cursorforandroid.domain.Brand]). Off by default. */
+    val cursorNaming: Flow<Boolean> = data.map { it[Keys.cursorNaming] ?: false }.distinctUntilChanged()
+
     val listPreferences: Flow<ListPreferences> = data.changedIn(Keys.listPrefs).map { it.listPreferences() }
 
     private fun Preferences.listPreferences(): ListPreferences =
@@ -687,6 +693,8 @@ class PreferencesStore(
     suspend fun setThemeMode(mode: ThemeMode) = edit { it[Keys.theme] = mode.name }
 
     suspend fun setOledBlack(enabled: Boolean) = edit { it[Keys.oledBlack] = enabled }
+
+    suspend fun setCursorNaming(enabled: Boolean) = edit { it[Keys.cursorNaming] = enabled }
 
     /**
      * Changes the list preferences in one transaction against what is stored, not against a snapshot a screen holds:

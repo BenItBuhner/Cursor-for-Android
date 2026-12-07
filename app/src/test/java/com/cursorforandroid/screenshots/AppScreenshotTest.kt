@@ -27,6 +27,7 @@ import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -609,18 +610,39 @@ class AppScreenshotTest {
         list.performScrollToNode(hasTestTag("subagent-row"))
         compose.waitForIdle()
         capture("39_project_coordinator_transcript")
-        // The Project itself is the chat's panel: under Details, its Project section, open by default, right under the
-        // header — the primaries with their status and menus, New primary and Adopt a chat (the demo stands in for the
+        // The Project itself is the chat's panel: with its tab closed, the apps list's Project section — the primaries with their status and menus, New primary and Adopt a chat (the demo stands in for the
         // account, so its actions are offered), and the shared context as the named empty state.
         compose.onNodeWithContentDescription("Open panel").performClick()
-        compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("panel-tab-details")).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag("panel-tab-details").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodes(hasContentDescription("Close Project")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Close Project").performClick()
         waitForText("Stripe webhook handler")
         waitForText("New agent")
         waitForText("No shared context for this Project yet.")
-        compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("section-Header"))
+        compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("section-Project"))
         compose.waitForIdle()
         capture("38_project_panel_section")
+        // The apps list from its top, then a primary opened as a tab: its transcript over the chat's own composer.
+        compose.onNodeWithTag("panel-sections").performScrollToIndex(0)
+        compose.waitForIdle()
+        capture("1182_panel_apps_list")
+        compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("project-primary"))
+        compose.onAllNodesWithTag("project-primary")[0].performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithTag("agent-composer").fetchSemanticsNodes().isNotEmpty() }
+        val transcript = hasTestTag("agent-transcript") or hasTestTag("agent-transcript-empty")
+        compose.waitUntil(20_000) { compose.onAllNodes(transcript).fetchSemanticsNodes().isNotEmpty() }
+        // Once the transcript has loaded — the prompt and the reply, which can arrive a beat apart — the newest message
+        // in view, so the frame does not depend on where the list settled.
+        for (message in listOf("Roll the usage events", "idempotent backfill")) {
+            compose.waitUntil(20_000) {
+                val shown = compose.onAllNodes(hasText(message, substring = true), useUnmergedTree = true)
+                shown.fetchSemanticsNodes().isNotEmpty()
+            }
+        }
+        compose.onNodeWithTag("agent-transcript").performScrollToIndex(0)
+        compose.waitForIdle()
+        capture("1181_panel_agent_tab_app")
+        Espresso.pressBack()
+        compose.waitForIdle()
         Espresso.pressBack()
         compose.waitForIdle()
         Espresso.pressBack()

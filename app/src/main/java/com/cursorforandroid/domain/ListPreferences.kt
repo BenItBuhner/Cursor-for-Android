@@ -118,7 +118,7 @@ object EnvironmentFilterSerializer : LenientEnumSetSerializer<EnvironmentFilter>
  * by the launches this device remembers.
  */
 @Serializable
-enum class SourceFilter(val label: String) {
+enum class SourceFilter(private val words: String) {
     ThisDevice("This device"),
     Desktop("Grok Build desktop"),
     Web("Grok Build web"),
@@ -135,6 +135,9 @@ enum class SourceFilter(val label: String) {
     Bugbot("Bugbot"),
     GrokBot("Grok Bot"),
     Other("Other");
+
+    /** What the filter is called: the service's own surfaces carry its name as Settings › Cursor naming has it. */
+    val label: String get() = Brand.words(words)
 
     companion object {
         /** The entry a chat started from [source] falls under; [Other] for none reported. */

@@ -171,16 +171,16 @@ data class QueuedFollowUp(
         /** Said under a message the server keeps refusing as busy (see [heldSinceMillis]); the time waited follows it. */
         const val WAITING_FOR_AGENT = "Waiting for the agent to finish its last turn"
         /** Said under a message the server asked to slow down — a real `429`, nothing else (see [holdReason]); the time waited follows it. */
-        const val RATE_LIMITED = "Rate limited by Grok Build, trying again shortly"
+        val RATE_LIMITED: String get() = "Rate limited by ${Brand.name}, trying again shortly"
         /** Said under a message the server could not take for the moment (a `503` naming when to come back); the time waited follows it. */
-        const val SERVICE_UNAVAILABLE = "Grok Build is temporarily unavailable, trying again shortly"
+        val SERVICE_UNAVAILABLE: String get() = "${Brand.name} is temporarily unavailable, trying again shortly"
 
         /** Said under a message for a Remote Control chat whose machine is not reporting to Cursor; the time waited follows it. */
-        fun machineOffline(machine: String): String = "$machine isn't connected to Grok Build. Sends when it reconnects"
+        fun machineOffline(machine: String): String = "$machine isn't connected to ${Brand.name}. Sends when it reconnects"
 
         /** Said on the card once the machine has stayed unconnected too long to keep waiting (see [offlineChecks]); the user's to retry. */
         fun machineOfflineError(machine: String): String =
-            "$machine isn't connected to Grok Build. Start it, then retry."
+            "$machine isn't connected to ${Brand.name}. Start it, then retry."
     }
 }
 

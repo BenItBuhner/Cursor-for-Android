@@ -183,9 +183,9 @@ class PinnedPanelScreenshotTest {
 
     private val inPanel: SemanticsMatcher = hasAnyAncestor(hasTestTag("conversation-panel"))
 
-    /** The panel standing open with its Overview read in. */
+    /** The panel standing open with what it reads in. */
     private fun waitForPanel() {
-        compose.waitUntil(30_000) { exists(inPanel and hasText("Overview")) }
+        compose.waitUntil(30_000) { exists(inPanel and hasTestTag("panel-tabs")) }
         compose.waitUntil(30_000) { !exists(inPanel and hasText("Loading", substring = true)) }
         compose.waitForIdle()
     }

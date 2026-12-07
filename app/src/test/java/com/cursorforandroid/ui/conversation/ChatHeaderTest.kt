@@ -177,8 +177,9 @@ class ChatHeaderTest {
 
         compose.onNodeWithContentDescription("Open panel").performClick()
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("conversation-panel")).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNode(hasText(CHAT) and hasAnyAncestor(hasTestTag("conversation-panel"))).assertExists()
-        compose.onNode(hasText(CHAT_DETAIL) and hasAnyAncestor(hasTestTag("conversation-panel"))).assertExists()
+        // The panel opens on its apps list; the header already names the chat, so the panel does not again.
+        compose.onNode(hasTestTag("panel-sections") and hasAnyAncestor(hasTestTag("conversation-panel"))).assertExists()
+        compose.onNode(hasText(CHAT) and hasAnyAncestor(hasTestTag("conversation-panel"))).assertDoesNotExist()
     }
 
     @Test

@@ -42,6 +42,7 @@ import com.cursorforandroid.data.api.dto.V0SourceDto
 import com.cursorforandroid.data.api.dto.V0TargetDto
 import com.cursorforandroid.data.media.MediaLoader
 import com.cursorforandroid.data.repo.parseIsoMillis
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.RunStatus
 import com.cursorforandroid.domain.SlashCommands
 import com.cursorforandroid.util.AppClock
@@ -422,7 +423,7 @@ internal class DemoCursorApi(private val store: DemoStore) : CursorApi {
                 ),
                 // Every variant carries the model's name, as in the live catalogue; they differ only by their parameters.
                 ModelListItemDto(
-                    id = "cursor-grok-4.6", displayName = "Cursor Grok 4.6", description = "Grok Build's fast reasoning model.",
+                    id = "cursor-grok-4.6", displayName = "Cursor Grok 4.6", description = "${Brand.name}'s fast reasoning model.",
                     parameters = listOf(
                         effortDefinition(efforts.dropLast(1)),
                         ModelParameterDefinitionDto("fast", "Fast", listOf(ModelParameterValueDto("false"), ModelParameterValueDto("true", "Fast"))),
@@ -439,7 +440,7 @@ internal class DemoCursorApi(private val store: DemoStore) : CursorApi {
                 ),
                 ModelListItemDto(
                     id = "composer-2.5", displayName = "Composer 2.5",
-                    description = "Grok Build's fast frontier model.",
+                    description = "${Brand.name}'s fast frontier model.",
                     // `aliases`: "Alternate IDs that resolve to the same model", as the live catalogue lists them.
                     aliases = listOf("composer-latest", "composer"),
                     parameters = listOf(ModelParameterDefinitionDto("fast", "Fast", listOf(ModelParameterValueDto("false"), ModelParameterValueDto("true", "Fast")))),

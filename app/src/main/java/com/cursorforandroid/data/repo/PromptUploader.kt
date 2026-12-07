@@ -6,6 +6,7 @@ import com.cursorforandroid.data.api.PromptUploadApi
 import com.cursorforandroid.data.api.PromptUploadCompletion
 import com.cursorforandroid.data.api.UploadedFile
 import com.cursorforandroid.data.api.await
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.PromptFile
 import com.cursorforandroid.domain.UploadRef
 import kotlinx.coroutines.CancellationException
@@ -95,7 +96,7 @@ class PromptUploader(
         }
         if (presigned.parts.isEmpty()) {
             abortQuietly(presigned)
-            throw PromptUploadException(file.name, "Couldn't upload ${file.name}: Grok Build returned no upload instructions.")
+            throw PromptUploadException(file.name, "Couldn't upload ${file.name}: ${Brand.name} returned no upload instructions.")
         }
         progress(0L, total)
         try {

@@ -50,6 +50,7 @@ import com.cursorforandroid.domain.ActivityGroup
 import com.cursorforandroid.domain.Agent
 import com.cursorforandroid.domain.AssistantMessage
 import com.cursorforandroid.domain.AgentParentKind
+import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.Capabilities
 import com.cursorforandroid.domain.CoordinatorLineage
 import com.cursorforandroid.domain.CoordinatorTranscript
@@ -1715,7 +1716,7 @@ class ConversationRepository(
             val replyWord = if (turn.textFromTranscript) "the reply is the transcript's." else "the reply is shown when the record has it."
             return when {
                 run == null -> null
-                run.id in expiredRuns || parseIsoMillis(run.createdAt) < expiredBefore -> NoticeCard(id, "This turn's activity is no longer available", "Grok Build no longer has its log; $replyWord", NoticeTone.Neutral, dismissKey = TimelineBuilder.EXPIRED_DISMISS_KEY)
+                run.id in expiredRuns || parseIsoMillis(run.createdAt) < expiredBefore -> NoticeCard(id, "This turn's activity is no longer available", "${Brand.name} no longer has its log; $replyWord", NoticeTone.Neutral, dismissKey = TimelineBuilder.EXPIRED_DISMISS_KEY)
                 run.id in failedTraces -> NoticeCard(id, "This turn's activity couldn't be loaded", "Retry from the line above the transcript.", NoticeTone.Warning)
                 else -> null
             }
@@ -3789,7 +3790,7 @@ class ConversationRepository(
             val page = runPage.await().getOrNull()
             if (page?.items?.any { it.statusEnum() == RunStatus.FINISHED } == true) {
                 val state = stateRead.await().getOrNull()
-                val shape = ConnectRpcException(200, SHAPE_MISMATCH, "Grok Build's account named no turns for this chat (${state?.shape?.ifBlank { null } ?: "no state"})", path = ConnectRpc.path(HeadlessConversationApi.SERVICE, ConversationStateReader.METHOD))
+                val shape = ConnectRpcException(200, SHAPE_MISMATCH, "${Brand.name}'s account named no turns for this chat (${state?.shape?.ifBlank { null } ?: "no state"})", path = ConnectRpc.path(HeadlessConversationApi.SERVICE, ConversationStateReader.METHOD))
                 val message = shape.message ?: SHAPE_MISMATCH
                 beta?.fallback = message
                 synchronized(e) { e.recordError = message }

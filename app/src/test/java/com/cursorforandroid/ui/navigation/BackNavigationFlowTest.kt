@@ -18,6 +18,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
@@ -122,7 +123,8 @@ class BackNavigationFlowTest {
     private fun selected(tag: String) = compose.onAllNodes(hasTestTag(tag) and isSelected()).fetchSemanticsNodes().isNotEmpty()
 
     /** Whether the panel shows the chat named [name] as a tab of its own. */
-    private fun agentTabShown(name: String) = compose.onAllNodes(hasTestTag("agent-tab-title") and hasText(name)).fetchSemanticsNodes().isNotEmpty()
+    private fun agentTabShown(name: String) =
+        shown("agent-tab") && compose.onAllNodes(hasAnyAncestor(hasTestTag("panel-tabs")) and isSelected() and hasText(name, substring = true)).fetchSemanticsNodes().isNotEmpty()
 
     /** Whether the chat named [name] is composed: its header's accessibility label, the header holding no title of its own. */
     private fun chatShown(name: String) = compose.onAllNodes(hasTestTag("chat-header") and hasContentDescription(name)).fetchSemanticsNodes().isNotEmpty()
@@ -252,9 +254,9 @@ class BackNavigationFlowTest {
         launch()
         openCoordinator()
         compose.onNodeWithContentDescription("Open panel").performClick()
-        // The coordinator's panel opens on its Project tab; the side chats are among the chat's own sections, under Details.
+        // The coordinator's panel opens on its Project tab; closed, it leaves the apps list, the side chats under it.
         compose.waitUntil(20_000) { selected("panel-tab-project") }
-        compose.onNodeWithTag("panel-tab-details").performClick()
+        compose.onNodeWithContentDescription("Close Project").performClick()
         compose.waitUntil(20_000) { shown("panel-sections") }
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("section-SideChats"))
         if (!shown("side-chat")) compose.onNodeWithTag("section-SideChats").performClick()
@@ -266,18 +268,18 @@ class BackNavigationFlowTest {
         assertThat(chatShown(COORDINATOR)).isTrue()
         assertThat(chatShown(SIDE_CHAT)).isFalse()
 
-        // Opened from its tab as the chat, it goes back to the coordinator as it was left: the panel open, on its tab.
-        compose.onNodeWithTag("agent-tab-open").performClick()
+        // Opened from its tab as the chat (held down: Open chat), it goes back to the coordinator as it was left: the
+        // panel open, on its tab.
+        compose.onNode(hasAnyAncestor(hasTestTag("panel-tabs")) and isSelected()).performTouchInput { longClick() }
+        compose.onNodeWithTag("panel-menu-open-chat").performClick()
         waitForOnly(SIDE_CHAT, COORDINATOR)
         assertThat(shown("conversation-panel")).isFalse()
         back()
         waitForOnly(COORDINATOR, SIDE_CHAT)
         compose.waitUntil(20_000) { agentTabShown(SIDE_CHAT) }
-        // Back walks the panel's tabs the way they were opened, Details then the Project, and from there shuts it.
+        // Back walks the panel the way it was opened, to the apps list (the Project's tab was closed), then shuts it.
         back()
         compose.waitUntil(20_000) { shown("side-chats-section") }
-        back()
-        compose.waitUntil(20_000) { selected("panel-tab-project") }
         back()
         compose.waitUntil(20_000) { !shown("conversation-panel") }
         assertThat(chatShown(COORDINATOR)).isTrue()

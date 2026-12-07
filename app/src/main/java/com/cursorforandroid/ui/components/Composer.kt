@@ -132,13 +132,13 @@ import kotlinx.coroutines.launch
 
 /**
  * Cursor's prompt box as measured on cursor.com/agents: `--cursor-editor` surface, 8 % stroke — the same focused
- * and not, as the cards docked over it wear ([dockedCard]) — 12px padding, 14/22 text, and a footer of round buttons —
+ * and not, as the cards docked over it wear ([dockedCard]) — [CursorDimens.composerPadding] padding, 14/22 text, and a footer of round buttons —
  * "+" on the left, opening the
  * Plan / Files / Skills / MCP Servers menu ([ComposerPlusMenu]), send / stop on the right — with the 13px
  * model selector hugging send. The field is inset a further [CursorDimens.composerTextInset] on every side so
  * the placeholder and typed text share the edges of the glyphs in those discs, not the discs themselves: the
- * 24dp corners would otherwise leave the first letter sitting in the arc, and the 12dp top pad alone reads
- * tighter than the 16dp left. The text is the largest thing in the box and the round buttons the smallest
+ * 22dp corners would otherwise leave the first letter sitting in the arc, and the 10dp top pad alone reads
+ * tighter than the 14dp left. The text is the largest thing in the box and the round buttons the smallest
  * controls ([CursorDimens.roundButton] beside [CursorTypography.input]), as on the web; the chips sit in between.
  * Typing `/` opens the [SlashCommandPopover] under the cursor with [commands] — `/goal`, the skills, the machine's
  * commands — then the modes this composer can wear and the [models] it can switch to, narrowed by what follows the

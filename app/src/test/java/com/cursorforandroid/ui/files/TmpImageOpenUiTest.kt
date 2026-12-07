@@ -52,9 +52,10 @@ import com.cursorforandroid.ui.media.ViewerScene
 import com.cursorforandroid.ui.panel.ConversationPanel
 import com.cursorforandroid.ui.panel.PanelActions
 import com.cursorforandroid.ui.panel.PanelFixtures
-import com.cursorforandroid.ui.panel.PanelSectionId
 import com.cursorforandroid.ui.panel.PanelTab
 import com.cursorforandroid.ui.panel.PanelTabsState
+import com.cursorforandroid.ui.panel.pickPanelTab
+import com.cursorforandroid.ui.panel.selecting
 import com.google.common.truth.Truth.assertThat
 import okhttp3.OkHttpClient
 import org.junit.Rule
@@ -248,12 +249,12 @@ class TmpImageOpenUiTest {
                 val tab = PanelTab.Media(src, name, isVideo)
                 state = state.copy(tabs = PanelTabsState(open = listOf(tab), selectedKey = tab.key))
             }
+            override fun selectTab(tab: PanelTab) { state = state.copy(tabs = state.tabs.selecting(tab)) }
         }
         compose.setContent {
             ViewerScene(viewer, loader(machine), entries = emptyList()) { ConversationPanel(state, actions, onClose = {}) }
         }
-        compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("section-${PanelSectionId.Files.name}"))
-        compose.onNodeWithTag("section-${PanelSectionId.Files.name}").performClick()
+        compose.pickPanelTab(PanelTab.Files)
         settle { exists("touched-file") }
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("touched-file"))
         compose.onNodeWithTag("touched-file").performClick()

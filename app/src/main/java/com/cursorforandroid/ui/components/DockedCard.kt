@@ -19,7 +19,7 @@ import com.cursorforandroid.ui.theme.CursorTheme
 
 /**
  * How far in from the composer's sides a card docked over it stands, so that the card's corners are concentric with
- * the composer's. The composer bends [CursorDimens.composerRadius] (24dp) in from each side; a card with [shape]'s
+ * the composer's. The composer bends [CursorDimens.composerRadius] (22dp) in from each side; a card with [shape]'s
  * smaller corners set flush with the composer's sides would bend only its own radius in, and the two straight runs —
  * the flat top of the composer and the flat bottom of the card — would end at different points, one curve starting
  * inside the other (Bennett's 2026-09-20 frame: three queued cards over the composer, each corner pinching in

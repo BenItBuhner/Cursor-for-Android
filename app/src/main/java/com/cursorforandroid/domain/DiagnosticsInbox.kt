@@ -26,7 +26,7 @@ object DiagnosticsInbox {
 
     /** The file's text: a header, then the two exports as Settings shares them, and the crash reports kept, when there are any. */
     fun compose(appVersion: String, nowMillis: Long, projectReport: String, transcriptReport: String, crashReports: String? = null): String = buildString {
-        appendLine("Grok Build for Android $appVersion · diagnostics sent from Settings › Debug · ${Instant.ofEpochMilli(nowMillis)}")
+        appendLine("${Brand.name} for Android $appVersion · diagnostics sent from Settings › Debug · ${Instant.ofEpochMilli(nowMillis)}")
         appendLine("Two exports follow, redacted as the share sheet gets them: ids are tails, no names, prompts, messages or argument text.")
         appendLine()
         appendLine("########## Project diagnostics ##########")

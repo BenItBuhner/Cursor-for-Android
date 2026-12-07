@@ -96,7 +96,7 @@ object ProjectDiagnostics {
     )
 
     fun render(input: Input): String = buildString {
-        appendLine("Grok Build for Android ${input.appVersion} · Project diagnostics · ${input.nowIso}")
+        appendLine("${Brand.name} for Android ${input.appVersion} · Project diagnostics · ${input.nowIso}")
         appendLine("mode=${if (input.extendedMode) "extended" else "default"} projects=${input.projectsCapability} accountSession=${input.accountSession} listFromCache=${input.listFromCache} lastRefreshed=${input.lastRefreshedIso ?: "-"}")
         val rows = input.agents
         val roots = rows.filter { it.isProjectRoot }
