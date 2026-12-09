@@ -83,7 +83,10 @@ class VoiceChatResilienceTest {
 
     private fun sendTask(request: String) {
         val arguments = JsonPrimitive("""{"request":"$request"}""")
-        dialer.push("""{"type":"response.function_call_arguments.done","call_id":"call-1","name":"send_task","arguments":$arguments}""")
+        dialer.push(
+            """{"type":"response.function_call_arguments.done","call_id":"call-1",""" +
+                """"name":"send_task","arguments":$arguments}""",
+        )
     }
 
     private fun landedText(): List<String> = dialer.frames("async_update.add").map {
@@ -95,7 +98,8 @@ class VoiceChatResilienceTest {
     fun `a dropped line says so, lets go of the audio, keeps the transcript, and a tap calls again`() = scope.runTest {
         val chat = connected()
         dialer.push(
-            """{"type":"conversation.item.input_audio_transcription.completed","item_id":"i1","transcript":"Run the tests"}""",
+            """{"type":"conversation.item.input_audio_transcription.completed",""" +
+                """"item_id":"i1","transcript":"Run the tests"}""",
         )
         runCurrent()
 
@@ -173,7 +177,7 @@ class VoiceChatResilienceTest {
     }
 
     @Test
-    fun `a phone call holds the call, playing nothing and muting the caller, and its end gives it back`() = scope.runTest {
+    fun `a phone call holds the call, mutes the caller and plays nothing until it ends`() = scope.runTest {
         val chat = connected()
         dialer.push("""{"type":"response.output_audio.delta","item_id":"r1","content_index":0,"delta":"AAAA"}""")
         runCurrent()
