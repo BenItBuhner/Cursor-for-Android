@@ -433,7 +433,7 @@ class AppScreenshotTest {
 
     /**
      * The device drives the repository: the composer opens on the repository last launched on Cloud, and picking the
-     * machine "dana" — checked out at dana/checkout-bot per `GET /v0/private-workers` — moves the repository
+     * machine "dana" — checked out at acme/checkout-bot per `GET /v0/private-workers` — moves the repository
      * chip there with the branch list; the repository picker then explains whose the repository is. The model chip
      * reads the account's newest chat's model the whole time, never a bare "Model".
      */

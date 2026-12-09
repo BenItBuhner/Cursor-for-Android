@@ -183,7 +183,7 @@ class MachineLaunchWireTest {
         assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/acme/checkout-bot"}]"""))
         // Cursor's words, then the one line that says what does start a machine on such a repository.
         assertThat(failure()).isEqualTo(
-            "The source control provider for repository dana/checkout-bot is not connected to Grok Build. Connect it and try again.\n" +
+            "The source control provider for repository acme/checkout-bot is not connected to Grok Build. Connect it and try again.\n" +
                 AgentRepository.MACHINE_NEEDS_EXTENDED,
         )
     }
@@ -305,7 +305,7 @@ class MachineFleetServer : Dispatcher() {
     /** What `GET /v0/private-workers?scope=personal` answers. */
     @Volatile var workers: String = WORKERS
     /** Each connected machine's registered repository, as its `repo` label has it; blank for an any-repo worker. */
-    @Volatile var registered: Map<String, String> = mapOf("devbox" to "acme/payments-service", "laptop" to "acme/web", "dana" to "dana/checkout-bot", "scratch-box" to "")
+    @Volatile var registered: Map<String, String> = mapOf("devbox" to "acme/payments-service", "laptop" to "acme/web", "dana" to "acme/checkout-bot", "scratch-box" to "")
     /** The account's earlier chats, as `GET /v1/agents` lists them; `GET /v0/agents` gives each one's repository. */
     @Volatile var history: List<JsonObject> = emptyList()
 

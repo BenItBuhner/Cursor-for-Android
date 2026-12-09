@@ -55,7 +55,7 @@
         {
           "publicId": "env_7qCodexPolyBot",
           "name": "checkout-bot",
-          "repoConfig": { "repos": [ { "repoUrl": "https://origin.cursor.com/dana/checkout-bot" } ] }
+          "repoConfig": { "repos": [ { "repoUrl": "https://origin.cursor.com/acme/checkout-bot" } ] }
         }
       ],
       "hasMore": false
@@ -80,7 +80,7 @@
       "repoUrl": "https://github.com/acme/checkout-bot",
       "autoBranch": true,
       "labels": [
-        { "key": "repo", "value": "dana/checkout-bot" },
+        { "key": "repo", "value": "acme/checkout-bot" },
         { "key": "name", "value": "dana" },
         { "key": "cursor.private_worker.shared_assignment_allowed", "value": "true" }
       ],
@@ -92,13 +92,13 @@
   "start": {
     "dana": {
       "snapshotNameOrId": "github.com/acme/checkout-bot",
-      "devcontainerStartingPoint": { "url": "https://github.com/acme/checkout-bot", "environmentName": "dana/checkout-bot" },
+      "devcontainerStartingPoint": { "url": "https://github.com/acme/checkout-bot", "environmentName": "acme/checkout-bot" },
       "snapshotWorkspaceRootPath": "/workspace",
       "returnImmediately": true,
       "repoUrl": "https://github.com/acme/checkout-bot",
       "autoBranch": true,
       "labels": [
-        { "key": "repo", "value": "dana/checkout-bot" },
+        { "key": "repo", "value": "acme/checkout-bot" },
         { "key": "name", "value": "dana" },
         { "key": "cursor.private_worker.shared_assignment_allowed", "value": "true" }
       ],
@@ -107,14 +107,14 @@
       "usePrivateWorker": true
     },
     "bennettEnvironment": {
-      "snapshotNameOrId": "origin.cursor.com/dana/checkout-bot",
-      "devcontainerStartingPoint": { "url": "https://origin.cursor.com/dana/checkout-bot", "environmentPublicId": "env_7qCodexPolyBot", "environmentName": "checkout-bot" },
+      "snapshotNameOrId": "origin.cursor.com/acme/checkout-bot",
+      "devcontainerStartingPoint": { "url": "https://origin.cursor.com/acme/checkout-bot", "environmentPublicId": "env_7qCodexPolyBot", "environmentName": "checkout-bot" },
       "snapshotWorkspaceRootPath": "/workspace",
       "returnImmediately": true,
-      "repoUrl": "https://origin.cursor.com/dana/checkout-bot",
+      "repoUrl": "https://origin.cursor.com/acme/checkout-bot",
       "autoBranch": true,
       "labels": [
-        { "key": "repo", "value": "dana/checkout-bot" },
+        { "key": "repo", "value": "acme/checkout-bot" },
         { "key": "name", "value": "dana" },
         { "key": "cursor.private_worker.shared_assignment_allowed", "value": "true" }
       ],

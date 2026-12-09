@@ -65,24 +65,24 @@ internal object NewChatHomeFixtures {
         agent("bc-usage", "Usage events aggregation", 80, pr = 215, parent = worker(BILLING)),
         agent("bc-stripe", "Stripe webhook handler", 95, running = true, parent = worker(BILLING)),
         agent("bc-pricing", "Pricing page copy", 110, parent = AgentParent(BILLING, AgentParentKind.SIDE_CHAT)),
-        agent("bc-shipyard", SHIPYARD_NAME, 12, repo = "dana/shipyard", running = true, appearance = ProjectAppearance("logo-github", "blue")),
-        agent("bc-ship-1", "Release notes generator", 14, repo = "dana/shipyard", pr = 38, parent = worker("bc-shipyard")),
-        agent("bc-ship-2", "Signed APK pipeline", 30, repo = "dana/shipyard", running = true, parent = worker("bc-shipyard")),
-        agent("bc-ship-3", "Changelog backfill", 55, repo = "dana/shipyard", pr = 36, parent = worker("bc-shipyard")),
-        agent("bc-design", "Design system", 3 * 60, repo = "dana/storefront", appearance = ProjectAppearance("logo-figma", "magenta")),
-        agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "dana/storefront", parent = worker("bc-design")),
-        agent("bc-type", "Type scale audit", 4 * 60, repo = "dana/storefront", parent = worker("bc-design")),
-        agent("bc-android", "Grok Build for Android", 5 * 60, repo = "dana/cursor-for-android", appearance = ProjectAppearance("cursor-logo", "red")),
-        agent("bc-and-1", "Settings picker", 5 * 60 + 10, repo = "dana/cursor-for-android", parent = worker("bc-android")),
-        agent("bc-and-2", "Tablet rail motion", 5 * 60 + 30, repo = "dana/cursor-for-android", parent = worker("bc-android")),
-        agent("bc-and-3", "Widget refresh", 6 * 60, repo = "dana/cursor-for-android", parent = worker("bc-android")),
-        agent("bc-pipeline", PIPELINE_NAME, 26 * 60, repo = "dana/etl", appearance = ProjectAppearance("logo-python", "yellow")),
-        agent("bc-cli", NEWEST_CHAT, 19, repo = "dana/cursor-for-android"),
-        agent("bc-codex", "Checkout-Bot Scaling", 34, repo = "dana/checkout-bot", running = true),
+        agent("bc-shipyard", SHIPYARD_NAME, 12, repo = "acme/shipyard", running = true, appearance = ProjectAppearance("logo-github", "blue")),
+        agent("bc-ship-1", "Release notes generator", 14, repo = "acme/shipyard", pr = 38, parent = worker("bc-shipyard")),
+        agent("bc-ship-2", "Signed APK pipeline", 30, repo = "acme/shipyard", running = true, parent = worker("bc-shipyard")),
+        agent("bc-ship-3", "Changelog backfill", 55, repo = "acme/shipyard", pr = 36, parent = worker("bc-shipyard")),
+        agent("bc-design", "Design system", 3 * 60, repo = "acme/storefront", appearance = ProjectAppearance("logo-figma", "magenta")),
+        agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "acme/storefront", parent = worker("bc-design")),
+        agent("bc-type", "Type scale audit", 4 * 60, repo = "acme/storefront", parent = worker("bc-design")),
+        agent("bc-android", "Grok Build for Android", 5 * 60, repo = "acme/cursor-for-android", appearance = ProjectAppearance("cursor-logo", "red")),
+        agent("bc-and-1", "Settings picker", 5 * 60 + 10, repo = "acme/cursor-for-android", parent = worker("bc-android")),
+        agent("bc-and-2", "Tablet rail motion", 5 * 60 + 30, repo = "acme/cursor-for-android", parent = worker("bc-android")),
+        agent("bc-and-3", "Widget refresh", 6 * 60, repo = "acme/cursor-for-android", parent = worker("bc-android")),
+        agent("bc-pipeline", PIPELINE_NAME, 26 * 60, repo = "acme/etl", appearance = ProjectAppearance("logo-python", "yellow")),
+        agent("bc-cli", NEWEST_CHAT, 19, repo = "acme/cursor-for-android"),
+        agent("bc-codex", "Checkout-Bot Scaling", 34, repo = "acme/checkout-bot", running = true),
         agent("bc-revenue", "Revenue Scaling Pipeline Research", 2 * 60, pr = 209),
-        agent("bc-release", "Latest release process", 3 * 60, repo = "dana/cursor-for-android", pr = 3),
+        agent("bc-release", "Latest release process", 3 * 60, repo = "acme/cursor-for-android", pr = 3),
         agent("bc-onboarding", "Onboarding copy pass", 5 * 60, pr = 201),
-        agent("bc-deps", "Weekly dependency bump", 7 * 60, repo = "dana/cursor-for-android", pr = 1),
+        agent("bc-deps", "Weekly dependency bump", 7 * 60, repo = "acme/cursor-for-android", pr = 1),
         agent("bc-strategy", "Atlas Revenue Strategy", 26 * 60, running = true),
     )
 
@@ -105,7 +105,7 @@ internal object NewChatHomeFixtures {
     fun withMoreProjects(names: List<String>): List<Agent> {
         val looks = listOf("robot" to "blue", "target" to "magenta", "briefcase" to "yellow", "rocket" to "green", "logo-notion" to "gray")
         return agents + names.mapIndexed { i, name ->
-            agent("bc-more-$i", name, 30 * 60L + i, repo = "dana/more-$i", appearance = looks[i % looks.size].let { (icon, color) -> ProjectAppearance(icon, color) })
+            agent("bc-more-$i", name, 30 * 60L + i, repo = "acme/more-$i", appearance = looks[i % looks.size].let { (icon, color) -> ProjectAppearance(icon, color) })
         }
     }
 

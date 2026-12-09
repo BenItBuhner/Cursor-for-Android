@@ -217,7 +217,7 @@ class ConversationPanelTest {
         show()
         // No Overview: no status, repository, branch or model rows, and no title over the list.
         assertThat(shown("Overview")).isFalse()
-        assertThat(shown("dana/cursor-for-android")).isFalse()
+        assertThat(shown("acme/cursor-for-android")).isFalse()
         assertThat(compose.onAllNodesWithTag("details-title").fetchSemanticsNodes()).isEmpty()
         compose.onNodeWithText("On cursor-for-android").assertIsDisplayed()
         // Three files changed: the Changes row counts the lines and opens the Changes tab.

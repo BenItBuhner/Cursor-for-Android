@@ -36,7 +36,7 @@ class MachineStartApiTest {
     @Volatile private var startAnswer: (String) -> MockResponse = { bcId -> ok(MachineFixtures.response(bcId)) }
     private lateinit var api: ConnectAgentStartApi
 
-    private val dana = MachineWorker(MachineFixtures.BENNETT_WORKER, "dana", "dana/checkout-bot", MachineFixtures.OWNER)
+    private val dana = MachineWorker(MachineFixtures.BENNETT_WORKER, "dana", "acme/checkout-bot", MachineFixtures.OWNER)
 
     @Before
     fun setUp() {

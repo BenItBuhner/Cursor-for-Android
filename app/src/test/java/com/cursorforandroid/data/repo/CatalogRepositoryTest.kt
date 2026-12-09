@@ -495,7 +495,7 @@ class CatalogRepositoryTest {
         val listed = catalog.loadDevices().getOrThrow()
 
         assertThat(listed.first { it.target == DeviceTarget.machine("dana") }.worker)
-            .isEqualTo(MachineWorker(workerId = "5f1c9d2a", name = "dana", repoLabel = "dana/checkout-bot", ownerUserId = 42))
+            .isEqualTo(MachineWorker(workerId = "5f1c9d2a", name = "dana", repoLabel = "acme/checkout-bot", ownerUserId = 42))
         assertThat(listed.first { it.target == DeviceTarget.machine("Studio.local") }.worker)
             .isEqualTo(MachineWorker(workerId = "9e8d7c6b", name = "studio", repoLabel = null, ownerUserId = 42))
 

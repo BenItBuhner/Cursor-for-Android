@@ -9236,7 +9236,7 @@
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineFleetServer$val url = ((json["repos"] as? JsonArray)?.firstOrNull() as? JsonObject)?.get("url")?.let { (it as JsonPrimitive).content }</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineFleetServer.Companion$const val OTHER_REPOSITORY = "This machine is registered for a different repository. Start the worker in a checkout of the target repo first."</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$""""env":{"type":"machine","name":"devbox"},"repos":[{"url":"https://github.com/acme/payments-service"}]}"""</ID>
-    <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$"The source control provider for repository dana/checkout-bot is not connected to Grok Build. Connect it and try again.\n"</ID>
+    <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$"The source control provider for repository acme/checkout-bot is not connected to Grok Build. Connect it and try again.\n"</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$// Robolectric's preferences and files outlive a test: nothing of the one before is this one's last launch or draft.</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$assertThat(sent()).isEqualTo(json("""{"prompt":{"text":"Sketch a CLI"},"agentId":"$id","env":{"type":"machine","name":"scratch-box"}}"""))</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/acme/payments-service"}]"""))</ID>
@@ -9263,7 +9263,7 @@
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$assertThat(refused.path).isEqualTo("/aiserver.v1.BackgroundComposerService/StartBackgroundComposerFromSnapshot")</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$fun</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$private</ID>
-    <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$private val dana = MachineWorker(MachineFixtures.BENNETT_WORKER, "dana", "dana/checkout-bot", MachineFixtures.OWNER)</ID>
+    <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$private val dana = MachineWorker(MachineFixtures.BENNETT_WORKER, "dana", "acme/checkout-bot", MachineFixtures.OWNER)</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$runBlocking { api.start(StartRequest(agentId = "bc-m2", text = "go", repoUrl = "https://github.com/acme/payments-service", machine = MachineStart("studio", MachineWorker(MachineFixtures.STUDIO_WORKER, "studio", "acme/payments-service", 42)))) }</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$startAnswer = { MockResponse().setResponseCode(refusal["status"]!!.jsonPrimitive.content.toInt()).setHeader("Content-Type", "application/json").setBody(refusal["body"].toString()) }</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$val record = api.start(StartRequest(agentId = "bc-m1", text = "Dig deep", repoUrl = repoUrl, ref = ref, machine = machine))</ID>
@@ -9286,7 +9286,7 @@
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(draft.error).isEqualTo(MachineFixtures.noAccess["body"]!!.jsonObject["message"]!!.jsonPrimitive.content)</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(draft.errorAsked).isEqualTo("POST /aiserver.v1.BackgroundComposerService/StartBackgroundComposerFromSnapshot → HTTP 400 invalid_argument")</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(listed.branches.map { it.name }).containsExactly("main", "feature/accuracy", "fix/slippage").inOrder()</ID>
-    <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(start["snapshotNameOrId"]?.jsonPrimitive?.content).isEqualTo("origin.cursor.com/dana/checkout-bot")</ID>
+    <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(start["snapshotNameOrId"]?.jsonPrimitive?.content).isEqualTo("origin.cursor.com/acme/checkout-bot")</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$fun</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$private fun refusedDraft()</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$runBlocking { withTimeout(10_000) { vm.state.first { it.models.isNotEmpty() &amp;&amp; !it.isLoadingRepos &amp;&amp; !it.isLoadingDevices &amp;&amp; it.repositories.isNotEmpty() } } }</ID>
@@ -10241,17 +10241,17 @@
     <ID>MaxLineLength:NewChatHomeContent.kt:}</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$/** The same account with [names] as Projects of its own besides, enough of them that the shortcuts run past a phone's screen. */</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$AgentRow(worker, if (worker.isRunning) AgentIndicator.Running else AgentIndicator.Read, isPinned = false, isUnread = false, launchedFromThisDevice = false)</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-and-1", "Settings picker", 5 * 60 + 10, repo = "dana/cursor-for-android", parent = worker("bc-android"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-and-2", "Tablet rail motion", 5 * 60 + 30, repo = "dana/cursor-for-android", parent = worker("bc-android"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-android", "Grok Build for Android", 5 * 60, repo = "dana/cursor-for-android", appearance = ProjectAppearance("cursor-logo", "red"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-design", "Design system", 3 * 60, repo = "dana/storefront", appearance = ProjectAppearance("logo-figma", "magenta"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-more-$i", name, 30 * 60L + i, repo = "dana/more-$i", appearance = looks[i % looks.size].let { (icon, color) -&gt; ProjectAppearance(icon, color) })</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-pipeline", PIPELINE_NAME, 26 * 60, repo = "dana/etl", appearance = ProjectAppearance("logo-python", "yellow"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-1", "Release notes generator", 14, repo = "dana/shipyard", pr = 38, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-2", "Signed APK pipeline", 30, repo = "dana/shipyard", running = true, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-3", "Changelog backfill", 55, repo = "dana/shipyard", pr = 36, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-shipyard", SHIPYARD_NAME, 12, repo = "dana/shipyard", running = true, appearance = ProjectAppearance("logo-github", "blue"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "dana/storefront", parent = worker("bc-design"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-and-1", "Settings picker", 5 * 60 + 10, repo = "acme/cursor-for-android", parent = worker("bc-android"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-and-2", "Tablet rail motion", 5 * 60 + 30, repo = "acme/cursor-for-android", parent = worker("bc-android"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-android", "Grok Build for Android", 5 * 60, repo = "acme/cursor-for-android", appearance = ProjectAppearance("cursor-logo", "red"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-design", "Design system", 3 * 60, repo = "acme/storefront", appearance = ProjectAppearance("logo-figma", "magenta"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-more-$i", name, 30 * 60L + i, repo = "acme/more-$i", appearance = looks[i % looks.size].let { (icon, color) -&gt; ProjectAppearance(icon, color) })</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-pipeline", PIPELINE_NAME, 26 * 60, repo = "acme/etl", appearance = ProjectAppearance("logo-python", "yellow"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-1", "Release notes generator", 14, repo = "acme/shipyard", pr = 38, parent = worker("bc-shipyard"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-2", "Signed APK pipeline", 30, repo = "acme/shipyard", running = true, parent = worker("bc-shipyard"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-3", "Changelog backfill", 55, repo = "acme/shipyard", pr = 36, parent = worker("bc-shipyard"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-shipyard", SHIPYARD_NAME, 12, repo = "acme/shipyard", running = true, appearance = ProjectAppearance("logo-github", "blue"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "acme/storefront", parent = worker("bc-design"))</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$branches = if (pr != null) listOf(GitBranch("github.com/$repo", "cursor/${id.removePrefix("bc-")}", "https://github.com/$repo/pull/$pr")) else emptyList()</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$fun</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$project("bc-murmur", FAILED, "target", "magenta", coordinatorRunning = false, workers = 2, running = 0, indicator = AgentIndicator.Error)</ID>
@@ -10811,7 +10811,7 @@
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$DesktopScreen(DesktopState.Failed(failure), agentName = PanelFixtures.agent.name, onViewOnlyChange = {}, onRetry = {}, onFail = {}, onShare = {}, onClose = {}, modifier = Modifier.weight(1f).fillMaxHeight())</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$DesktopScreen(DesktopState.Open(session), agentName = PanelFixtures.agent.name, onViewOnlyChange = {}, onRetry = {}, onFail = {}, onShare = {}, onClose = {})</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$DesktopScreen(DesktopState.Opening(opening), agentName = PanelFixtures.agent.name, onViewOnlyChange = {}, onRetry = {}, onFail = {}, onShare = {}, onClose = {}, modifier = Modifier.weight(1f).fillMaxHeight())</ID>
-    <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$agent = PanelFixtures.agent.copy(branches = listOf(PanelFixtures.agent.branches.single().copy(prUrl = "https://origin.cursor.com/dana/cursor-for-android/pulls/97")))</ID>
+    <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$agent = PanelFixtures.agent.copy(branches = listOf(PanelFixtures.agent.branches.single().copy(prUrl = "https://origin.cursor.com/acme/cursor-for-android/pulls/97")))</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.setContent { Panel(PanelFixtures.withSideChats().copy(expandedSections = PanelSectionId.entries.associateWith { false })) }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("branch-diff-file")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("composer-main") and hasAnyAncestor(hasTestTag("agent-composer"))).fetchSemanticsNodes().isNotEmpty() }</ID>
@@ -10822,7 +10822,7 @@
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(20_000) { compose.onAllNodes(hasContentDescription("The new toggle")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(20_000) { compose.onAllNodes(hasContentDescription("settings-dark.png")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$listOf(PullRequestPane.Changes to "1177_panel_pr_changes", PullRequestPane.Checks to "1178_panel_pr_checks", PullRequestPane.Reviews to "1179_panel_pr_reviews")</ID>
-    <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$pullRequest = RemoteLoad.Unsupported("This pull request opens in the browser.", "https://origin.cursor.com/dana/cursor-for-android/pulls/97")</ID>
+    <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$pullRequest = RemoteLoad.Unsupported("This pull request opens in the browser.", "https://origin.cursor.com/acme/cursor-for-android/pulls/97")</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$val failure = DesktopFailure.Unreachable("The socket handshake did not complete within 10 seconds: the socket closed before the RFB handshake finished, or dropped. The VM may have stopped, or the ticket may be refused.", failed)</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$val file = RepoFile("app/src/main/java/com/cursorforandroid/ui/settings/ThemeToggle.kt", code.toByteArray(), code.length.toLong(), sha = "abc", downloadUrl = "https://raw.githubusercontent.com/x")</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$val session = DesktopSession("bc-demo", "wss://t-9-pod-7f3a-26058.us-east1.cursorvm.com:443/websockify?network_token=x", viewOnly = false, port = 26058, trace = trace)</ID>
@@ -11604,15 +11604,15 @@
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$KnownRoot("bc-old", "Q3 launch retro", ProjectAppearance("flag", "yellow"), archived = true, signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen)</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$KnownRoot("bc-rust", "Rust rewrite spike", ProjectAppearance("logo-rust", "red"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen)</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$KnownRoot("bc-shipyard", "Shipyard", ProjectAppearance("logo-github", "blue"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen)</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-codex", "Checkout-Bot Scaling", 34, repo = "dana/checkout-bot", running = true, source = AgentSource.EDITOR)</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-deps", "Weekly dependency bump", 7 * 60, repo = "dana/cursor-for-android", pr = 1, source = AgentSource.AUTOMATIONS)</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-design", "Design system", 3 * 60, repo = "dana/storefront", appearance = ProjectAppearance("logo-figma", "magenta"))</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-release", "Latest release process", 3 * 60, repo = "dana/cursor-for-android", pr = 3, source = AgentSource.API)</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-1", "Release notes generator", 14, repo = "dana/shipyard", pr = 38, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-2", "Signed APK pipeline", 30, repo = "dana/shipyard", running = true, pr = 41, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-3", "Changelog backfill", 55, repo = "dana/shipyard", pr = 36, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-shipyard", "Shipyard", 12, repo = "dana/shipyard", running = true, pr = 40, appearance = ProjectAppearance("logo-github", "blue"))</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "dana/storefront", parent = worker("bc-design"))</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-codex", "Checkout-Bot Scaling", 34, repo = "acme/checkout-bot", running = true, source = AgentSource.EDITOR)</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-deps", "Weekly dependency bump", 7 * 60, repo = "acme/cursor-for-android", pr = 1, source = AgentSource.AUTOMATIONS)</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-design", "Design system", 3 * 60, repo = "acme/storefront", appearance = ProjectAppearance("logo-figma", "magenta"))</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-release", "Latest release process", 3 * 60, repo = "acme/cursor-for-android", pr = 3, source = AgentSource.API)</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-1", "Release notes generator", 14, repo = "acme/shipyard", pr = 38, parent = worker("bc-shipyard"))</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-2", "Signed APK pipeline", 30, repo = "acme/shipyard", running = true, pr = 41, parent = worker("bc-shipyard"))</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-3", "Changelog backfill", 55, repo = "acme/shipyard", pr = 36, parent = worker("bc-shipyard"))</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-shipyard", "Shipyard", 12, repo = "acme/shipyard", running = true, pr = 40, appearance = ProjectAppearance("logo-github", "blue"))</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "acme/storefront", parent = worker("bc-design"))</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$assertThat(projects.filter { it.isStandIn }.map { it.agent.id }).containsExactly("bc-mobile", "bc-infra", "bc-linear", "bc-notion", "bc-rust").inOrder()</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$assertThat(projects.map { it.agent.name }).containsExactly("Shipyard", "Atlas billing launch", "Design system").inOrder()</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$assertThat(state.sections.filterNot { it.key == AgentListOrganizer.PROJECTS_KEY }.flatMap { it.rows }.map { it.agent.name })</ID>
@@ -13397,11 +13397,11 @@
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$/** The worker's `repo=` label for its checkout, and the desktop's for a request (`af` / `T1t`): the host dropped on the well-known ones and Origin. */</ID>
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("http://git.internal:8080/team/app")).isEqualTo("http://git.internal:8080/team/app")</ID>
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("https://gitlab.com/group/sub/app.git")).isEqualTo("https://gitlab.com/group/sub/app")</ID>
-    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("https://origin.cursor.com/dana/checkout-bot.git")).isEqualTo("https://origin.cursor.com/dana/checkout-bot")</ID>
+    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("https://origin.cursor.com/acme/checkout-bot.git")).isEqualTo("https://origin.cursor.com/acme/checkout-bot")</ID>
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("https://user:secret@github.com/acme/app.git")).isEqualTo("https://github.com/acme/app")</ID>
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("ssh://git@github.com:22/acme/app.git")).isEqualTo("https://github.com/acme/app")</ID>
-    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.label("https://origin.cursor.com/dana/checkout-bot.git")).isEqualTo("dana/checkout-bot")</ID>
-    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.label("https://origin.cursor.com/git/dana/checkout-bot")).isEqualTo("dana/checkout-bot")</ID>
+    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.label("https://origin.cursor.com/acme/checkout-bot.git")).isEqualTo("acme/checkout-bot")</ID>
+    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.label("https://origin.cursor.com/git/acme/checkout-bot")).isEqualTo("acme/checkout-bot")</ID>
     <ID>MaxLineLength:RepositoryBranchesApi.kt:AccountBranch$/** One of a repository's branches as the account lists it (`GetRepositoryBranchesResponse.Branch {name, is_default}`). */</ID>
     <ID>MaxLineLength:RepositoryBranchesApi.kt:ConnectRepositoryBranchesApi$class</ID>
     <ID>MaxLineLength:RepositoryBranchesApi.kt:ConnectRepositoryBranchesApi$return response.branches.mapNotNull { branch -&gt; branch.name.trim().takeIf { it.isNotEmpty() }?.let { AccountBranch(it, branch.isDefault) } }.distinctBy { it.name }</ID>

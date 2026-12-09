@@ -1039,7 +1039,7 @@ class NewAgentViewModelTest {
     private val codexUrl = "https://github.com/acme/checkout-bot"
 
     /**
-     * The demo's machine "dana" is checked out at dana/checkout-bot (`GET /v0/private-workers`: `repoUrl`,
+     * The demo's machine "dana" is checked out at acme/checkout-bot (`GET /v0/private-workers`: `repoUrl`,
      * `workspaceRootPath`). Picking it moves the repository there, refreshes the branch list for it and drops a branch
      * the new repository has never seen, exactly as picking the repository by hand would.
      */
@@ -1057,7 +1057,7 @@ class NewAgentViewModelTest {
         assertThat(s.selectedRepo?.shortName).isEqualTo("checkout-bot")
         assertThat(s.noRepo).isFalse()
         assertThat(s.deviceRepoUrl).isEqualTo(codexUrl)
-        assertThat(s.deviceRepository?.slug).isEqualTo("dana/checkout-bot")
+        assertThat(s.deviceRepository?.slug).isEqualTo("acme/checkout-bot")
         assertThat(s.repoFollowsDevice).isTrue()
         // The branch list is the new repository's, and the android branch did not come along.
         assertThat(s.branches.map { it.name }).contains("main")

@@ -40,7 +40,7 @@ class DeviceSheetTest {
 
     private val dana = DeviceOption(
         target = DeviceTarget.machine("dana"),
-        subtitle = "Busy · dana/checkout-bot",
+        subtitle = "Busy · acme/checkout-bot",
         online = true,
         section = DeviceSection.Machines,
     )
@@ -107,7 +107,7 @@ class DeviceSheetTest {
         compose.onNodeWithText(REMOTE, substring = true).assertIsSelected()
         compose.onNodeWithText("dana", useUnmergedTree = true).assertExists()
         openRemote()
-        compose.onNodeWithText("Busy · dana/checkout-bot", substring = true).assertIsSelected()
+        compose.onNodeWithText("Busy · acme/checkout-bot", substring = true).assertIsSelected()
     }
 
     @Test

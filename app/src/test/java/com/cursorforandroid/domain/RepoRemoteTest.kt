@@ -13,7 +13,7 @@ class RepoRemoteTest {
         assertThat(RepoRemote.canonical("https://user:secret@github.com/acme/app.git")).isEqualTo("https://github.com/acme/app")
         assertThat(RepoRemote.canonical("http://git.internal:8080/team/app")).isEqualTo("http://git.internal:8080/team/app")
         assertThat(RepoRemote.canonical("https://gitlab.com/group/sub/app.git")).isEqualTo("https://gitlab.com/group/sub/app")
-        assertThat(RepoRemote.canonical("https://origin.cursor.com/dana/checkout-bot.git")).isEqualTo("https://origin.cursor.com/dana/checkout-bot")
+        assertThat(RepoRemote.canonical("https://origin.cursor.com/acme/checkout-bot.git")).isEqualTo("https://origin.cursor.com/acme/checkout-bot")
     }
 
     @Test
@@ -33,8 +33,8 @@ class RepoRemoteTest {
         assertThat(RepoRemote.label("git@github.com:Acme/App.git")).isEqualTo("Acme/App")
         assertThat(RepoRemote.label("https://gitlab.com/group/sub/app")).isEqualTo("group/sub/app")
         assertThat(RepoRemote.label("https://git.acme.gitlab.com/team/app")).isEqualTo("team/app")
-        assertThat(RepoRemote.label("https://origin.cursor.com/dana/checkout-bot.git")).isEqualTo("dana/checkout-bot")
-        assertThat(RepoRemote.label("https://origin.cursor.com/git/dana/checkout-bot")).isEqualTo("dana/checkout-bot")
+        assertThat(RepoRemote.label("https://origin.cursor.com/acme/checkout-bot.git")).isEqualTo("acme/checkout-bot")
+        assertThat(RepoRemote.label("https://origin.cursor.com/git/acme/checkout-bot")).isEqualTo("acme/checkout-bot")
         assertThat(RepoRemote.label("https://git.internal:8080/team/app")).isEqualTo("git.internal:8080/team/app")
         assertThat(RepoRemote.label("checkout-bot")).isNull()
     }

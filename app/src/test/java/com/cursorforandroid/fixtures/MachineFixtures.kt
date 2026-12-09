@@ -40,7 +40,7 @@ object MachineFixtures {
     val offline: JsonObject get() = shapes["refusals"]!!.jsonObject["offline"]!!.jsonObject
     val noAccess: JsonObject get() = shapes["refusals"]!!.jsonObject["noAccess"]!!.jsonObject
 
-    const val CODEX_ORIGIN = "https://origin.cursor.com/dana/checkout-bot"
+    const val CODEX_ORIGIN = "https://origin.cursor.com/acme/checkout-bot"
     const val CODEX_GUESS = "https://github.com/acme/checkout-bot"
 
     const val BENNETT_WORKER = "5f1c9d2a-3b4e-4f60-8a71-92b3c4d5e6f7"

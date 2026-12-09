@@ -67,7 +67,7 @@ class MachineStartWireTest {
     private val accountServer = MockWebServer()
     private val fleet = MachineFleetServer().apply {
         workers = MachineFixtures.workers("online")
-        registered = mapOf("dana" to "dana/checkout-bot", "studio" to "acme/payments-service")
+        registered = mapOf("dana" to "acme/checkout-bot", "studio" to "acme/payments-service")
     }
     private val account = MachineAccountServer(fleet.contract)
     private lateinit var graph: AppGraph
@@ -204,9 +204,9 @@ class MachineStartWireTest {
 
         val start = account.starts.single()
         assertThat(start["repoUrl"]?.jsonPrimitive?.content).isEqualTo(MachineFixtures.CODEX_ORIGIN)
-        assertThat(start["snapshotNameOrId"]?.jsonPrimitive?.content).isEqualTo("origin.cursor.com/dana/checkout-bot")
+        assertThat(start["snapshotNameOrId"]?.jsonPrimitive?.content).isEqualTo("origin.cursor.com/acme/checkout-bot")
         assertThat(start["devcontainerStartingPoint"].toString())
-            .isEqualTo("""{"url":"${MachineFixtures.CODEX_ORIGIN}","ref":"feature/accuracy","environmentName":"dana/checkout-bot"}""")
+            .isEqualTo("""{"url":"${MachineFixtures.CODEX_ORIGIN}","ref":"feature/accuracy","environmentName":"acme/checkout-bot"}""")
         assertThat(start["baseBranch"]?.jsonPrimitive?.content).isEqualTo("feature/accuracy")
         assertThat(start["labels"]).isEqualTo(MachineFixtures.start("dana")["labels"])
         landedOnBennett(id, MachineFixtures.CODEX_ORIGIN)
