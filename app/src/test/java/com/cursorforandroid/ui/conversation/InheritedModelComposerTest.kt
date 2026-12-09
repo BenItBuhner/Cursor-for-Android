@@ -53,7 +53,7 @@ class InheritedModelComposerTest {
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val api = object : FakeCursorApi() {
-        override suspend fun me() = ApiKeyInfoDto(apiKeyName = "test", userEmail = "bennett@example.com", userId = 7L)
+        override suspend fun me() = ApiKeyInfoDto(apiKeyName = "test", userEmail = "dana@example.com", userId = 7L)
     }
     private val streamer = FakeRunStreamer()
     private lateinit var graph: AppGraph

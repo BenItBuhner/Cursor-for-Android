@@ -55,7 +55,7 @@ class GitHubReleasesClientTest {
         assertThat(first.releases.map { it.tagName }).containsExactly("v0.3.0-rc.1", "v0.3.0", "screenshots-2026-09", "v0.2.0", "v0.1.1", "v0.1.0").inOrder()
         assertThat(first.etag).isEqualTo("W/\"abc\"")
         val request = server.takeRequest()
-        assertThat(request.path).isEqualTo("/repos/BenItBuhner/cursor-for-android/releases?per_page=100")
+        assertThat(request.path).isEqualTo("/repos/acme/cursor-for-android/releases?per_page=100")
         assertThat(request.getHeader("Accept")).isEqualTo("application/vnd.github+json")
         assertThat(request.getHeader("X-GitHub-Api-Version")).isEqualTo("2022-11-28")
         assertThat(request.getHeader("If-None-Match")).isNull()
@@ -290,13 +290,13 @@ class GitHubReleasesClientTest {
         assertThat(release.publishedAt).isEqualTo(WhatsNewFixtures.PUBLISHED_AT)
         assertThat(release.htmlUrl).isEqualTo(WhatsNewFixtures.HTML_URL)
         val request = server.takeRequest()
-        assertThat(request.path).isEqualTo("/repos/BenItBuhner/cursor-for-android/releases/tags/${WhatsNewFixtures.TAG}")
+        assertThat(request.path).isEqualTo("/repos/acme/cursor-for-android/releases/tags/${WhatsNewFixtures.TAG}")
         assertThat(request.getHeader("Accept")).isEqualTo("application/vnd.github+json")
         assertThat(request.getHeader("X-GitHub-Api-Version")).isEqualTo("2022-11-28")
         assertThat(request.getHeader("Authorization")).isNull()
 
         assertThat(client.releaseByTag("v0.3.38-dev.4+gabc1234")).isNull()
-        assertThat(server.takeRequest().path).isEqualTo("/repos/BenItBuhner/cursor-for-android/releases/tags/v0.3.38-dev.4+gabc1234")
+        assertThat(server.takeRequest().path).isEqualTo("/repos/acme/cursor-for-android/releases/tags/v0.3.38-dev.4+gabc1234")
     }
 
     @Test

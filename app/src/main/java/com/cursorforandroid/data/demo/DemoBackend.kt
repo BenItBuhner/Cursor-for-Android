@@ -473,13 +473,13 @@ internal class DemoCursorApi(private val store: DemoStore) : CursorApi {
             workers = listOf(
                 WorkerDto(
                     id = "pw_bennett",
-                    name = "bennett",
-                    displayName = "bennett",
+                    name = "dana",
+                    displayName = "dana",
                     isInUse = true,
-                    repoOwner = "bennett",
-                    repoName = "codex-poly-bot",
-                    repoUrl = "https://github.com/bennett/codex-poly-bot",
-                    workspaceRootPath = "/home/dev/projects/codex-poly-bot",
+                    repoOwner = "acme",
+                    repoName = "checkout-bot",
+                    repoUrl = "https://github.com/acme/checkout-bot",
+                    workspaceRootPath = "/home/dev/projects/checkout-bot",
                     scope = "personal",
                 ),
             ),
@@ -644,7 +644,7 @@ internal class DemoRunStreamer(private val store: DemoStore, private val pace: D
             store.updateRun(agentId, runId) { it.copy(status = "RUNNING") }
             store.setV0Status(agentId, "RUNNING")
             val outcome = when (script) {
-                "cesium" -> recorder.cesium()
+                "meridian" -> recorder.meridian()
                 "codex" -> recorder.codex()
                 "limbs" -> recorder.limbs()
                 "scale" -> recorder.scale(agentId)
@@ -706,8 +706,8 @@ internal class DemoRunStreamer(private val store: DemoStore, private val pace: D
         }
     }
 
-    private suspend fun kotlinx.coroutines.flow.FlowCollector<RunStreamEvent>.cesium(): Outcome {
-        think("This is more of a strategic assessment request than a code change, so I should focus on understanding Cesium's actual architecture, features, cloud dependencies like Convex and Clerk, licensing, and any existing monetization hooks before I can give a useful answer. I'll dispatch a couple of parallel explore subagents alongside direct reads of key files like README, LICENSE, and package.json.")
+    private suspend fun kotlinx.coroutines.flow.FlowCollector<RunStreamEvent>.meridian(): Outcome {
+        think("This is more of a strategic assessment request than a code change, so I should focus on understanding Meridian's actual architecture, features, cloud dependencies like Convex and Clerk, licensing, and any existing monetization hooks before I can give a useful answer. I'll dispatch a couple of parallel explore subagents alongside direct reads of key files like README, LICENSE, and package.json.")
         delay(pace.step(300))
         emit(tool("c1", "read_file", "running", "path" to "LICENSE")); delay(pace.step(250))
         emit(tool("c1", "read_file", "completed", "path" to "LICENSE"))
@@ -724,7 +724,7 @@ internal class DemoRunStreamer(private val store: DemoStore, private val pace: D
             emit(tool("g$i", "codebase_search", "completed", "query" to p))
         }
         delay(pace.step(300))
-        type("Hell yes, this is the kind of question I love sinking my teeth into. But I refuse to hand you generic \"open-core + SaaS\" slop without actually knowing what Cesium is made of. Let me tear through the repo first so the strategy is grounded in what you've actually built.\n\n")
+        type("Hell yes, this is the kind of question I love sinking my teeth into. But I refuse to hand you generic \"open-core + SaaS\" slop without actually knowing what Meridian is made of. Let me tear through the repo first so the strategy is grounded in what you've actually built.\n\n")
         delay(pace.step(300))
         emit(tool("s1", "task", "running", "subagent_type" to "explore", "description" to "Survey cloud sync layer"))
         delay(pace.step(200))
@@ -732,7 +732,7 @@ internal class DemoRunStreamer(private val store: DemoStore, private val pace: D
         delay(pace.step(200))
         emit(tool("s3", "task", "running", "subagent_type" to "explore", "description" to "Survey distribution and platform surfaces"))
         delay(pace.step(1200))
-        type("Repo's telling me a LOT already: AGPL-3.0 on the whole thing, a live Convex + Clerk production cloud (`cesium.techlitnow.com`), self-hosted engines paired over an Upstash-backed rendezvous registry, tunnels piggybacking on free `localhost.run` / Cloudflare quick tunnels, GitHub Codespaces as a disposable engine host, and a first-party agent that is pure BYOK plus ChatGPT/SuperGrok subscription OAuth. Zero billing, zero metering so far, which is exactly the blank canvas I want.\n\nI've got three explorers finishing the inventory of the cloud layer, the inference/cost surfaces, and the distribution/team surfaces. The moment they report back I'll assemble the full monetization teardown for you.")
+        type("Repo's telling me a LOT already: AGPL-3.0 on the whole thing, a live Convex + Clerk production cloud (`meridian.acme.dev`), self-hosted engines paired over an Upstash-backed rendezvous registry, tunnels piggybacking on free `localhost.run` / Cloudflare quick tunnels, GitHub Codespaces as a disposable engine host, and a first-party agent that is pure BYOK plus ChatGPT/SuperGrok subscription OAuth. Zero billing, zero metering so far, which is exactly the blank canvas I want.\n\nI've got three explorers finishing the inventory of the cloud layer, the inference/cost surfaces, and the distribution/team surfaces. The moment they report back I'll assemble the full monetization teardown for you.")
         delay(pace.step(900))
         emit(tool("s2", "task", "completed", "subagent_type" to "explore", "description" to "Survey first-party agent and inference"))
         delay(pace.step(700))
@@ -742,14 +742,15 @@ internal class DemoRunStreamer(private val store: DemoStore, private val pace: D
         delay(pace.step(400))
         think("One down, and it confirmed the thing I was hoping for: the first-party agent is pure BYOK with costUsd null everywhere, and the only hosted inference surface is a stateless CORS relay on Vercel.")
         delay(pace.step(200))
-        val closing = "\n\nOne down, and it confirmed the thing I was hoping for: the first-party agent is pure BYOK with `costUsd: null` everywhere, and the only \"hosted\" inference surface is a stateless CORS relay on Vercel. That means the subsidized-inference lever is wide open, and the env bootstrap (`CESIUM_BASE_URL` / `CESIUM_PROVIDER_ID`) is already the exact seam where a Cesium-operated gateway would plug in.\n\n**The teardown**\n\n1. **Hosted control plane as the paid tier.** Keep the engine and client AGPL, charge for the Convex + Clerk cloud: pairing, sync, history. Free tier caps at 1 engine and 7 days of history.\n2. **Metered subsidized inference.** Ship a Cesium gateway behind `CESIUM_BASE_URL` with included credits per seat; BYOK stays free forever so the community never feels held hostage.\n3. **Transcription minutes** as the cleanest usage meter: predictable COGS, obviously valuable, trivially enforced server-side.\n4. **Team surfaces** (shared engines, SSO, audit log) at a per-seat price for the people who already pay for Codespaces."
+        val closing = "\n\nOne down, and it confirmed the thing I was hoping for: the first-party agent is pure BYOK with `costUsd: null` everywhere, and the only \"hosted\" inference surface is a stateless CORS relay on Vercel. That means the subsidized-inference lever is wide open, and the env bootstrap (`CESIUM_BASE_URL` / `CESIUM_PROVIDER_ID`) is already the exact seam where a Meridian-operated gateway would plug in.\n\n**The teardown**\n\n1. **Hosted control plane as the paid tier.** Keep the engine and client AGPL, charge for the Convex + Clerk cloud: pairing, sync, history. Free tier caps at 1 engine and 7 days of history.\n2. **Metered subsidized inference.** Ship a Meridian gateway behind `CESIUM_BASE_URL` with included credits per seat; BYOK stays free forever so the community never feels held hostage.\n3. **Transcription minutes** as the cleanest usage meter: predictable COGS, obviously valuable, trivially enforced server-side.\n4. **Team surfaces** (shared engines, SSO, audit log) at a per-seat price for the people who already pay for Codespaces."
         type(closing)
         return Outcome(finalText = closing.trim(), reportedDurationMs = 185_000)
     }
 
     private suspend fun kotlinx.coroutines.flow.FlowCollector<RunStreamEvent>.codex(): Outcome {
-        emit(tool("k1", "run_terminal_cmd", "running", "command" to "kubectl scale deploy/poly-bot --replicas=12")); delay(pace.step(900))
-        emit(tool("k1", "run_terminal_cmd", "completed", "command" to "kubectl scale deploy/poly-bot --replicas=12"))
+        emit(tool("k1", "run_terminal_cmd", "running", "command" to "kubectl scale deploy/checkout-bot --replicas=12")); delay(pace.step(900))
+        val scale = "kubectl scale deploy/checkout-bot --replicas=12"
+        emit(tool("k1", "run_terminal_cmd", "completed", "command" to scale))
         type("Scaling the fleet to 12 workers now. I'll watch the catch-up queue depth and report the drain time.\n\n")
         for (i in 1..6) {
             emit(tool("k${i + 1}", "run_terminal_cmd", "running", "command" to "redis-cli LLEN catchup:queue")); delay(pace.step(1500))

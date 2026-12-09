@@ -87,7 +87,7 @@ class EventGroupsTest {
         ).inOrder()
         // Each row keeps what it opened onto: the subagent's report, the pull request's URL.
         assertThat(group.events.first().notification.body).contains("Rendered the hand & arm stills")
-        assertThat(group.events[1].notification.body).contains("https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/64")
+        assertThat(group.events[1].notification.body).contains("https://github.com/acme/revenue-pipeline/pull/64")
         assertThat(group.events.first().notification.agentId).isEqualTo("bc-00000000-1a2d-5218-8e2e-7464ea74f671")
         assertThat(rows.map { it.key }).containsNoDuplicates()
     }

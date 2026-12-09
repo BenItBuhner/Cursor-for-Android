@@ -213,7 +213,7 @@ class TranscriptPerfBenchmarkTest {
         }
 
         private fun injectedGitHub(t: Int): String =
-            "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/${100 + t}\" action=\"${if (t % 14 == 0) "merged" else "synchronize"}\" sender=\"cursor[bot]\">A subscribed pull request changed. Use the linked PR for details if needed.</system_notification>"
+            "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/${100 + t}\" action=\"${if (t % 14 == 0) "merged" else "synchronize"}\" sender=\"cursor[bot]\">A subscribed pull request changed. Use the linked PR for details if needed.</system_notification>"
 
         private fun worker(t: Int): String = "%08d-1a2d-5218-8e2e-7464ea74f671".format(t)
 
@@ -229,7 +229,7 @@ class TranscriptPerfBenchmarkTest {
                 Kind.User -> when {
                     k == 0 -> HeadlessStep(userMessage = "Prompt $t: make the phone renders look like the reference shots, fast dynamic movement, and cut every scene into slices we can reorder. Keep the shard workers busy and report as each lands.", projectMode = true)
                     k == 1 -> HeadlessStep(text = "Bennett wants the render pipeline redone around reorderable slices; the shard workers can take that in parallel.")
-                    k == 2 -> call("toolu_create_$t", "createAgent", """{"title":"Render kitchen v2 shard R6-${t}of2","message":"Render the shard and open a PR.","repo":"BenItBuhner/revenue-scaling-pipeline"}""")
+                    k == 2 -> call("toolu_create_$t", "createAgent", """{"title":"Render kitchen v2 shard R6-${t}of2","message":"Render the shard and open a PR.","repo":"acme/revenue-pipeline"}""")
                     k == 3 -> result("toolu_create_$t", """{"agentId":"bc-${worker(t)}","toolCallId":"toolu_create_$t"}""")
                     k in 4..19 && k % 2 == 0 -> call("toolu_read_${t}_$k", "read_file", """{"path":"app/src/render/Shard$k.kt"}""")
                     k in 4..19 -> result("toolu_read_${t}_${k - 1}", buildJsonObject { put("content", JsonPrimitive(payload(t * 100 + k))); put("path", JsonPrimitive("app/src/render/Shard${k - 1}.kt")) })

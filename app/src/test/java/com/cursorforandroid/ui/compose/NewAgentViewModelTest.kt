@@ -563,7 +563,7 @@ class NewAgentViewModelTest {
         assertThat(branches[1].description).isEqualTo("Pushed by Cli exploration")
 
         // Another repository's agents are not offered for this one.
-        vm.selectRepo(vm.repo("visual-engine"))
+        vm.selectRepo(vm.repo("storefront"))
         assertThat(vm.state.value.branches.map { it.name }).containsNoneOf("cursor/cli-exploration-9c1d", "cursor/deps-bump-2f3a")
         assertThat(vm.state.value.branches.map { it.name }).contains("cursor/house-environment-7b3e")
     }
@@ -575,11 +575,11 @@ class NewAgentViewModelTest {
         // block is the whole list, ordered by the newest chat in each repository — not the alphabetical catalogue.
         assertThat(vm.state.value.recentRepositories.map { it.shortName }).containsExactly(
             "cursor-for-android",
-            "visual-engine",
-            "codex-poly-bot",
-            "market-replay",
-            "cesium",
-            "zen-parity",
+            "storefront",
+            "checkout-bot",
+            "order-service",
+            "meridian",
+            "web-docs",
         ).inOrder()
     }
 
@@ -594,12 +594,12 @@ class NewAgentViewModelTest {
     fun `switching repositories keeps a branch the new one has and drops one it has never seen`() {
         val vm = loadedWithAgents()
         val android = vm.repo("cursor-for-android")
-        val cesium = vm.repo("cesium")
+        val meridian = vm.repo("meridian")
 
         vm.selectRepo(android)
         vm.setRef("cursor/cli-exploration-9c1d")
-        vm.selectRepo(cesium)
-        // Cesium has no such branch: the agent starts from the repository's default branch instead.
+        vm.selectRepo(meridian)
+        // Meridian has no such branch: the agent starts from the repository's default branch instead.
         assertThat(vm.state.value.ref).isEmpty()
 
         vm.setRef("main")
@@ -1019,7 +1019,7 @@ class NewAgentViewModelTest {
         assertThat(vm.state.value.deviceLabel).isEqualTo("Cloud")
         assertThat(vm.state.value.devices.map { it.target }).containsAtLeast(
             DeviceTarget.Cloud,
-            DeviceTarget.machine("bennett"),
+            DeviceTarget.machine("dana"),
             DeviceTarget.pool("gpu"),
         )
         assertThat(vm.state.value.devices.none { it.target.label.equals("This device", ignoreCase = true) }).isTrue()
@@ -1028,18 +1028,18 @@ class NewAgentViewModelTest {
     @Test
     fun `the device launched on is restored`() {
         val first = loaded()
-        first.selectDevice(DeviceTarget.machine("bennett"))
+        first.selectDevice(DeviceTarget.machine("dana"))
         first.launchAndWait()
         val second = loaded()
-        assertThat(second.state.value.selectedDevice).isEqualTo(DeviceTarget.machine("bennett"))
-        assertThat(second.state.value.deviceLabel).isEqualTo("bennett")
+        assertThat(second.state.value.selectedDevice).isEqualTo(DeviceTarget.machine("dana"))
+        assertThat(second.state.value.deviceLabel).isEqualTo("dana")
     }
 
-    private val bennett = DeviceTarget.machine("bennett")
-    private val codexUrl = "https://github.com/bennett/codex-poly-bot"
+    private val dana = DeviceTarget.machine("dana")
+    private val codexUrl = "https://github.com/acme/checkout-bot"
 
     /**
-     * The demo's machine "bennett" is checked out at bennett/codex-poly-bot (`GET /v0/private-workers`: `repoUrl`,
+     * The demo's machine "dana" is checked out at acme/checkout-bot (`GET /v0/private-workers`: `repoUrl`,
      * `workspaceRootPath`). Picking it moves the repository there, refreshes the branch list for it and drops a branch
      * the new repository has never seen, exactly as picking the repository by hand would.
      */
@@ -1050,21 +1050,21 @@ class NewAgentViewModelTest {
         vm.setRef("cursor/cli-exploration-9c1d")
         assertThat(vm.state.value.branches.map { it.name }).contains("cursor/cli-exploration-9c1d")
 
-        vm.selectDevice(bennett)
+        vm.selectDevice(dana)
 
         val s = vm.state.value
-        assertThat(s.selectedDevice).isEqualTo(bennett)
-        assertThat(s.selectedRepo?.shortName).isEqualTo("codex-poly-bot")
+        assertThat(s.selectedDevice).isEqualTo(dana)
+        assertThat(s.selectedRepo?.shortName).isEqualTo("checkout-bot")
         assertThat(s.noRepo).isFalse()
         assertThat(s.deviceRepoUrl).isEqualTo(codexUrl)
-        assertThat(s.deviceRepository?.slug).isEqualTo("bennett/codex-poly-bot")
+        assertThat(s.deviceRepository?.slug).isEqualTo("acme/checkout-bot")
         assertThat(s.repoFollowsDevice).isTrue()
         // The branch list is the new repository's, and the android branch did not come along.
         assertThat(s.branches.map { it.name }).contains("main")
         assertThat(s.branches.map { it.name }).doesNotContain("cursor/cli-exploration-9c1d")
         assertThat(s.ref).isEmpty()
         // The catalogue's own row stands for the machine's repository, so the picker shows it checked.
-        assertThat(s.selectedRepo).isEqualTo(vm.repo("codex-poly-bot"))
+        assertThat(s.selectedRepo).isEqualTo(vm.repo("checkout-bot"))
     }
 
     @Test
@@ -1072,8 +1072,8 @@ class NewAgentViewModelTest {
         val vm = loadedWithAgents()
         vm.selectRepo(vm.repo("cursor-for-android"))
         vm.setRef("cursor/cli-exploration-9c1d")
-        vm.selectDevice(bennett)
-        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("codex-poly-bot")
+        vm.selectDevice(dana)
+        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("checkout-bot")
 
         vm.selectDevice(DeviceTarget.Cloud)
 
@@ -1093,10 +1093,10 @@ class NewAgentViewModelTest {
         vm.selectRepo(null)
         // The source chip names the choice the way the web composer does.
         assertThat(vm.state.value.repoLabel).isEqualTo("Start from scratch")
-        vm.selectDevice(bennett)
+        vm.selectDevice(dana)
         assertThat(vm.state.value.noRepo).isFalse()
-        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("codex-poly-bot")
-        assertThat(vm.state.value.repoLabel).isEqualTo("codex-poly-bot")
+        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("checkout-bot")
+        assertThat(vm.state.value.repoLabel).isEqualTo("checkout-bot")
 
         vm.selectDevice(DeviceTarget.Cloud)
         assertThat(vm.state.value.noRepo).isTrue()
@@ -1112,18 +1112,18 @@ class NewAgentViewModelTest {
     fun `a repository picked over the machine's stays until the device changes`() {
         val vm = loadedWithAgents()
         vm.selectRepo(vm.repo("cursor-for-android"))
-        vm.selectDevice(bennett)
-        vm.selectRepo(vm.repo("visual-engine"))
+        vm.selectDevice(dana)
+        vm.selectRepo(vm.repo("storefront"))
         assertThat(vm.state.value.repoFollowsDevice).isFalse()
         // The machine's own repository is still named, for the picker to explain.
         assertThat(vm.state.value.deviceRepoUrl).isEqualTo(codexUrl)
 
-        vm.selectDevice(bennett)
-        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("visual-engine")
+        vm.selectDevice(dana)
+        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("storefront")
 
         // The demo's "gpu" pool pins no repository: a pick made here comes along to it...
         vm.selectDevice(DeviceTarget.pool("gpu"))
-        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("visual-engine")
+        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("storefront")
         assertThat(vm.state.value.deviceRepoUrl).isNull()
 
         // ...and Cloud still comes back to what was chosen on Cloud.
@@ -1136,8 +1136,8 @@ class NewAgentViewModelTest {
     fun `a device-driven repository goes back to Cloud's on a device that pins none`() {
         val vm = loadedWithAgents()
         vm.selectRepo(vm.repo("cursor-for-android"))
-        vm.selectDevice(bennett)
-        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("codex-poly-bot")
+        vm.selectDevice(dana)
+        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("checkout-bot")
 
         vm.selectDevice(DeviceTarget.pool("gpu"))
 
@@ -1157,17 +1157,17 @@ class NewAgentViewModelTest {
         val vm = NewAgentViewModel(graph, 400L)
         // The launch defaults are on screen and the fleet fetch has started, but neither it nor the catalogue has answered.
         withTimeout(10_000) { vm.state.first { it.isLoadingDevices } }
-        vm.selectDevice(bennett)
+        vm.selectDevice(dana)
         assertThat(vm.state.value.deviceRepoUrl).isNull()
         assertThat(vm.state.value.repoFollowsDevice).isTrue()
 
         withTimeout(10_000) { vm.state.first { !it.isLoadingDevices && !it.isLoadingRepos && it.models.isNotEmpty() } }
 
-        assertThat(vm.state.value.devices.first { it.target == bennett }.online).isTrue()
+        assertThat(vm.state.value.devices.first { it.target == dana }.online).isTrue()
         assertThat(vm.state.value.deviceRepoUrl).isEqualTo(codexUrl)
         assertThat(vm.state.value.repoFollowsDevice).isTrue()
         // The fleet's word came first, the catalogue after: the selection is the catalogue's own row for the repository.
-        assertThat(vm.state.value.selectedRepo).isEqualTo(vm.repo("codex-poly-bot"))
+        assertThat(vm.state.value.selectedRepo).isEqualTo(vm.repo("checkout-bot"))
     }
 
     /**
@@ -1177,32 +1177,32 @@ class NewAgentViewModelTest {
     @Test
     fun `a restored machine brings its repository, and Cloud its own last one`() {
         val onCloud = loadedWithAgents()
-        onCloud.selectRepo(onCloud.repo("visual-engine"))
+        onCloud.selectRepo(onCloud.repo("storefront"))
         onCloud.launchAndWait("On the cloud")
 
         val onMachine = loadedWithAgents()
-        onMachine.selectDevice(bennett)
-        assertThat(onMachine.state.value.selectedRepo?.shortName).isEqualTo("codex-poly-bot")
+        onMachine.selectDevice(dana)
+        assertThat(onMachine.state.value.selectedRepo?.shortName).isEqualTo("checkout-bot")
         onMachine.launchAndWait("On the machine")
 
         val revived = loadedWithAgents()
-        assertThat(revived.state.value.selectedDevice).isEqualTo(bennett)
-        assertThat(revived.state.value.selectedRepo?.shortName).isEqualTo("codex-poly-bot")
+        assertThat(revived.state.value.selectedDevice).isEqualTo(dana)
+        assertThat(revived.state.value.selectedRepo?.shortName).isEqualTo("checkout-bot")
         assertThat(revived.state.value.repoFollowsDevice).isTrue()
 
         revived.selectDevice(DeviceTarget.Cloud)
-        assertThat(revived.state.value.selectedRepo?.shortName).isEqualTo("visual-engine")
+        assertThat(revived.state.value.selectedRepo?.shortName).isEqualTo("storefront")
     }
 
     @Test
     fun `a launch on a machine sends the machine's repository as the target`() {
         val vm = loadedWithAgents()
         vm.selectRepo(vm.repo("cursor-for-android"))
-        vm.selectDevice(bennett)
+        vm.selectDevice(dana)
         vm.launchAndWait("Scale the fleet")
         val request = created.last()
         assertThat(request.env?.type).isEqualTo("machine")
-        assertThat(request.env?.name).isEqualTo("bennett")
+        assertThat(request.env?.name).isEqualTo("dana")
         assertThat(request.repos?.single()?.url).isEqualTo(codexUrl)
     }
 
@@ -1231,14 +1231,14 @@ class NewAgentViewModelTest {
         assertThat(opus.defaultVariant?.param("fast")).isEqualTo("false")
         vm.selectModel(opus, opus.defaultVariant)
         vm.selectModel(opus, opus.variantWith(vm.state.value.selectedVariant, "fast", "true"))
-        if (scratch) vm.selectRepo(null) else vm.selectRepo(vm.repo("cesium"))
+        if (scratch) vm.selectRepo(null) else vm.selectRepo(vm.repo("meridian"))
         assertThat(vm.state.value.noRepo).isEqualTo(scratch)
         val fastOn = mapOf("effort" to "high", "fast" to "true")
 
         val id = vm.launchAndWait("Fast, please")
         awaitUntil { accepted(id) }
         val sent = created.last()
-        if (scratch) assertThat(sent.repos).isEmpty() else assertThat(sent.repos?.single()?.url).contains("cesium")
+        if (scratch) assertThat(sent.repos).isEmpty() else assertThat(sent.repos?.single()?.url).contains("meridian")
         assertThat(sent.model?.id).isEqualTo("claude-opus-5.5")
         assertThat(sent.model?.params?.associate { it.id to it.value }).isEqualTo(fastOn)
 

@@ -36,7 +36,7 @@ class MachineStartApiTest {
     @Volatile private var startAnswer: (String) -> MockResponse = { bcId -> ok(MachineFixtures.response(bcId)) }
     private lateinit var api: ConnectAgentStartApi
 
-    private val bennett = MachineWorker(MachineFixtures.BENNETT_WORKER, "bennett", "bennett/codex-poly-bot", MachineFixtures.OWNER)
+    private val dana = MachineWorker(MachineFixtures.BENNETT_WORKER, "dana", "acme/checkout-bot", MachineFixtures.OWNER)
 
     @Before
     fun setUp() {
@@ -79,9 +79,9 @@ class MachineStartApiTest {
 
     @Test
     fun `Bennett's machine without an account environment goes out as the desktop's, naming the repository owner-slash-name`() {
-        val body = startOn(MachineStart("bennett", bennett, ownerUserId = 7))
+        val body = startOn(MachineStart("dana", dana, ownerUserId = 7))
 
-        for ((key, expected) in MachineFixtures.start("bennett")) assertThat(body[key]).isEqualTo(expected)
+        for ((key, expected) in MachineFixtures.start("dana")) assertThat(body[key]).isEqualTo(expected)
         // The checkout's own branch: no base branch and no ref, as the desktop leaves them for a machine with no local workspace.
         assertThat(body.containsKey("baseBranch")).isFalse()
         assertThat(body["devcontainerStartingPoint"]!!.jsonObject.keys).containsExactly("url", "environmentName")
@@ -96,7 +96,7 @@ class MachineStartApiTest {
     fun `the account's environment for the machine's repository names it — its URL, its public id and its name`() {
         environments = ok(MachineFixtures.environments("withCodexPolyBot"))
 
-        val body = startOn(MachineStart("bennett", bennett))
+        val body = startOn(MachineStart("dana", dana))
 
         // The multi-repository environment listed first is no machine's (`BSS`), so the single-repository one answers.
         for ((key, expected) in MachineFixtures.start("bennettEnvironment")) assertThat(body[key]).isEqualTo(expected)
@@ -106,13 +106,13 @@ class MachineStartApiTest {
     /** The wire difference from what the account refused on Bennett's pick: every other field is the same. */
     @Test
     fun `against what PR 301 sent, only the starting point changes without an environment, and the repository with one`() {
-        val before = MachineFixtures.sentByPr301("bennett")
-        val fallback = startOn(MachineStart("bennett", bennett))
+        val before = MachineFixtures.sentByPr301("dana")
+        val fallback = startOn(MachineStart("dana", dana))
         assertThat(before.keys.filter { before[it] != fallback[it] }).containsExactly("devcontainerStartingPoint")
 
         calls.clear()
         environments = ok(MachineFixtures.environments("withCodexPolyBot"))
-        val named = startOn(MachineStart("bennett", bennett))
+        val named = startOn(MachineStart("dana", dana))
         assertThat(before.keys.filter { before[it] != named[it] }).containsExactly("snapshotNameOrId", "devcontainerStartingPoint", "repoUrl")
     }
 
@@ -120,24 +120,24 @@ class MachineStartApiTest {
     fun `an account that cannot list its environments still gets the start, with the repository as picked`() {
         environments = MockResponse().setResponseCode(503).setBody("""{"code":"unavailable","message":"try later"}""")
 
-        val body = startOn(MachineStart("bennett", bennett))
+        val body = startOn(MachineStart("dana", dana))
 
-        for ((key, expected) in MachineFixtures.start("bennett")) assertThat(body[key]).isEqualTo(expected)
+        for ((key, expected) in MachineFixtures.start("dana")) assertThat(body[key]).isEqualTo(expected)
     }
 
     @Test
     fun `a branch picked on the machine goes out as the base branch and the starting point's ref`() {
-        val body = startOn(MachineStart("bennett", bennett), ref = "feature/accuracy")
+        val body = startOn(MachineStart("dana", dana), ref = "feature/accuracy")
 
         assertThat(body["baseBranch"]?.jsonPrimitive?.content).isEqualTo("feature/accuracy")
         assertThat(body["devcontainerStartingPoint"]!!.jsonObject["ref"]?.jsonPrimitive?.content).isEqualTo("feature/accuracy")
-        assertThat(body["labels"]).isEqualTo(MachineFixtures.start("bennett")["labels"])
+        assertThat(body["labels"]).isEqualTo(MachineFixtures.start("dana")["labels"])
     }
 
     /** `Mel`: a repository other than the one the worker registered goes by its label alone, and so names no machine and no owner. */
     @Test
     fun `a repository picked over the machine's own goes out by its label alone`() {
-        val body = startOn(MachineStart("bennett", bennett), repoUrl = "https://github.com/acme/web")
+        val body = startOn(MachineStart("dana", dana), repoUrl = "https://github.com/acme/web")
 
         assertThat(body["labels"]!!.jsonArray.map { it.jsonObject["key"]!!.jsonPrimitive.content to it.jsonObject["value"]!!.jsonPrimitive.content })
             .containsExactly("repo" to "acme/web")
@@ -148,10 +148,10 @@ class MachineStartApiTest {
 
     @Test
     fun `a machine no listing has named goes by its name and the account's own id`() {
-        val body = startOn(MachineStart("bennett", worker = null, ownerUserId = MachineFixtures.OWNER))
+        val body = startOn(MachineStart("dana", worker = null, ownerUserId = MachineFixtures.OWNER))
 
-        assertThat(body["labels"]).isEqualTo(MachineFixtures.start("bennett")["labels"])
-        assertThat(body["privateWorkerOwnerFilter"]).isEqualTo(MachineFixtures.start("bennett")["privateWorkerOwnerFilter"])
+        assertThat(body["labels"]).isEqualTo(MachineFixtures.start("dana")["labels"])
+        assertThat(body["privateWorkerOwnerFilter"]).isEqualTo(MachineFixtures.start("dana")["privateWorkerOwnerFilter"])
         assertThat(body.containsKey("selectedPrivateWorkerId")).isFalse()
     }
 
@@ -162,7 +162,7 @@ class MachineStartApiTest {
         val body = startOn(machine = null)
 
         assertThat(methods()).containsExactly("StartBackgroundComposerFromSnapshot")
-        assertThat(body["devcontainerStartingPoint"]).isEqualTo(MachineFixtures.sentByPr301("bennett")["devcontainerStartingPoint"])
+        assertThat(body["devcontainerStartingPoint"]).isEqualTo(MachineFixtures.sentByPr301("dana")["devcontainerStartingPoint"])
         assertThat(body.containsKey("usePrivateWorker")).isFalse()
     }
 

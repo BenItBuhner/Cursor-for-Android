@@ -207,7 +207,7 @@ class AppScreenshotTest {
         waitForText(text, timeoutMillis)
     }
 
-    private fun enterDemo(graph: AppGraph, repoChip: String = "codex-poly-bot") {
+    private fun enterDemo(graph: AppGraph, repoChip: String = "checkout-bot") {
         waitForText("Try the demo")
         compose.onNodeWithText("Try the demo").performClick()
         compose.waitUntil(20_000) { graph.session.state.value is SessionState.SignedIn }
@@ -223,7 +223,7 @@ class AppScreenshotTest {
         compose.waitUntil(30_000) { graph.agents.state.value.let { it.hasLoaded && !it.isRefreshing } }
         // A pinned chat, so it sits near the top of the sidebar's list whether the drawer is open or not; nothing is
         // scrolled to find it — the recent list has it a day down, and the home frames start at the composer.
-        compose.waitUntil(30_000) { compose.onAllNodesWithText("Cesium Revenue Strategy").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(30_000) { compose.onAllNodesWithText("Meridian Revenue Strategy").fetchSemanticsNodes().isNotEmpty() }
     }
 
     @Test
@@ -245,7 +245,7 @@ class AppScreenshotTest {
         waitForText("Remote")
         compose.onNodeWithText("Remote").performClick()
         waitForText("My machines")
-        waitForText("bennett")
+        waitForText("dana")
         capture("24_device_picker")
         // Back steps out of Remote, then closes the picker.
         Espresso.pressBack()
@@ -297,7 +297,7 @@ class AppScreenshotTest {
         compose.waitUntil(20_000) {
             compose.onAllNodesWithText("House environment overhaul").fetchSemanticsNodes().isEmpty() &&
                 compose.onAllNodesWithText("Zen browser flawless parity").fetchSemanticsNodes().isNotEmpty() &&
-                compose.onAllNodesWithText("Codex-Poly-Bot Scaling").fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodesWithText("Checkout-Bot Scaling").fetchSemanticsNodes().isNotEmpty()
         }
         compose.waitForIdle()
         capture("27_sidebar_source_filtered")
@@ -308,7 +308,7 @@ class AppScreenshotTest {
         compose.waitUntil(20_000) {
             compose.onAllNodesWithText("Hyper-realistic human limbs").fetchSemanticsNodes().isEmpty() &&
                 compose.onAllNodesWithText("House environment overhaul").fetchSemanticsNodes().isNotEmpty() &&
-                compose.onAllNodesWithText("Codex-Poly-Bot Scaling").fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodesWithText("Checkout-Bot Scaling").fetchSemanticsNodes().isNotEmpty()
         }
         compose.waitForIdle()
         capture("60_sidebar_pinned_and_running")
@@ -318,10 +318,10 @@ class AppScreenshotTest {
         compose.waitForIdle()
 
         // Conversation with a live-streamed run.
-        scrollListTo("Cesium Revenue Strategy")
-        compose.onAllNodesWithText("Cesium Revenue Strategy").onFirst().performClick()
+        scrollListTo("Meridian Revenue Strategy")
+        compose.onAllNodesWithText("Meridian Revenue Strategy").onFirst().performClick()
         waitForText("Add a follow-up")
-        val cesiumId = graph.agents.state.value.agents.first { it.name == "Cesium Revenue Strategy" }.id
+        val cesiumId = graph.agents.state.value.agents.first { it.name == "Meridian Revenue Strategy" }.id
         compose.waitUntil(90_000) { graph.conversations.state(cesiumId).value.items.any { it is RunFooter } }
         // The screen follows the repository a beat later, through the view model on the main dispatcher; wait for
         // the finished run to have reached it — its footer on, the working row gone — so the capture is the settled
@@ -433,7 +433,7 @@ class AppScreenshotTest {
 
     /**
      * The device drives the repository: the composer opens on the repository last launched on Cloud, and picking the
-     * machine "bennett" — checked out at bennett/codex-poly-bot per `GET /v0/private-workers` — moves the repository
+     * machine "dana" — checked out at acme/checkout-bot per `GET /v0/private-workers` — moves the repository
      * chip there with the branch list; the repository picker then explains whose the repository is. The model chip
      * reads the account's newest chat's model the whole time, never a bare "Model".
      */
@@ -441,29 +441,29 @@ class AppScreenshotTest {
     fun deviceDrivesRepository() {
         val graph = launchApp()
         // The last launch on Cloud was against cursor-for-android: that is what the composer opens on.
-        runBlocking { graph.prefs.setComposerDefaults(repoUrl = "https://github.com/bennett/cursor-for-android", ref = "", modelId = null, params = emptyMap()) }
+        runBlocking { graph.prefs.setComposerDefaults(repoUrl = "https://github.com/acme/cursor-for-android", ref = "", modelId = null, params = emptyMap()) }
         enterDemo(graph, repoChip = "cursor-for-android")
 
         compose.onNodeWithText("Cloud").performClick()
         waitForText("Remote")
         compose.onNodeWithText("Remote").performClick()
         waitForText("My machines")
-        compose.onNodeWithText("bennett").performClick()
+        compose.onNodeWithText("dana").performClick()
         // The sheet closes and the repository chip follows the machine's checkout.
         compose.waitUntil(20_000) { compose.onAllNodesWithText("My machines").fetchSemanticsNodes().isEmpty() }
-        compose.waitUntil(20_000) { compose.onAllNodesWithText("codex-poly-bot").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("checkout-bot").fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Ask Grok Build to build, fix bugs, explore"))
         compose.waitForIdle()
         capture("69_composer_device_repo")
 
-        compose.onNodeWithText("codex-poly-bot").performClick()
+        compose.onNodeWithText("checkout-bot").performClick()
         waitForText("Search repositories\u2026", 20_000)
         capture("70_composer_device_repo_sheet")
         Espresso.pressBack()
         compose.waitForIdle()
 
         // Back on Cloud, the repository chosen there is back.
-        compose.onNodeWithText("bennett").performClick()
+        compose.onNodeWithText("dana").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Cloud").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Cloud").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("cursor-for-android").fetchSemanticsNodes().isNotEmpty() }
@@ -587,7 +587,7 @@ class AppScreenshotTest {
         // chat: a Project coordinator's transcript, whose steps are the workers it created (a row each), the status
         // check, its message to a worker, its own words to the user, and the worker's completion notice that
         // started the turn. There is no Project view in between.
-        compose.onNode(hasText("Cesium billing launch") and hasAnyAncestor(sidebarList)).performClick()
+        compose.onNode(hasText("Meridian billing launch") and hasAnyAncestor(sidebarList)).performClick()
         // The coordinator's SendMessage update reads as a plain reply: its own text is what says the chat is open.
         waitForText("PR #215 (usage aggregation) is", 30_000)
         compose.waitUntil(30_000) { graph.conversations.state(DemoData.PROJECT_ID).value.items.count { it is ActivityGroup } >= 2 }

@@ -287,7 +287,7 @@ class RightClickMenusTest {
         val parent = AgentParent("bc-p", AgentParentKind.PROJECT_WORKER)
         val state = ProjectViewState(
             projectId = "bc-p",
-            root = agent("bc-p", "Cesium billing launch", isProject = true),
+            root = agent("bc-p", "Meridian billing launch", isProject = true),
             workers = listOf(ProjectWorker(agent("bc-w1", "Stripe webhook handler", parent = parent, running = true), WorkerMembership("bc-w1", "bc-p", WorkerSpawnKind.CREATED))),
             hasSynced = true,
             actionsAvailable = true,

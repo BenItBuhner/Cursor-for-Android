@@ -76,9 +76,9 @@ class PanelTabsTest {
     private val notes = ContextDocument(
         projectStore,
         "notes.md",
-        "# Cesium billing launch\n\n## Shipping\n\n" +
-            "- [ ] Stripe webhook handler — [#218](https://github.com/techlitnow/cesium/pull/218) open\n" +
-            "- [x] [Release v0.4.0](https://github.com/techlitnow/cesium/releases/tag/v0.4.0) — shipped\n\n" +
+        "# Meridian billing launch\n\n## Shipping\n\n" +
+            "- [ ] Stripe webhook handler — [#218](https://github.com/acme/meridian/pull/218) open\n" +
+            "- [x] [Release v0.4.0](https://github.com/acme/meridian/releases/tag/v0.4.0) — shipped\n\n" +
             "See [the spec](docs/spec.md).",
     )
     private val spec = ContextDocument(projectStore, "docs/spec.md", "# Spec\n\nThe plan.")
@@ -99,7 +99,7 @@ class PanelTabsTest {
 
     private val coordinator = PanelFixtures.agent.copy(
         id = "bc-root",
-        name = "Cesium billing launch",
+        name = "Meridian billing launch",
         url = "https://cursor.com/agents/bc-root",
         isProject = true,
         projectAppearance = ProjectAppearance("rocket", "purple"),
@@ -309,9 +309,9 @@ class PanelTabsTest {
         state = projectPanel()
         show()
         compose.onNodeWithTag("panel-tab-project").assertIsSelected()
-        compose.onNodeWithTag("project-notes-title").assertTextEquals("Cesium billing launch")
+        compose.onNodeWithTag("project-notes-title").assertTextEquals("Meridian billing launch")
         // The notes' own title line would repeat the header, so it is left out.
-        assertThat(compose.onAllNodesWithText("Cesium billing launch").fetchSemanticsNodes()).hasSize(1)
+        assertThat(compose.onAllNodesWithText("Meridian billing launch").fetchSemanticsNodes()).hasSize(1)
         compose.onNodeWithTag("project-notes-body").assertIsDisplayed()
         assertThat(shown("Shipping")).isTrue()
         assertThat(shown("#218")).isTrue()
@@ -323,8 +323,8 @@ class PanelTabsTest {
 
     @Test
     fun `links lead with what they point at, and a relative one is read against its store`() {
-        assertThat(PanelLinks.glyphFor("https://github.com/techlitnow/cesium/pull/218")).isEqualTo(LinkGlyph.PullRequest)
-        assertThat(PanelLinks.glyphFor("https://github.com/techlitnow/cesium/releases/tag/v0.4.0")).isEqualTo(LinkGlyph.GitHub)
+        assertThat(PanelLinks.glyphFor("https://github.com/acme/meridian/pull/218")).isEqualTo(LinkGlyph.PullRequest)
+        assertThat(PanelLinks.glyphFor("https://github.com/acme/meridian/releases/tag/v0.4.0")).isEqualTo(LinkGlyph.GitHub)
         assertThat(PanelLinks.glyphFor("/cursor/stores/st-project/docs/spec.md")).isEqualTo(LinkGlyph.Document)
         assertThat(PanelLinks.glyphFor("/cursor/stores/st-project/media/shot.png")).isNull()
         assertThat(PanelLinks.glyphFor("https://example.com/page")).isNull()
@@ -393,7 +393,7 @@ class PanelTabsTest {
         compose.onNodeWithTag("document-tab").assertIsDisplayed()
         assertThat(asked).contains("load:${specTab.key}")
         // From the Project down to the file.
-        inBreadcrumb("Cesium billing launch").assertExists()
+        inBreadcrumb("Meridian billing launch").assertExists()
         inBreadcrumb("docs").assertExists()
         inBreadcrumb("spec.md").assertExists()
         compose.onNodeWithTag("segment-Preview").assertIsSelected()
@@ -567,7 +567,7 @@ class PanelTabsTest {
         assertThat(agentCaption(PanelFixtures.agent)).isEqualTo("Finished · cursor-for-android · cursor/theme-toggle-4f2a")
         assertThat(agentCaption(sideChat)).isEqualTo("Running · cursor-for-android")
 
-        assertThat(withoutLeadingTitle("# Cesium\n\n## Shipping")).isEqualTo("## Shipping")
+        assertThat(withoutLeadingTitle("# Meridian\n\n## Shipping")).isEqualTo("## Shipping")
         assertThat(withoutLeadingTitle("## Shipping\n\nText")).isEqualTo("## Shipping\n\nText")
         assertThat(contentInset(360.dp)).isEqualTo(PanelGutter)
         assertThat(contentInset(775.dp)).isEqualTo(32.dp)

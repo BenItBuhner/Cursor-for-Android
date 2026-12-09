@@ -149,7 +149,7 @@ class ListInvariantsPropertyTest {
             children["bc-side-$p"] = Evidence.RECORD
             repeat(random.nextInt(1, 3)) { add("bc-plain-${plain++}", "Plain $plain", runs = random.nextInt(3) == 0) }
         }
-        add(machine, "Codex-Poly-Bot Scaling", runs = true, env = AgentEnvDto(type = "machine", name = "poly-bot"))
+        add(machine, "Checkout-Bot Scaling", runs = true, env = AgentEnvDto(type = "machine", name = "poly-bot"))
         add(archivedRoot, "Archived Project", runs = false, archived = true)
         roots += archivedRoot
         add("bc-w-archived", "Worker of the archived", runs = false)

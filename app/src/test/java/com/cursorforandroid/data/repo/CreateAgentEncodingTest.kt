@@ -71,11 +71,11 @@ class CreateAgentEncodingTest {
         val pool = encode(request.copy(env = DeviceTarget.pool("sandbox"), repoUrl = null, ref = null))
         assertThat(pool).contains(""""env":{"type":"pool","name":"sandbox"}""")
         assertThat(pool).doesNotContain("\"repos\"")
-        val machine = encode(request.copy(env = DeviceTarget.machine("bennett#/home/dev/app"), repoUrl = null, ref = null))
-        assertThat(machine).contains(""""env":{"type":"machine","name":"bennett"}""")
+        val machine = encode(request.copy(env = DeviceTarget.machine("dana#/home/dev/app"), repoUrl = null, ref = null))
+        assertThat(machine).contains(""""env":{"type":"machine","name":"dana"}""")
         assertThat(machine).doesNotContain("\"repos\"")
-        assertThat(encode(request.copy(env = DeviceTarget.machine("bennett#/home/dev/app"))))
-            .contains(""""env":{"type":"machine","name":"bennett"},"repos":[{"url":"https://github.com/your-org/your-repo","startingRef":"main"}]""")
+        assertThat(encode(request.copy(env = DeviceTarget.machine("dana#/home/dev/app"))))
+            .contains(""""env":{"type":"machine","name":"dana"},"repos":[{"url":"https://github.com/your-org/your-repo","startingRef":"main"}]""")
     }
 
     @Test

@@ -54,9 +54,9 @@ class SidebarShortListPersistenceTest {
     private lateinit var graph: AppGraph
 
     private val pinned = mapOf(
-        "bc-demo-0001" to "Codex-Poly-Bot Scaling",
+        "bc-demo-0001" to "Checkout-Bot Scaling",
         "bc-demo-0002" to "Revenue Scaling Pipeline Research",
-        "bc-demo-0003" to "Cesium Revenue Strategy",
+        "bc-demo-0003" to "Meridian Revenue Strategy",
         "bc-demo-0004" to "Cli exploration",
         "bc-demo-0005" to "House environment overhaul",
         "bc-demo-0006" to "Market replay engine",
@@ -200,7 +200,7 @@ class SidebarShortListPersistenceTest {
         showShell(wide = false)
         openDrawer()
         val firstFive = listedPinned()
-        // A chat at rest: the running one past the cut (Cesium Revenue Strategy) is written to as its opened stream
+        // A chat at rest: the running one past the cut (Meridian Revenue Strategy) is written to as its opened stream
         // works, and that lifts it into the first five on its own a moment after it opens.
         val pastTheCut = "Latest release process"
         assertThat(firstFive).doesNotContain(pastTheCut)
@@ -222,8 +222,8 @@ class SidebarShortListPersistenceTest {
         openDrawer()
         listInFull()
 
-        tapInSidebar("Cesium billing launch")
-        compose.waitUntil(20_000) { exists(hasTestTag("chat-header") and hasContentDescription("Cesium billing launch")) }
+        tapInSidebar("Meridian billing launch")
+        compose.waitUntil(20_000) { exists(hasTestTag("chat-header") and hasContentDescription("Meridian billing launch")) }
         compose.waitForIdle()
         assertStillInFull()
 

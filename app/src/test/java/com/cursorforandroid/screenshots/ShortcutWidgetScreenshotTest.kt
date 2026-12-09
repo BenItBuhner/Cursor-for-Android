@@ -132,8 +132,8 @@ class ShortcutWidgetScreenshotTest {
     @Test
     fun quickComposer() {
         val base = NewAgentUiState(
-            repositories = listOf(Repository("https://github.com/BenItBuhner/cursor-for-android")),
-            selectedRepo = Repository("https://github.com/BenItBuhner/cursor-for-android"),
+            repositories = listOf(Repository("https://github.com/acme/cursor-for-android")),
+            selectedRepo = Repository("https://github.com/acme/cursor-for-android"),
             models = listOf(ModelOption(AccountModel.AUTO_ID, AccountModel.AUTO_LABEL), ModelOption("claude-fable-5.1", "Claude Fable 5.1")),
             selectedModel = ModelOption("claude-fable-5.1", "Claude Fable 5.1"),
         )

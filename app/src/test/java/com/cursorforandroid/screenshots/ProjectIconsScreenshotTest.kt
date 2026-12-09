@@ -125,7 +125,7 @@ class ProjectIconsScreenshotTest {
                     project("android", "Grok Build for Android", "cursor-logo", "red", workers = 17),
                 ),
             ),
-            AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("pin", "Codex-Poly-Bot Scaling", branch = "cursor/scaling"), pinned = true))),
+            AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("pin", "Checkout-Bot Scaling", branch = "cursor/scaling"), pinned = true))),
             AgentSection(
                 "date:Today", "Today",
                 listOf(
@@ -148,7 +148,7 @@ class ProjectIconsScreenshotTest {
             Scene {
                 Sidebar(
                     state = sidebarState,
-                    user = CursorUser("key", "bennett@example.com", "Bennett", "Buhner", 1),
+                    user = CursorUser("key", "dana@example.com", "Bennett", "Buhner", 1),
                     isDemo = false,
                     selectedAgentId = null,
                     selectedDestination = null,

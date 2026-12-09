@@ -89,7 +89,7 @@ class CoordinatorSingleStretchScreenshotTest {
 
     private val worker = Agent(
         id = "bc-00000002-1a2d-5218-8e2e-7464ea74f671", name = "Render kitchen v2 shard R6-1of2", lifecycle = AgentLifecycle.ACTIVE, runStatus = RunStatus.RUNNING, envType = EnvType.CLOUD, envName = null,
-        url = "https://cursor.com/agents/bc-00000002-1a2d-5218-8e2e-7464ea74f671", createdAtMillis = 1L, updatedAtMillis = 2L, latestRunId = "run-w", repoUrl = "https://github.com/BenItBuhner/revenue-scaling-pipeline", startingRef = "main",
+        url = "https://cursor.com/agents/bc-00000002-1a2d-5218-8e2e-7464ea74f671", createdAtMillis = 1L, updatedAtMillis = 2L, latestRunId = "run-w", repoUrl = "https://github.com/acme/revenue-pipeline", startingRef = "main",
     )
 
     private fun items(): List<TimelineItem> = RecordFixtures.items("record_coordinator_pages.json", firstAt = lastPromptAt - 4 * 3_600_000L)

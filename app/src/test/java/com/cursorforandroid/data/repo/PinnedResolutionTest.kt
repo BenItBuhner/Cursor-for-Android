@@ -67,8 +67,8 @@ class PinnedResolutionTest {
         // Twelve chats, newest first, three to a page: the pinned machine chat is the oldest of them all.
         for (i in 1..11) api.addIdleAgent("bc-$i", "Chat $i", "run-$i", createdAt = "2026-04-${(30 - i).toString().padStart(2, '0')}T10:00:00.000Z")
         val at = "2026-03-01T10:00:00.000Z"
-        api.agents["bc-machine"] = AgentDto(id = "bc-machine", name = "Codex-Poly-Bot Scaling", status = "ACTIVE", env = AgentEnvDto(type = "machine", name = "poly-bot"), createdAt = at, updatedAt = at, latestRunId = "run-machine")
-        api.v0["bc-machine"] = V0AgentDto(id = "bc-machine", name = "Codex-Poly-Bot Scaling", status = "RUNNING")
+        api.agents["bc-machine"] = AgentDto(id = "bc-machine", name = "Checkout-Bot Scaling", status = "ACTIVE", env = AgentEnvDto(type = "machine", name = "poly-bot"), createdAt = at, updatedAt = at, latestRunId = "run-machine")
+        api.v0["bc-machine"] = V0AgentDto(id = "bc-machine", name = "Checkout-Bot Scaling", status = "RUNNING")
         api.runs["run-machine"] = RunDto(id = "run-machine", agentId = "bc-machine", status = "RUNNING", createdAt = at, updatedAt = at)
         api.pageSize = 3
     }

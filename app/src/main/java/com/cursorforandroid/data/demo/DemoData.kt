@@ -238,12 +238,12 @@ internal object DemoData {
         <user_query>The beginning of the above agent result is already visible to the user. Perform any follow-up actions (if needed). DO NOT regurgitate or reiterate its result unless asked.</user_query>
     """.trimIndent()
 
-    private const val REPO_CESIUM = "https://github.com/techlitnow/cesium"
-    private const val REPO_CODEX = "https://github.com/bennett/codex-poly-bot"
-    private const val REPO_VISUAL = "https://github.com/bennett/visual-engine"
-    private const val REPO_ANDROID = "https://github.com/bennett/cursor-for-android"
-    private const val REPO_ZEN = "https://github.com/bennett/zen-parity"
-    private const val REPO_MARKET = "https://github.com/bennett/market-replay"
+    private const val REPO_CESIUM = "https://github.com/acme/meridian"
+    private const val REPO_CODEX = "https://github.com/acme/checkout-bot"
+    private const val REPO_VISUAL = "https://github.com/acme/storefront"
+    private const val REPO_ANDROID = "https://github.com/acme/cursor-for-android"
+    private const val REPO_ZEN = "https://github.com/acme/web-docs"
+    private const val REPO_MARKET = "https://github.com/acme/order-service"
     private const val ARTIFACT_ROOT = ArtifactPaths.VM_ROOT
 
     /** A file under the VM's artifacts directory, served from the APK's `assets/demo/` in demo mode. */
@@ -259,15 +259,15 @@ internal object DemoData {
 
     val seeds: List<Seed> = listOf(
         Seed(
-            id = "bc-demo-0001", name = "Codex-Poly-Bot Scaling", repo = REPO_CODEX, ageMillis = 34 * MIN,
+            id = "bc-demo-0001", name = "Checkout-Bot Scaling", repo = REPO_CODEX, ageMillis = 34 * MIN,
             source = AgentSource.EDITOR,
-            runStatus = "RUNNING", lifecycle = "ACTIVE", env = "machine", envName = "bennett#/home/dev/projects/codex-poly-bot",
-            prompt = "Record the MM2 pre-registration; then scale the poly-bot fleet to 12 workers and verify the catch-up job drains the backlog under 5 minutes.",
+            runStatus = "RUNNING", lifecycle = "ACTIVE", env = "machine", envName = "dana#/home/dev/projects/checkout-bot",
+            prompt = "Record the MM2 pre-registration; then scale the checkout-bot fleet to 12 workers and verify the catch-up job drains the backlog under 5 minutes.",
             liveScript = "codex",
         ),
         Seed(
             id = "bc-demo-0002", name = "Revenue Scaling Pipeline Research", repo = REPO_CESIUM, ageMillis = 2 * HOUR,
-            runStatus = "FINISHED", branch = "cursor/revenue-pipeline-3f2a", prUrl = "https://github.com/techlitnow/cesium/pull/214", prState = PullRequestState.Open,
+            runStatus = "FINISHED", branch = "cursor/revenue-pipeline-3f2a", prUrl = "https://github.com/acme/meridian/pull/214", prState = PullRequestState.Open,
             summary = "Mapped the revenue pipeline surfaces and opened a PR with the metering scaffold.", durationMs = 41 * MIN,
             prompt = "Research how a metering + billing pipeline would attach to the current Convex/Clerk cloud layer and scaffold the entry points.",
             replies = listOf(
@@ -284,11 +284,11 @@ internal object DemoData {
             ),
         ),
         Seed(
-            id = "bc-demo-0003", name = "Cesium Revenue Strategy", repo = REPO_CESIUM, ageMillis = DAY + 4 * HOUR,
+            id = "bc-demo-0003", name = "Meridian Revenue Strategy", repo = REPO_CESIUM, ageMillis = DAY + 4 * HOUR,
             source = AgentSource.SLACK,
             runStatus = "RUNNING", lifecycle = "ACTIVE",
-            prompt = "Theorize and strategize as to how we could monetize this as an open-source tool. I am thinking infrastructure, account limitations for servers, potential subsidized LLM usage for the first-party Cesium agent and transcription, and more.\n\nNot quite sure though. Pick this apart so we can make it maximally incentivizing to pay for this and to simultaneously get us a good ROI please.",
-            liveScript = "cesium",
+            prompt = "Theorize and strategize as to how we could monetize this as an open-source tool. I am thinking infrastructure, account limitations for servers, potential subsidized LLM usage for the first-party Meridian agent and transcription, and more.\n\nNot quite sure though. Pick this apart so we can make it maximally incentivizing to pay for this and to simultaneously get us a good ROI please.",
+            liveScript = "meridian",
         ),
         Seed(
             id = "bc-demo-0004", name = "Cli exploration", repo = REPO_ANDROID, ageMillis = 19 * MIN,
@@ -306,7 +306,7 @@ internal object DemoData {
         Seed(
             id = "bc-demo-0005", name = "House environment overhaul", repo = REPO_VISUAL, ageMillis = 30 * MIN,
             source = AgentSource.GITHUB,
-            runStatus = "FINISHED", branch = "cursor/house-environment-7b3e", prUrl = "https://github.com/bennett/visual-engine/pull/67", prState = PullRequestState.Draft,
+            runStatus = "FINISHED", branch = "cursor/house-environment-7b3e", prUrl = "https://github.com/acme/storefront/pull/67", prState = PullRequestState.Draft,
             summary = "Rebuilt the house environment with modular rooms and baked lighting.", durationMs = 58 * MIN,
             prompt = "Overhaul the house environment: modular rooms, baked lighting, and a day/night cycle. Open a PR when done.",
             replies = listOf("Rebuilt the environment into 9 modular room prefabs with a shared material atlas, added baked lighting for both day and night states and wired the cycle to the existing `WorldClock`. PR is open with 67 files changed."),
@@ -334,7 +334,7 @@ internal object DemoData {
         Seed(
             id = "bc-demo-0007", name = "Latest release process", repo = REPO_ANDROID, ageMillis = 3 * HOUR,
             source = AgentSource.API,
-            runStatus = "FINISHED", branch = "cursor/release-process-1a2b", prUrl = "https://github.com/bennett/cursor-for-android/pull/3", prState = PullRequestState.Merged, durationMs = 22 * MIN,
+            runStatus = "FINISHED", branch = "cursor/release-process-1a2b", prUrl = "https://github.com/acme/cursor-for-android/pull/3", prState = PullRequestState.Merged, durationMs = 22 * MIN,
             prompt = "Document the release process and add a GitHub Action that builds a signed release APK on tags.",
             replies = listOf("Added `.github/workflows/release.yml` that assembles a release build on `v*` tags and uploads the APK as a release asset. Signing uses the `ANDROID_KEYSTORE_B64` secret."),
             trace = listOf(
@@ -359,7 +359,7 @@ internal object DemoData {
         ),
         Seed(
             id = "bc-demo-0009", name = "Projector product demo", repo = REPO_VISUAL, ageMillis = 5 * HOUR,
-            runStatus = "FINISHED", branch = "cursor/projector-demo-8f9a", prUrl = "https://github.com/bennett/visual-engine/pull/71", prState = PullRequestState.Open, durationMs = 33 * MIN,
+            runStatus = "FINISHED", branch = "cursor/projector-demo-8f9a", prUrl = "https://github.com/acme/storefront/pull/71", prState = PullRequestState.Open, durationMs = 33 * MIN,
             prompt = "Create a product demo scene for the projector with a looping showcase animation.",
             replies = listOf("Added the showcase loop with three camera beats and a captioned overlay. PR open."),
             trace = listOf(
@@ -424,7 +424,7 @@ internal object DemoData {
         Seed(
             id = "bc-demo-0011", name = "Fruit fly brain environment", repo = REPO_MARKET, ageMillis = 8 * HOUR,
             source = AgentSource.AUTOMATIONS,
-            runStatus = "FINISHED", branch = "cursor/fly-brain-2c3d", prUrl = "https://github.com/bennett/market-replay/pull/12", prState = PullRequestState.Closed, durationMs = 47 * MIN,
+            runStatus = "FINISHED", branch = "cursor/fly-brain-2c3d", prUrl = "https://github.com/acme/order-service/pull/12", prState = PullRequestState.Closed, durationMs = 47 * MIN,
             prompt = "Set up a simulation environment for the fruit fly connectome dataset with a Gymnasium-compatible interface.",
             replies = listOf("Environment wraps the connectome graph with a `FlyBrainEnv` Gymnasium class, includes a smoke test and a notebook. PR is open."),
             trace = listOf(
@@ -458,7 +458,7 @@ internal object DemoData {
         Seed(
             id = "bc-demo-0013", name = "Zen browser flawless parity", repo = REPO_ZEN, ageMillis = 11 * HOUR,
             source = AgentSource.GROK_BOT,
-            runStatus = "FINISHED", branch = "cursor/zen-parity-6a7b", durationMs = 19 * MIN,
+            runStatus = "FINISHED", branch = "cursor/web-docs-6a7b", durationMs = 19 * MIN,
             prompt = "Compare our tab-group behaviour against Zen browser and list the parity gaps.",
             replies = listOf("Eleven gaps, four of them trivial. Full list with reproduction steps is on the branch in `docs/parity.md`."),
             trace = listOf(
@@ -470,7 +470,7 @@ internal object DemoData {
         ),
         Seed(
             id = "bc-demo-0014", name = "Onboarding copy pass", repo = REPO_CESIUM, ageMillis = DAY + 6 * HOUR,
-            runStatus = "FINISHED", branch = "cursor/onboarding-copy-9b8c", prUrl = "https://github.com/techlitnow/cesium/pull/209", prState = PullRequestState.Merged, durationMs = 15 * MIN,
+            runStatus = "FINISHED", branch = "cursor/onboarding-copy-9b8c", prUrl = "https://github.com/acme/meridian/pull/209", prState = PullRequestState.Merged, durationMs = 15 * MIN,
             prompt = "Tighten the onboarding copy and remove the marketing tone from error states.",
             replies = listOf("Rewrote 23 strings; error states now say what happened and what to do next. PR open."),
             trace = listOf(
@@ -502,7 +502,7 @@ internal object DemoData {
         Seed(
             id = "bc-demo-0017", name = "Weekly dependency bump", repo = REPO_ANDROID, ageMillis = 16 * DAY,
             source = AgentSource.AUTOMATIONS,
-            runStatus = "FINISHED", branch = "cursor/deps-bump-2f3a", prUrl = "https://github.com/bennett/cursor-for-android/pull/1", prState = PullRequestState.Merged, durationMs = 6 * MIN,
+            runStatus = "FINISHED", branch = "cursor/deps-bump-2f3a", prUrl = "https://github.com/acme/cursor-for-android/pull/1", prState = PullRequestState.Merged, durationMs = 6 * MIN,
             prompt = "Bump Gradle plugins and Compose to the latest stable versions.",
             replies = listOf("Bumped AGP, Kotlin and the Compose BOM; build and tests green."),
         ),
@@ -513,7 +513,7 @@ internal object DemoData {
         // replies are its working notes, folded under "Background" in its chat. Its current turn was started by a
         // worker's completion notice.
         Seed(
-            id = PROJECT_ID, name = "Cesium billing launch", repo = REPO_CESIUM, ageMillis = HOUR + 5 * MIN,
+            id = PROJECT_ID, name = "Meridian billing launch", repo = REPO_CESIUM, ageMillis = HOUR + 5 * MIN,
             runStatus = "FINISHED", durationMs = 4 * MIN,
             summary = "Two PRs up: usage aggregation merged, the Stripe webhook handler open and waiting on a proration decision.",
             prompt = WORKER_REPORT,
@@ -529,7 +529,7 @@ internal object DemoData {
             ),
             earlier = listOf(
                 Turn(
-                    prompt = "Take the Cesium billing launch from the metering scaffold to a shippable release: usage aggregation, Stripe checkout and webhooks, the pricing page and a rollout plan. Keep the PRs small and tell me when something needs a decision.",
+                    prompt = "Take the Meridian billing launch from the metering scaffold to a shippable release: usage aggregation, Stripe checkout and webhooks, the pricing page and a rollout plan. Keep the PRs small and tell me when something needs a decision.",
                     replies = listOf("Split the launch into four tracks and started workers on the first two, the usage-event aggregation and the Stripe webhook handler. The pricing copy is a side chat with the marketing brief. I'll report back as each PR opens."),
                     durationMs = 6 * MIN,
                     trace = listOf(
@@ -545,7 +545,7 @@ internal object DemoData {
         ),
         Seed(
             id = "bc-demo-0019", name = "Usage events aggregation", repo = REPO_CESIUM, ageMillis = HOUR + 20 * MIN,
-            runStatus = "FINISHED", branch = "cursor/usage-aggregation-3c7d", prUrl = "https://github.com/techlitnow/cesium/pull/215", prState = PullRequestState.Merged, durationMs = 31 * MIN,
+            runStatus = "FINISHED", branch = "cursor/usage-aggregation-3c7d", prUrl = "https://github.com/acme/meridian/pull/215", prState = PullRequestState.Merged, durationMs = 31 * MIN,
             prompt = "Roll the usage events into hourly and daily aggregates with a backfill for the last 30 days.",
             replies = listOf("Added `usageHourly` and `usageDaily` tables, a cron that rolls events up every ten minutes and an idempotent backfill mutation for the last 30 days. PR merged."),
             trace = listOf(
@@ -556,7 +556,7 @@ internal object DemoData {
         ),
         Seed(
             id = "bc-demo-0020", name = "Stripe webhook handler", repo = REPO_CESIUM, ageMillis = HOUR + 35 * MIN,
-            runStatus = "FINISHED", branch = "cursor/stripe-webhooks-8e1f", prUrl = "https://github.com/techlitnow/cesium/pull/218", prState = PullRequestState.Open, durationMs = 27 * MIN,
+            runStatus = "FINISHED", branch = "cursor/stripe-webhooks-8e1f", prUrl = "https://github.com/acme/meridian/pull/218", prState = PullRequestState.Open, durationMs = 27 * MIN,
             prompt = "Handle Stripe's checkout.session.completed and invoice.paid webhooks, verify the signatures and record each payment against the account.",
             replies = listOf("The HTTP action verifies the `Stripe-Signature` header, dedupes on the event id and records payments on `accounts.billing`. PR open — it needs a decision on whether a mid-cycle upgrade is prorated."),
             trace = listOf(
@@ -586,7 +586,7 @@ internal object DemoData {
      * how it looks, which chats hang off it as its workers or side chat) and, for chats started elsewhere, the model
      * their record names (`requested_model`; the desktop's `default` is Auto) — since the demo stands in for the
      * account service too (see `AgentRepository.applyAccountSnapshots`). The two newest chats (the running machine
-     * chat and the finished Cesium research) carry no model, as a record from before `requested_model` would not.
+     * chat and the finished Meridian research) carry no model, as a record from before `requested_model` would not.
      */
     val composers: List<ComposerSnapshot> = listOf(
         ComposerSnapshot(PROJECT_ID, isProject = true, projectAppearance = ProjectAppearance(icon = "rocket", colorId = "purple")),

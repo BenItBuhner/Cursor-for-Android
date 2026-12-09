@@ -300,7 +300,7 @@ class ConversationDraftPersistenceTest {
     private companion object {
         const val AGENT = "bc-draft-1"
         const val OTHER = "bc-draft-2"
-        const val BENNETT = "bennett@example.com"
+        const val BENNETT = "dana@example.com"
         const val SOMEONE_ELSE = "someone@example.com"
     }
 }

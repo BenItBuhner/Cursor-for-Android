@@ -116,7 +116,7 @@ class ProjectLeakRegressionTest {
         api.addRunningAgent("bc-w2", "User interface polish", "run-w2")
         api.addRunningAgent("bc-a", "Model picker stability", "run-a")
         api.addRunningAgent("bc-s", "Pricing copy", "run-s")
-        api.addRunningAgent("bc-x", "Cesium", "run-x")
+        api.addRunningAgent("bc-x", "Meridian", "run-x")
         return agents().also { it.refresh() }
     }
 
@@ -208,7 +208,7 @@ class ProjectLeakRegressionTest {
     @Test
     fun `a row the public list brings after the word about it, or brings again, is placed on arrival`() = runBlocking<Unit> {
         api.addIdleAgent("bc-p", "Grok Build for Android", "run-p")
-        api.addRunningAgent("bc-x", "Cesium", "run-x")
+        api.addRunningAgent("bc-x", "Meridian", "run-x")
         val agents = agents()
         agents.refresh()
         // The memberships name a worker the public list has not shown yet (created moments ago, or beyond its window).
@@ -363,9 +363,9 @@ class ProjectLeakRegressionTest {
     @Test
     fun `a record read is the last word over a coordinator's create_agent, for a machine chat as for any`() = runBlocking<Unit> {
         api.addIdleAgent("bc-p", "Grok Build for Android", "run-p")
-        api.addRunningAgent("bc-x", "Cesium", "run-x")
+        api.addRunningAgent("bc-x", "Meridian", "run-x")
         val at = "2026-04-13T18:30:00.000Z"
-        api.agents["bc-m"] = com.cursorforandroid.data.api.dto.AgentDto(id = "bc-m", name = "Codex-Poly-Bot Scaling", status = "ACTIVE", env = com.cursorforandroid.data.api.dto.AgentEnvDto(type = "machine", name = "poly"), createdAt = at, updatedAt = at, latestRunId = "run-m")
+        api.agents["bc-m"] = com.cursorforandroid.data.api.dto.AgentDto(id = "bc-m", name = "Checkout-Bot Scaling", status = "ACTIVE", env = com.cursorforandroid.data.api.dto.AgentEnvDto(type = "machine", name = "poly"), createdAt = at, updatedAt = at, latestRunId = "run-m")
         api.runs["run-m"] = com.cursorforandroid.data.api.dto.RunDto(id = "run-m", agentId = "bc-m", status = "RUNNING", createdAt = at, updatedAt = at)
         val agents = agents()
         agents.refresh()

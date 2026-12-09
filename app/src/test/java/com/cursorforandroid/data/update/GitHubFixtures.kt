@@ -8,7 +8,7 @@ package com.cursorforandroid.data.update
 object GitHubFixtures {
     const val RELEASE_CERT_SHA256 = "3f2a9c0d1e8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a29"
     const val APK_020_SHA256 = "07ed1912c66a412b829974ab7a22cf4f7e3427f21b1d5eeddf2e58e240a35568"
-    const val OWNER_REPO = "BenItBuhner/cursor-for-android"
+    const val OWNER_REPO = "acme/cursor-for-android"
     private const val DOWNLOADS = "https://github.com/$OWNER_REPO/releases/download"
 
     private fun notes(version: String, code: Int, signingRow: String) = """

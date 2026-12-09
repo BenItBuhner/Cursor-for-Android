@@ -36,7 +36,7 @@ class ShapeDumpFixtureTest {
         """ and Fold8 Ultra on its list and is rendering""",
         """ app-demo shots on every device; first frames in""",
     )
-    private val github = "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/171\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>"
+    private val github = "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/171\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>"
     private val remark = "Noted; nothing for Bennett in this one."
     private val prompt3 = "I'm in it for all products and renders, by the way. Nothing looks realistic enough yet. Keep on iterating until they are indiscernible from the human eye."
     private val strays = listOf("""{"text":{"content":"Rendering the""", """ Fold8 shots now."}}""")

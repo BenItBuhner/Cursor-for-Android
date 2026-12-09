@@ -62,7 +62,7 @@ class SendFaultsTest {
     private fun sends() = server.requests(Route.CreateRun)
 
     /** The user's machine as `GET /v0/private-workers` lists it while it is reporting to Cursor. */
-    private val bennett = WorkerDto(id = "pw-bennett", name = "bennett", displayName = "bennett", isInUse = false, scope = "personal", userId = 42L)
+    private val dana = WorkerDto(id = "pw-dana", name = "dana", displayName = "dana", isInUse = false, scope = "personal", userId = 42L)
 
     private suspend fun open() {
         rig.agents.refresh()
@@ -296,8 +296,8 @@ class SendFaultsTest {
     // -- a Remote Control chat whose machine is off ---------------------------------------------------------------
 
     private fun addMachineAgent(connected: Boolean) {
-        server.addIdleAgent("bc-m", "On bennett", "run-m", env = AgentEnvDto(type = "machine", name = "bennett#/home/dev/projects/app"))
-        server.fleetWorkers = if (connected) listOf(bennett) else emptyList()
+        server.addIdleAgent("bc-m", "On dana", "run-m", env = AgentEnvDto(type = "machine", name = "dana#/home/dev/projects/app"))
+        server.fleetWorkers = if (connected) listOf(dana) else emptyList()
     }
 
     private suspend fun openMachine() {
@@ -318,7 +318,7 @@ class SendFaultsTest {
         val item = rig.followUps.enqueue("bc-m", "Now the tests")
         rig.awaitUntil { rig.followUps.state("bc-m").value.queue.singleOrNull()?.isHeld == true }
         val held = rig.followUps.state("bc-m").value.queue.single()
-        assertThat(held.holdReason).isEqualTo("bennett isn't connected to Grok Build. Sends when it reconnects")
+        assertThat(held.holdReason).isEqualTo("dana isn't connected to Grok Build. Sends when it reconnects")
         assertThat(held.holdReason).doesNotContain("ate limit")
         assertThat(held.error).isNull()
         // Nothing was sent to a machine that cannot take it: the fleet listing was read, the run request never made.
@@ -333,7 +333,7 @@ class SendFaultsTest {
         assertThat(rig.followUps.state("bc-m").value.queue.single().isHeld).isTrue()
 
         // The machine comes back: the next look finds it, and the message goes by itself, once.
-        server.fleetWorkers = listOf(bennett)
+        server.fleetWorkers = listOf(dana)
         rig.awaitUntil(60_000) { rig.followUps.state("bc-m").value.queue.isEmpty() }
         recording.stop()
         assertThat(machineSends()).hasSize(1)
@@ -354,7 +354,7 @@ class SendFaultsTest {
         rig.followUps.enqueue("bc-m", "Now the tests")
         rig.awaitUntil { rig.followUps.state("bc-m").value.queue.singleOrNull()?.isHeld == true }
         val held = rig.followUps.state("bc-m").value.queue.single()
-        assertThat(held.holdReason).isEqualTo("bennett isn't connected to Grok Build. Sends when it reconnects")
+        assertThat(held.holdReason).isEqualTo("dana isn't connected to Grok Build. Sends when it reconnects")
         assertThat(held.holdReason).doesNotContain("ate limit")
         assertThat(held.serverReason).isEqualTo("The self-hosted worker is not connected.")
         assertThat(machineSends()).hasSize(1)
@@ -372,7 +372,7 @@ class SendFaultsTest {
         val item = rig.followUps.enqueue("bc-m", "Now the tests")
         rig.awaitUntil(60_000) { rig.followUps.state("bc-m").value.queue.singleOrNull()?.error != null }
         val failed = rig.followUps.state("bc-m").value.queue.single()
-        assertThat(failed.error).isEqualTo("bennett isn't connected to Grok Build. Start it, then retry.")
+        assertThat(failed.error).isEqualTo("dana isn't connected to Grok Build. Start it, then retry.")
         assertThat(failed.isHeld).isFalse()
         assertThat(machineSends()).isEmpty()
         val looks = fleetReads().size
@@ -383,7 +383,7 @@ class SendFaultsTest {
         }
 
         // The user switches the machine on and retries: one request, the message filed once.
-        server.fleetWorkers = listOf(bennett)
+        server.fleetWorkers = listOf(dana)
         rig.followUps.retry("bc-m", item.id)
         rig.awaitUntil { rig.followUps.state("bc-m").value.queue.isEmpty() }
         assertThat(machineSends()).hasSize(1)

@@ -35,7 +35,7 @@ class SidebarSearchTest {
             CursorTheme(mode = ThemeMode.Dark) {
                 Sidebar(
                     state = AgentListUiState(hasLoaded = true),
-                    user = CursorUser("key", "bennett@example.com", "Bennett", "Buhner", 1),
+                    user = CursorUser("key", "dana@example.com", "Bennett", "Buhner", 1),
                     isDemo = false,
                     selectedAgentId = null,
                     selectedDestination = null,

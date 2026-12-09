@@ -249,10 +249,10 @@ class VmSectionsTest {
         compose.waitForIdle()
         assertThat(shown("no commits yet")).isTrue()
 
-        state = state.copy(pullRequestCreation = RemoteLoad.Loaded("https://github.com/bennett/cursor-for-android/pull/98"))
+        state = state.copy(pullRequestCreation = RemoteLoad.Loaded("https://github.com/acme/cursor-for-android/pull/98"))
         compose.waitForIdle()
         click("Pull request opened")
-        assertThat(asked).contains("url:https://github.com/bennett/cursor-for-android/pull/98")
+        assertThat(asked).contains("url:https://github.com/acme/cursor-for-android/pull/98")
 
         // Off, with no pull request: nothing to offer, so no section. A chat without a branch: nothing to open one from.
         state = state.copy(capabilities = Capabilities.DOCUMENTED, pullRequestCreation = RemoteLoad.Idle)

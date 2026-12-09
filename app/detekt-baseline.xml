@@ -2305,7 +2305,7 @@
     <ID>MaxLineLength:AccountSimulationTest.kt:AccountSimulationTest$Project</ID>
     <ID>MaxLineLength:AccountSimulationTest.kt:AccountSimulationTest$Project("bc-meter", "Codex Meter", 2, ProjectAppearance("gauge", "cyan"), newProjectFlagOnly = true, ageHours = 400)</ID>
     <ID>MaxLineLength:AccountSimulationTest.kt:AccountSimulationTest$agents.knownRoots.value.firstOrNull { it.id == "bc-emptymeta" }?.let { assertThat(it.record?.describe()).startsWith("project_metadata={} manager_agent_id=- cloud_subagent_parent=- side_chat_parent=- started_as_new_project=false") }</ID>
-    <ID>MaxLineLength:AccountSimulationTest.kt:AccountSimulationTest$all += Chat("bc-codex", "Codex-Poly-Bot Scaling", now - 500 * 3_600_000L, running = true, machine = true, source = AgentSource.EDITOR)</ID>
+    <ID>MaxLineLength:AccountSimulationTest.kt:AccountSimulationTest$all += Chat("bc-codex", "Checkout-Bot Scaling", now - 500 * 3_600_000L, running = true, machine = true, source = AgentSource.EDITOR)</ID>
     <ID>MaxLineLength:AccountSimulationTest.kt:AccountSimulationTest$all += Chat("bc-emptymeta", "Empty project metadata", now - 8 * 3_600_000L, source = AgentSource.EDITOR, emptyMetadata = true)</ID>
     <ID>MaxLineLength:AccountSimulationTest.kt:AccountSimulationTest$all += Chat("bc-market", "Market Opportunities", now - 26 * 3_600_000L, source = AgentSource.SLACK, newProjectFlag = true)</ID>
     <ID>MaxLineLength:AccountSimulationTest.kt:AccountSimulationTest$all += Chat("bc-market-sub1", "Subagent: market sizing", now - 25 * 3_600_000L, source = AgentSource.AS_SUBAGENT_FROM_CLOUD, subagentOf = "bc-market")</ID>
@@ -3582,12 +3582,12 @@
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(20_000) { compose.onAllNodesWithText("cursor-for-android").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(30_000) { compose.onAllNodes(hasContentDescription("Sidebar drawer mid-gesture")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(30_000) { compose.onAllNodes(hasContentDescription("Video: predictive_back_demo.mp4")).fetchSemanticsNodes().isNotEmpty() }</ID>
-    <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(30_000) { compose.onAllNodesWithText("Cesium Revenue Strategy").fetchSemanticsNodes().isNotEmpty() }</ID>
+    <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(30_000) { compose.onAllNodesWithText("Meridian Revenue Strategy").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(30_000) { graph.conversations.state(DemoData.PROJECT_ID).value.items.count { it is ActivityGroup } &gt;= 2 }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$compose.waitUntil(timeoutMillis) { compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$hasScrollToNodeAction() and !hasAnyDescendant(hasText("Projects") or hasText("Pinned") or hasText("Today") or hasText("Yesterday") or hasText("Older"))</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$private</ID>
-    <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$runBlocking { graph.prefs.setComposerDefaults(repoUrl = "https://github.com/bennett/cursor-for-android", ref = "", modelId = null, params = emptyMap()) }</ID>
+    <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$runBlocking { graph.prefs.setComposerDefaults(repoUrl = "https://github.com/acme/cursor-for-android", ref = "", modelId = null, params = emptyMap()) }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$runBlocking { graph.prefs.updateListPreferences { it.copy(sources = SourceFilter.entries.toSet(), statuses = ListPreferences().statuses - StatusFilter.Running, environments = setOf(EnvironmentFilter.Cloud, EnvironmentFilter.Pool)) } }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$runBlocking { graph.prefs.updateListPreferences { it.copy(sources = setOf(SourceFilter.Slack, SourceFilter.Cli, SourceFilter.GrokBot)) } }</ID>
     <ID>MaxLineLength:AppScreenshotTest.kt:AppScreenshotTest$runBlocking { graph.prefs.updateListPreferences { it.copy(statuses = ListPreferences().statuses, environments = EnvironmentFilter.entries.toSet()) } }</ID>
@@ -3940,7 +3940,7 @@
     <ID>MaxLineLength:BetaReopenTest.kt:BetaReopenTest$toolCalls = state.items.filterIsInstance&lt;ActivityGroup&gt;().sumOf { group -&gt; group.steps.count { it is ToolCall } }</ID>
     <ID>MaxLineLength:BetaReopenTest.kt:BetaReopenTest.Shown$/** What a reader checks the chat by: its prompts, its replies, its workers' reports, how many tool calls it shows. */</ID>
     <ID>MaxLineLength:BigProject.kt:BigProject$"&lt;task&gt;\nkind: subagent\nstatus: success\ntask_id: $worker\ntitle: $title\ntool_call_id: toolu_notify_${title.hashCode().toUInt()}\nagent_id: $worker\ndetail: This is the last output of the subagent:\n$detail\nAgent ID: $worker ($title)\n&lt;/task&gt;\n&lt;/system_notification&gt;\n"</ID>
-    <ID>MaxLineLength:BigProject.kt:BigProject$"&lt;timestamp&gt;${Instant.ofEpochMilli(at)}&lt;/timestamp&gt;\n&lt;system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/codex-poly-bot/pull/${40 + i % 30}\" action=\"synchronize\" sender=\"cursor[bot]\"&gt;\nA subscribed pull request was updated.\n&lt;/system_notification&gt;\n"</ID>
+    <ID>MaxLineLength:BigProject.kt:BigProject$"&lt;timestamp&gt;${Instant.ofEpochMilli(at)}&lt;/timestamp&gt;\n&lt;system_notification source=\"github\" pr=\"https://github.com/acme/checkout-bot/pull/${40 + i % 30}\" action=\"synchronize\" sender=\"cursor[bot]\"&gt;\nA subscribed pull request was updated.\n&lt;/system_notification&gt;\n"</ID>
     <ID>MaxLineLength:BigProject.kt:BigProject$"Risk limits tightened: the per-market cap is now 1.5% and the daily loss stop 3%. Two positions were trimmed to fit; the notes carry the before and after."</ID>
     <ID>MaxLineLength:BigProject.kt:BigProject$"The fee work is paused; the order book check is running on the twelve most liquid markets and reports within the hour."</ID>
     <ID>MaxLineLength:BigProject.kt:BigProject$"The paper run is at day four: three positions open, all inside the limits, the largest at 2% of the book. The scanners report the spread steady; nothing needs you today."</ID>
@@ -4175,13 +4175,13 @@
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$?:</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$PoolDto(name = "payments", connectedWorkerCount = 1, inUseWorkerCount = 0, repoOwner = "acme", repoName = "payments-service", repoUrl = "https://github.com/acme/payments-service")</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$Response.error&lt;Unit&gt;("""{"error":{"code":"rate_limited","message":"Slow down."}}""".toResponseBody("application/json".toMediaType()), raw)</ID>
-    <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$WorkerDto(workerId = "5f1c9d2a", name = "bennett", repoOwner = "bennett", repoName = "codex-poly-bot", workspaceRootPath = "/home/dev/projects/codex-poly-bot", userId = 42, scope = "personal")</ID>
+    <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$WorkerDto(workerId = "5f1c9d2a", name = "dana", repoOwner = "acme", repoName = "checkout-bot", workspaceRootPath = "/home/dev/projects/checkout-bot", userId = 42, scope = "personal")</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$WorkerDto(workerId = "9e8d7c6b", name = "Studio.local", repoOwner = "", repoName = "", userId = 42, labels = listOf(WorkerLabelDto("name", "studio")), scope = "personal")</ID>
-    <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$WorkerDto(workerId = "a8574fe8", name = "bennett", isInUse = true, repoOwner = "bennett", repoName = "codex-poly-bot", repoUrl = "https://github.com/bennett/codex-poly-bot", workspaceRootPath = "/home/dev/projects/codex-poly-bot", scope = "personal")</ID>
+    <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$WorkerDto(workerId = "a8574fe8", name = "dana", isInUse = true, repoOwner = "acme", repoName = "checkout-bot", repoUrl = "https://github.com/acme/checkout-bot", workspaceRootPath = "/home/dev/projects/checkout-bot", scope = "personal")</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$WorkerDto(workerId = "b1", name = "devbox", isInUse = false, repoOwner = "acme", repoName = "infra", scope = "personal")</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$api.modelItems = listOf(ModelListItemDto(id = "claude", displayName = "Claude"), ModelListItemDto(id = "gpt", displayName = "GPT"))</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$api.workers = listOf(WorkerDto(name = "studio", displayName = "Studio", isInUse = false, repoName = "app", scope = "personal"))</ID>
-    <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$assertThat(CatalogRepository(session, cache).also { it.loadDevices() }.lastSeenWorker(DeviceTarget.machine("bennett"))?.workerId).isEqualTo("5f1c9d2a")</ID>
+    <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$assertThat(CatalogRepository(session, cache).also { it.loadDevices() }.lastSeenWorker(DeviceTarget.machine("dana"))?.workerId).isEqualTo("5f1c9d2a")</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$assertThat(catalog.loadDevices(force = true).getOrThrow().map { it.target }).containsExactly(DeviceTarget.machine("devbox"))</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$assertThat(catalog.loadDevices(force = true).getOrThrow().map { it.target }).containsExactly(DeviceTarget.machine("studio"))</ID>
     <ID>MaxLineLength:CatalogRepositoryTest.kt:CatalogRepositoryTest$assertThat(catalog.loadRepositories().exceptionOrNull()!!.userMessage()).isEqualTo("Rate limited by Grok Build: Grok Build allows one repository refresh a minute. Try again in a moment.")</ID>
@@ -6215,7 +6215,7 @@
     <ID>MaxLineLength:CoordinatorWireShapesTest.kt:CoordinatorWireShapesTest$assertThat(call.payload).isEqualTo(ToolPayload.CoordinatorMessage("![The board after the merge](https://cursor.com/agents/bc-demo/artifacts/board.png)", messageId = "msg_01R9x"))</ID>
     <ID>MaxLineLength:CoordinatorWireShapesTest.kt:CoordinatorWireShapesTest$assertThat(calls.getValue("c1").argKeys).containsExactly("toolCallId", "agentId", "message", "delivery", "title").inOrder()</ID>
     <ID>MaxLineLength:CoordinatorWireShapesTest.kt:CoordinatorWireShapesTest$assertThat(status.workers.map { it.name }).containsExactly("Land merge train and prep release", "Build Projects under Extended mode").inOrder()</ID>
-    <ID>MaxLineLength:CoordinatorWireShapesTest.kt:CoordinatorWireShapesTest$assertThat(status.workers.map { it.prUrl }).containsExactly("https://github.com/BenItBuhner/cursor-for-android/pull/117", null).inOrder()</ID>
+    <ID>MaxLineLength:CoordinatorWireShapesTest.kt:CoordinatorWireShapesTest$assertThat(status.workers.map { it.prUrl }).containsExactly("https://github.com/acme/cursor-for-android/pull/117", null).inOrder()</ID>
     <ID>MaxLineLength:CoordinatorWireShapesTest.kt:CoordinatorWireShapesTest$private fun calls(items: List&lt;TimelineItem&gt;): Map&lt;String, ToolCall&gt;</ID>
     <ID>MaxLineLength:CoordinatorWireShapesTest.kt:CoordinatorWireShapesTest$private val second = "The missing-Projects regression is routed as urgent to the Projects worker while 0.3.4 finishes cutting; Bennett has both tracks, and the board reflects them. 0.3.5 follows the fix."</ID>
     <ID>MaxLineLength:CoordinatorWireShapesTest.kt:CoordinatorWireShapesTest$private val update = "The keyboard worker merged #113 with four root causes fixed against the Gboard reference; **v0.3.4** is being cut from it, Bennett has the explanation plus the note that his recording was the reference app, and the board is updated."</ID>
@@ -6259,7 +6259,7 @@
     <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$.</ID>
     <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$assertThat(encode(request.copy(ref = ""))).contains(""""repos":[{"url":"https://github.com/your-org/your-repo"}]""")</ID>
     <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$private fun encode(request: LaunchRequest): String</ID>
-    <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$val machine = encode(request.copy(env = DeviceTarget.machine("bennett#/home/dev/app"), repoUrl = null, ref = null))</ID>
+    <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$val machine = encode(request.copy(env = DeviceTarget.machine("dana#/home/dev/app"), repoUrl = null, ref = null))</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:*</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:/** The on-demand sentence the create endpoint uses for the billing mismatch above, as opposed to a limit that was actually spent. */</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:AuthInterceptor$if (original.header("Authorization") == null &amp;&amp; !key.isNullOrBlank()) header("Authorization", "Bearer $key")</ID>
@@ -6535,7 +6535,7 @@
     <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$Outcome</ID>
     <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$emit(tool("g2", "grep", "running", "pattern" to prompt.split(" ").firstOrNull { it.length &gt; 4 }.orEmpty().ifBlank { "TODO" }))</ID>
     <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$emit(tool("k${i + 1}", "run_terminal_cmd", "running", "command" to "redis-cli LLEN catchup:queue"))</ID>
-    <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$emit(tool("k1", "run_terminal_cmd", "running", "command" to "kubectl scale deploy/poly-bot --replicas=12"))</ID>
+    <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$emit(tool("k1", "run_terminal_cmd", "running", "command" to "kubectl scale deploy/checkout-bot --replicas=12"))</ID>
     <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$emit(tool("m1", "task", "running", "subagent_type" to "generalPurpose", "description" to "Implement: $task"))</ID>
     <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$emit(tool("m2", "task", "completed", "subagent_type" to "explore", "description" to "Find the tests that cover it"))</ID>
     <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$emit(tool("m2", "task", "running", "subagent_type" to "explore", "description" to "Find the tests that cover it"))</ID>
@@ -6552,10 +6552,10 @@
     <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$think("Multitask mode: split \"$task\" into independent pieces and hand each to its own subagent so they run in parallel instead of queueing.")</ID>
     <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$think("One down, and it confirmed the thing I was hoping for: the first-party agent is pure BYOK with costUsd null everywhere, and the only hosted inference surface is a stateless CORS relay on Vercel.")</ID>
     <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$think("The arm rig uses linear blend skinning with four influences; muscle bulge needs corrective shapes or a dual-quaternion pass.")</ID>
-    <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$think("This is more of a strategic assessment request than a code change, so I should focus on understanding Cesium's actual architecture, features, cloud dependencies like Convex and Clerk, licensing, and any existing monetization hooks before I can give a useful answer. I'll dispatch a couple of parallel explore subagents alongside direct reads of key files like README, LICENSE, and package.json.")</ID>
-    <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$type("Hell yes, this is the kind of question I love sinking my teeth into. But I refuse to hand you generic \"open-core + SaaS\" slop without actually knowing what Cesium is made of. Let me tear through the repo first so the strategy is grounded in what you've actually built.\n\n")</ID>
-    <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$type("Repo's telling me a LOT already: AGPL-3.0 on the whole thing, a live Convex + Clerk production cloud (`cesium.techlitnow.com`), self-hosted engines paired over an Upstash-backed rendezvous registry, tunnels piggybacking on free `localhost.run` / Cloudflare quick tunnels, GitHub Codespaces as a disposable engine host, and a first-party agent that is pure BYOK plus ChatGPT/SuperGrok subscription OAuth. Zero billing, zero metering so far, which is exactly the blank canvas I want.\n\nI've got three explorers finishing the inventory of the cloud layer, the inference/cost surfaces, and the distribution/team surfaces. The moment they report back I'll assemble the full monetization teardown for you.")</ID>
-    <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$val closing = "\n\nOne down, and it confirmed the thing I was hoping for: the first-party agent is pure BYOK with `costUsd: null` everywhere, and the only \"hosted\" inference surface is a stateless CORS relay on Vercel. That means the subsidized-inference lever is wide open, and the env bootstrap (`CESIUM_BASE_URL` / `CESIUM_PROVIDER_ID`) is already the exact seam where a Cesium-operated gateway would plug in.\n\n**The teardown**\n\n1. **Hosted control plane as the paid tier.** Keep the engine and client AGPL, charge for the Convex + Clerk cloud: pairing, sync, history. Free tier caps at 1 engine and 7 days of history.\n2. **Metered subsidized inference.** Ship a Cesium gateway behind `CESIUM_BASE_URL` with included credits per seat; BYOK stays free forever so the community never feels held hostage.\n3. **Transcription minutes** as the cleanest usage meter: predictable COGS, obviously valuable, trivially enforced server-side.\n4. **Team surfaces** (shared engines, SSO, audit log) at a per-seat price for the people who already pay for Codespaces."</ID>
+    <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$think("This is more of a strategic assessment request than a code change, so I should focus on understanding Meridian's actual architecture, features, cloud dependencies like Convex and Clerk, licensing, and any existing monetization hooks before I can give a useful answer. I'll dispatch a couple of parallel explore subagents alongside direct reads of key files like README, LICENSE, and package.json.")</ID>
+    <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$type("Hell yes, this is the kind of question I love sinking my teeth into. But I refuse to hand you generic \"open-core + SaaS\" slop without actually knowing what Meridian is made of. Let me tear through the repo first so the strategy is grounded in what you've actually built.\n\n")</ID>
+    <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$type("Repo's telling me a LOT already: AGPL-3.0 on the whole thing, a live Convex + Clerk production cloud (`meridian.acme.dev`), self-hosted engines paired over an Upstash-backed rendezvous registry, tunnels piggybacking on free `localhost.run` / Cloudflare quick tunnels, GitHub Codespaces as a disposable engine host, and a first-party agent that is pure BYOK plus ChatGPT/SuperGrok subscription OAuth. Zero billing, zero metering so far, which is exactly the blank canvas I want.\n\nI've got three explorers finishing the inventory of the cloud layer, the inference/cost surfaces, and the distribution/team surfaces. The moment they report back I'll assemble the full monetization teardown for you.")</ID>
+    <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$val closing = "\n\nOne down, and it confirmed the thing I was hoping for: the first-party agent is pure BYOK with `costUsd: null` everywhere, and the only \"hosted\" inference surface is a stateless CORS relay on Vercel. That means the subsidized-inference lever is wide open, and the env bootstrap (`CESIUM_BASE_URL` / `CESIUM_PROVIDER_ID`) is already the exact seam where a Meridian-operated gateway would plug in.\n\n**The teardown**\n\n1. **Hosted control plane as the paid tier.** Keep the engine and client AGPL, charge for the Convex + Clerk cloud: pairing, sync, history. Free tier caps at 1 engine and 7 days of history.\n2. **Metered subsidized inference.** Ship a Meridian gateway behind `CESIUM_BASE_URL` with included credits per seat; BYOK stays free forever so the community never feels held hostage.\n3. **Transcription minutes** as the cleanest usage meter: predictable COGS, obviously valuable, trivially enforced server-side.\n4. **Team surfaces** (shared engines, SSO, audit log) at a per-seat price for the people who already pay for Codespaces."</ID>
     <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$val git = outcome.branch?.let { RunGitDto(listOf(RunGitBranchDto(repoUrl = "github.com/demo/repo", branch = it, prUrl = outcome.prUrl))) }</ID>
     <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$val text = "**Plan**\n\n1. Audit the current implementation and list the touch points.\n2. Introduce the change behind a flag.\n3. Add tests and a rollout note.\n\nReply with follow-up instructions and I'll switch to agent mode to implement it."</ID>
     <ID>MaxLineLength:DemoBackend.kt:DemoRunStreamer$val text = "Backlog drained in 4m 12s with 12 workers (peak 601,635 events, 519 events/s sustained). The MM2 pre-registration is recorded in `/tmp/catchup/cf2-pre.json`. Leaving the fleet at 12 until the evening spike passes."</ID>
@@ -6624,11 +6624,11 @@
     <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Explore how the ${Brand.name} CLI resumes cloud agents and summarize the flags worth mirroring in the app."</ID>
     <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Handle Stripe's checkout.session.completed and invoice.paid webhooks, verify the signatures and record each payment against the account."</ID>
     <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Overhaul the house environment: modular rooms, baked lighting, and a day/night cycle. Open a PR when done."</ID>
-    <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Record the MM2 pre-registration; then scale the poly-bot fleet to 12 workers and verify the catch-up job drains the backlog under 5 minutes."</ID>
+    <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Record the MM2 pre-registration; then scale the checkout-bot fleet to 12 workers and verify the catch-up job drains the backlog under 5 minutes."</ID>
     <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Research how a metering + billing pipeline would attach to the current Convex/Clerk cloud layer and scaffold the entry points."</ID>
     <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Set up a simulation environment for the fruit fly connectome dataset with a Gymnasium-compatible interface."</ID>
-    <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Take the Cesium billing launch from the metering scaffold to a shippable release: usage aggregation, Stripe checkout and webhooks, the pricing page and a rollout plan. Keep the PRs small and tell me when something needs a decision."</ID>
-    <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Theorize and strategize as to how we could monetize this as an open-source tool. I am thinking infrastructure, account limitations for servers, potential subsidized LLM usage for the first-party Cesium agent and transcription, and more.\n\nNot quite sure though. Pick this apart so we can make it maximally incentivizing to pay for this and to simultaneously get us a good ROI please."</ID>
+    <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Take the Meridian billing launch from the metering scaffold to a shippable release: usage aggregation, Stripe checkout and webhooks, the pricing page and a rollout plan. Keep the PRs small and tell me when something needs a decision."</ID>
+    <ID>MaxLineLength:DemoData.kt:DemoData$prompt = "Theorize and strategize as to how we could monetize this as an open-source tool. I am thinking infrastructure, account limitations for servers, potential subsidized LLM usage for the first-party Meridian agent and transcription, and more.\n\nNot quite sure though. Pick this apart so we can make it maximally incentivizing to pay for this and to simultaneously get us a good ROI please."</ID>
     <ID>MaxLineLength:DemoData.kt:DemoData$read("app/src/main/java/com/cursorforandroid/ui/compose/NewAgentViewModel.kt")</ID>
     <ID>MaxLineLength:DemoData.kt:DemoData$read("convex/schema.ts")</ID>
     <ID>MaxLineLength:DemoData.kt:DemoData$read("convex/usage.ts")</ID>
@@ -6697,7 +6697,7 @@
     <ID>MaxLineLength:DemoPaceTest.kt:DemoPaceTest$val subagents = calls.filter { it.second.name == "task" &amp;&amp; it.second.status == "completed" }.map { took.getValue(it.second.callId) }</ID>
     <ID>MaxLineLength:DemoPaceTest.kt:DemoPaceTest$val took = calls.filter { it.second.status == "completed" }.associate { it.second.callId to it.first - started.getValue(it.second.callId) }</ID>
     <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$"Turn $turn: worker ${(turn % 150) + 1} reported progress; the next shard is assigned and the Project remains on plan."</ID>
-    <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$DemoData.Step.Call("createAgent", """{"title": ${json("Render kitchen v2 shard R6-${t}of2")}, "message": "Render the shard and open a PR.", "repo": "BenItBuhner/revenue-scaling-pipeline"}""", """{"agentId": ${json(worker(t))}, "toolCallId": "toolu_create_$t"}""")</ID>
+    <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$DemoData.Step.Call("createAgent", """{"title": ${json("Render kitchen v2 shard R6-${t}of2")}, "message": "Render the shard and open a PR.", "repo": "acme/revenue-pipeline"}""", """{"agentId": ${json(worker(t))}, "toolCallId": "toolu_create_$t"}""")</ID>
     <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$DemoData.Step.Call("sendToAgent", """{"agentId": ${json(worker(t))}, "message": "Start with the kitchen shard.", "delivery": "queue"}""", """{"success": {"workerBcId": ${json(worker(t))}, "deliveredAs": "queue"}}""")</ID>
     <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$add(DemoData.Step.Call("getAgentStatus", "{}", """{"success": {"workers": [{"bcId": ${json(worker(t))}, "name": "Render shard", "lifecycle": "RUNNING"}, {"bcId": ${json(worker(t + 1))}, "name": "Slice cutter", "lifecycle": "FINISHED"}]}}"""))</ID>
     <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$id = COORDINATOR_ID</ID>
@@ -6713,7 +6713,7 @@
     <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$read(t, 1, 4_000)</ID>
     <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$read(t, 1, 6_000)</ID>
     <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$replies = if (running) emptyList() else listOf("Shard $ordinal is complete; checks passed and the branch is ready.")</ID>
-    <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$replies = listOf("Bennett wants the render pipeline redone around reorderable slices; the shard workers can take that in parallel.")</ID>
+    <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$replies = listOf("Dana wants the render pipeline redone around reorderable slices; the shard workers can take that in parallel.")</ID>
     <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$replies = listOf("Logged; [Render shard](${worker(t)}) is on its next shard and the slice cutter has the reorder table.")</ID>
     <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$replies = listOf("Refactored module $t.\n\n- `File1.kt`: split the class\n- `File2.kt`: moved the helper\n\n```kotlin\nval x = $t\n```")</ID>
     <ID>MaxLineLength:DemoPerfSeeds.kt:DemoPerfSeeds$return "&lt;timestamp&gt;Saturday, Sep 12, 2026, 11:05 PM (UTC)&lt;/timestamp&gt;\n&lt;system_notification&gt;\nThe following task has finished. If you were already aware, ignore this notification and do not restate prior responses.\n\n&lt;task&gt;\nkind: subagent\nstatus: success\ntask_id: ${worker(t)}\ntitle: Render shard R6-${t}of2 &amp;amp; slice cut\ntool_call_id: toolu_01CR$t\nagent_id: ${worker(t)}\ndetail: This is the last output of the subagent:\n\n$detail\n\nAgent ID: ${worker(t)} (can be used with the `resume` parameter to send a follow-up)\n&lt;/task&gt;\n&lt;/system_notification&gt;\n&lt;user_query&gt;$query&lt;/user_query&gt;"</ID>
@@ -6725,12 +6725,12 @@
     <ID>MaxLineLength:DemoReview.kt:DemoReview$ChangedFile("scheduler/jobs.yaml", ChangedFileStatus.Modified, 57, 0, patch = "@@ -40,3 +40,6 @@ jobs:\n ingest:\n cron: \"0 1 * * *\"\n+ revenue_pipeline:\n+ cron: \"15 2 * * *\"\n+ after: ingest")</ID>
     <ID>MaxLineLength:DemoReview.kt:DemoReview$CheckRun("dry-run report", CheckStatus.Completed, if (state == PullRequestState.Draft) CheckConclusion.Failure else CheckConclusion.Success, source = "GitHub Actions")</ID>
     <ID>MaxLineLength:DemoReview.kt:DemoReview$CheckRun("pytest", CheckStatus.Completed, CheckConclusion.Success, source = "GitHub Actions", startedAtMillis = now - 4 * hour, completedAtMillis = now - 4 * hour + 6 * 60_000L)</ID>
-    <ID>MaxLineLength:DemoReview.kt:DemoReview$ReviewComment(1, "bennett", "Does `to_pandas()` keep the region order the legacy CSV had? The chart downstream assumes it.", now - 5 * hour)</ID>
+    <ID>MaxLineLength:DemoReview.kt:DemoReview$ReviewComment(1, "dana", "Does `to_pandas()` keep the region order the legacy CSV had? The chart downstream assumes it.", now - 5 * hour)</ID>
     <ID>MaxLineLength:DemoReview.kt:DemoReview$ReviewComment(2, "cursor[bot]", "It does not; I sort by region explicitly in the follow-up commit.", now - 4 * hour)</ID>
     <ID>MaxLineLength:DemoReview.kt:DemoReview$patch = "@@ -0,0 +1,12 @@\n+\"\"\"Aggregates settled revenue by region for the nightly report.\"\"\"\n+import polars as pl\n+\n+from pipeline.ingest import settled_orders\n+\n+\n+def run(day: str) -&gt; pl.DataFrame:\n+ orders = settled_orders(day)\n+ return (\n+ orders.group_by(\"region\")\n+ .agg(pl.col(\"amount_usd\").sum().alias(\"revenue_usd\"))\n+ )"</ID>
     <ID>MaxLineLength:DemoReview.kt:DemoReview$patch = "@@ -18,9 +18,8 @@ def build(day: str) -&gt; Report:\n- revenue = pd.read_csv(LEGACY_CSV.format(day=day))\n- revenue = revenue.groupby(\"region\").sum()\n+ revenue = revenue_pipeline.run(day).to_pandas().set_index(\"region\")\n sections.append(RevenueSection(revenue))"</ID>
-    <ID>MaxLineLength:DemoReview.kt:DemoReview$val reviews = listOf(Review(1, "bennett", if (state == PullRequestState.Merged) ReviewVerdict.Approved else ReviewVerdict.Commented, "One question inline, otherwise this reads well.", now - 5 * hour))</ID>
-    <ID>MaxLineLength:DemoStores.kt:DemoStores$"handoff/cesium.md" to DemoFile(5 * DAY, "# Handoff: Cesium\n\nWhere the billing launch stood when the last session ended: webhooks verified, proration undecided.")</ID>
+    <ID>MaxLineLength:DemoReview.kt:DemoReview$val reviews = listOf(Review(1, "dana", if (state == PullRequestState.Merged) ReviewVerdict.Approved else ReviewVerdict.Commented, "One question inline, otherwise this reads well.", now - 5 * hour))</ID>
+    <ID>MaxLineLength:DemoStores.kt:DemoStores$"handoff/meridian.md" to DemoFile(5 * DAY, "# Handoff: Meridian\n\nWhere the billing launch stood when the last session ended: webhooks verified, proration undecided.")</ID>
     <ID>MaxLineLength:DemoStores.kt:DemoStores$"internal/reference/web-project-ui.md" to DemoFile(26 * HOUR, "# Web Project UI reference\n\nSix captures of cursor.com's Projects UI; see the parity spec under docs/.")</ID>
     <ID>MaxLineLength:DemoStores.kt:DemoStores$/** A beat of latency off the main thread, as the demo backend's reads have, so the tabs show their loading states. */</ID>
     <ID>MaxLineLength:DemoStores.kt:DemoStores$entries += ContextEntry(path, isDirectory = false, sizeBytes = file.sizeBytes, updatedAtMillis = now - file.ageMillis)</ID>
@@ -6994,7 +6994,7 @@
     <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$assertThat(EventLine.of(notice("8", "Slack notification", "Bennett: ship it"))).isEqualTo(EventLine(EventLine.Source.Other, "Bennett: ship it", "Slack", null))</ID>
     <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$assertThat(EventLine.of(notice("9", "System notification", "The user paused the goal."))).isEqualTo(EventLine(EventLine.Source.Other, "The user paused the goal.", null, null))</ID>
     <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$assertThat(EventLine.of(notice("9", "System notification", "The user paused the goal.")).text).isEqualTo("The user paused the goal.")</ID>
-    <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$assertThat(group.events[1].notification.body).contains("https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/64")</ID>
+    <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$assertThat(group.events[1].notification.body).contains("https://github.com/acme/revenue-pipeline/pull/64")</ID>
     <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$fun</ID>
     <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$listOf(ToolCall("$id-call", ToolNames.USER_MESSAGE_TOOL, ToolKind.Coordinator, ToolCall.STATUS_COMPLETED, "", payload = ToolPayload.CoordinatorMessage(text)))</ID>
     <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$private</ID>
@@ -7045,7 +7045,7 @@
     <ID>MaxLineLength:EventRowsTest.kt:EventRowsTest$compose.onNodeWithContentDescription("Subagent Price the maker rebate tiers, Stopped with error").assertIsDisplayed()</ID>
     <ID>MaxLineLength:EventRowsTest.kt:EventRowsTest$compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("event-row")).fetchSemanticsNodes().size == group.events.size }</ID>
     <ID>MaxLineLength:EventRowsTest.kt:EventRowsTest$compose.waitUntil(5_000) { compose.onAllNodesWithText("The rebate endpoint returned 403", substring = true).fetchSemanticsNodes().isNotEmpty() }</ID>
-    <ID>MaxLineLength:EventRowsTest.kt:EventRowsTest$compose.waitUntil(5_000) { compose.onAllNodesWithText("https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/64", substring = true).fetchSemanticsNodes().isNotEmpty() }</ID>
+    <ID>MaxLineLength:EventRowsTest.kt:EventRowsTest$compose.waitUntil(5_000) { compose.onAllNodesWithText("https://github.com/acme/revenue-pipeline/pull/64", substring = true).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:EventRowsTest.kt:EventRowsTest$val rows = TranscriptRows.of(CoordinatorTranscript.present(items, coordinatorMode = true), coordinatorMode = true)</ID>
     <ID>MaxLineLength:ExtendedMode.kt:ExtendedMode$/** Runs after the mode has been turned off, and once for an upgraded install: the graph's wipe of the private state. */</ID>
     <ID>MaxLineLength:ExtendedMode.kt:ExtendedMode$/** Runs after the mode has been turned on: the graph starts what the private calls add (a pin sync, the picture). */</ID>
@@ -7837,12 +7837,12 @@
     <ID>MaxLineLength:GitHubReleases.kt:ReleaseCatalog$checksumsUrl = dto.assets.firstOrNull { it.name.equals(CHECKSUMS_ASSET, ignoreCase = true) }?.browserDownloadUrl</ID>
     <ID>MaxLineLength:GitHubReleases.kt:ReleaseCatalog$fun</ID>
     <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(first.releases.map { it.tagName }).containsExactly("v0.3.0-rc.1", "v0.3.0", "screenshots-2026-09", "v0.2.0", "v0.1.1", "v0.1.0").inOrder()</ID>
-    <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(request.path).isEqualTo("/repos/BenItBuhner/cursor-for-android/releases/tags/${WhatsNewFixtures.TAG}")</ID>
+    <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(request.path).isEqualTo("/repos/acme/cursor-for-android/releases/tags/${WhatsNewFixtures.TAG}")</ID>
     <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(runCatching { client.listReleases(null) }.exceptionOrNull()).isInstanceOf(UpdateCheckException::class.java)</ID>
     <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(runCatching { client.releaseByTag(WhatsNewFixtures.TAG) }.exceptionOrNull()!!.message).contains("couldn't read")</ID>
     <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(runCatching { client.releaseByTag(WhatsNewFixtures.TAG) }.exceptionOrNull()!!.message).contains("error (500)")</ID>
     <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(runCatching { client.releaseByTag(WhatsNewFixtures.TAG) }.exceptionOrNull()).isInstanceOf(UpdateCheckException::class.java)</ID>
-    <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(server.takeRequest().path).isEqualTo("/repos/BenItBuhner/cursor-for-android/releases/tags/v0.3.38-dev.4+gabc1234")</ID>
+    <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(server.takeRequest().path).isEqualTo("/repos/acme/cursor-for-android/releases/tags/v0.3.38-dev.4+gabc1234")</ID>
     <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(sha256).isEqualTo(MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) })</ID>
     <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$client.download(server.url("/dl").toString(), target, expectedBytes = GitHubReleasesClient.MAX_APK_BYTES + 1)</ID>
     <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$fun</ID>
@@ -8369,7 +8369,7 @@
     <ID>MaxLineLength:InjectedTurnsTest.kt:InjectedTurnsTest$assertThat(injected.items.map { it::class.simpleName }).containsExactly("SystemNotification", "UserMessage").inOrder()</ID>
     <ID>MaxLineLength:InjectedTurnsTest.kt:InjectedTurnsTest$assertThat(injected.prompt!!.text).isEqualTo("Hold the release until I've checked the keyboard fix on my phone.")</ID>
     <ID>MaxLineLength:InjectedTurnsTest.kt:InjectedTurnsTest$assertThat(row.body).isEqualTo("The merge train landed: #113 merged, v0.3.4 tagged, main bumped to 0.3.5. Release notes are in the PR body.")</ID>
-    <ID>MaxLineLength:InjectedTurnsTest.kt:InjectedTurnsTest$assertThat(synced.body).isEqualTo("A subscribed pull request changed. Use the linked PR for details if needed.\n\nhttps://github.com/BenItBuhner/cursor-for-android/pull/59")</ID>
+    <ID>MaxLineLength:InjectedTurnsTest.kt:InjectedTurnsTest$assertThat(synced.body).isEqualTo("A subscribed pull request changed. Use the linked PR for details if needed.\n\nhttps://github.com/acme/cursor-for-android/pull/59")</ID>
     <ID>MaxLineLength:InjectedTurnsTest.kt:InjectedTurnsTest$private fun parse(name: String)</ID>
     <ID>MaxLineLength:InjectedTurnsTest.kt:InjectedTurnsTest$val newer = "Perform any necessary follow-up actions in response to the subagent completion above. If no follow-up work is needed, no further action is required. If you mention an agent or subagent in your response, link it with the `[Name](id)` Don't use generic label such as `[agent]`, `[worker]`, or `[subagent]`. Don't repeat the same confirmation every time."</ID>
     <ID>MaxLineLength:InjectedTurnsTest.kt:InjectedTurnsTest$val older = "The beginning of the above subagent result is already visible to the user. Perform any follow-up actions (if needed). DO NOT regurgitate or reiterate its result unless asked."</ID>
@@ -8704,7 +8704,7 @@
     <ID>MaxLineLength:LiveNotificationRendererTest.kt:LiveNotificationRendererTest$assertThat(n.bigText()).isEqualTo("+80 \u2212230 \u00B7 3 Files\nRestyled the quick action pills and tightened their press states.")</ID>
     <ID>MaxLineLength:LiveNotificationRendererTest.kt:LiveNotificationRendererTest$assertThat(n.bigText()).isEqualTo("Worked 3m 5s\nRe-recorded the 7 affected screenshots; see before/after for the diff.")</ID>
     <ID>MaxLineLength:LiveNotificationRendererTest.kt:LiveNotificationRendererTest$private</ID>
-    <ID>MaxLineLength:LiveNotificationRendererTest.kt:LiveNotificationRendererTest$running("bc-3", "Codex-Poly-Bot Scaling", activity = RunDigest.Activity("Running", "redis-cli LLEN catchup:queue"))</ID>
+    <ID>MaxLineLength:LiveNotificationRendererTest.kt:LiveNotificationRendererTest$running("bc-3", "Checkout-Bot Scaling", activity = RunDigest.Activity("Running", "redis-cli LLEN catchup:queue"))</ID>
     <ID>MaxLineLength:LiveNotificationRendererTest.kt:LiveNotificationRendererTest$summary = "Restyled the quick action pills and tightened their press states.\n\nMore detail below."</ID>
     <ID>MaxLineLength:LiveNotificationRendererTest.kt:LiveNotificationRendererTest$val captioned = LiveNotificationRenderer.finished(context, run.copy(summary = "&lt;img alt=\"Proof\" src=\"/opt/cursor/artifacts/proof.png\" /&gt;"))</ID>
     <ID>MaxLineLength:LiveNotificationRendererTest.kt:LiveNotificationRendererTest$val failed = LiveNotificationRenderer.finished(context, finished(status = RunStatus.ERROR, digest = RunDigest()))</ID>
@@ -8722,7 +8722,7 @@
     <ID>MaxLineLength:LiveNotificationService.kt:LiveNotificationService$val foreground = runCatching { ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) }.getOrDefault(false)</ID>
     <ID>MaxLineLength:LiveNotificationService.kt:LiveNotificationService.Companion$/** True from a successful `startForeground` until the service is destroyed: whether the live notification is being kept. */</ID>
     <ID>MaxLineLength:LiveNotificationServiceTest.kt:LiveNotificationServiceTest$// Android 15 ends a dataSync service six hours after the app was last in front; the runs keep going in the cloud.</ID>
-    <ID>MaxLineLength:LiveNotificationServiceTest.kt:LiveNotificationServiceTest$assertThat(finished.map { it.title() }).containsExactly("Codex-Poly-Bot Scaling", "Cesium Revenue Strategy", "Hyper-realistic human limbs")</ID>
+    <ID>MaxLineLength:LiveNotificationServiceTest.kt:LiveNotificationServiceTest$assertThat(finished.map { it.title() }).containsExactly("Checkout-Bot Scaling", "Meridian Revenue Strategy", "Hyper-realistic human limbs")</ID>
     <ID>MaxLineLength:LiveNotificationServiceTest.kt:LiveNotificationServiceTest$assertThat(graph.agents.state.value.agents.first { it.name == "Hyper-realistic human limbs" }.branchName).isEqualTo("cursor/limb-rigging-3e4f")</ID>
     <ID>MaxLineLength:LiveNotificationServiceTest.kt:LiveNotificationServiceTest$awaitOnMain(90_000) { manager.allNotifications.count { it.channelId == LiveNotifications.CHANNEL_FINISHED } == 3 }</ID>
     <ID>MaxLineLength:LiveNotificationServiceTest.kt:LiveNotificationServiceTest$shadowOf(controller.get()).setThrowInStartForeground(ForegroundServiceStartNotAllowedException("started from the background"))</ID>
@@ -8887,15 +8887,15 @@
     <ID>MaxLineLength:LiveRunSaveRestoreTest.kt:LiveRunSaveRestoreTest$put("todos", JsonArray(items.map { (todo, state) -&gt; buildJsonObject { put("id", todo); put("content", "Do $todo"); put("status", state) } }))</ID>
     <ID>MaxLineLength:LiveRunSaveRestoreTest.kt:LiveRunSaveRestoreTest$val resumed = live().also { it.restore(CursorJson.decodeFromString(TimelineBuilder.LiveRun.Saved.serializer(), onDisk)) }</ID>
     <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$agents = AgentRepository(session, prefs, attachments, AgentListCache(disk.child("agents")), scope, persistDelayMs = 10)</ID>
-    <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$agents.applyAccountSnapshots(listOf(ComposerSnapshot(agentId, name = "Codex-Poly-Bot Scaling", archived = false, status = RunStatus.RUNNING)))</ID>
+    <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$agents.applyAccountSnapshots(listOf(ComposerSnapshot(agentId, name = "Checkout-Bot Scaling", archived = false, status = RunStatus.RUNNING)))</ID>
     <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$agents.patch(agentId) { it.copy(runStatus = RunStatus.CANCELLED, lifecycle = com.cursorforandroid.domain.AgentLifecycle.IDLE) }</ID>
-    <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$api.agents[agentId] = com.cursorforandroid.data.api.dto.AgentDto(id = agentId, name = "Codex-Poly-Bot Scaling", status = "ACTIVE", createdAt = iso(now - 3_600_000), updatedAt = iso(now), latestRunId = null, env = AgentEnvDto(type = "machine", name = "bennett"))</ID>
+    <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$api.agents[agentId] = com.cursorforandroid.data.api.dto.AgentDto(id = agentId, name = "Checkout-Bot Scaling", status = "ACTIVE", createdAt = iso(now - 3_600_000), updatedAt = iso(now), latestRunId = null, env = AgentEnvDto(type = "machine", name = "dana"))</ID>
     <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$api.runs["run-a"] = api.runs.getValue("run-a").copy(status = "CANCELLED", updatedAt = iso(now), durationMs = 30_000)</ID>
     <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$api.runs["run-b"] = RunDto(id = "run-b", agentId = agentId, status = "RUNNING", createdAt = iso(now + 1_000), updatedAt = iso(now + 1_000))</ID>
     <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$api.runs[runId] = RunDto(id = runId, agentId = agentId, status = "RUNNING", createdAt = iso(now), updatedAt = iso(now))</ID>
     <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$api.transcripts[agentId] = listOf(com.cursorforandroid.data.api.dto.V0ConversationMessageDto("m1", "user_message", "Get us there."))</ID>
     <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$api.transcripts[agentId] = listOf(com.cursorforandroid.data.api.dto.V0ConversationMessageDto("m1", "user_message", "Scale the recorders."))</ID>
-    <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$api.v0[agentId] = com.cursorforandroid.data.api.dto.V0AgentDto(id = agentId, name = "Codex-Poly-Bot Scaling", status = "RUNNING")</ID>
+    <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$api.v0[agentId] = com.cursorforandroid.data.api.dto.V0AgentDto(id = agentId, name = "Checkout-Bot Scaling", status = "RUNNING")</ID>
     <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$awaitUntil { !conversations.state(agentId).value.isLoading &amp;&amp; conversations.state(agentId).value.items.isNotEmpty() }</ID>
     <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$awaitUntil { conversations.state(agentId).value.items.filterIsInstance&lt;com.cursorforandroid.domain.AssistantMessage&gt;().any { it.markdown.contains("On it.") } }</ID>
     <ID>MaxLineLength:LiveStatusTruthTest.kt:LiveStatusTruthTest$awaitUntil(30_000) { conversations.state(agentId).value.isStreaming &amp;&amp; conversations.state(agentId).value.activeRunId == "run-b" }</ID>
@@ -9236,12 +9236,12 @@
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineFleetServer$val url = ((json["repos"] as? JsonArray)?.firstOrNull() as? JsonObject)?.get("url")?.let { (it as JsonPrimitive).content }</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineFleetServer.Companion$const val OTHER_REPOSITORY = "This machine is registered for a different repository. Start the worker in a checkout of the target repo first."</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$""""env":{"type":"machine","name":"devbox"},"repos":[{"url":"https://github.com/acme/payments-service"}]}"""</ID>
-    <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$"The source control provider for repository bennett/codex-poly-bot is not connected to Grok Build. Connect it and try again.\n"</ID>
+    <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$"The source control provider for repository acme/checkout-bot is not connected to Grok Build. Connect it and try again.\n"</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$// Robolectric's preferences and files outlive a test: nothing of the one before is this one's last launch or draft.</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$assertThat(sent()).isEqualTo(json("""{"prompt":{"text":"Sketch a CLI"},"agentId":"$id","env":{"type":"machine","name":"scratch-box"}}"""))</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/acme/payments-service"}]"""))</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/acme/web"}]"""))</ID>
-    <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/bennett/codex-poly-bot"}]"""))</ID>
+    <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/acme/checkout-bot"}]"""))</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$graph = AppGraph(ApplicationProvider.getApplicationContext&lt;Context&gt;(), real = CursorBackend(api, FakeRunStreamer(), isDemo = false))</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$graph.prefs.setComposerDefaults(repoUrl = "https://github.com/acme/web", ref = "", modelId = null, params = emptyMap(), env = DeviceTarget.machine("studio"))</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$json("""{"prompt":{"text":"Add a health check"},"agentId":"$id","repos":[{"url":"https://github.com/acme/web","startingRef":"main"}]}""")</ID>
@@ -9256,14 +9256,14 @@
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$assertThat(before.keys.filter { before[it] != named[it] }).containsExactly("snapshotNameOrId", "devcontainerStartingPoint", "repoUrl")</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$assertThat(body["conversationAction"]!!.jsonObject["userMessageAction"]!!.jsonObject["userMessage"]!!.jsonObject["text"]?.jsonPrimitive?.content).isEqualTo("Dig deep")</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$assertThat(body["devcontainerStartingPoint"]!!.jsonObject["ref"]?.jsonPrimitive?.content).isEqualTo("feature/accuracy")</ID>
-    <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$assertThat(body["devcontainerStartingPoint"]).isEqualTo(MachineFixtures.sentByPr301("bennett")["devcontainerStartingPoint"])</ID>
+    <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$assertThat(body["devcontainerStartingPoint"]).isEqualTo(MachineFixtures.sentByPr301("dana")["devcontainerStartingPoint"])</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$assertThat(body["labels"]!!.jsonArray.map { it.jsonObject["key"]!!.jsonPrimitive.content to it.jsonObject["value"]!!.jsonPrimitive.content })</ID>
-    <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$assertThat(body["privateWorkerOwnerFilter"]).isEqualTo(MachineFixtures.start("bennett")["privateWorkerOwnerFilter"])</ID>
+    <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$assertThat(body["privateWorkerOwnerFilter"]).isEqualTo(MachineFixtures.start("dana")["privateWorkerOwnerFilter"])</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$assertThat(calls.first { it.first.endsWith("/ListEnvironments") }.second).isEqualTo("""{"includeEnvironmentJson":false}""")</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$assertThat(refused.path).isEqualTo("/aiserver.v1.BackgroundComposerService/StartBackgroundComposerFromSnapshot")</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$fun</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$private</ID>
-    <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$private val bennett = MachineWorker(MachineFixtures.BENNETT_WORKER, "bennett", "bennett/codex-poly-bot", MachineFixtures.OWNER)</ID>
+    <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$private val dana = MachineWorker(MachineFixtures.BENNETT_WORKER, "dana", "acme/checkout-bot", MachineFixtures.OWNER)</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$runBlocking { api.start(StartRequest(agentId = "bc-m2", text = "go", repoUrl = "https://github.com/acme/payments-service", machine = MachineStart("studio", MachineWorker(MachineFixtures.STUDIO_WORKER, "studio", "acme/payments-service", 42)))) }</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$startAnswer = { MockResponse().setResponseCode(refusal["status"]!!.jsonPrimitive.content.toInt()).setHeader("Content-Type", "application/json").setBody(refusal["body"].toString()) }</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$val record = api.start(StartRequest(agentId = "bc-m1", text = "Dig deep", repoUrl = repoUrl, ref = ref, machine = machine))</ID>
@@ -9276,17 +9276,17 @@
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$path.endsWith("/StartBackgroundComposerFromSnapshot") -&gt; start(CursorJson.parseToJsonElement(request.body.readUtf8()).jsonObject)</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$private fun json(status: Int, body: String)</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$private fun refusal(shape: JsonObject)</ID>
-    <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$private val workerNames = mapOf("bennett" to MachineFixtures.BENNETT_WORKER, "studio" to MachineFixtures.STUDIO_WORKER)</ID>
+    <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$private val workerNames = mapOf("dana" to MachineFixtures.BENNETT_WORKER, "studio" to MachineFixtures.STUDIO_WORKER)</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$val labels = (body["labels"] as? JsonArray).orEmpty().associate { (it.jsonObject["key"] as JsonPrimitive).content to (it.jsonObject["value"] as JsonPrimitive).content }</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$val repoUrl = CursorJson.parseToJsonElement(request.body.readUtf8()).jsonObject["repoUrl"]!!.jsonPrimitive.content</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$*</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$.</ID>
-    <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(CursorJson.parseToJsonElement(fleet.creates.single()).jsonObject["env"].toString()).isEqualTo("""{"type":"machine","name":"bennett"}""")</ID>
+    <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(CursorJson.parseToJsonElement(fleet.creates.single()).jsonObject["env"].toString()).isEqualTo("""{"type":"machine","name":"dana"}""")</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(CursorJson.parseToJsonElement(fleet.creates.single()).jsonObject["repos"].toString()).isEqualTo("""[{"url":"https://github.com/acme/web"}]""")</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(draft.error).isEqualTo(MachineFixtures.noAccess["body"]!!.jsonObject["message"]!!.jsonPrimitive.content)</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(draft.errorAsked).isEqualTo("POST /aiserver.v1.BackgroundComposerService/StartBackgroundComposerFromSnapshot → HTTP 400 invalid_argument")</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(listed.branches.map { it.name }).containsExactly("main", "feature/accuracy", "fix/slippage").inOrder()</ID>
-    <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(start["snapshotNameOrId"]?.jsonPrimitive?.content).isEqualTo("origin.cursor.com/bennett/codex-poly-bot")</ID>
+    <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(start["snapshotNameOrId"]?.jsonPrimitive?.content).isEqualTo("origin.cursor.com/acme/checkout-bot")</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$fun</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$private fun refusedDraft()</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$runBlocking { withTimeout(10_000) { vm.state.first { it.models.isNotEmpty() &amp;&amp; !it.isLoadingRepos &amp;&amp; !it.isLoadingDevices &amp;&amp; it.repositories.isNotEmpty() } } }</ID>
@@ -9632,7 +9632,7 @@
     <ID>MaxLineLength:MediaLoaderCopiesTest.kt:MediaLoaderCopiesTest$/** The copies the loader makes for other apps and the viewer are held to a budget, and a day's leftovers go at start. */</ID>
     <ID>MaxLineLength:MediaLoaderDecodeTest.kt:MediaLoaderDecodeTest$.</ID>
     <ID>MaxLineLength:MediaLoaderDecodeTest.kt:MediaLoaderDecodeTest$0x47</ID>
-    <ID>MaxLineLength:MediaLoaderDecodeTest.kt:MediaLoaderDecodeTest$assertThat(RemoteUrls.fetchable("https://github.com/BenItBuhner/cursor-for-android/blob/main/screenshots/45_panel_workspace_files.png"))</ID>
+    <ID>MaxLineLength:MediaLoaderDecodeTest.kt:MediaLoaderDecodeTest$assertThat(RemoteUrls.fetchable("https://github.com/acme/cursor-for-android/blob/main/screenshots/45_panel_workspace_files.png"))</ID>
     <ID>MaxLineLength:MediaLoaderDecodeTest.kt:MediaLoaderDecodeTest$assertThat(decode(loader(), MediaRef.Remote(server.url("/shot.png").toString())).getOrThrow().width).isEqualTo(40)</ID>
     <ID>MaxLineLength:MediaLoaderDecodeTest.kt:MediaLoaderDecodeTest$assertThat(problem(decode(loader(), local("doc.png", "%PDF-1.7\n%âãÏÓ\n".toByteArray())))).isEqualTo(MediaProblem.NotMedia("an image", FileFormat.PDF))</ID>
     <ID>MaxLineLength:MediaLoaderDecodeTest.kt:MediaLoaderDecodeTest$assertThat(problem(decode(loader(), local("not-found.png", "404: Not Found".toByteArray())))).isEqualTo(MediaProblem.NotMedia("an image", null))</ID>
@@ -9818,7 +9818,7 @@
     <ID>MaxLineLength:MessageActionsTest.kt:MessageActionsTest$assertThat(compose.onAllNodesWithText("&lt;system_notification&gt;", substring = true).fetchSemanticsNodes()).isEmpty()</ID>
     <ID>MaxLineLength:MessageActionsTest.kt:MessageActionsTest$compose.waitUntil(5_000) { compose.onAllNodesWithText("The clipping is gone", substring = true).fetchSemanticsNodes().isEmpty() }</ID>
     <ID>MaxLineLength:MessageActionsTest.kt:MessageActionsTest$private val injected = "&lt;system_notification&gt;\nThe following task has finished.\n\n&lt;task&gt;\nkind: subagent\nstatus: success\ntitle: Contacts and clipping\ndetail: This is the last output of the subagent:\n\nThe clipping is gone. Four commits, not pushed.\n&lt;/task&gt;\n&lt;/system_notification&gt;"</ID>
-    <ID>MaxLineLength:MessageActionsTest.kt:MessageActionsTest$show(AssistantMessage("a1", "Opened [PR #66](https://github.com/BenItBuhner/cursor-for-android/pull/66) against `main`."))</ID>
+    <ID>MaxLineLength:MessageActionsTest.kt:MessageActionsTest$show(AssistantMessage("a1", "Opened [PR #66](https://github.com/acme/cursor-for-android/pull/66) against `main`."))</ID>
     <ID>MaxLineLength:MessageActionsTest.kt:MessageActionsTest$show(SystemNotifications.parse("n2", "&lt;system_notification&gt;The user paused the goal.&lt;/system_notification&gt;")!!.items.single())</ID>
     <ID>MaxLineLength:MessageAttachments.kt:.</ID>
     <ID>MaxLineLength:MessageAttachments.kt:/** For each attachment, by its place in [attachments]: where a send's flight lands it (see `sendAttachmentTarget`). */</ID>
@@ -10241,17 +10241,17 @@
     <ID>MaxLineLength:NewChatHomeContent.kt:}</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$/** The same account with [names] as Projects of its own besides, enough of them that the shortcuts run past a phone's screen. */</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$AgentRow(worker, if (worker.isRunning) AgentIndicator.Running else AgentIndicator.Read, isPinned = false, isUnread = false, launchedFromThisDevice = false)</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-and-1", "Settings picker", 5 * 60 + 10, repo = "bennett/cursor-for-android", parent = worker("bc-android"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-and-2", "Tablet rail motion", 5 * 60 + 30, repo = "bennett/cursor-for-android", parent = worker("bc-android"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-android", "Grok Build for Android", 5 * 60, repo = "bennett/cursor-for-android", appearance = ProjectAppearance("cursor-logo", "red"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-design", "Design system", 3 * 60, repo = "bennett/visual-engine", appearance = ProjectAppearance("logo-figma", "magenta"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-more-$i", name, 30 * 60L + i, repo = "bennett/more-$i", appearance = looks[i % looks.size].let { (icon, color) -&gt; ProjectAppearance(icon, color) })</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-pipeline", PIPELINE_NAME, 26 * 60, repo = "bennett/etl", appearance = ProjectAppearance("logo-python", "yellow"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-1", "Release notes generator", 14, repo = "bennett/shipyard", pr = 38, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-2", "Signed APK pipeline", 30, repo = "bennett/shipyard", running = true, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-3", "Changelog backfill", 55, repo = "bennett/shipyard", pr = 36, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-shipyard", SHIPYARD_NAME, 12, repo = "bennett/shipyard", running = true, appearance = ProjectAppearance("logo-github", "blue"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "bennett/visual-engine", parent = worker("bc-design"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-and-1", "Settings picker", 5 * 60 + 10, repo = "acme/cursor-for-android", parent = worker("bc-android"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-and-2", "Tablet rail motion", 5 * 60 + 30, repo = "acme/cursor-for-android", parent = worker("bc-android"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-android", "Grok Build for Android", 5 * 60, repo = "acme/cursor-for-android", appearance = ProjectAppearance("cursor-logo", "red"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-design", "Design system", 3 * 60, repo = "acme/storefront", appearance = ProjectAppearance("logo-figma", "magenta"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-more-$i", name, 30 * 60L + i, repo = "acme/more-$i", appearance = looks[i % looks.size].let { (icon, color) -&gt; ProjectAppearance(icon, color) })</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-pipeline", PIPELINE_NAME, 26 * 60, repo = "acme/etl", appearance = ProjectAppearance("logo-python", "yellow"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-1", "Release notes generator", 14, repo = "acme/shipyard", pr = 38, parent = worker("bc-shipyard"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-2", "Signed APK pipeline", 30, repo = "acme/shipyard", running = true, parent = worker("bc-shipyard"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-3", "Changelog backfill", 55, repo = "acme/shipyard", pr = 36, parent = worker("bc-shipyard"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-shipyard", SHIPYARD_NAME, 12, repo = "acme/shipyard", running = true, appearance = ProjectAppearance("logo-github", "blue"))</ID>
+    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "acme/storefront", parent = worker("bc-design"))</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$branches = if (pr != null) listOf(GitBranch("github.com/$repo", "cursor/${id.removePrefix("bc-")}", "https://github.com/$repo/pull/$pr")) else emptyList()</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$fun</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$project("bc-murmur", FAILED, "target", "magenta", coordinatorRunning = false, workers = 2, running = 0, indicator = AgentIndicator.Error)</ID>
@@ -10717,9 +10717,9 @@
     <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$ChangedFile("app/src/main/java/com/cursorforandroid/ui/settings/OldToggle.kt", ChangedFileStatus.Removed, 0, 10, null)</ID>
     <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$ChangedFile("app/src/main/java/com/cursorforandroid/ui/settings/SettingsScreen.kt", ChangedFileStatus.Modified, 9, 2, settingsDiff.diff)</ID>
     <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$ChangedFile("app/src/main/java/com/cursorforandroid/ui/settings/ThemeToggle.kt", ChangedFileStatus.Added, 52, 0, "@@ -0,0 +1,4 @@\n+package com.cursorforandroid.ui.settings\n+\n+@Composable\n+fun ThemeToggle(checked: Boolean, onChange: (Boolean) -&gt; Unit) = CursorToggle(checked, onChange)")</ID>
-    <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$CheckRun("Build &amp; lint", CheckStatus.Completed, CheckConclusion.Success, "https://github.com/bennett/cursor-for-android/actions/runs/1", "GitHub Actions")</ID>
-    <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$CheckRun("Screenshot tests", CheckStatus.InProgress, null, "https://github.com/bennett/cursor-for-android/actions/runs/3", "GitHub Actions")</ID>
-    <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$CheckRun("Unit tests", CheckStatus.Completed, CheckConclusion.Success, "https://github.com/bennett/cursor-for-android/actions/runs/2", "GitHub Actions")</ID>
+    <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$CheckRun("Build &amp; lint", CheckStatus.Completed, CheckConclusion.Success, "https://github.com/acme/cursor-for-android/actions/runs/1", "GitHub Actions")</ID>
+    <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$CheckRun("Screenshot tests", CheckStatus.InProgress, null, "https://github.com/acme/cursor-for-android/actions/runs/3", "GitHub Actions")</ID>
+    <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$CheckRun("Unit tests", CheckStatus.Completed, CheckConclusion.Success, "https://github.com/acme/cursor-for-android/actions/runs/2", "GitHub Actions")</ID>
     <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$PendingFollowup("fu-2", "And a changelog line under Unreleased", NOW - 10 * 60_000L, AgentSource.API, isEditing = true)</ID>
     <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$ReviewComment(2, "cursor[bot]", "It reads the same preference, so yes, on its next refresh.", NOW - 80 * 60_000L)</ID>
     <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$ToolCall(id, name, kind, status, summary, detail = detail, payload = payload, linesAdded = added, linesRemoved = removed)</ID>
@@ -10728,7 +10728,7 @@
     <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$agent = agent.copy(id = "bc-empty", name = "New chat", branches = emptyList(), repoUrl = null, runStatus = RunStatus.RUNNING)</ID>
     <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$agent = agent.copy(id = "bc-machine", envType = EnvType.MACHINE, envName = "studio-mac#/Users/dev/app", runStatus = RunStatus.RUNNING)</ID>
     <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$body = "## Summary\n\nAdds `ThemeToggle` to the Appearance section and hides the OLED row on the light theme.\n\n- New `ThemeToggle.kt`\n- `SettingsScreen.kt` gains the row\n\n## Test plan\n\n- [x] `SettingsScreenTest` covers both themes"</ID>
-    <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$branches = listOf(GitBranch("https://github.com/bennett/cursor-for-android", "cursor/theme-toggle-4f2a", "https://github.com/bennett/cursor-for-android/pull/97"))</ID>
+    <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$branches = listOf(GitBranch("https://github.com/acme/cursor-for-android", "cursor/theme-toggle-4f2a", "https://github.com/acme/cursor-for-android/pull/97"))</ID>
     <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$browser = RepoBrowserState(repoUrl = agent.repoUrl, ref = agent.branchName, host = ScmHost.GitHub, listing = RemoteLoad.Loading)</ID>
     <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$browser = RepoBrowserState(repoUrl = agent.repoUrl, ref = agent.branchName, host = ScmHost.GitHub, path = "", listing = RemoteLoad.Loaded(repoRoot))</ID>
     <ID>MaxLineLength:PanelFixtures.kt:PanelFixtures$call("d1", ToolKind.Delete, "delete_file", "OldToggle.kt", "app/src/main/java/com/cursorforandroid/ui/settings/OldToggle.kt", null)</ID>
@@ -10811,7 +10811,7 @@
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$DesktopScreen(DesktopState.Failed(failure), agentName = PanelFixtures.agent.name, onViewOnlyChange = {}, onRetry = {}, onFail = {}, onShare = {}, onClose = {}, modifier = Modifier.weight(1f).fillMaxHeight())</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$DesktopScreen(DesktopState.Open(session), agentName = PanelFixtures.agent.name, onViewOnlyChange = {}, onRetry = {}, onFail = {}, onShare = {}, onClose = {})</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$DesktopScreen(DesktopState.Opening(opening), agentName = PanelFixtures.agent.name, onViewOnlyChange = {}, onRetry = {}, onFail = {}, onShare = {}, onClose = {}, modifier = Modifier.weight(1f).fillMaxHeight())</ID>
-    <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$agent = PanelFixtures.agent.copy(branches = listOf(PanelFixtures.agent.branches.single().copy(prUrl = "https://origin.cursor.com/bennett/cursor-for-android/pulls/97")))</ID>
+    <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$agent = PanelFixtures.agent.copy(branches = listOf(PanelFixtures.agent.branches.single().copy(prUrl = "https://origin.cursor.com/acme/cursor-for-android/pulls/97")))</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.setContent { Panel(PanelFixtures.withSideChats().copy(expandedSections = PanelSectionId.entries.associateWith { false })) }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("branch-diff-file")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("composer-main") and hasAnyAncestor(hasTestTag("agent-composer"))).fetchSemanticsNodes().isNotEmpty() }</ID>
@@ -10822,7 +10822,7 @@
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(20_000) { compose.onAllNodes(hasContentDescription("The new toggle")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$compose.waitUntil(20_000) { compose.onAllNodes(hasContentDescription("settings-dark.png")).fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$listOf(PullRequestPane.Changes to "1177_panel_pr_changes", PullRequestPane.Checks to "1178_panel_pr_checks", PullRequestPane.Reviews to "1179_panel_pr_reviews")</ID>
-    <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$pullRequest = RemoteLoad.Unsupported("This pull request opens in the browser.", "https://origin.cursor.com/bennett/cursor-for-android/pulls/97")</ID>
+    <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$pullRequest = RemoteLoad.Unsupported("This pull request opens in the browser.", "https://origin.cursor.com/acme/cursor-for-android/pulls/97")</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$val failure = DesktopFailure.Unreachable("The socket handshake did not complete within 10 seconds: the socket closed before the RFB handshake finished, or dropped. The VM may have stopped, or the ticket may be refused.", failed)</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$val file = RepoFile("app/src/main/java/com/cursorforandroid/ui/settings/ThemeToggle.kt", code.toByteArray(), code.length.toLong(), sha = "abc", downloadUrl = "https://raw.githubusercontent.com/x")</ID>
     <ID>MaxLineLength:PanelScreenshotTest.kt:PanelScreenshotTest$val session = DesktopSession("bc-demo", "wss://t-9-pod-7f3a-26058.us-east1.cursorvm.com:443/websockify?network_token=x", viewOnly = false, port = 26058, trace = trace)</ID>
@@ -10879,7 +10879,7 @@
     <ID>MaxLineLength:PanelTabsScreenshotTest.kt:PanelTabsScreenshotTest$expandedFolders = setOf(ContextPanelState.folderKey(projectStore, ""), ContextPanelState.folderKey(userStore, ""))</ID>
     <ID>MaxLineLength:PanelTabsScreenshotTest.kt:PanelTabsScreenshotTest$private</ID>
     <ID>MaxLineLength:PanelTabsScreenshotTest.kt:PanelTabsScreenshotTest$private val coordinator = PanelFixtures.agent.copy(id = "bc-root", name = "Grok Build for Android", branches = emptyList(), isProject = true, projectAppearance = ProjectAppearance("rocket", "purple"))</ID>
-    <ID>MaxLineLength:PanelTabsScreenshotTest.kt:PanelTabsScreenshotTest$val file = RepoFile(path, THEME_SOURCE.toByteArray(), sizeBytes = 5_812, sha = "4571ac8", downloadUrl = "https://raw.githubusercontent.com/BenItBuhner/cursor-for-android/main/$path")</ID>
+    <ID>MaxLineLength:PanelTabsScreenshotTest.kt:PanelTabsScreenshotTest$val file = RepoFile(path, THEME_SOURCE.toByteArray(), sizeBytes = 5_812, sha = "4571ac8", downloadUrl = "https://raw.githubusercontent.com/acme/cursor-for-android/main/$path")</ID>
     <ID>MaxLineLength:PanelTabsScreenshotTest.kt:PanelTabsScreenshotTest$val graph = AppGraph(appContext, SecureKeyStore(appContext) { appContext.getSharedPreferences("stand-in-secure", Context.MODE_PRIVATE) })</ID>
     <ID>MaxLineLength:PanelTabsScreenshotTest.kt:PanelTabsScreenshotTest$val state = PanelFixtures.withFile(PanelFixtures.loaded().copy(agent = worker, parentAgent = coordinator), FileView.Repository(file))</ID>
     <ID>MaxLineLength:PanelTabsScreenshotTest.kt:PanelTabsScreenshotTest$val state = coordinatorState(thumbnail(), feasibilityTab).let { it.copy(context = it.context.copy(sourceTabs = setOf(feasibilityTab.key))) }</ID>
@@ -10887,8 +10887,8 @@
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$ContextPanelState.folderKey(projectStore, "") to RemoteLoad.Loaded(listOf(ContextEntry("docs", isDirectory = true, updatedAtMillis = PanelFixtures.NOW - 3_600_000L), ContextEntry("notes.md", isDirectory = false, sizeBytes = 120, updatedAtMillis = PanelFixtures.NOW - 60_000L)))</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$ContextPanelState.folderKey(projectStore, "docs") to RemoteLoad.Loaded(listOf(ContextEntry("docs/spec.md", isDirectory = false, sizeBytes = 900, updatedAtMillis = PanelFixtures.NOW - 3_600_000L)))</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$ContextPanelState.folderKey(userStore, "") to RemoteLoad.Loaded(listOf(ContextEntry("preferences.md", isDirectory = false, sizeBytes = 80, updatedAtMillis = PanelFixtures.NOW - 86_400_000L)))</ID>
-    <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(PanelLinks.glyphFor("https://github.com/techlitnow/cesium/pull/218")).isEqualTo(LinkGlyph.PullRequest)</ID>
-    <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(PanelLinks.glyphFor("https://github.com/techlitnow/cesium/releases/tag/v0.4.0")).isEqualTo(LinkGlyph.GitHub)</ID>
+    <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(PanelLinks.glyphFor("https://github.com/acme/meridian/pull/218")).isEqualTo(LinkGlyph.PullRequest)</ID>
+    <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(PanelLinks.glyphFor("https://github.com/acme/meridian/releases/tag/v0.4.0")).isEqualTo(LinkGlyph.GitHub)</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(PanelLinks.resolve("See [the plan](plan.md), [the web](https://cursor.com) and ![a shot](shot.png).", base))</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(agentCaption(PanelFixtures.agent)).isEqualTo("Finished · cursor-for-android · cursor/theme-toggle-4f2a")</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(fileCaption(FileView.Transcript(PanelFixtures.themeRead))).isEqualTo("As the agent read it · 141 lines")</ID>
@@ -11047,7 +11047,7 @@
     <ID>MaxLineLength:PinnedPanelScreenshotTest.kt:PinnedPanelScreenshotTest$val graph = AppGraph(context, SecureKeyStore(context) { context.getSharedPreferences("stand-in-secure", Context.MODE_PRIVATE) }, appVersion = SCREENSHOT_APP_VERSION)</ID>
     <ID>MaxLineLength:PinnedResolutionTest.kt:PinnedResolutionTest$AgentListOrganizer.organize(agents.state.value.agents, prefs, LocalAgentState(pinnedIds = pinned), nowMillis = 1_800_000_000_000L, zone = ZoneOffset.UTC)</ID>
     <ID>MaxLineLength:PinnedResolutionTest.kt:PinnedResolutionTest$agents.applyLineage("bc-1", mapOf("bc-machine" to AgentParentKind.PROJECT_WORKER, "bc-2" to AgentParentKind.PROJECT_WORKER), authoritative = false)</ID>
-    <ID>MaxLineLength:PinnedResolutionTest.kt:PinnedResolutionTest$api.agents["bc-machine"] = AgentDto(id = "bc-machine", name = "Codex-Poly-Bot Scaling", status = "ACTIVE", env = AgentEnvDto(type = "machine", name = "poly-bot"), createdAt = at, updatedAt = at, latestRunId = "run-machine")</ID>
+    <ID>MaxLineLength:PinnedResolutionTest.kt:PinnedResolutionTest$api.agents["bc-machine"] = AgentDto(id = "bc-machine", name = "Checkout-Bot Scaling", status = "ACTIVE", env = AgentEnvDto(type = "machine", name = "poly-bot"), createdAt = at, updatedAt = at, latestRunId = "run-machine")</ID>
     <ID>MaxLineLength:PinnedResolutionTest.kt:PinnedResolutionTest$api.runs["run-machine"] = RunDto(id = "run-machine", agentId = "bc-machine", status = "RUNNING", createdAt = at, updatedAt = at)</ID>
     <ID>MaxLineLength:PinnedResolutionTest.kt:PinnedResolutionTest$assertThat(narrowedSections.first { it.key == AgentListOrganizer.PINNED_KEY }.rows.map { it.agent.id }).containsExactly("bc-machine")</ID>
     <ID>MaxLineLength:PinnedResolutionTest.kt:PinnedResolutionTest$assertThat(sections(agents, pinned = setOf("bc-machine", "bc-2")).none { it.key == AgentListOrganizer.PINNED_KEY }).isTrue()</ID>
@@ -11077,7 +11077,7 @@
     <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$CompositionLocalProvider</ID>
     <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$DockedComposer(files = listOf(photo(), spec), uploads = mapOf("f0" to FileUploadState(failed = true), "f1" to FileUploadState.DONE))</ID>
     <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$DraftRow("draft-1", "Rewrite the sign-in screen's copy for the browser login", "cursor-for-android", NOW - 3 * 60_000L, failed = false)</ID>
-    <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$DraftRow("draft-2", "Bump Robolectric to 4.17 and re-record the frames", "codex-poly-bot", NOW - 55 * 60_000L, failed = false)</ID>
+    <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$DraftRow("draft-2", "Bump Robolectric to 4.17 and re-record the frames", "checkout-bot", NOW - 55 * 60_000L, failed = false)</ID>
     <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$LazyColumn(Modifier.padding(top = 24.dp)) { projectSection(state = state, local = LocalAgentState(), busy = false, actions = actions, nowMillis = NOW) }</ID>
     <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$ProjectWorker(agent("bc-w1", "Stripe webhook handler", 10, running = true, branch = "cursor/stripe", parent = parent), WorkerMembership("bc-w1", "bc-p", WorkerSpawnKind.CREATED))</ID>
     <ID>MaxLineLength:PopupMenusScreenshotTest.kt:PopupMenusScreenshotTest$ProjectWorker(agent("bc-w2", "Usage events aggregation", 10, parent = parent), WorkerMembership("bc-w2", "bc-p", WorkerSpawnKind.ADOPTED))</ID>
@@ -11480,7 +11480,7 @@
     <ID>MaxLineLength:ProjectDiagnosticsTest.kt:ProjectDiagnosticsTest$listFromCache = false</ID>
     <ID>MaxLineLength:ProjectDiagnosticsTest.kt:ProjectDiagnosticsTest$listFromCache = true</ID>
     <ID>MaxLineLength:ProjectDiagnosticsTest.kt:ProjectDiagnosticsTest$placementOf = { id -&gt; if (id == "bc-33333333-adopted") AgentParent("bc-11111111-root", AgentParentKind.PROJECT_WORKER) to LineageSignal.MEMBERSHIP else null }</ID>
-    <ID>MaxLineLength:ProjectDiagnosticsTest.kt:ProjectDiagnosticsTest$repoUrl = "https://github.com/bennett/secret-repo"</ID>
+    <ID>MaxLineLength:ProjectDiagnosticsTest.kt:ProjectDiagnosticsTest$repoUrl = "https://github.com/acme/secret-repo"</ID>
     <ID>MaxLineLength:ProjectDiagnosticsTest.kt:ProjectDiagnosticsTest$rootSyncs = mapOf("bc-11111111-root" to ProjectDiagnostics.RootSync(workersRead = true, childrenRead = false, workerCount = 2, childCount = 0, notice = "Grok Build refused the Project's memberships (bc-11111111-root: \"quoted\" https://x.y/z)."))</ID>
     <ID>MaxLineLength:ProjectDiagnosticsTest.kt:ProjectDiagnosticsTest$stats.stage("memberships (workers + children per root)", calls = 12, startedAtMillis = 1_000_100L, endedAtMillis = clock, note = "6 roots read, 2 unchanged and skipped")</ID>
     <ID>MaxLineLength:ProjectDiagnosticsTest.kt:ProjectDiagnosticsTest$val stuck = ProjectDiagnostics.render(base.copy(loading = ProjectDiagnostics.LoadingSummary(shown = false, work = emptyList(), isRefreshing = false, isLoadingMore = false, hasMore = true, loadMoreError = null, pagesLoaded = 5, hasNextCursor = false)))</ID>
@@ -11561,7 +11561,7 @@
     <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$assertThat(refusalText(ConnectRpcException(400, "invalid_argument", "At least one model details is required"))).isEqualTo("At least one model details is required (Grok Build: invalid_argument, HTTP 400)")</ID>
     <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$assertThat(refusalText(IllegalStateException("This Project isn't loaded."))).isEqualTo("This Project isn't loaded.")</ID>
     <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$assertThat(results).containsExactly(ProjectEditorResult("Billing launch", suggested, listOf("https://github.com/acme/web")))</ID>
-    <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$assertThat(results).containsExactly(ProjectEditorResult("Cesium billing v2", ProjectAppearance("flag", "brand"), listOf("https://github.com/acme/billing")))</ID>
+    <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$assertThat(results).containsExactly(ProjectEditorResult("Meridian billing v2", ProjectAppearance("flag", "brand"), listOf("https://github.com/acme/billing")))</ID>
     <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$assertThat(results.single().repoUrls).containsExactly("https://github.com/acme/web", "https://github.com/acme/billing").inOrder()</ID>
     <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$fun</ID>
     <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$private</ID>
@@ -11571,13 +11571,13 @@
     <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$private val repos = listOf(Repository("https://github.com/acme/billing"), Repository("https://github.com/acme/web"), Repository("https://github.com/acme/infra"))</ID>
     <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$private val sonnet = ModelOption("claude-4.5-sonnet", "Claude 4.5 Sonnet", variants = listOf(ModelVariant("Default", emptyList(), isDefault = true), ModelVariant("High effort", listOf(ModelParam("effort", "high")), isDefault = false)))</ID>
     <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$show(ProjectEditorTarget.Create, name = "Billing launch", models = catalog, defaultModel = ModelChoice(sonnet, sonnet.variants.first()))</ID>
-    <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$show(ProjectEditorTarget.Edit("bc-p"), name = "Cesium billing", appearance = ProjectAppearance("flag", "green"), error = "Project creation is not available for this workspace.")</ID>
-    <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$show(ProjectEditorTarget.Edit("bc-p"), name = "Cesium billing", appearance = ProjectAppearance("flag", "green"), owned = listOf("https://github.com/acme/billing"))</ID>
+    <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$show(ProjectEditorTarget.Edit("bc-p"), name = "Meridian billing", appearance = ProjectAppearance("flag", "green"), error = "Project creation is not available for this workspace.")</ID>
+    <ID>MaxLineLength:ProjectEditorSheetTest.kt:ProjectEditorSheetTest$show(ProjectEditorTarget.Edit("bc-p"), name = "Meridian billing", appearance = ProjectAppearance("flag", "green"), owned = listOf("https://github.com/acme/billing"))</ID>
     <ID>MaxLineLength:ProjectEditorTest.kt:ProjectEditorTest$// Nothing changed: nothing is sent. Only the look: only UpdateProjectAppearance. Only the name: only the rename.</ID>
     <ID>MaxLineLength:ProjectEditorTest.kt:ProjectEditorTest$AgentListOrganizer.organize(agents.state.value.agents, ListPreferences(), LocalAgentState(), nowMillis = 1_800_000_000_000L, zone = ZoneOffset.UTC)</ID>
     <ID>MaxLineLength:ProjectEditorTest.kt:ProjectEditorTest$ProjectEditor(session, agents, ProjectRepository(session, agents, actions, actions = actions, store = actions, scope = scope, pollIntervalMs = 60_000, capabilities = capabilities), creation = { creation }, capabilities = capabilities, random = random)</ID>
-    <ID>MaxLineLength:ProjectEditorTest.kt:ProjectEditorTest$agents.applyAccountSnapshots(listOf(ComposerSnapshot("bc-root", name = "Cesium billing", archived = false, isProject = true, projectAppearance = ProjectAppearance("flag", "green"), record = RecordFields(projectMetadata = "{}"))))</ID>
-    <ID>MaxLineLength:ProjectEditorTest.kt:ProjectEditorTest$agents.applyAccountSnapshots(listOf(ComposerSnapshot("bc-root", name = "Cesium billing", archived = false, isProject = true, record = RecordFields(projectMetadata = "{}"))))</ID>
+    <ID>MaxLineLength:ProjectEditorTest.kt:ProjectEditorTest$agents.applyAccountSnapshots(listOf(ComposerSnapshot("bc-root", name = "Meridian billing", archived = false, isProject = true, projectAppearance = ProjectAppearance("flag", "green"), record = RecordFields(projectMetadata = "{}"))))</ID>
+    <ID>MaxLineLength:ProjectEditorTest.kt:ProjectEditorTest$agents.applyAccountSnapshots(listOf(ComposerSnapshot("bc-root", name = "Meridian billing", archived = false, isProject = true, record = RecordFields(projectMetadata = "{}"))))</ID>
     <ID>MaxLineLength:ProjectEditorTest.kt:ProjectEditorTest$api.agents[id] = AgentDto(id = id, name = "Billing launch", status = "ACTIVE", createdAt = "2026-04-13T18:30:00.000Z", updatedAt = "2026-04-13T18:30:00.000Z", latestRunId = null)</ID>
     <ID>MaxLineLength:ProjectEditorTest.kt:ProjectEditorTest$assertThat(agents.knownRoots.value.first { it.id == "bc-root" }.appearance).isEqualTo(ProjectAppearance("flag", "green"))</ID>
     <ID>MaxLineLength:ProjectEditorTest.kt:ProjectEditorTest$assertThat(agents.knownRoots.value.first { it.id == id }.appearance).isEqualTo(ProjectAppearance("rocket", "brand"))</ID>
@@ -11595,7 +11595,7 @@
     <ID>MaxLineLength:ProjectEditorTest.kt:ProjectEditorTest.FakeCreation$ComposerSnapshot(draft.projectId, name = draft.name, archived = false, isProject = true, projectAppearance = draft.appearance, status = RunStatus.CREATING, record = RecordFields(projectMetadata = """{"appearance":{"icon":"${draft.appearance.icon}","colorId":"${draft.appearance.colorId}"}}"""), activityAtMillis = 1_800_000_000_000L, createdAtMillis = 1_800_000_000_000L)</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$.</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$/** A page that failed: the server's words in the tail, and Retry — nothing spins for a page that is not being fetched. */</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$KnownRoot("bc-billing", "Cesium billing launch", ProjectAppearance("rocket", "purple"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen)</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$KnownRoot("bc-billing", "Meridian billing launch", ProjectAppearance("rocket", "purple"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen)</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$KnownRoot("bc-design", "Design system", ProjectAppearance("logo-figma", "magenta"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen)</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$KnownRoot("bc-infra", "Infra cost review", ProjectAppearance("gauge", "orange"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen)</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$KnownRoot("bc-linear", "Linear triage", ProjectAppearance("logo-linear", "indigo"), signal = LineageSignal.MEMBERSHIP, lastSeenMillis = seen)</ID>
@@ -11604,20 +11604,20 @@
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$KnownRoot("bc-old", "Q3 launch retro", ProjectAppearance("flag", "yellow"), archived = true, signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen)</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$KnownRoot("bc-rust", "Rust rewrite spike", ProjectAppearance("logo-rust", "red"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen)</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$KnownRoot("bc-shipyard", "Shipyard", ProjectAppearance("logo-github", "blue"), signal = LineageSignal.ACCOUNT_RECORD, lastSeenMillis = seen)</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-codex", "Codex-Poly-Bot Scaling", 34, repo = "bennett/codex-poly-bot", running = true, source = AgentSource.EDITOR)</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-deps", "Weekly dependency bump", 7 * 60, repo = "bennett/cursor-for-android", pr = 1, source = AgentSource.AUTOMATIONS)</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-design", "Design system", 3 * 60, repo = "bennett/visual-engine", appearance = ProjectAppearance("logo-figma", "magenta"))</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-release", "Latest release process", 3 * 60, repo = "bennett/cursor-for-android", pr = 3, source = AgentSource.API)</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-1", "Release notes generator", 14, repo = "bennett/shipyard", pr = 38, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-2", "Signed APK pipeline", 30, repo = "bennett/shipyard", running = true, pr = 41, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-3", "Changelog backfill", 55, repo = "bennett/shipyard", pr = 36, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-shipyard", "Shipyard", 12, repo = "bennett/shipyard", running = true, pr = 40, appearance = ProjectAppearance("logo-github", "blue"))</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "bennett/visual-engine", parent = worker("bc-design"))</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-codex", "Checkout-Bot Scaling", 34, repo = "acme/checkout-bot", running = true, source = AgentSource.EDITOR)</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-deps", "Weekly dependency bump", 7 * 60, repo = "acme/cursor-for-android", pr = 1, source = AgentSource.AUTOMATIONS)</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-design", "Design system", 3 * 60, repo = "acme/storefront", appearance = ProjectAppearance("logo-figma", "magenta"))</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-release", "Latest release process", 3 * 60, repo = "acme/cursor-for-android", pr = 3, source = AgentSource.API)</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-1", "Release notes generator", 14, repo = "acme/shipyard", pr = 38, parent = worker("bc-shipyard"))</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-2", "Signed APK pipeline", 30, repo = "acme/shipyard", running = true, pr = 41, parent = worker("bc-shipyard"))</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-3", "Changelog backfill", 55, repo = "acme/shipyard", pr = 36, parent = worker("bc-shipyard"))</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-shipyard", "Shipyard", 12, repo = "acme/shipyard", running = true, pr = 40, appearance = ProjectAppearance("logo-github", "blue"))</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "acme/storefront", parent = worker("bc-design"))</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$assertThat(projects.filter { it.isStandIn }.map { it.agent.id }).containsExactly("bc-mobile", "bc-infra", "bc-linear", "bc-notion", "bc-rust").inOrder()</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$assertThat(projects.map { it.agent.name }).containsExactly("Shipyard", "Cesium billing launch", "Design system").inOrder()</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$assertThat(projects.map { it.agent.name }).containsExactly("Shipyard", "Meridian billing launch", "Design system").inOrder()</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$assertThat(state.sections.filterNot { it.key == AgentListOrganizer.PROJECTS_KEY }.flatMap { it.rows }.map { it.agent.name })</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$branches = if (pr != null) listOf(GitBranch("github.com/$repo", "cursor/${id.removePrefix("bc-")}", "https://github.com/$repo/pull/$pr")) else emptyList()</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Cesium Revenue Strategy").fetchSemanticsNodes().isNotEmpty() }</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Meridian Revenue Strategy").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Latest release process").fetchSemanticsNodes().isEmpty() }</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Loading more\u2026").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Rust rewrite spike").fetchSemanticsNodes().isNotEmpty() }</ID>
@@ -11653,7 +11653,7 @@
     <ID>MaxLineLength:ProjectIcons.kt:ProjectIcons$/** The picker id [name] stands for — itself, or the id its alias points at — or null for a name the account would refuse. */</ID>
     <ID>MaxLineLength:ProjectIcons.kt:ProjectIcons$return</ID>
     <ID>MaxLineLength:ProjectIconsScreenshotTest.kt:ProjectIconsScreenshotTest$AgentRow(agent = agent, indicator = indicator, isPinned = pinned, isUnread = indicator == AgentIndicator.Unread, launchedFromThisDevice = false, children = children)</ID>
-    <ID>MaxLineLength:ProjectIconsScreenshotTest.kt:ProjectIconsScreenshotTest$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("pin", "Codex-Poly-Bot Scaling", branch = "cursor/scaling"), pinned = true)))</ID>
+    <ID>MaxLineLength:ProjectIconsScreenshotTest.kt:ProjectIconsScreenshotTest$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("pin", "Checkout-Bot Scaling", branch = "cursor/scaling"), pinned = true)))</ID>
     <ID>MaxLineLength:ProjectIconsScreenshotTest.kt:ProjectIconsScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Grok Build for Android").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectIconsScreenshotTest.kt:ProjectIconsScreenshotTest$private</ID>
     <ID>MaxLineLength:ProjectIconsScreenshotTest.kt:ProjectIconsScreenshotTest$project("design", "Design system", "logo-figma", "magenta", indicator = AgentIndicator.Unread, workers = 8)</ID>
@@ -11688,7 +11688,7 @@
     <ID>MaxLineLength:ProjectLeakRegressionTest.kt:ProjectLeakRegressionTest$agents.applyLineage("bc-p", mapOf("bc-w1" to AgentParentKind.PROJECT_WORKER, "bc-w2" to AgentParentKind.PROJECT_WORKER, "bc-a" to AgentParentKind.PROJECT_WORKER), LineageSignal.MEMBERSHIP)</ID>
     <ID>MaxLineLength:ProjectLeakRegressionTest.kt:ProjectLeakRegressionTest$agents.applyLineage("bc-p", mapOf("bc-w1" to AgentParentKind.PROJECT_WORKER, "bc-w2" to AgentParentKind.PROJECT_WORKER, "bc-s" to AgentParentKind.SIDE_CHAT), LineageSignal.MEMBERSHIP)</ID>
     <ID>MaxLineLength:ProjectLeakRegressionTest.kt:ProjectLeakRegressionTest$agents.applyLineage("bc-p", mapOf("bc-w1" to AgentParentKind.PROJECT_WORKER, "bc-x" to AgentParentKind.PROJECT_WORKER), authoritative = false)</ID>
-    <ID>MaxLineLength:ProjectLeakRegressionTest.kt:ProjectLeakRegressionTest$api.agents["bc-m"] = com.cursorforandroid.data.api.dto.AgentDto(id = "bc-m", name = "Codex-Poly-Bot Scaling", status = "ACTIVE", env = com.cursorforandroid.data.api.dto.AgentEnvDto(type = "machine", name = "poly"), createdAt = at, updatedAt = at, latestRunId = "run-m")</ID>
+    <ID>MaxLineLength:ProjectLeakRegressionTest.kt:ProjectLeakRegressionTest$api.agents["bc-m"] = com.cursorforandroid.data.api.dto.AgentDto(id = "bc-m", name = "Checkout-Bot Scaling", status = "ACTIVE", env = com.cursorforandroid.data.api.dto.AgentEnvDto(type = "machine", name = "poly"), createdAt = at, updatedAt = at, latestRunId = "run-m")</ID>
     <ID>MaxLineLength:ProjectLeakRegressionTest.kt:ProjectLeakRegressionTest$api.runs["run-m"] = com.cursorforandroid.data.api.dto.RunDto(id = "run-m", agentId = "bc-m", status = "RUNNING", createdAt = at, updatedAt = at)</ID>
     <ID>MaxLineLength:ProjectLeakRegressionTest.kt:ProjectLeakRegressionTest$assertThat(WorkerMembership("x", "y", status = "BACKGROUND_COMPOSER_STATUS_RUNNING").runStatus).isEqualTo(com.cursorforandroid.domain.RunStatus.RUNNING)</ID>
     <ID>MaxLineLength:ProjectLeakRegressionTest.kt:ProjectLeakRegressionTest$assertThat(WorkerMembership("x", "y", status = "FINISHED").runStatus).isEqualTo(com.cursorforandroid.domain.RunStatus.FINISHED)</ID>
@@ -12123,7 +12123,7 @@
     <ID>MaxLineLength:ProjectsWidgetFixture.kt:ProjectsWidgetFixture$agent(id, "Worker $id", ageMinutes, null, if (running) RunStatus.RUNNING else RunStatus.FINISHED, if (running) AgentLifecycle.ACTIVE else AgentLifecycle.IDLE, parent = parent)</ID>
     <ID>MaxLineLength:ProjectsWidgetFixture.kt:ProjectsWidgetFixture$fun</ID>
     <ID>MaxLineLength:ProjectsWidgetFixture.kt:ProjectsWidgetFixture$project("p-android", "Grok Build for Android", 2, "cursor-for-android", ProjectAppearance("rocket", "purple"), RunStatus.RUNNING, AgentLifecycle.ACTIVE)</ID>
-    <ID>MaxLineLength:ProjectsWidgetFixture.kt:ProjectsWidgetFixture$project("p-market", "Market replay", 40, "market-replay", ProjectAppearance("database", "green"), RunStatus.ERROR)</ID>
+    <ID>MaxLineLength:ProjectsWidgetFixture.kt:ProjectsWidgetFixture$project("p-market", "Market replay", 40, "order-service", ProjectAppearance("database", "green"), RunStatus.ERROR)</ID>
     <ID>MaxLineLength:ProjectsWidgetFixture.kt:ProjectsWidgetFixture$project("p-old", "Old prototype", 400, "prototype", ProjectAppearance("flask", "red"), lifecycle = AgentLifecycle.ARCHIVED)</ID>
     <ID>MaxLineLength:ProjectsWidgetTest.kt:ProjectsWidgetTest$.</ID>
     <ID>MaxLineLength:ProjectsWidgetTest.kt:ProjectsWidgetTest$/** A Project's row has one design: a tall widget shows more Projects, not taller rows with the counts moved under the name. */</ID>
@@ -13148,7 +13148,7 @@
     <ID>MaxLineLength:RefreshBenchmarkTest.kt:RefreshBenchmarkTest$File(System.getProperty("user.dir"), "build/reports/refresh-benchmark-realistic.txt").apply { parentFile?.mkdirs() }.writeText(report)</ID>
     <ID>MaxLineLength:RefreshBenchmarkTest.kt:RefreshBenchmarkTest$File(System.getProperty("user.dir"), "build/reports/refresh-benchmark.txt").apply { parentFile?.mkdirs() }.writeText(report)</ID>
     <ID>MaxLineLength:RefreshBenchmarkTest.kt:RefreshBenchmarkTest$Project</ID>
-    <ID>MaxLineLength:RefreshBenchmarkTest.kt:RefreshBenchmarkTest$all += Chat("bc-codex", "Codex-Poly-Bot Scaling", now - 500 * 3_600_000L, running = true, source = AgentSource.EDITOR)</ID>
+    <ID>MaxLineLength:RefreshBenchmarkTest.kt:RefreshBenchmarkTest$all += Chat("bc-codex", "Checkout-Bot Scaling", now - 500 * 3_600_000L, running = true, source = AgentSource.EDITOR)</ID>
     <ID>MaxLineLength:RefreshBenchmarkTest.kt:RefreshBenchmarkTest$all += Chat("bc-spawner-1", "Refactor with subagents", now - 50 * 60_000L, running = true, source = AgentSource.EDITOR)</ID>
     <ID>MaxLineLength:RefreshBenchmarkTest.kt:RefreshBenchmarkTest$all += Chat("bc-spawner-1-sub1", "Subagent: tests", now - 45 * 60_000L, running = true, source = AgentSource.AS_SUBAGENT_FROM_CLOUD, subagentOf = "bc-spawner-1")</ID>
     <ID>MaxLineLength:RefreshBenchmarkTest.kt:RefreshBenchmarkTest$all += Chat(id, "Own chat ${index + 1}", now - index * 1_900_000L - 60_000L, running = index % 9 == 0 &amp;&amp; index &lt; RUNNING_OWN_CHATS_WITHIN, archived = index % 8 == 7, source = if (index % 3 == 0) AgentSource.EDITOR else null, prUrl = if (index % 3 != 1) "https://github.com/acme/app/pull/${100 + index}" else null)</ID>
@@ -13223,8 +13223,8 @@
     <ID>MaxLineLength:RefreshIndicator.kt:val alpha = animateFloatAsState(targetAlpha, tween(ArrowAlphaMillis, easing = FastOutSlowInEasing), label = "refresh-arrow-alpha")</ID>
     <ID>MaxLineLength:RefreshIndicatorScreenshotTest.kt:RefreshIndicatorScreenshotTest$AgentRow(agent = agent(id, name, ageMinutes, running = indicator == AgentIndicator.Running), indicator = indicator, isPinned = pinned, isUnread = indicator == AgentIndicator.Unread, launchedFromThisDevice = false)</ID>
     <ID>MaxLineLength:RefreshIndicatorScreenshotTest.kt:RefreshIndicatorScreenshotTest$AgentSection("date:Yesterday", "Yesterday", listOf(chat("onboarding", "Onboarding copy pass", 26 * 60), chat("flaky", "Flaky transcription test", 30 * 60)))</ID>
-    <ID>MaxLineLength:RefreshIndicatorScreenshotTest.kt:RefreshIndicatorScreenshotTest$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(chat("strategy", "Cesium Revenue Strategy", 26 * 60, pinned = true)))</ID>
-    <ID>MaxLineLength:RefreshIndicatorScreenshotTest.kt:RefreshIndicatorScreenshotTest$listOf(AgentRow(agent("cesium", "Cesium billing launch", 65, running = false, appearance = ProjectAppearance("robot", "purple")), indicator = AgentIndicator.Unread, isPinned = false, isUnread = true, launchedFromThisDevice = false, memberCount = 3))</ID>
+    <ID>MaxLineLength:RefreshIndicatorScreenshotTest.kt:RefreshIndicatorScreenshotTest$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(chat("strategy", "Meridian Revenue Strategy", 26 * 60, pinned = true)))</ID>
+    <ID>MaxLineLength:RefreshIndicatorScreenshotTest.kt:RefreshIndicatorScreenshotTest$listOf(AgentRow(agent("meridian", "Meridian billing launch", 65, running = false, appearance = ProjectAppearance("robot", "purple")), indicator = AgentIndicator.Unread, isPinned = false, isUnread = true, launchedFromThisDevice = false, memberCount = 3))</ID>
     <ID>MaxLineLength:RefreshIndicatorScreenshotTest.kt:RefreshIndicatorScreenshotTest$private</ID>
     <ID>MaxLineLength:RefreshIndicatorScreenshotTest.kt:RefreshIndicatorScreenshotTest$state = AgentListUiState(sections = sections, hasLoaded = true, prefs = ListPreferences(), nowMillis = NOW, isRefreshing = refreshing)</ID>
     <ID>MaxLineLength:RefreshIndicatorTest.kt:RefreshIndicatorTest$CatchUpIndicator(pull, status, onSettled = {}, modifier = Modifier.align(Alignment.BottomCenter), edgeGap = with(density) { edgeGapPx.toDp() })</ID>
@@ -13260,8 +13260,8 @@
     <ID>MaxLineLength:RegularChatTextTest.kt:RegularChatTextTest$server.transcripts[agentId] = (1..turns).flatMap { i -&gt; listOf(V0ConversationMessageDto("run-$i-u", "user_message", prompt(i)), V0ConversationMessageDto("run-$i-a", "assistant_message", reply(i))) }</ID>
     <ID>MaxLineLength:RegularChatTextTest.kt:RegularChatTextTest$val replies = rows.filterIsInstance&lt;TranscriptRow.Item&gt;().map { it.item }.filterIsInstance&lt;AssistantMessage&gt;().map { it.markdown }</ID>
     <ID>MaxLineLength:ReleaseCatalogTest.kt:ReleaseCatalogTest$assertThat(ReleaseCatalog.signingCertFromNotes("| Signing | **Debug key** - release signing secrets were not configured |")).isNull()</ID>
-    <ID>MaxLineLength:ReleaseCatalogTest.kt:ReleaseCatalogTest$assertThat(release.apk.url).isEqualTo("https://github.com/BenItBuhner/cursor-for-android/releases/download/v0.2.0/cursor-for-android-0.2.0.apk")</ID>
-    <ID>MaxLineLength:ReleaseCatalogTest.kt:ReleaseCatalogTest$assertThat(release.checksumsUrl).isEqualTo("https://github.com/BenItBuhner/cursor-for-android/releases/download/v0.2.0/SHA256SUMS.txt")</ID>
+    <ID>MaxLineLength:ReleaseCatalogTest.kt:ReleaseCatalogTest$assertThat(release.apk.url).isEqualTo("https://github.com/acme/cursor-for-android/releases/download/v0.2.0/cursor-for-android-0.2.0.apk")</ID>
+    <ID>MaxLineLength:ReleaseCatalogTest.kt:ReleaseCatalogTest$assertThat(release.checksumsUrl).isEqualTo("https://github.com/acme/cursor-for-android/releases/download/v0.2.0/SHA256SUMS.txt")</ID>
     <ID>MaxLineLength:ReleaseCatalogTest.kt:ReleaseCatalogTest$private fun releases(json: String)</ID>
     <ID>MaxLineLength:ReleaseCatalogTest.kt:ReleaseCatalogTest$val json = """[{"tag_name":"v0.9.0","prerelease":true,"assets":[{"name":"cursor-for-android-0.9.0.apk","size":1,"browser_download_url":"https://x/a.apk"}]}]"""</ID>
     <ID>MaxLineLength:ReleaseNotesFormat.kt:ReleaseNotesFormat$if (GENERATED_COMMENT.containsMatchIn(trimmed) || WHATS_CHANGED.containsMatchIn(trimmed) || FULL_CHANGELOG.containsMatchIn(trimmed)) break</ID>
@@ -13397,11 +13397,11 @@
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$/** The worker's `repo=` label for its checkout, and the desktop's for a request (`af` / `T1t`): the host dropped on the well-known ones and Origin. */</ID>
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("http://git.internal:8080/team/app")).isEqualTo("http://git.internal:8080/team/app")</ID>
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("https://gitlab.com/group/sub/app.git")).isEqualTo("https://gitlab.com/group/sub/app")</ID>
-    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("https://origin.cursor.com/bennett/codex-poly-bot.git")).isEqualTo("https://origin.cursor.com/bennett/codex-poly-bot")</ID>
+    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("https://origin.cursor.com/acme/checkout-bot.git")).isEqualTo("https://origin.cursor.com/acme/checkout-bot")</ID>
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("https://user:secret@github.com/acme/app.git")).isEqualTo("https://github.com/acme/app")</ID>
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("ssh://git@github.com:22/acme/app.git")).isEqualTo("https://github.com/acme/app")</ID>
-    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.label("https://origin.cursor.com/bennett/codex-poly-bot.git")).isEqualTo("bennett/codex-poly-bot")</ID>
-    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.label("https://origin.cursor.com/git/bennett/codex-poly-bot")).isEqualTo("bennett/codex-poly-bot")</ID>
+    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.label("https://origin.cursor.com/acme/checkout-bot.git")).isEqualTo("acme/checkout-bot")</ID>
+    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.label("https://origin.cursor.com/git/acme/checkout-bot")).isEqualTo("acme/checkout-bot")</ID>
     <ID>MaxLineLength:RepositoryBranchesApi.kt:AccountBranch$/** One of a repository's branches as the account lists it (`GetRepositoryBranchesResponse.Branch {name, is_default}`). */</ID>
     <ID>MaxLineLength:RepositoryBranchesApi.kt:ConnectRepositoryBranchesApi$class</ID>
     <ID>MaxLineLength:RepositoryBranchesApi.kt:ConnectRepositoryBranchesApi$return response.branches.mapNotNull { branch -&gt; branch.name.trim().takeIf { it.isNotEmpty() }?.let { AccountBranch(it, branch.isDefault) } }.distinctBy { it.name }</ID>
@@ -14081,7 +14081,7 @@
     <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$private</ID>
     <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$recording.assertHistory(item.id, QueueRecording.Card.QUEUED, QueueRecording.Card.SENDING, QueueRecording.Card.FAILED, QueueRecording.Card.QUEUED, QueueRecording.Card.SENDING)</ID>
     <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$recording.assertHistory(item.id, QueueRecording.Card.QUEUED, QueueRecording.Card.SENDING, QueueRecording.Card.HELD)</ID>
-    <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$server.addIdleAgent("bc-m", "On bennett", "run-m", env = AgentEnvDto(type = "machine", name = "bennett#/home/dev/projects/app"))</ID>
+    <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$server.addIdleAgent("bc-m", "On dana", "run-m", env = AgentEnvDto(type = "machine", name = "dana#/home/dev/projects/app"))</ID>
     <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$server.script(Route.CreateRun, Fault.Status(429, "rate_limited", "Too many requests from this key.", retryAfter = "2"))</ID>
     <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$server.script(Route.CreateRun, Fault.Status(429, "rate_limited", "Too many requests from this key.", retryAfter = "7"))</ID>
     <ID>MaxLineLength:SendFaultsTest.kt:SendFaultsTest$server.script(Route.CreateRun, Fault.Status(429, "rate_limited", "Too many requests.", retryAfter = "1"), Fault.Status(429, "rate_limited", "Too many requests.", retryAfter = "1"))</ID>
@@ -14415,7 +14415,7 @@
     <ID>MaxLineLength:ShapeDumpFixtureTest.kt:ShapeDumpFixtureTest$fun</ID>
     <ID>MaxLineLength:ShapeDumpFixtureTest.kt:ShapeDumpFixtureTest$hasOlderCursor = false</ID>
     <ID>MaxLineLength:ShapeDumpFixtureTest.kt:ShapeDumpFixtureTest$liveRunId = null</ID>
-    <ID>MaxLineLength:ShapeDumpFixtureTest.kt:ShapeDumpFixtureTest$private val github = "&lt;system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/171\" action=\"synchronize\" sender=\"cursor[bot]\"&gt;\nA subscribed pull request changed. Use the linked PR for details if needed.\n&lt;/system_notification&gt;"</ID>
+    <ID>MaxLineLength:ShapeDumpFixtureTest.kt:ShapeDumpFixtureTest$private val github = "&lt;system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/171\" action=\"synchronize\" sender=\"cursor[bot]\"&gt;\nA subscribed pull request changed. Use the linked PR for details if needed.\n&lt;/system_notification&gt;"</ID>
     <ID>MaxLineLength:ShapeDumpFixtureTest.kt:ShapeDumpFixtureTest$private val prompt3 = "I'm in it for all products and renders, by the way. Nothing looks realistic enough yet. Keep on iterating until they are indiscernible from the human eye."</ID>
     <ID>MaxLineLength:ShapeDumpFixtureTest.kt:ShapeDumpFixtureTest$traceQueue = 0</ID>
     <ID>MaxLineLength:ShapeDumpFixtureTest.kt:ShapeDumpFixtureTest$val rows = TranscriptRows.of(CoordinatorTranscript.present(items, coordinatorMode = true), coordinatorMode = true)</ID>
@@ -14825,9 +14825,9 @@
     <ID>MaxLineLength:SidebarCollapsePersistenceTest.kt:SidebarCollapsePersistenceTest$private</ID>
     <ID>MaxLineLength:SidebarDraftsScreenshotTest.kt:SidebarDraftsScreenshotTest$/** Two drafts: the newer written a few minutes ago against one repository, the older an hour ago against another. */</ID>
     <ID>MaxLineLength:SidebarDraftsScreenshotTest.kt:SidebarDraftsScreenshotTest$AgentRow(agent = agent, indicator = indicator, isPinned = pinned, isUnread = indicator == AgentIndicator.Unread, launchedFromThisDevice = false, children = children)</ID>
-    <ID>MaxLineLength:SidebarDraftsScreenshotTest.kt:SidebarDraftsScreenshotTest$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Cesium Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true)))</ID>
+    <ID>MaxLineLength:SidebarDraftsScreenshotTest.kt:SidebarDraftsScreenshotTest$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Meridian Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true)))</ID>
     <ID>MaxLineLength:SidebarDraftsScreenshotTest.kt:SidebarDraftsScreenshotTest$DraftRow("draft-1", "Rewrite the sign-in screen's copy for the browser login", "cursor-for-android", NOW - 3 * 60_000L, failed = false)</ID>
-    <ID>MaxLineLength:SidebarDraftsScreenshotTest.kt:SidebarDraftsScreenshotTest$DraftRow("draft-2", "Bump Robolectric to 4.17 and re-record the frames", "codex-poly-bot", NOW - 55 * 60_000L, failed = false)</ID>
+    <ID>MaxLineLength:SidebarDraftsScreenshotTest.kt:SidebarDraftsScreenshotTest$DraftRow("draft-2", "Bump Robolectric to 4.17 and re-record the frames", "checkout-bot", NOW - 55 * 60_000L, failed = false)</ID>
     <ID>MaxLineLength:SidebarDraftsScreenshotTest.kt:SidebarDraftsScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Onboarding copy pass").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:SidebarDraftsScreenshotTest.kt:SidebarDraftsScreenshotTest$private</ID>
     <ID>MaxLineLength:SidebarDraftsScreenshotTest.kt:SidebarDraftsScreenshotTest$return row(agent(id, name, 65, running = indicator == AgentIndicator.Running, appearance = ProjectAppearance(icon, colorId)), indicator = indicator, children = children)</ID>
@@ -14908,7 +14908,7 @@
     <ID>MaxLineLength:SidebarSectionHeader.kt:val rotation by animateFloatAsState(if (expanded) 0f else -90f, tween(ChevronTurnMillis), label = "section-chevron")</ID>
     <ID>MaxLineLength:SidebarSectionsScreenshotTest.kt:SidebarSectionsScreenshotTest$AgentRow(agent = agent, indicator = indicator, isPinned = pinned, isUnread = indicator == AgentIndicator.Unread, launchedFromThisDevice = false, children = children)</ID>
     <ID>MaxLineLength:SidebarSectionsScreenshotTest.kt:SidebarSectionsScreenshotTest$AgentSection("date:Last 7 Days", "Last 7 Days", listOf(row(agent("deps", "Weekly dependency bump", 3 * 24 * 60, branch = "cursor/deps"))))</ID>
-    <ID>MaxLineLength:SidebarSectionsScreenshotTest.kt:SidebarSectionsScreenshotTest$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Cesium Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true)))</ID>
+    <ID>MaxLineLength:SidebarSectionsScreenshotTest.kt:SidebarSectionsScreenshotTest$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Meridian Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true)))</ID>
     <ID>MaxLineLength:SidebarSectionsScreenshotTest.kt:SidebarSectionsScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Weekly dependency bump").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:SidebarSectionsScreenshotTest.kt:SidebarSectionsScreenshotTest$private</ID>
     <ID>MaxLineLength:SidebarSectionsScreenshotTest.kt:SidebarSectionsScreenshotTest$return row(agent(id, name, 65, running = indicator == AgentIndicator.Running, appearance = ProjectAppearance(icon, colorId)), indicator = indicator, children = children)</ID>
@@ -14937,7 +14937,7 @@
     <ID>MaxLineLength:SidebarSectionsTest.kt:SidebarSectionsTest$val chevron = compose.onNodeWithTag("section-chevron-projects").assertIsDisplayed().fetchSemanticsNode().boundsInRoot</ID>
     <ID>MaxLineLength:SidebarSectionsTest.kt:SidebarSectionsTest$val project = row("proj", "Billing launch", isProject = true, children = listOf(row("w1", "Webhook worker"), row("w2", "Usage aggregation", children = listOf(row("w3", "Backfill subagent")))))</ID>
     <ID>MaxLineLength:SidebarShortListPersistenceTest.kt:SidebarShortListPersistenceTest$/** Back to the New Chat pane, where the drawer can be opened again (a chat or Settings on a phone has back, not the sidebar button). */</ID>
-    <ID>MaxLineLength:SidebarShortListPersistenceTest.kt:SidebarShortListPersistenceTest$compose.waitUntil(20_000) { exists(hasTestTag("chat-header") and hasContentDescription("Cesium billing launch")) }</ID>
+    <ID>MaxLineLength:SidebarShortListPersistenceTest.kt:SidebarShortListPersistenceTest$compose.waitUntil(20_000) { exists(hasTestTag("chat-header") and hasContentDescription("Meridian billing launch")) }</ID>
     <ID>MaxLineLength:SidebarShortListPersistenceTest.kt:SidebarShortListPersistenceTest$fun</ID>
     <ID>MaxLineLength:SidebarShortListPersistenceTest.kt:SidebarShortListPersistenceTest$private</ID>
     <ID>MaxLineLength:SidebarShortListTest.kt:SidebarShortListTest$/** The five-row cut of a long Projects or Pinned group (which groups are listed in full is the device's, see `SidebarShowMorePersistenceTest`). */</ID>
@@ -14954,7 +14954,7 @@
     <ID>MaxLineLength:SidebarShowMorePersistenceTest.kt:SidebarShowMorePersistenceTest$private fun savedOnDevice(): Set&lt;String&gt;</ID>
     <ID>MaxLineLength:SidebarShowMoreScreenshotTest.kt:SidebarShowMoreScreenshotTest$AgentRow(agent = agent, indicator = indicator, isPinned = pinned, isUnread = indicator == AgentIndicator.Unread, launchedFromThisDevice = false, memberCount = memberCount)</ID>
     <ID>MaxLineLength:SidebarShowMoreScreenshotTest.kt:SidebarShowMoreScreenshotTest$AgentSection("date:Last 30 Days", "Last 30 Days", (1..30).map { chat("month-$it", "Last month's chat $it", (2 + it) * 24 * 60L) })</ID>
-    <ID>MaxLineLength:SidebarShowMoreScreenshotTest.kt:SidebarShowMoreScreenshotTest$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Cesium Revenue Strategy", 26 * 60, running = false), pinned = true)))</ID>
+    <ID>MaxLineLength:SidebarShowMoreScreenshotTest.kt:SidebarShowMoreScreenshotTest$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Meridian Revenue Strategy", 26 * 60, running = false), pinned = true)))</ID>
     <ID>MaxLineLength:SidebarShowMoreScreenshotTest.kt:SidebarShowMoreScreenshotTest$agent(id, name, 65, running = indicator == AgentIndicator.Running, appearance = icon?.let { ProjectAppearance(it, colorId) }, isProject = true)</ID>
     <ID>MaxLineLength:SidebarShowMoreScreenshotTest.kt:SidebarShowMoreScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText(if (listedInFull) "Show less" else "Show 7 more").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:SidebarShowMoreScreenshotTest.kt:SidebarShowMoreScreenshotTest$private</ID>
@@ -15209,7 +15209,7 @@
     <ID>MaxLineLength:SpotlightService.kt:SpotlightService$val</ID>
     <ID>MaxLineLength:SpotlightService.kt:SpotlightService$val foreground = runCatching { ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) }.getOrDefault(false)</ID>
     <ID>MaxLineLength:SpotlightService.kt:SpotlightService.Companion$/** Must be called from the foreground, like any foreground service start. False when the platform refused it. */</ID>
-    <ID>MaxLineLength:SpotlightServiceTest.kt:SpotlightServiceTest$awaitOnMain(10_000) { manager.getNotification(SpotlightRenderer.SPOTLIGHT_ID)?.title() == "Cesium Revenue Strategy" }</ID>
+    <ID>MaxLineLength:SpotlightServiceTest.kt:SpotlightServiceTest$awaitOnMain(10_000) { manager.getNotification(SpotlightRenderer.SPOTLIGHT_ID)?.title() == "Meridian Revenue Strategy" }</ID>
     <ID>MaxLineLength:SpotlightServiceTest.kt:SpotlightServiceTest$awaitOnMain(60_000) { manager.getNotification(SpotlightRenderer.SPOTLIGHT_ID)?.bigText()?.contains("\u2022 Survey") == true }</ID>
     <ID>MaxLineLength:SpotlightServiceTest.kt:SpotlightServiceTest$manager.getNotification(LiveNotificationRenderer.LIVE_ID)?.let { it.title() == "2 agents running" &amp;&amp; it.bigText()?.lines()?.size == 2 } == true</ID>
     <ID>MaxLineLength:SseParserTest.kt:SseParserTest$"id: 10-0\nevent: interaction_update\ndata: {\"type\":\"tool-call-completed\",\"callId\":\"img-1\",\"toolCall\":{\"type\":\"generateImage\",\"result\":{\"status\":\"success\",\"value\":{\"imageData\":\"$huge\"}}}}\n\n"</ID>
@@ -16788,7 +16788,7 @@
     <ID>MaxLineLength:TranscriptPerfBenchmarkTest.kt:TranscriptPerfBenchmarkTest.CoordinatorRecord$k == 0 -&gt; HeadlessStep(userMessage = "Prompt $t: make the phone renders look like the reference shots, fast dynamic movement, and cut every scene into slices we can reorder. Keep the shard workers busy and report as each lands.", projectMode = true)</ID>
     <ID>MaxLineLength:TranscriptPerfBenchmarkTest.kt:TranscriptPerfBenchmarkTest.CoordinatorRecord$k == 1 -&gt; HeadlessStep(text = "Bennett wants the render pipeline redone around reorderable slices; the shard workers can take that in parallel.")</ID>
     <ID>MaxLineLength:TranscriptPerfBenchmarkTest.kt:TranscriptPerfBenchmarkTest.CoordinatorRecord$k == 11 -&gt; HeadlessStep(text = "Logged; [Render shard](bc-${worker(t)}) is on its next shard and the slice cutter has the reorder table.")</ID>
-    <ID>MaxLineLength:TranscriptPerfBenchmarkTest.kt:TranscriptPerfBenchmarkTest.CoordinatorRecord$k == 2 -&gt; call("toolu_create_$t", "createAgent", """{"title":"Render kitchen v2 shard R6-${t}of2","message":"Render the shard and open a PR.","repo":"BenItBuhner/revenue-scaling-pipeline"}""")</ID>
+    <ID>MaxLineLength:TranscriptPerfBenchmarkTest.kt:TranscriptPerfBenchmarkTest.CoordinatorRecord$k == 2 -&gt; call("toolu_create_$t", "createAgent", """{"title":"Render kitchen v2 shard R6-${t}of2","message":"Render the shard and open a PR.","repo":"acme/revenue-pipeline"}""")</ID>
     <ID>MaxLineLength:TranscriptPerfBenchmarkTest.kt:TranscriptPerfBenchmarkTest.CoordinatorRecord$k == 2 -&gt; result("toolu_status_$t", """{"success":{"workers":[{"bcId":"bc-${worker(t)}","name":"Render shard","lifecycle":"RUNNING"},{"bcId":"bc-${worker(t + 1)}","name":"Slice cutter","lifecycle":"FINISHED"}]}}""")</ID>
     <ID>MaxLineLength:TranscriptPerfBenchmarkTest.kt:TranscriptPerfBenchmarkTest.CoordinatorRecord$k == 20 -&gt; call("toolu_cmd_$t", "run_terminal_cmd", """{"command":"./gradlew :render:test --tests '*Shard*'"}""")</ID>
     <ID>MaxLineLength:TranscriptPerfBenchmarkTest.kt:TranscriptPerfBenchmarkTest.CoordinatorRecord$k == 21 -&gt; result("toolu_cmd_$t", buildJsonObject { put("output", JsonPrimitive(payload(t))); put("exitCode", JsonPrimitive(0)) })</ID>
@@ -17566,7 +17566,7 @@
     <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$private fun shown(text: String)</ID>
     <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$state = PanelFixtures.loaded().copy(capabilities = Capabilities.EXTENDED, diff = RemoteLoad.Loaded(PanelFixtures.branchDiff))</ID>
     <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$state = PanelFixtures.withFile(state, FileView.Workspace(RepoFile("app/build.gradle.kts", text.toByteArray(), text.length.toLong())))</ID>
-    <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$state = state.copy(pullRequestCreation = RemoteLoad.Loaded("https://github.com/bennett/cursor-for-android/pull/98"))</ID>
+    <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$state = state.copy(pullRequestCreation = RemoteLoad.Loaded("https://github.com/acme/cursor-for-android/pull/98"))</ID>
     <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$state = state.copy(workspace = WorkspaceBrowserState(tree = RemoteLoad.Failed("Grok Build changed a private endpoint", retryable = false)))</ID>
     <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest$state = state.copy(workspace = WorkspaceBrowserState(tree = RemoteLoad.Failed("Grok Build refused (pod is hibernated).")))</ID>
     <ID>MaxLineLength:VmSectionsTest.kt:VmSectionsTest.&lt;no name provided&gt;$override fun browseWorkspace(path: String)</ID>
@@ -17772,7 +17772,7 @@
     <ID>MaxLineLength:WhatsNewFlowTest.kt:WhatsNewFlowTest$private fun onScreen(text: String)</ID>
     <ID>MaxLineLength:WhatsNewFlowTest.kt:WhatsNewFlowTest$val notes = WhatsNewFixtures.repository(prefs, folder.newFolder(), versionName = version, notes = if (withNotes) WhatsNewFixtures.notes(version) else null)</ID>
     <ID>MaxLineLength:WhatsNewRepositoryTest.kt:WhatsNewRepositoryTest$// The hour GitHub named is up at the same time as the repository's own interval; a refusal then is still no verdict.</ID>
-    <ID>MaxLineLength:WhatsNewRepositoryTest.kt:WhatsNewRepositoryTest$assertThat(paths()).containsExactly("/repos/BenItBuhner/cursor-for-android/releases/tags/${WhatsNewFixtures.TAG}")</ID>
+    <ID>MaxLineLength:WhatsNewRepositoryTest.kt:WhatsNewRepositoryTest$assertThat(paths()).containsExactly("/repos/acme/cursor-for-android/releases/tags/${WhatsNewFixtures.TAG}")</ID>
     <ID>MaxLineLength:WhatsNewRepositoryTest.kt:WhatsNewRepositoryTest$fun</ID>
     <ID>MaxLineLength:WhatsNewRepositoryTest.kt:WhatsNewRepositoryTest$responses[WhatsNewFixtures.TAG] = { MockResponse().setBody(WhatsNewFixtures.releaseJson(body = WhatsNewFixtures.BODY_WITHOUT_NOTES)) }</ID>
     <ID>MaxLineLength:WhatsNewRepositoryTest.kt:WhatsNewRepositoryTest$responses[WhatsNewFixtures.TAG] = { MockResponse().setResponseCode(403).setHeader("X-RateLimit-Remaining", "0").setBody("""{"message":"API rate limit exceeded"}""") }</ID>
@@ -17795,8 +17795,8 @@
     <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$/** Wednesday 2025-01-15 14:00 UTC, the walkthrough's clock; the release reads "Jan 14" and the rows' ages "15m" against it. */</ID>
     <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$AgentRow(agent = agent, indicator = indicator, isPinned = pinned, isUnread = indicator == AgentIndicator.Unread, launchedFromThisDevice = false)</ID>
     <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$AgentSection("date:Last 7 Days", "Last 7 Days", listOf(row(agent("deps", "Weekly dependency bump", 3 * 24 * 60, branch = "cursor/deps"))))</ID>
-    <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Cesium Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true)))</ID>
-    <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$row(agent("codex", "Codex-Poly-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running)</ID>
+    <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Meridian Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true)))</ID>
+    <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$row(agent("codex", "Checkout-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running)</ID>
     <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$row(agent("revenue", "Revenue Scaling Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread)</ID>
     <ID>MaxLineLength:WidgetConfigureActivity.kt:Column</ID>
     <ID>MaxLineLength:WidgetConfigureActivity.kt:WidgetConfigureActivity$if (glanceId != null) return Bound(glanceId, WidgetKinds.forReceiver(info.provider.className) ?: ChatsWidgetKind)</ID>
@@ -17807,12 +17807,12 @@
     <ID>MaxLineLength:WidgetConfigureActivity.kt:modifier = Modifier.pressable(onDone, CursorTheme.shapes.base).padding(horizontal = 10.dp, vertical = 8.dp)</ID>
     <ID>MaxLineLength:WidgetData.kt:WidgetData$/** How old the list may be before a widget render revalidates it; the app itself refreshes after 30 s in the foreground. */</ID>
     <ID>MaxLineLength:WidgetData.kt:WidgetData$WidgetSnapshot(session, list.hasLoaded, list.shownAgents, prefs, local, appearance.first, appearance.second, knownRoots = roots, memberCounts = counts, extendedMode = extended)</ID>
-    <ID>MaxLineLength:WidgetData.kt:WidgetData$agent("bc-preview-2", "House environment overhaul", 30, "visual-engine", branch = "cursor/house-environment-7b3e", pr = "https://github.com/bennett/visual-engine/pull/67")</ID>
-    <ID>MaxLineLength:WidgetData.kt:WidgetData$agent("bc-preview-3", "Codex-Poly-Bot Scaling", 34, "codex-poly-bot", status = RunStatus.RUNNING, lifecycle = AgentLifecycle.ACTIVE, env = EnvType.MACHINE)</ID>
-    <ID>MaxLineLength:WidgetData.kt:WidgetData$agent("bc-preview-5", "Revenue Scaling Pipeline Research", 120, "cesium", branch = "cursor/revenue-pipeline-3f2a", pr = "https://github.com/techlitnow/cesium/pull/214")</ID>
+    <ID>MaxLineLength:WidgetData.kt:WidgetData$agent("bc-preview-2", "House environment overhaul", 30, "storefront", branch = "cursor/house-environment-7b3e", pr = "https://github.com/acme/storefront/pull/67")</ID>
+    <ID>MaxLineLength:WidgetData.kt:WidgetData$agent("bc-preview-3", "Checkout-Bot Scaling", 34, "checkout-bot", status = RunStatus.RUNNING, lifecycle = AgentLifecycle.ACTIVE, env = EnvType.MACHINE)</ID>
+    <ID>MaxLineLength:WidgetData.kt:WidgetData$agent("bc-preview-5", "Revenue Scaling Pipeline Research", 120, "meridian", branch = "cursor/revenue-pipeline-3f2a", pr = "https://github.com/acme/meridian/pull/214")</ID>
     <ID>MaxLineLength:WidgetData.kt:WidgetData$agent("bc-preview-6", "Latest release process", 180, "cursor-for-android", branch = "cursor/release-process-1a2b")</ID>
-    <ID>MaxLineLength:WidgetData.kt:WidgetData$agent("bc-preview-7", "Realistic city apartment scene", 240, "visual-engine", branch = "cursor/city-apartment-5d6e")</ID>
-    <ID>MaxLineLength:WidgetData.kt:WidgetData$branches = if (branch != null) listOf(GitBranch("https://github.com/bennett/$repo", branch, pr)) else emptyList()</ID>
+    <ID>MaxLineLength:WidgetData.kt:WidgetData$agent("bc-preview-7", "Realistic city apartment scene", 240, "storefront", branch = "cursor/city-apartment-5d6e")</ID>
+    <ID>MaxLineLength:WidgetData.kt:WidgetData$branches = if (branch != null) listOf(GitBranch("https://github.com/acme/$repo", branch, pr)) else emptyList()</ID>
     <ID>MaxLineLength:WidgetData.kt:WidgetData$combine(graph.prefs.localAgentState, graph.pullRequests.states) { local, states -&gt; local.copy(pullRequests = states) }</ID>
     <ID>MaxLineLength:WidgetData.kt:WidgetData$if (forced) graph.agents.refresh(silent = true, depth = RefreshDepth.Quick) else graph.agents.refreshIfStale(STALE_AFTER_MS, RefreshDepth.Quick)</ID>
     <ID>MaxLineLength:WidgetData.kt:WidgetSnapshot$WidgetList.rows(mode, agents, prefs, local, nowMillis, projectId = projectId, knownRoots = knownRoots, memberCounts = memberCounts)</ID>

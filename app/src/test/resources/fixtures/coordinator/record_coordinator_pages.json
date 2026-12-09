@@ -170,7 +170,7 @@
 "tool": "CLIENT_SIDE_TOOL_V2_UNSPECIFIED",
 "toolCallId": "toolu_create_01",
 "name": "createAgent",
-"rawArgs": "{\"title\": \"Render kitchen v2 shard R6-1of2\", \"message\": \"Render kitchen v2 shard R6-1of2: render the shard and open a PR.\", \"repo\": \"BenItBuhner/revenue-scaling-pipeline\"}",
+"rawArgs": "{\"title\": \"Render kitchen v2 shard R6-1of2\", \"message\": \"Render kitchen v2 shard R6-1of2: render the shard and open a PR.\", \"repo\": \"acme/revenue-pipeline\"}",
 "isStreaming": false,
 "isLastMessage": false
 }
@@ -234,7 +234,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/101\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/101\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789600157000"
 }
@@ -274,7 +274,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/103\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/103\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789600351000"
 }
@@ -294,7 +294,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/104\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/104\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789600448000"
 }
@@ -314,7 +314,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/105\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/105\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789600545000"
 }
@@ -334,7 +334,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/106\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/106\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789600642000"
 }
@@ -414,7 +414,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/110\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/110\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789601030000"
 }
@@ -434,7 +434,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/111\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/111\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789601127000"
 }
@@ -454,7 +454,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/112\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/112\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789601224000"
 }
@@ -474,7 +474,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/113\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/113\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789601321000"
 }
@@ -494,7 +494,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/114\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/114\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789601418000"
 }
@@ -554,7 +554,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/117\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/117\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789601709000"
 }
@@ -594,7 +594,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/119\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/119\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789601903000"
 }
@@ -634,7 +634,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/121\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/121\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789602097000"
 }
@@ -654,7 +654,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/122\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/122\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789602194000"
 }
@@ -674,7 +674,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/123\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/123\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789602291000"
 }
@@ -694,7 +694,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/124\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/124\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789602388000"
 }
@@ -774,7 +774,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/128\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/128\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789602776000"
 }
@@ -794,7 +794,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/129\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/129\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789602873000"
 }
@@ -814,7 +814,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/130\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/130\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789602970000"
 }
@@ -834,7 +834,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/131\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/131\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789603067000"
 }
@@ -854,7 +854,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/132\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/132\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789603164000"
 }
@@ -914,7 +914,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/135\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/135\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789603455000"
 }
@@ -954,7 +954,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/137\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/137\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789603649000"
 }
@@ -994,7 +994,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/139\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/139\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789603843000"
 }
@@ -1014,7 +1014,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/140\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/140\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789603940000"
 }
@@ -1034,7 +1034,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/141\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/141\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789604037000"
 }
@@ -1054,7 +1054,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/142\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/142\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789604134000"
 }
@@ -1134,7 +1134,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/146\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/146\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789604522000"
 }
@@ -1154,7 +1154,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/147\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/147\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789604619000"
 }
@@ -1174,7 +1174,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/148\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/148\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789604716000"
 }
@@ -1194,7 +1194,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/149\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/149\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789604813000"
 }
@@ -1214,7 +1214,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/150\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/150\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789604910000"
 }
@@ -1274,7 +1274,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/153\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/153\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789605201000"
 }
@@ -1314,7 +1314,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/155\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/155\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789605395000"
 }
@@ -1354,7 +1354,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/157\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/157\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789605589000"
 }
@@ -1374,7 +1374,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/158\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/158\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789605686000"
 }
@@ -1394,7 +1394,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/159\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/159\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789605783000"
 }
@@ -1414,7 +1414,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/160\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/160\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789605880000"
 }
@@ -1494,7 +1494,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/164\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/164\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789606268000"
 }
@@ -1514,7 +1514,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/165\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/165\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789606365000"
 }
@@ -1534,7 +1534,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/166\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/166\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789606462000"
 }
@@ -1554,7 +1554,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/167\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/167\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789606559000"
 }
@@ -1574,7 +1574,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/168\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/168\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789606656000"
 }
@@ -1634,7 +1634,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/171\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/171\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789606947000"
 }
@@ -1674,7 +1674,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/173\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/173\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789607141000"
 }
@@ -1714,7 +1714,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/175\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/175\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789607335000"
 }
@@ -1734,7 +1734,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/176\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/176\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789607432000"
 }
@@ -1754,7 +1754,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/177\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/177\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789607529000"
 }
@@ -1774,7 +1774,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/178\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/178\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789607626000"
 }
@@ -1854,7 +1854,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/182\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/182\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789608014000"
 }
@@ -1874,7 +1874,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/183\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/183\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789608111000"
 }
@@ -1894,7 +1894,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/184\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/184\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789608208000"
 }
@@ -1914,7 +1914,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/185\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/185\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789608305000"
 }
@@ -1934,7 +1934,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/186\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/186\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789608402000"
 }
@@ -1994,7 +1994,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/189\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/189\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789608693000"
 }
@@ -2034,7 +2034,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/191\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/191\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789608887000"
 }
@@ -2074,7 +2074,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/193\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/193\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789609081000"
 }
@@ -2094,7 +2094,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/194\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/194\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789609178000"
 }
@@ -2114,7 +2114,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/195\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/195\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789609275000"
 }
@@ -2134,7 +2134,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/196\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/196\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789609372000"
 }
@@ -2214,7 +2214,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/200\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/200\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789609760000"
 }
@@ -2234,7 +2234,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/201\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/201\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789609857000"
 }
@@ -2254,7 +2254,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/202\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/202\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789609954000"
 }
@@ -2274,7 +2274,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/203\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/203\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789610051000"
 }
@@ -2294,7 +2294,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/204\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/204\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789610148000"
 }
@@ -2354,7 +2354,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/207\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/207\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789610439000"
 }
@@ -2394,7 +2394,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/209\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/209\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789610633000"
 }
@@ -2434,7 +2434,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/211\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/211\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789610827000"
 }
@@ -2454,7 +2454,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/212\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/212\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789610924000"
 }
@@ -2474,7 +2474,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/213\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/213\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789611021000"
 }
@@ -2494,7 +2494,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/214\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/214\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789611118000"
 }
@@ -2574,7 +2574,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/218\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/218\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789611506000"
 }
@@ -2594,7 +2594,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/219\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/219\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789611603000"
 }
@@ -2614,7 +2614,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/220\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/220\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789611700000"
 }
@@ -2634,7 +2634,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/221\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/221\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789611797000"
 }
@@ -2654,7 +2654,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/222\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/222\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789611894000"
 }
@@ -2714,7 +2714,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/225\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/225\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789612185000"
 }
@@ -2754,7 +2754,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/227\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/227\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789612379000"
 }
@@ -2794,7 +2794,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/229\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/229\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789612573000"
 }
@@ -2814,7 +2814,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/230\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/230\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789612670000"
 }
@@ -2834,7 +2834,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/231\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/231\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789612767000"
 }
@@ -2854,7 +2854,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/232\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/232\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789612864000"
 }
@@ -2934,7 +2934,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/236\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/236\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789613252000"
 }
@@ -2954,7 +2954,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/237\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/237\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789613349000"
 }
@@ -2974,7 +2974,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/238\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/238\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789613446000"
 }
@@ -2994,7 +2994,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/239\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/239\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789613543000"
 }
@@ -3014,7 +3014,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/240\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/240\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789613640000"
 }
@@ -3074,7 +3074,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/243\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/243\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789613931000"
 }
@@ -3114,7 +3114,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/245\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/245\" action=\"opened\" sender=\"BenItBuhner\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789614125000"
 }
@@ -3154,7 +3154,7 @@
 },
 {
 "humanMessage": {
-"text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/247\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
+"text": "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/247\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>",
 "agentMode": "AGENT_MODE_PROJECT",
 "createdAt": "1789614319000"
 }

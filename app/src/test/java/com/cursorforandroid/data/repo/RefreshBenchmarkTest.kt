@@ -355,7 +355,7 @@ class RefreshBenchmarkTest {
             val id = "bc-own-${index + 1}"
             all += Chat(id, "Own chat ${index + 1}", now - index * 1_900_000L - 60_000L, running = index % 9 == 0 && index < RUNNING_OWN_CHATS_WITHIN, archived = index % 8 == 7, source = if (index % 3 == 0) AgentSource.EDITOR else null, prUrl = if (index % 3 != 1) "https://github.com/acme/app/pull/${100 + index}" else null)
         }
-        all += Chat("bc-codex", "Codex-Poly-Bot Scaling", now - 500 * 3_600_000L, running = true, source = AgentSource.EDITOR)
+        all += Chat("bc-codex", "Checkout-Bot Scaling", now - 500 * 3_600_000L, running = true, source = AgentSource.EDITOR)
         all += Chat("bc-spawner-1", "Refactor with subagents", now - 50 * 60_000L, running = true, source = AgentSource.EDITOR)
         all += Chat("bc-spawner-1-sub1", "Subagent: tests", now - 45 * 60_000L, running = true, source = AgentSource.AS_SUBAGENT_FROM_CLOUD, subagentOf = "bc-spawner-1")
         chats = all

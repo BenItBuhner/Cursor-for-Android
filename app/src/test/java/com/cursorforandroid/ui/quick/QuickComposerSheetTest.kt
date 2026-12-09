@@ -29,12 +29,12 @@ class QuickComposerSheetTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val repo = Repository("https://github.com/bennett/codex-poly-bot")
+    private val repo = Repository("https://github.com/acme/checkout-bot")
     private val onMachine = NewAgentUiState(
         repositories = listOf(repo),
         selectedRepo = repo,
         machineStartEnabled = true,
-        selectedDevice = DeviceTarget.machine("bennett"),
+        selectedDevice = DeviceTarget.machine("dana"),
     )
 
     @Test
@@ -57,15 +57,15 @@ class QuickComposerSheetTest {
                 )
             }
         }
-        compose.onNodeWithText("codex-poly-bot · current · bennett").assertIsDisplayed()
+        compose.onNodeWithText("checkout-bot · current · dana").assertIsDisplayed()
 
         scene.value = onMachine to true
         compose.onNodeWithText("current").assertIsDisplayed()
 
         scene.value = onMachine.copy(selectedDevice = DeviceTarget.Cloud) to false
-        compose.onNodeWithText("codex-poly-bot · default · Cloud").assertIsDisplayed()
+        compose.onNodeWithText("checkout-bot · default · Cloud").assertIsDisplayed()
 
         scene.value = onMachine.copy(ref = "feature/accuracy") to false
-        compose.onNodeWithText("codex-poly-bot · feature/accuracy · bennett").assertIsDisplayed()
+        compose.onNodeWithText("checkout-bot · feature/accuracy · dana").assertIsDisplayed()
     }
 }

@@ -8,7 +8,7 @@ import com.cursorforandroid.domain.ProjectAppearance
 import java.io.File
 
 /**
- * Two long chats for measuring the transcript on a device, in the shape Bennett's account has them, added to the
+ * Two long chats for measuring the transcript on a device, in the shape Dana's account has them, added to the
  * demo's seeds only in a debug build when the marker file [MARKER] exists in the app's cache directory (`adb shell
  * run-as com.cursorforandroid.debug touch cache/perf-seed`). Never part of the demo anyone else sees: the seeds are
  * generated on demand and cost the dataset nothing until asked for.
@@ -99,18 +99,18 @@ internal object DemoPerfSeeds {
     }
 
     private fun injectedGitHub(t: Int): String =
-        "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/${100 + t}\" action=\"${if (t % 14 == 0) "merged" else "synchronize"}\" sender=\"cursor[bot]\">A subscribed pull request changed. Use the linked PR for details if needed.</system_notification>"
+        "<system_notification source=\"github\" pr=\"https://github.com/acme/revenue-pipeline/pull/${100 + t}\" action=\"${if (t % 14 == 0) "merged" else "synchronize"}\" sender=\"cursor[bot]\">A subscribed pull request changed. Use the linked PR for details if needed.</system_notification>"
 
     private fun coordinator(): DemoData.Seed {
         val earlier = (1 until COORDINATOR_TURNS).map { t ->
             when {
                 t % 12 == 1 -> DemoData.Turn(
                     prompt = "Prompt $t: make the phone renders look like the reference shots, fast dynamic movement, and cut every scene into slices we can reorder. Keep the shard workers busy and report as each lands.",
-                    replies = listOf("Bennett wants the render pipeline redone around reorderable slices; the shard workers can take that in parallel."),
+                    replies = listOf("Dana wants the render pipeline redone around reorderable slices; the shard workers can take that in parallel."),
                     durationMs = 4 * MIN,
                     trace = listOf(
                         DemoData.Step.Reply,
-                        DemoData.Step.Call("createAgent", """{"title": ${json("Render kitchen v2 shard R6-${t}of2")}, "message": "Render the shard and open a PR.", "repo": "BenItBuhner/revenue-scaling-pipeline"}""", """{"agentId": ${json(worker(t))}, "toolCallId": "toolu_create_$t"}"""),
+                        DemoData.Step.Call("createAgent", """{"title": ${json("Render kitchen v2 shard R6-${t}of2")}, "message": "Render the shard and open a PR.", "repo": "acme/revenue-pipeline"}""", """{"agentId": ${json(worker(t))}, "toolCallId": "toolu_create_$t"}"""),
                         read(t, 1, 4_000), read(t, 2, 4_000), read(t, 3, 4_000), read(t, 4, 4_000), read(t, 5, 4_000), read(t, 6, 4_000), read(t, 7, 4_000), read(t, 8, 4_000),
                         DemoData.Step.Call("sendToAgent", """{"agentId": ${json(worker(t))}, "message": "Start with the kitchen shard.", "delivery": "queue"}""", """{"success": {"workerBcId": ${json(worker(t))}, "deliveredAs": "queue"}}"""),
                         sendMessage(t),
@@ -136,10 +136,10 @@ internal object DemoPerfSeeds {
             }
         }
         return DemoData.Seed(
-            id = COORDINATOR_ID, name = "Perf: Revenue Scaling Pipeline (coordinator)", repo = "https://github.com/BenItBuhner/revenue-scaling-pipeline", ageMillis = 3 * MIN,
+            id = COORDINATOR_ID, name = "Perf: Revenue Scaling Pipeline (coordinator)", repo = "https://github.com/acme/revenue-pipeline", ageMillis = 3 * MIN,
             source = AgentSource.WEBSITE, runStatus = "RUNNING", lifecycle = "ACTIVE",
             prompt = "Prompt $COORDINATOR_TURNS: land the kitchen PR and re-run the limb pass with the new weights; report as each lands.",
-            liveScript = "cesium",
+            liveScript = "meridian",
             earlier = earlier,
         )
     }
@@ -158,10 +158,10 @@ internal object DemoPerfSeeds {
             )
         }
         return DemoData.Seed(
-            id = ORDINARY_ID, name = "Perf: long ordinary chat", repo = "https://github.com/BenItBuhner/cursor-for-android", ageMillis = 2 * MIN,
+            id = ORDINARY_ID, name = "Perf: long ordinary chat", repo = "https://github.com/acme/cursor-for-android", ageMillis = 2 * MIN,
             runStatus = "RUNNING", lifecycle = "ACTIVE",
             prompt = "Prompt $ORDINARY_TURNS: refactor the last module and summarise every change made so far in this chat.",
-            liveScript = "cesium",
+            liveScript = "meridian",
             earlier = earlier,
         )
     }
@@ -214,7 +214,7 @@ internal object DemoPerfSeeds {
             seeds += DemoData.Seed(
                 id = id,
                 name = name,
-                repo = "https://github.com/BenItBuhner/cursor-for-android",
+                repo = "https://github.com/acme/cursor-for-android",
                 ageMillis = age,
                 runStatus = if (running) "RUNNING" else "FINISHED",
                 lifecycle = if (running) "ACTIVE" else "IDLE",

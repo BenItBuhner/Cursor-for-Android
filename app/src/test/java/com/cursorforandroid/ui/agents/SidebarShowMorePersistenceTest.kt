@@ -58,9 +58,9 @@ class SidebarShowMorePersistenceTest {
     private lateinit var context: Context
 
     private val pinned = mapOf(
-        "bc-demo-0001" to "Codex-Poly-Bot Scaling",
+        "bc-demo-0001" to "Checkout-Bot Scaling",
         "bc-demo-0002" to "Revenue Scaling Pipeline Research",
-        "bc-demo-0003" to "Cesium Revenue Strategy",
+        "bc-demo-0003" to "Meridian Revenue Strategy",
         "bc-demo-0004" to "Cli exploration",
         "bc-demo-0005" to "House environment overhaul",
         "bc-demo-0006" to "Market replay engine",

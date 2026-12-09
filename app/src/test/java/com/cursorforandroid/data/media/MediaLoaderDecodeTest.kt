@@ -199,8 +199,8 @@ class MediaLoaderDecodeTest {
 
     @Test
     fun `GitHub's blob page is read as the raw file`() {
-        assertThat(RemoteUrls.fetchable("https://github.com/BenItBuhner/cursor-for-android/blob/main/screenshots/45_panel_workspace_files.png"))
-            .isEqualTo("https://github.com/BenItBuhner/cursor-for-android/raw/main/screenshots/45_panel_workspace_files.png")
+        assertThat(RemoteUrls.fetchable("https://github.com/acme/cursor-for-android/blob/main/screenshots/45_panel_workspace_files.png"))
+            .isEqualTo("https://github.com/acme/cursor-for-android/raw/main/screenshots/45_panel_workspace_files.png")
         assertThat(RemoteUrls.fetchable("https://example.com/a.png")).isEqualTo("https://example.com/a.png")
     }
 

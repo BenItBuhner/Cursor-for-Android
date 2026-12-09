@@ -17,12 +17,12 @@
  {
   "name": "github_pull_request_synchronize",
   "source": "coordinator transcript, verbatim",
-  "text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/cursor-for-android/pull/59\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>"
+  "text": "<system_notification source=\"github\" pr=\"https://github.com/acme/cursor-for-android/pull/59\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>"
  },
  {
   "name": "github_pull_request_merged",
   "source": "coordinator transcript, verbatim",
-  "text": "<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/cursor-for-android/pull/59\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>"
+  "text": "<system_notification source=\"github\" pr=\"https://github.com/acme/cursor-for-android/pull/59\" action=\"merged\" sender=\"cursor[bot]\">\nA subscribed pull request changed. Use the linked PR for details if needed.\n</system_notification>"
  },
  {
   "name": "subagent_completion_with_users_own_words",

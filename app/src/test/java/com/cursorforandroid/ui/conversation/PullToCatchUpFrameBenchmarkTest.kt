@@ -269,7 +269,7 @@ class PullToCatchUpFrameBenchmarkTest {
                         Box(Modifier.width(320.dp).fillMaxHeight().testTag("sidebar")) {
                             Sidebar(
                                 state = sidebarState,
-                                user = CursorUser("key", "bennett@example.com", "Bennett", "Buhner", 1),
+                                user = CursorUser("key", "dana@example.com", "Bennett", "Buhner", 1),
                                 isDemo = false,
                                 selectedAgentId = null,
                                 selectedDestination = null,

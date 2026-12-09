@@ -129,7 +129,7 @@ class AgentStoreRepositoryTest {
         assertThat(stores.project?.storeId).isEqualTo(DemoStores.PROJECT_STORE_ID)
         assertThat(stores.user?.kind).isEqualTo(AgentStoreKind.USER)
         val notes = (repo.notes(stores.project!!) as VmRead.Loaded).value
-        assertThat(notes?.text).contains("Cesium billing launch")
+        assertThat(notes?.text).contains("Meridian billing launch")
         val root = (repo.entries(stores.project!!, "") as VmRead.Loaded).value
         assertThat(root.map { it.name }).containsExactly("docs", "inbox", "internal", "media", "archived.md", "notes.md").inOrder()
         val recents = (repo.recents(DemoData.PROJECT_ID, stores.all) as VmRead.Loaded).value

@@ -84,14 +84,14 @@ class LiveNotificationServiceTest {
         assertThat(live.flags and Notification.FLAG_ONGOING_EVENT).isNotEqualTo(0)
         assertThat(live.bigText()!!.lines()).hasSize(3)
         assertThat(live.bigText()).doesNotContain("more")
-        assertThat(live.bigText()).contains("\u2022 Codex-Poly-Bot Scaling")
-        assertThat(live.bigText()).contains("\u2022 Cesium Revenue Strategy")
+        assertThat(live.bigText()).contains("\u2022 Checkout-Bot Scaling")
+        assertThat(live.bigText()).contains("\u2022 Meridian Revenue Strategy")
         assertThat(live.bigText()).contains("\u2022 Hyper-realistic human limbs")
 
         // The scripted runs finish on their own; each gets a card while the live notification shrinks, then goes.
         awaitOnMain(90_000) { manager.allNotifications.count { it.channelId == LiveNotifications.CHANNEL_FINISHED } == 3 }
         val finished = manager.allNotifications.filter { it.channelId == LiveNotifications.CHANNEL_FINISHED }
-        assertThat(finished.map { it.title() }).containsExactly("Codex-Poly-Bot Scaling", "Cesium Revenue Strategy", "Hyper-realistic human limbs")
+        assertThat(finished.map { it.title() }).containsExactly("Checkout-Bot Scaling", "Meridian Revenue Strategy", "Hyper-realistic human limbs")
         finished.forEach { card ->
             assertThat(card.flags and Notification.FLAG_ONGOING_EVENT).isEqualTo(0)
             assertThat(card.extras.getCharSequence(Notification.EXTRA_SUB_TEXT)?.toString()).isEqualTo("Finished")

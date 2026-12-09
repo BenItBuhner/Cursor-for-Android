@@ -166,24 +166,24 @@ class MachineLaunchWireTest {
     }
 
     /**
-     * Bennett's machine as the fleet endpoint describes it: registered as `bennett/codex-poly-bot` — the owner and
+     * Dana's machine as the fleet endpoint describes it: registered as `acme/checkout-bot` — the owner and
      * name of its checkout's origin, the host dropped — which is not a repository Cursor's GitHub app can reach. The
      * request is the documented one all the same, and Cursor's refusal is what the composer shows.
      */
     @Test
     fun `a machine whose repository Cursor cannot reach is refused in the server's words`() {
         val vm = composer()
-        vm.selectDevice(DeviceTarget.machine("bennett"))
-        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("codex-poly-bot")
+        vm.selectDevice(DeviceTarget.machine("dana"))
+        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("checkout-bot")
         assertThat(vm.state.value.ref).isEmpty()
 
         vm.send("Dig deep")
 
-        assertThat(sent()["env"]).isEqualTo(json("""{"type":"machine","name":"bennett"}"""))
-        assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/bennett/codex-poly-bot"}]"""))
+        assertThat(sent()["env"]).isEqualTo(json("""{"type":"machine","name":"dana"}"""))
+        assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/acme/checkout-bot"}]"""))
         // Cursor's words, then the one line that says what does start a machine on such a repository.
         assertThat(failure()).isEqualTo(
-            "The source control provider for repository bennett/codex-poly-bot is not connected to Grok Build. Connect it and try again.\n" +
+            "The source control provider for repository acme/checkout-bot is not connected to Grok Build. Connect it and try again.\n" +
                 AgentRepository.MACHINE_NEEDS_EXTENDED,
         )
     }
@@ -305,7 +305,7 @@ class MachineFleetServer : Dispatcher() {
     /** What `GET /v0/private-workers?scope=personal` answers. */
     @Volatile var workers: String = WORKERS
     /** Each connected machine's registered repository, as its `repo` label has it; blank for an any-repo worker. */
-    @Volatile var registered: Map<String, String> = mapOf("devbox" to "acme/payments-service", "laptop" to "acme/web", "bennett" to "bennett/codex-poly-bot", "scratch-box" to "")
+    @Volatile var registered: Map<String, String> = mapOf("devbox" to "acme/payments-service", "laptop" to "acme/web", "dana" to "acme/checkout-bot", "scratch-box" to "")
     /** The account's earlier chats, as `GET /v1/agents` lists them; `GET /v0/agents` gives each one's repository. */
     @Volatile var history: List<JsonObject> = emptyList()
 
@@ -368,7 +368,7 @@ class MachineFleetServer : Dispatcher() {
 
         /**
          * `scope=personal`, as the reference's example has it: `devbox` with a GitHub remote, `laptop` reporting the
-         * remote the way git spells it, `bennett` registered as `bennett/codex-poly-bot` with no `repoUrl`, and
+         * remote the way git spells it, `dana` registered as `acme/checkout-bot` with no `repoUrl`, and
          * `scratch-box`, an any-repo worker ("Empty strings for any-repo workers", `repoUrl` omitted).
          */
         val WORKERS = """
@@ -398,13 +398,13 @@ class MachineFleetServer : Dispatcher() {
                 },
                 {
                   "workerId": "5f1c9d2a-3b4e-4f60-8a71-92b3c4d5e6f7",
-                  "repoOwner": "bennett",
-                  "repoName": "codex-poly-bot",
-                  "workspaceRootPath": "/home/dev/projects/codex-poly-bot",
+                  "repoOwner": "acme",
+                  "repoName": "checkout-bot",
+                  "workspaceRootPath": "/home/dev/projects/checkout-bot",
                   "connectedAtMs": 1737306900000,
                   "userId": 42,
                   "isInUse": false,
-                  "name": "bennett"
+                  "name": "dana"
                 },
                 {
                   "workerId": "9e8d7c6b-5a49-4382-a1b0-c9d8e7f6a5b4",

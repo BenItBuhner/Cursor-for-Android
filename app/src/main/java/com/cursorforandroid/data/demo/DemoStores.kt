@@ -40,7 +40,7 @@ object DemoStores : AgentStoreApi {
         "docs/project-context.md" to DemoFile(2 * HOUR, PROJECT_CONTEXT),
         "docs/private-edition-feasibility.md" to DemoFile(2 * DAY, PRIVATE_EDITION),
         "docs/readiness-triage.md" to DemoFile(3 * DAY, READINESS),
-        "inbox/bennett-2026-09-14.md" to DemoFile(20 * HOUR, INBOX),
+        "inbox/dana-2026-09-14.md" to DemoFile(20 * HOUR, INBOX),
         "internal/release-runbook.md" to DemoFile(6 * HOUR, RUNBOOK),
         "internal/reference/web-project-ui.md" to DemoFile(26 * HOUR, "# Web Project UI reference\n\nSix captures of cursor.com's Projects UI; see the parity spec under docs/."),
         "media/panel-decluttered.png" to DemoFile(35 * MIN, null),
@@ -50,7 +50,7 @@ object DemoStores : AgentStoreApi {
 
     private val userFiles: Map<String, DemoFile> by lazy { mapOf(
         "preferences.md" to DemoFile(DAY + 2 * HOUR, PREFERENCES),
-        "handoff/cesium.md" to DemoFile(5 * DAY, "# Handoff: Cesium\n\nWhere the billing launch stood when the last session ended: webhooks verified, proration undecided."),
+        "handoff/meridian.md" to DemoFile(5 * DAY, "# Handoff: Meridian\n\nWhere the billing launch stood when the last session ended: webhooks verified, proration undecided."),
     ) }
 
     override suspend fun storeFor(sourceId: String): String? = PROJECT_STORE_ID.takeIf { sourceId == DemoData.PROJECT_ID }
@@ -100,14 +100,14 @@ object DemoStores : AgentStoreApi {
     }
 
     private val NOTES = """
-        # Cesium billing launch
+        # Meridian billing launch
 
         ## Shipping
 
-        - [ ] Stripe webhook handler — [#218](https://github.com/techlitnow/cesium/pull/218) open on `cursor/stripe-webhooks-8e1f`; waits on the proration decision (Bennett), see [inbox](inbox/bennett-2026-09-14.md)
-        - [x] [Release v0.4.0](https://github.com/techlitnow/cesium/releases/tag/v0.4.0) — shipped 2026-09-15 from `69b6e18`: usage events aggregation ([#215](https://github.com/techlitnow/cesium/pull/215)); hourly and daily rollups
+        - [ ] Stripe webhook handler — [#218](https://github.com/acme/meridian/pull/218) open on `cursor/stripe-webhooks-8e1f`; waits on the proration decision (Dana), see [inbox](inbox/dana-2026-09-14.md)
+        - [x] [Release v0.4.0](https://github.com/acme/meridian/releases/tag/v0.4.0) — shipped 2026-09-15 from `69b6e18`: usage events aggregation ([#215](https://github.com/acme/meridian/pull/215)); hourly and daily rollups
         - [ ] Pricing page copy — side chat drafted the three tiers; the numbers wait on the metering
-        - [x] [Release v0.3.9](https://github.com/techlitnow/cesium/releases/tag/v0.3.9) — shipped 2026-09-12 from `95b105f`: metering scaffold ([#209](https://github.com/techlitnow/cesium/pull/209))
+        - [x] [Release v0.3.9](https://github.com/acme/meridian/releases/tag/v0.3.9) — shipped 2026-09-12 from `95b105f`: metering scaffold ([#209](https://github.com/acme/meridian/pull/209))
 
         ## Deferred features (Extended mode)
 
@@ -133,25 +133,25 @@ object DemoStores : AgentStoreApi {
     """.trimIndent()
 
     private val PROJECT_CONTEXT = """
-        # Cesium — Project context
+        # Meridian — Project context
 
         Stable goals, constraints and decisions. Progress lives in `notes.md`.
 
         ## What this is
 
-        - A billing launch for Cesium: usage metering, Stripe, and a pricing page, built by primaries the coordinator spawns.
+        - A billing launch for Meridian: usage metering, Stripe, and a pricing page, built by primaries the coordinator spawns.
         - Zero billing and zero metering existed before this Project; the repo carried a BYOK agent and OAuth only.
 
         ## Decisions
 
         - 2026-09-12: webhooks are idempotent on the Stripe event id before anything touches an account.
-        - 2026-09-13: proration on mid-cycle upgrades is Bennett's call; the handler ships without it.
+        - 2026-09-13: proration on mid-cycle upgrades is Dana's call; the handler ships without it.
     """.trimIndent()
 
     private val PRIVATE_EDITION = """
         # Private Edition — Feasibility and Risk
 
-        Repo: `techlitnow/cesium` @ `9120e41` (main). Scope: read-only research and assessment. No code, branches, repo files, or pull requests were created or changed.
+        Repo: `acme/meridian` @ `9120e41` (main). Scope: read-only research and assessment. No code, branches, repo files, or pull requests were created or changed.
 
         ## Summary
 
@@ -182,7 +182,7 @@ object DemoStores : AgentStoreApi {
     """.trimIndent()
 
     private val INBOX = """
-        # From Bennett — 2026-09-14
+        # From Dana — 2026-09-14
 
         Proration: let's not prorate in the first cut; charge the new tier from the next cycle and say so on the upgrade sheet.
     """.trimIndent()

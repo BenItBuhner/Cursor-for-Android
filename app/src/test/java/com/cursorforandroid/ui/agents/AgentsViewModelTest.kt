@@ -165,11 +165,11 @@ class AgentsViewModelTest {
         byName.sections.forEach { section -> assertThat(section.rows.map { it.agent.name.lowercase() }).isInOrder() }
         assertThat(byName.recentRows.map { it.agent.id }).isEqualTo(loaded.recentRows.map { it.agent.id })
 
-        vm.setQuery("cesium")
-        val searched = vm.uiState.first { it.query == "cesium" }
+        vm.setQuery("meridian")
+        val searched = vm.uiState.first { it.query == "meridian" }
         val sidebar = searched.sections.flatMap { it.rows }
         assertThat(sidebar).isNotEmpty()
-        assertThat(sidebar.all { AgentListOrganizer.matchesQuery(it.agent, "cesium") }).isTrue()
+        assertThat(sidebar.all { AgentListOrganizer.matchesQuery(it.agent, "meridian") }).isTrue()
         assertThat(searched.recentRows.map { it.agent.id }).isEqualTo(loaded.recentRows.map { it.agent.id })
     }
 
@@ -186,8 +186,8 @@ class AgentsViewModelTest {
         }
         val passes = vm.organizerPasses
 
-        vm.setQuery("cesium")
-        vm.uiState.first { it.query == "cesium" }
+        vm.setQuery("meridian")
+        vm.uiState.first { it.query == "meridian" }
         assertThat(vm.organizerPasses).isEqualTo(passes)
 
         val section = "metadata-only-test"

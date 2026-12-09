@@ -197,7 +197,7 @@ object BigProject {
     }
 
     private fun github(i: Int, at: Long): String =
-        "<timestamp>${Instant.ofEpochMilli(at)}</timestamp>\n<system_notification source=\"github\" pr=\"https://github.com/BenItBuhner/codex-poly-bot/pull/${40 + i % 30}\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request was updated.\n</system_notification>\n" +
+        "<timestamp>${Instant.ofEpochMilli(at)}</timestamp>\n<system_notification source=\"github\" pr=\"https://github.com/acme/checkout-bot/pull/${40 + i % 30}\" action=\"synchronize\" sender=\"cursor[bot]\">\nA subscribed pull request was updated.\n</system_notification>\n" +
             "<user_query>Perform any necessary follow-up actions in response to the notification above. If no follow-up work is needed, no further action is required.</user_query>"
 
     private fun goal(at: Long): String =

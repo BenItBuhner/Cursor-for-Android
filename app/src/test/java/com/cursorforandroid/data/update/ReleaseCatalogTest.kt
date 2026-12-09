@@ -18,12 +18,12 @@ class ReleaseCatalogTest {
         assertThat(release.versionCode).isEqualTo(20099)
         assertThat(release.isPreRelease).isFalse()
         assertThat(release.publishedAtMs).isEqualTo(1_788_800_000_000L)
-        assertThat(release.htmlUrl).isEqualTo("https://github.com/BenItBuhner/cursor-for-android/releases/tag/v0.2.0")
+        assertThat(release.htmlUrl).isEqualTo("https://github.com/acme/cursor-for-android/releases/tag/v0.2.0")
         assertThat(release.apk.name).isEqualTo("cursor-for-android-0.2.0.apk")
-        assertThat(release.apk.url).isEqualTo("https://github.com/BenItBuhner/cursor-for-android/releases/download/v0.2.0/cursor-for-android-0.2.0.apk")
+        assertThat(release.apk.url).isEqualTo("https://github.com/acme/cursor-for-android/releases/download/v0.2.0/cursor-for-android-0.2.0.apk")
         assertThat(release.apk.sizeBytes).isEqualTo(2_300_000L)
         assertThat(release.apk.sha256).isEqualTo(GitHubFixtures.APK_020_SHA256)
-        assertThat(release.checksumsUrl).isEqualTo("https://github.com/BenItBuhner/cursor-for-android/releases/download/v0.2.0/SHA256SUMS.txt")
+        assertThat(release.checksumsUrl).isEqualTo("https://github.com/acme/cursor-for-android/releases/download/v0.2.0/SHA256SUMS.txt")
         assertThat(release.signingCertSha256).isEqualTo(GitHubFixtures.RELEASE_CERT_SHA256)
     }
 

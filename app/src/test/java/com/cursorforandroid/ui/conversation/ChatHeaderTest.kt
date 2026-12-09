@@ -173,7 +173,7 @@ class ChatHeaderTest {
         assertThat(titleText().isLineEllipsized(0)).isFalse()
         compose.onNode(hasAnyAncestor(title) and hasContentDescription("Project")).assertDoesNotExist()
         assertThat(onScreen(CHAT_DETAIL)).isFalse()
-        assertThat(onScreen("cesium")).isFalse()
+        assertThat(onScreen("meridian")).isFalse()
 
         compose.onNodeWithContentDescription("Open panel").performClick()
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("conversation-panel")).fetchSemanticsNodes().isNotEmpty() }
@@ -259,8 +259,8 @@ class ChatHeaderTest {
         val STATUS_BAR: Dp = 24.dp
         val REACH: Dp = (CursorDimens.minTouchTarget - CursorDimens.iconButton) / 2
         const val CHAT = "Revenue Scaling Pipeline Research"
-        const val CHAT_DETAIL = "cesium · cursor/revenue-pipeline-3f2a"
-        const val PROJECT = "Cesium billing launch"
+        const val CHAT_DETAIL = "meridian · cursor/revenue-pipeline-3f2a"
+        const val PROJECT = "Meridian billing launch"
         const val LONG = "Revenue Scaling Pipeline Research across every regional billing ledger and the quarterly forecast"
     }
 }

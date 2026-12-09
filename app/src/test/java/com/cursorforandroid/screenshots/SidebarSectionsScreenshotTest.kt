@@ -106,16 +106,16 @@ class SidebarSectionsScreenshotTest {
         AgentSection(
             AgentListOrganizer.PROJECTS_KEY, "Projects",
             listOf(
-                project("billing", "Cesium billing launch", "rocket", "purple", workers = 3),
+                project("billing", "Meridian billing launch", "rocket", "purple", workers = 3),
                 project("shipyard", "Shipyard", "logo-github", "blue", workers = 4, indicator = AgentIndicator.Running),
             ),
         ),
-        AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Cesium Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true))),
+        AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Meridian Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true))),
         AgentSection(
             "date:Today", "Today",
             listOf(
                 row(agent("cli", "Cli exploration", 19, branch = "cursor/cli")),
-                row(agent("codex", "Codex-Poly-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
+                row(agent("codex", "Checkout-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
                 row(agent("revenue", "Revenue Scaling Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread),
             ),
         ),
@@ -134,7 +134,7 @@ class SidebarSectionsScreenshotTest {
             Scene {
                 Sidebar(
                     state = AgentListUiState(sections = sections, hasLoaded = true, prefs = ListPreferences(), collapsedSections = collapsed, nowMillis = NOW),
-                    user = CursorUser("key", "bennett@example.com", "Bennett", "Buhner", 1),
+                    user = CursorUser("key", "dana@example.com", "Bennett", "Buhner", 1),
                     isDemo = false,
                     selectedAgentId = null,
                     selectedDestination = null,
