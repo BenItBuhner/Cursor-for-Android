@@ -195,7 +195,7 @@ class VoiceCallsTest {
     }
 
     @Test
-    fun `a call keeps its record after hang-up: where it sat, how long it was up, and what was said`() = scope.runTest {
+    fun `a call keeps its record after hang-up, with where it sat, how long it was up, and what was said`() = scope.runTest {
         val calls = calls()
         val lines = listOf(WrittenLine("u1", true, "Fix the login"), WrittenLine("a1", false, "Done."))
         calls.start("bc-1", "Fix login", host("bc-1", lines))
