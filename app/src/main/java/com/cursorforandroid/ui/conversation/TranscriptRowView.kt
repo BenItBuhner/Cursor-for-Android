@@ -29,6 +29,7 @@ import com.cursorforandroid.domain.TranscriptRow
 import com.cursorforandroid.ui.components.LocalMarkdownMedia
 import com.cursorforandroid.ui.components.MarkdownText
 import com.cursorforandroid.ui.theme.CursorTheme
+import com.cursorforandroid.ui.voice.VoiceCallCardRow
 
 /**
  * One row of the transcript (see [TranscriptRow]): the messages as themselves, a coordinator's update as a reply, a
@@ -54,6 +55,7 @@ fun TranscriptRowView(row: TranscriptRow, modifier: Modifier = Modifier) {
         is TranscriptRow.Events -> EventGroupView(row, modifier)
         is TranscriptRow.Failure -> RunFailureRow(row.footer, modifier)
         is TranscriptRow.Step -> StepRow(row, modifier)
+        is TranscriptRow.VoiceCall -> VoiceCallCardRow(row.callId, modifier)
     }
 }
 

@@ -552,6 +552,7 @@ class TranscriptVerifier(
         is TranscriptRow.Failure -> "FAILURE run=${tail(row.footer.runId)} status=${row.footer.status} reason=${row.footer.reason?.length ?: 0}ch"
         is TranscriptRow.Stretch -> "stretch \"${row.summary.text}\" live=${row.live} entries=${row.entries.size} [${describeEntries(row.entries)}]"
         is TranscriptRow.Step -> "step ${row.key}"
+        is TranscriptRow.VoiceCall -> "voice call ${row.callId}"
     }
 
     /** The entries in order, runs of the same kind counted: `note(112ch) call(sendToAgent:completed) footer(FINISHED,12s)×149`. */

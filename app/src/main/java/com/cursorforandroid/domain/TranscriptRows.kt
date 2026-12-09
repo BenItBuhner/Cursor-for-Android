@@ -15,6 +15,11 @@ sealed interface TranscriptRow {
     /** Stable across rebuilds while the run streams: the list's key and the row's saved-state key. */
     val key: String
 
+    /** A call of the chat, as its card: where it stands, and its transcript behind a tap (see `VoiceCallCards`). */
+    data class VoiceCall(val callId: String) : TranscriptRow {
+        override val key: String get() = "voice-call:$callId"
+    }
+
     /** An item drawn as itself: a prompt, an agent's reply, a notice. */
     data class Item(val item: TimelineItem) : TranscriptRow {
         override val key: String get() = item.id

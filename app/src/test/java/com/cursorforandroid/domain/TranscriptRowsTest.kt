@@ -32,6 +32,7 @@ class TranscriptRowsTest {
             is TranscriptRow.Events -> "events:${row.summary.text}"
             is TranscriptRow.Failure -> "failure:${row.footer.id}" + (row.footer.reason?.let { ":$it" } ?: "")
             is TranscriptRow.Step -> "step:${row.key}"
+            is TranscriptRow.VoiceCall -> "voice-call:${row.callId}"
         }
     }
 
