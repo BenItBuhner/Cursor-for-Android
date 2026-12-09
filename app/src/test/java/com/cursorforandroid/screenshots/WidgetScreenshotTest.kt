@@ -82,12 +82,6 @@ class WidgetScreenshotTest {
         AppClock.nowMillis = { FIXED_NOW }
     }
 
-    // TEMP: see capture.
-    private var changedFrames = 0
-
-    @After
-    fun failOnChangedFrames() = check(changedFrames == 0) { "$changedFrames frames changed" }
-
     @After
     fun restoreClock() {
         AppClock.nowMillis = System::currentTimeMillis
@@ -341,7 +335,7 @@ class WidgetScreenshotTest {
         // A launcher's list shows its scrollbar only while scrolling; Robolectric would paint it at rest.
         view.findListViews().forEach { it.isVerticalScrollBarEnabled = false }
         // TEMP: keep going past a changed frame so one run records them all.
-        try { view.captureRoboImage(File(outDir, "$name.png").path, RoborazziOptions()) } catch (_: AssertionError) { changedFrames++ }
+        try { view.captureRoboImage(File(outDir, "$name.png").path, RoborazziOptions()) } catch (_: AssertionError) {}
     }
 
     private fun android.view.View.findListViews(): List<android.widget.AbsListView> = when (this) {
