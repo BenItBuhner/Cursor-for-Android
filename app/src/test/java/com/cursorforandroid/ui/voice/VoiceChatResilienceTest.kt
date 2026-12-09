@@ -1,5 +1,7 @@
 package com.cursorforandroid.ui.voice
 
+import com.cursorforandroid.data.voice.RealtimeDialer
+import com.cursorforandroid.data.voice.RealtimeLineListener
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -51,8 +53,8 @@ class VoiceChatResilienceTest {
         scope = scope.backgroundScope,
         agentId = "bc-1",
         api = account,
-        dialer = object : com.cursorforandroid.data.voice.RealtimeDialer {
-            override fun dial(address: String, clientSecret: String, listener: com.cursorforandroid.data.voice.RealtimeLineListener) =
+        dialer = object : RealtimeDialer {
+            override fun dial(address: String, clientSecret: String, listener: RealtimeLineListener) =
                 ScriptedDialer().also { dialers += it }.dial(address, clientSecret, listener)
         },
         newMicrophone = { ScriptedMicrophone().also { mics += it } },
@@ -80,19 +82,21 @@ class VoiceChatResilienceTest {
     }
 
     private fun sendTask(request: String) {
-        dialer.push(
-            """{"type":"response.function_call_arguments.done","call_id":"call-1","name":"send_task","arguments":${JsonPrimitive("""{"request":"$request"}""")}}""",
-        )
+        val arguments = JsonPrimitive("""{"request":"$request"}""")
+        dialer.push("""{"type":"response.function_call_arguments.done","call_id":"call-1","name":"send_task","arguments":$arguments}""")
     }
 
     private fun landedText(): List<String> = dialer.frames("async_update.add").map {
-        it["async_update"]!!.jsonObject["payload"]!!.jsonArray.single().jsonObject["message"]!!.jsonObject["content"]!!.jsonPrimitive.content
+        val payload = it["async_update"]!!.jsonObject["payload"]!!.jsonArray.single().jsonObject
+        payload["message"]!!.jsonObject["content"]!!.jsonPrimitive.content
     }
 
     @Test
-    fun `a line that drops mid-call says so, lets go of the audio, keeps the transcript, and a tap calls again`() = scope.runTest {
+    fun `a dropped line says so, lets go of the audio, keeps the transcript, and a tap calls again`() = scope.runTest {
         val chat = connected()
-        dialer.push("""{"type":"conversation.item.input_audio_transcription.completed","item_id":"i1","transcript":"Run the tests"}""")
+        dialer.push(
+            """{"type":"conversation.item.input_audio_transcription.completed","item_id":"i1","transcript":"Run the tests"}""",
+        )
         runCurrent()
 
         dialer.listener.onClosed(1006, null)
@@ -112,7 +116,7 @@ class VoiceChatResilienceTest {
     }
 
     @Test
-    fun `a line that drops with a reason says it, and a late word from the dropped line changes nothing`() = scope.runTest {
+    fun `a drop's reason is said, and a late word from the dropped line changes nothing`() = scope.runTest {
         val chat = connected()
         val dropped = dialer
         dropped.listener.onClosed(1011, "server_error")
@@ -169,7 +173,7 @@ class VoiceChatResilienceTest {
     }
 
     @Test
-    fun `a phone call holds the call - nothing played, the caller muted - and its end gives the call back`() = scope.runTest {
+    fun `a phone call holds the call, playing nothing and muting the caller, and its end gives it back`() = scope.runTest {
         val chat = connected()
         dialer.push("""{"type":"response.output_audio.delta","item_id":"r1","content_index":0,"delta":"AAAA"}""")
         runCurrent()

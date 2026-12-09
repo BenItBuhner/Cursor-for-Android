@@ -45,7 +45,10 @@ class VoiceCallsTest {
         }
     }
 
-    private fun calls(store: VoiceSettingsStore = VoiceSettingsStore.InMemory(), chats: VoiceCalls.Chats = VoiceCalls.Chats.None) = VoiceCalls(
+    private fun calls(
+        store: VoiceSettingsStore = VoiceSettingsStore.InMemory(),
+        chats: VoiceCalls.Chats = VoiceCalls.Chats.None,
+    ) = VoiceCalls(
         newChat = { callScope, agentId, host ->
             VoiceChat(
                 scope = callScope,
@@ -131,9 +134,10 @@ class VoiceCallsTest {
         assertThat(sent).containsExactly("bc-1:Run the tests")
         assertThat(calls.state.value.phase).isEqualTo(VoiceChatPhase.Working("Run the tests"))
 
-        chats.turn.value = VoiceCalls.AgentTurn(running = true, lines = listOf(WrittenLine("u1", true, "Run the tests")))
+        val job = WrittenLine("u1", true, "Run the tests")
+        chats.turn.value = VoiceCalls.AgentTurn(running = true, lines = listOf(job))
         runCurrent()
-        chats.turn.value = VoiceCalls.AgentTurn(running = false, lines = listOf(WrittenLine("u1", true, "Run the tests"), WrittenLine("a1", false, "All green.")))
+        chats.turn.value = VoiceCalls.AgentTurn(running = false, lines = listOf(job, WrittenLine("a1", false, "All green.")))
         runCurrent()
         assertThat(dialers.single().frames("async_update.add")).hasSize(1)
         assertThat(calls.state.value.phase).isEqualTo(VoiceChatPhase.Listening())

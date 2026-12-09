@@ -59,6 +59,7 @@ class ProjectEditorSheetTest {
 
     private val results = mutableListOf<ProjectEditorResult>()
     private var refreshes = 0
+    private var dismissals = 0
 
     private val repos = listOf(Repository("https://github.com/acme/billing"), Repository("https://github.com/acme/web"), Repository("https://github.com/acme/infra"))
 
@@ -78,6 +79,7 @@ class ProjectEditorSheetTest {
         loading: Boolean = false,
         models: List<ModelOption> = emptyList(),
         defaultModel: ModelChoice? = null,
+        modelsUnavailable: Boolean = false,
     ) {
         compose.setContent {
             CursorTheme(mode = ThemeMode.Dark) {
@@ -92,9 +94,10 @@ class ProjectEditorSheetTest {
                     error = error,
                     onRefreshRepositories = { refreshes++ },
                     onConfirm = { results += it },
-                    onDismiss = {},
+                    onDismiss = { dismissals++ },
                     models = models,
                     defaultModel = defaultModel,
+                    modelsUnavailable = modelsUnavailable,
                 )
             }
         }
@@ -317,5 +320,53 @@ class ProjectEditorSheetTest {
     fun `while busy the action gives way to the spinner`() {
         show(ProjectEditorTarget.Create, busy = true)
         assertThat(compose.onAllNodes(hasText("Create")).fetchSemanticsNodes()).isEmpty()
+    }
+
+    @Test
+    fun `the close button dismisses the New Project dialog`() {
+        show(ProjectEditorTarget.Create, name = "Billing launch")
+        compose.onNodeWithContentDescription("Close").assertIsEnabled().performClick()
+        compose.runOnIdle { assertThat(dismissals).isEqualTo(1) }
+    }
+
+    @Test
+    fun `while creating, the New Project dialog cannot be closed`() {
+        show(ProjectEditorTarget.Create, name = "Billing launch", busy = true)
+        compose.onNodeWithContentDescription("Close").assertIsNotEnabled()
+        compose.onNodeWithText("Creating…").assertIsDisplayed()
+        compose.runOnIdle { assertThat(dismissals).isEqualTo(0) }
+    }
+
+    @Test
+    fun `a refused create keeps the dialog filled in and says why`() {
+        val refusal = "Project creation is not available for this workspace."
+        show(ProjectEditorTarget.Create, name = "Billing launch", error = refusal)
+        compose.onNodeWithTag("project-editor-error").assertIsDisplayed()
+        compose.onNodeWithText("Grok Build didn't create the Project: $refusal").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Project name").assertTextEquals("Billing launch")
+        confirmRepositories("web")
+        create().assertIsEnabled().performClick()
+        assertThat(results.single().name).isEqualTo("Billing launch")
+        assertThat(results.single().repoUrls).containsExactly("https://github.com/acme/web")
+    }
+
+    @Test
+    fun `models that could not load say so, and the Project can still be created on Auto`() {
+        show(ProjectEditorTarget.Create, name = "Billing launch", modelsUnavailable = true)
+        compose.onNodeWithText("Couldn't load models. Close and try again.").assertIsDisplayed()
+        confirmRepositories("web")
+        create().performClick()
+        assertThat(results.single().model).isNull()
+    }
+
+    @Test
+    fun `a blank name does not count, and a long one is cut to the cap`() {
+        show(ProjectEditorTarget.Create, name = "   ")
+        confirmRepositories("web")
+        create().assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Project name").performTextClearance()
+        compose.onNodeWithContentDescription("Project name").performTextInput("x".repeat(300))
+        create().assertIsEnabled().performClick()
+        assertThat(results.single().name.length).isLessThan(300)
     }
 }

@@ -450,4 +450,43 @@ class AgentsViewModelTest {
         }
         assertThat(vm.uiState.first { it.error == null }.error).isNull()
     }
+
+    @Test
+    fun `mark as unread brings back a chat that was read, and opening it reads it again`() = runBlocking<Unit> {
+        mainDispatcher.set(Dispatchers.Unconfined)
+        val vm = AgentsViewModel(graph)
+        vm.markAllRead().join()
+        val read = withTimeout(10_000) { vm.uiState.first { it.unreadCount == 0 && it.hasLoaded } }
+        val row = read.recentRows.first { !it.agent.isRunning && !it.agent.isArchived }
+        assertThat(row.isUnread).isFalse()
+
+        vm.markUnread(row.agent).join()
+        val unread = withTimeout(10_000) {
+            vm.uiState.first { state -> state.recentRows.any { it.agent.id == row.agent.id && it.isUnread } }
+        }
+        assertThat(unread.unreadCount).isEqualTo(1)
+        val marker = graph.prefs.localAgentState.first().readMarkers[row.agent.id]
+        assertThat(marker).isEqualTo((row.agent.listedAtMillis - 1).coerceAtLeast(0L))
+
+        vm.markRead(row.agent).join()
+        val again = withTimeout(10_000) { vm.uiState.first { it.unreadCount == 0 } }
+        assertThat(again.recentRows.first { it.agent.id == row.agent.id }.isUnread).isFalse()
+    }
+
+    @Test
+    fun `a delete the server accepts drops the chat, its transcript and its presenter`() = runBlocking<Unit> {
+        mainDispatcher.set(Dispatchers.Unconfined)
+        val vm = AgentsViewModel(graph)
+        val id = vm.loaded().recentRows.first().agent.id
+        graph.caches.conversations.write(CachedConversation(id, emptyList(), emptyList()))
+
+        vm.delete(id).join()
+
+        graph.agents.state.first { it.agents.none { agent -> agent.id == id } }
+        withTimeout(10_000) { vm.uiState.first { state -> state.allAgents.none { it.id == id } } }
+        withTimeout(10_000) {
+            while (graph.caches.conversations.read(id) != null) yield()
+        }
+        assertThat(vm.uiState.value.error).isNull()
+    }
 }

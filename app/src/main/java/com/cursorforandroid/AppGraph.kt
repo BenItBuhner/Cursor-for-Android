@@ -476,13 +476,15 @@ class AppGraph(
         extendedMode.capabilities.stateIn(startupScope, SharingStarted.Eagerly, Capabilities.DOCUMENTED)
     }
 
-    /** Every chat's side of a call, kept here so a call goes on handing over and reporting work with its screen closed. */
+    /** Every chat's side of a call, kept here: a call goes on handing over and reporting work with its screen shut. */
     private val voiceLink: ChatVoiceLink by lazy {
         ChatVoiceLink(
             state = { conversations.state(it) },
             canSend = { callCapabilities.value.accountQueue && !session.isDemo },
             busy = { followUps.decide(it).busy || steering.state(it).value.queue.isNotEmpty() },
-            send = { agentId, draft, queued -> outgoing.forAgent(agentId).send(draft, outgoing.accountRoute(agentId, draft, queued = queued)) },
+            send = { agentId, draft, queued ->
+                outgoing.forAgent(agentId).send(draft, outgoing.accountRoute(agentId, draft, queued = queued))
+            },
             hold = { conversations.hold(it, by = ChatVoiceLink.HOLD) },
             release = { conversations.release(it, by = ChatVoiceLink.HOLD) },
         )

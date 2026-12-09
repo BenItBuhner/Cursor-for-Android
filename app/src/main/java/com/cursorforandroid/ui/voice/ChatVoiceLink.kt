@@ -65,6 +65,7 @@ class ChatVoiceLink(
         /** The hold a call keeps on its chat, beside background sync's own (see the repository's `hold`). */
         const val HOLD = "voice-call"
 
-        fun turnOf(running: Boolean, items: List<TimelineItem>): VoiceCalls.AgentTurn = VoiceCalls.AgentTurn(running, writtenLinesOf(items))
+        fun turnOf(running: Boolean, items: List<TimelineItem>): VoiceCalls.AgentTurn =
+            VoiceCalls.AgentTurn(running, writtenLinesOf(items))
     }
 }

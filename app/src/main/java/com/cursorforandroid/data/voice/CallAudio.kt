@@ -161,7 +161,10 @@ class AndroidCallSpeaker(context: Context) : CallSpeaker {
     @Volatile private var generation = 0
 
     private val main = Handler(Looper.getMainLooper())
-    private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+    private val attributes = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+        .build()
     @Volatile private var holdListener: ((Boolean) -> Unit)? = null
     /** Focus lost for a while (a ringtone, a phone call, another app's call); a permanent loss is not a hold. */
     @Volatile private var focusAway = false
@@ -200,7 +203,8 @@ class AndroidCallSpeaker(context: Context) : CallSpeaker {
         runCatching { audio.requestAudioFocus(focusRequest) }
         runCatching { audio.registerAudioDeviceCallback(devices, main) }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            runCatching { audio.addOnModeChangedListener({ it.run() }, modeListener as AudioManager.OnModeChangedListener) }
+            val listener = modeListener as AudioManager.OnModeChangedListener
+            runCatching { audio.addOnModeChangedListener({ it.run() }, listener) }
         }
         val rate = RealtimeWire.SAMPLE_RATE
         val min = AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
@@ -321,7 +325,8 @@ class AndroidCallSpeaker(context: Context) : CallSpeaker {
     }
 
     private companion object {
-        val PHONE_MODES = setOf(AudioManager.MODE_RINGTONE, AudioManager.MODE_IN_CALL, 4) // 4: MODE_CALL_SCREENING (API 30)
+        /** Ringing, on a call, or screening one (4 is MODE_CALL_SCREENING, API 30). */
+        val PHONE_MODES = setOf(AudioManager.MODE_RINGTONE, AudioManager.MODE_IN_CALL, 4)
         val PERSONAL_OUTPUTS = setOf(
             AudioDeviceInfo.TYPE_WIRED_HEADSET,
             AudioDeviceInfo.TYPE_WIRED_HEADPHONES,

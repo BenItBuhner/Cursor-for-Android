@@ -171,7 +171,7 @@ class VoiceChat(
     private var jobSentAt = 0L
     private var jobSeen = false
 
-    /** The device took the audio away (a phone call, another app's call): nothing is played or sent until it is back. */
+    /** The device took the audio away (a phone call, another app's call): nothing is played or sent till it is back. */
     @Volatile private var onHold = false
     /** The hold muted the caller, so its end unmutes them. */
     private var mutedForHold = false
@@ -272,7 +272,9 @@ class VoiceChat(
                     val event = RealtimeWire.parse(frame)
                     if (event is RealtimeWire.Event.Audio) {
                         // Straight to the speaker from the socket's thread: a frame's audio never waits on the screen.
-                        if (call == generation && !callerSpeaking && !onHold) speaker?.play(decode(event.base64), event.itemId, event.contentIndex)
+                        if (call == generation && !callerSpeaking && !onHold) {
+                            speaker?.play(decode(event.base64), event.itemId, event.contentIndex)
+                        }
                     }
                     scope.launch { if (call == generation) onEvent(event) }
                 }
@@ -685,9 +687,11 @@ class VoiceChat(
         /** How long the call waits on a job's turn at most before it says the work is still going and moves on. */
         internal const val JobLimitMillis = 30 * 60_000L
         internal const val JobUnseenLine =
-            "The request was handed over, but the agent has not picked it up yet. Tell the caller it may still be waiting in the chat's queue, and that its answer will be in the chat."
+            "The request was handed over, but the agent has not picked it up yet. Tell the caller it may still be " +
+                "waiting in the chat's queue, and that its answer will be in the chat."
         internal const val JobStillRunningLine =
-            "The agent is still working on that request. Tell the caller the work is still going and its answer will be in the chat."
+            "The agent is still working on that request. " +
+                "Tell the caller the work is still going and its answer will be in the chat."
 
         const val SendTask = "send_task"
         const val EndTheCall = "end_the_call"
