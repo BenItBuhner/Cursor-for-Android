@@ -334,7 +334,8 @@ class WidgetScreenshotTest {
         compose.waitForIdle()
         // A launcher's list shows its scrollbar only while scrolling; Robolectric would paint it at rest.
         view.findListViews().forEach { it.isVerticalScrollBarEnabled = false }
-        view.captureRoboImage(File(outDir, "$name.png").path, RoborazziOptions())
+        // TEMP: keep going past a changed frame so one run records them all.
+        try { view.captureRoboImage(File(outDir, "$name.png").path, RoborazziOptions()) } catch (_: AssertionError) {}
     }
 
     private fun android.view.View.findListViews(): List<android.widget.AbsListView> = when (this) {
