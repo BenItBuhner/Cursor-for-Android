@@ -107,6 +107,26 @@ class VoiceChatTest {
     }
 
     @Test
+    fun `a mint without a usable plan dials on the desktop's own plan instead of failing`() = scope.runTest {
+        account.session = ScriptedVoiceAccount.session(plan = null)
+        val chat = connected()
+        val session = dialer.frames("session.update").single()["session"]!!.jsonObject
+        val instructions = session["instructions"]!!.jsonPrimitive.content
+        assertThat(instructions).startsWith("## Role & Persona")
+        assertThat(instructions).contains("User: Fix the login bug")
+        assertThat(session["tools"]!!.jsonArray.map { it.jsonObject["name"]!!.jsonPrimitive.content })
+            .containsExactly("send_task", "recall_text_messages", "stay_silent", "end_the_call").inOrder()
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Listening())
+
+        toolCall("send_task", """{"request":"Run the tests"}""")
+        runCurrent()
+        assertThat(tasks).containsExactly("Run the tests")
+        val output = dialer.frames("conversation.item.create").single()["item"]!!.jsonObject
+        assertThat(output["output"]!!.jsonPrimitive.content).isEqualTo("""{"receipt":"under way"}""")
+        chat.end()
+    }
+
+    @Test
     fun `the microphone goes up the line once it is ready, and not while muted`() = scope.runTest {
         val chat = chat()
         chat.start()
