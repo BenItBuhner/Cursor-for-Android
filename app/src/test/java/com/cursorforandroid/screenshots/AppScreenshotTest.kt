@@ -101,6 +101,12 @@ class AppScreenshotTest {
         AppClock.nowMillis = { FIXED_NOW }
     }
 
+    // TEMP: see capture.
+    private var changedFrames = 0
+
+    @After
+    fun failOnChangedFrames() = check(changedFrames == 0) { "$changedFrames frames changed" }
+
     @After
     fun restoreClock() {
         AppClock.nowMillis = System::currentTimeMillis
@@ -109,7 +115,7 @@ class AppScreenshotTest {
     private fun capture(name: String) {
         compose.waitForIdle()
         // TEMP: keep going past a changed frame so one run records them all.
-        try { captureScreenRoboImage(File(outDir, "$name.png").path, RoborazziOptions()) } catch (_: AssertionError) {}
+        try { captureScreenRoboImage(File(outDir, "$name.png").path, RoborazziOptions()) } catch (_: AssertionError) { changedFrames++ }
     }
 
     /**
