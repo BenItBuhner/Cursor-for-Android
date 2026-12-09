@@ -87,10 +87,10 @@ class DraftFilesTest {
 
     @Test
     fun `an account is named by its id, else its email, never in the clear`() {
-        val byId = DraftFiles.ownerKey(CursorUser("key", "Bennett@Example.com", null, null, 7L))
+        val byId = DraftFiles.ownerKey(CursorUser("key", "Dana@Example.com", null, null, 7L))
         val sameIdOtherEmail = DraftFiles.ownerKey(CursorUser("key", "other@example.com", null, null, 7L))
         val byEmail = DraftFiles.ownerKey(CursorUser("key", " dana@example.com ", null, null, null))
-        val byEmailCased = DraftFiles.ownerKey(CursorUser("key", "Bennett@Example.com", null, null, null))
+        val byEmailCased = DraftFiles.ownerKey(CursorUser("key", "Dana@Example.com", null, null, null))
 
         assertThat(byId).isEqualTo(sameIdOtherEmail)
         assertThat(byEmail).isEqualTo(byEmailCased)
