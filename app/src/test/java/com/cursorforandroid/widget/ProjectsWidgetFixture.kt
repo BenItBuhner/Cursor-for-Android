@@ -67,7 +67,7 @@ internal object ProjectsWidgetFixture {
             worker("w-a2", "p-android", 20),
             worker("w-a3", "p-android", 60),
             worker("w-a4", "p-android", 90),
-            project("p-revenue", LONG_NAME, 10, "atlas", ProjectAppearance("sparkles", "yellow")),
+            project("p-revenue", LONG_NAME, 10, "meridian", ProjectAppearance("sparkles", "yellow")),
             worker("w-r1", "p-revenue", 12),
             worker("w-r2", "p-revenue", 70),
             project("p-visual", "Visual engine", 15, "storefront", ProjectAppearance("palette", "orange")),

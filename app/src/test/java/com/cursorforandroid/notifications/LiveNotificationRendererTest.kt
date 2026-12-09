@@ -79,7 +79,7 @@ class LiveNotificationRendererTest {
     fun `several running agents condense to one line each`() {
         val runs = listOf(
             running("bc-1", "Update quick action pills interaction and styling"),
-            running("bc-2", "Atlas Revenue Strategy", activity = RunDigest.Activity.Thinking),
+            running("bc-2", "Meridian Revenue Strategy", activity = RunDigest.Activity.Thinking),
             running("bc-3", "Checkout-Bot Scaling", activity = RunDigest.Activity("Running", "redis-cli LLEN catchup:queue")),
         )
         val n = LiveNotificationRenderer.live(context, LiveActivityState(runs, hasReconciled = true))
@@ -88,7 +88,7 @@ class LiveNotificationRendererTest {
         val lines = n.bigText()!!.lines()
         assertThat(lines).containsExactly(
             "\u2022 Update quick action pills interac\u2026 \u00B7 Editing",
-            "\u2022 Atlas Revenue Strategy \u00B7 Thinking",
+            "\u2022 Meridian Revenue Strategy \u00B7 Thinking",
             "\u2022 Checkout-Bot Scaling \u00B7 Running",
         ).inOrder()
         assertThat(n.text()).isEqualTo(lines.first())

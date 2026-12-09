@@ -370,8 +370,8 @@ class BackNavigationFlowTest {
 
     private companion object {
         const val VERSION = "0.3.37"
-        const val COORDINATOR = "Atlas billing launch"
-        const val COORDINATOR_PROMPT = "Take the Atlas billing launch"
+        const val COORDINATOR = "Meridian billing launch"
+        const val COORDINATOR_PROMPT = "Take the Meridian billing launch"
         const val LATEST_REPLY = "is open and waiting on one decision"
         const val WORKER = "Stripe webhook handler"
         const val SIDE_CHAT = "Pricing page copy"

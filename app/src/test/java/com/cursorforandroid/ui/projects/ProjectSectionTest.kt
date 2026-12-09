@@ -89,7 +89,7 @@ class ProjectSectionTest {
         hasPendingInteraction = pending,
     )
 
-    private val root = agent("bc-p", "Atlas billing launch", isProject = true)
+    private val root = agent("bc-p", "Meridian billing launch", isProject = true)
     private val workerParent = AgentParent("bc-p", AgentParentKind.PROJECT_WORKER)
     private val workers = listOf(
         ProjectWorker(agent("bc-w1", "Stripe webhook handler", workerParent, running = true, branch = "cursor/stripe"), WorkerMembership("bc-w1", "bc-p", WorkerSpawnKind.CREATED)),

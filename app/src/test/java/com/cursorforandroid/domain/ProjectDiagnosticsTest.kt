@@ -23,7 +23,7 @@ class ProjectDiagnosticsTest {
             agent("bc-33333333-adopted", "Model picker stability") { it.copy(parent = AgentParent("bc-11111111-root", AgentParentKind.PROJECT_WORKER), scopeSignal = LineageSignal.MEMBERSHIP) },
             agent("bc-44444444-side", "Pricing copy") { it.copy(source = AgentSource.AS_SIDE_CHAT_FROM_CLOUD) },
             agent("bc-55555555-orphan", "Station intelligence v3 rewrite") { it.copy(parent = AgentParent("bc-99999999-gone", AgentParentKind.PROJECT_WORKER), scopeSignal = LineageSignal.COORDINATOR_CREATED) },
-            agent("bc-66666666-plain", "Atlas") { it.copy(lifecycle = AgentLifecycle.ARCHIVED) },
+            agent("bc-66666666-plain", "Meridian") { it.copy(lifecycle = AgentLifecycle.ARCHIVED) },
         )
         val report = ProjectDiagnostics.render(
             ProjectDiagnostics.Input(
@@ -69,7 +69,7 @@ class ProjectDiagnosticsTest {
         assertThat(report).contains("…-plain shown PRIMARY CLOUD")
         assertThat(report).contains("running: list=1 counted=1 excludedByEvidence=0 scan=never")
         // Nothing the user wrote or named: no chat names, prompts, summaries, repositories, full ids or URLs.
-        for (forbidden in listOf("Grok Build for Android\n", "New chat creation issue", "Model picker stability", "Pricing copy", "Station intelligence", "Atlas", "secret", "dana", "github.com", "bc-11111111-root", "https://x.y/z", "quoted")) {
+        for (forbidden in listOf("Grok Build for Android\n", "New chat creation issue", "Model picker stability", "Pricing copy", "Station intelligence", "Meridian", "secret", "dana", "github.com", "bc-11111111-root", "https://x.y/z", "quoted")) {
             assertThat(report).doesNotContain(forbidden)
         }
     }

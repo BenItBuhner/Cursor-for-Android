@@ -114,12 +114,12 @@ class SidebarShowMoreScreenshotTest {
                 project("android", "Grok Build for Android", "cube", "default", 62, AgentIndicator.Unread),
                 project("murmur", "Murmur", "target", "magenta", 18, AgentIndicator.Unread),
                 project("shipyard", "Shipyard", "logo-github", "blue", 42),
-                project("atlas", "Atlas", "robot", "purple", 5),
+                project("meridian", "Meridian", "robot", "purple", 5),
                 project("meter", "Codex Meter", "chart-bars", "default", 25),
                 project("bounty", "Job & Bounty Research", "briefcase", "red", 8),
             ),
         ),
-        AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Atlas Revenue Strategy", 26 * 60, running = false), pinned = true))),
+        AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Meridian Revenue Strategy", 26 * 60, running = false), pinned = true))),
         AgentSection(
             "date:Today", "Today",
             listOf(

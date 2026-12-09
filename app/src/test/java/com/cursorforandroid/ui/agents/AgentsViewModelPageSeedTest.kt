@@ -88,7 +88,7 @@ class AgentsViewModelPageSeedTest {
         val loaded = withTimeout(30_000) { vm.uiState.first { it.hasLoaded && it.projectRows.isNotEmpty() } }
         val project = loaded.projectRows.single()
         assertThat(project.agent.id).isEqualTo(DemoData.PROJECT_ID)
-        assertThat(project.agent.name).isEqualTo("Atlas billing launch")
+        assertThat(project.agent.name).isEqualTo("Meridian billing launch")
         assertThat(project.children.map { it.agent.id }).containsExactly("bc-demo-0019", "bc-demo-0020", "bc-demo-0021").inOrder()
         assertThat(loaded.projectRows.map { it.agent.id }).doesNotContain("bc-deleted-project")
     }

@@ -139,7 +139,7 @@ internal object DemoPerfSeeds {
             id = COORDINATOR_ID, name = "Perf: Revenue Scaling Pipeline (coordinator)", repo = "https://github.com/acme/revenue-pipeline", ageMillis = 3 * MIN,
             source = AgentSource.WEBSITE, runStatus = "RUNNING", lifecycle = "ACTIVE",
             prompt = "Prompt $COORDINATOR_TURNS: land the kitchen PR and re-run the limb pass with the new weights; report as each lands.",
-            liveScript = "atlas",
+            liveScript = "meridian",
             earlier = earlier,
         )
     }
@@ -161,7 +161,7 @@ internal object DemoPerfSeeds {
             id = ORDINARY_ID, name = "Perf: long ordinary chat", repo = "https://github.com/acme/cursor-for-android", ageMillis = 2 * MIN,
             runStatus = "RUNNING", lifecycle = "ACTIVE",
             prompt = "Prompt $ORDINARY_TURNS: refactor the last module and summarise every change made so far in this chat.",
-            liveScript = "atlas",
+            liveScript = "meridian",
             earlier = earlier,
         )
     }

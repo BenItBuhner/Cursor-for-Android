@@ -361,7 +361,7 @@ class PopupMenusScreenshotTest {
         val parent = AgentParent("bc-p", AgentParentKind.PROJECT_WORKER)
         val state = ProjectViewState(
             projectId = "bc-p",
-            root = agent("bc-p", "Atlas billing launch", 60, isProject = true),
+            root = agent("bc-p", "Meridian billing launch", 60, isProject = true),
             workers = listOf(
                 ProjectWorker(agent("bc-w1", "Stripe webhook handler", 10, running = true, branch = "cursor/stripe", parent = parent), WorkerMembership("bc-w1", "bc-p", WorkerSpawnKind.CREATED)),
                 ProjectWorker(agent("bc-w2", "Usage events aggregation", 10, parent = parent), WorkerMembership("bc-w2", "bc-p", WorkerSpawnKind.ADOPTED)),

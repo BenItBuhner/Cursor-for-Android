@@ -25,7 +25,7 @@ internal object NewChatHomeFixtures {
     const val NOW = 1_736_949_600_000L
 
     const val BILLING = "bc-billing"
-    const val BILLING_NAME = "Atlas billing launch"
+    const val BILLING_NAME = "Meridian billing launch"
     const val SHIPYARD_NAME = "Shipyard"
     const val PIPELINE_NAME = "Data pipeline"
     const val NEWEST_CHAT = "Cli exploration"
@@ -34,7 +34,7 @@ internal object NewChatHomeFixtures {
         id: String,
         name: String,
         ageMinutes: Long,
-        repo: String = "acme/atlas",
+        repo: String = "acme/meridian",
         running: Boolean = false,
         pr: Int? = null,
         appearance: ProjectAppearance? = null,
@@ -83,7 +83,7 @@ internal object NewChatHomeFixtures {
         agent("bc-release", "Latest release process", 3 * 60, repo = "acme/cursor-for-android", pr = 3),
         agent("bc-onboarding", "Onboarding copy pass", 5 * 60, pr = 201),
         agent("bc-deps", "Weekly dependency bump", 7 * 60, repo = "acme/cursor-for-android", pr = 1),
-        agent("bc-strategy", "Atlas Revenue Strategy", 26 * 60, running = true),
+        agent("bc-strategy", "Meridian Revenue Strategy", 26 * 60, running = true),
     )
 
     fun list(agents: List<Agent> = this.agents, local: LocalAgentState = LocalAgentState()): AgentListUiState {

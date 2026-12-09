@@ -238,7 +238,7 @@ internal object DemoData {
         <user_query>The beginning of the above agent result is already visible to the user. Perform any follow-up actions (if needed). DO NOT regurgitate or reiterate its result unless asked.</user_query>
     """.trimIndent()
 
-    private const val REPO_CESIUM = "https://github.com/acme/atlas"
+    private const val REPO_CESIUM = "https://github.com/acme/meridian"
     private const val REPO_CODEX = "https://github.com/acme/checkout-bot"
     private const val REPO_VISUAL = "https://github.com/acme/storefront"
     private const val REPO_ANDROID = "https://github.com/acme/cursor-for-android"
@@ -267,7 +267,7 @@ internal object DemoData {
         ),
         Seed(
             id = "bc-demo-0002", name = "Revenue Scaling Pipeline Research", repo = REPO_CESIUM, ageMillis = 2 * HOUR,
-            runStatus = "FINISHED", branch = "cursor/revenue-pipeline-3f2a", prUrl = "https://github.com/acme/atlas/pull/214", prState = PullRequestState.Open,
+            runStatus = "FINISHED", branch = "cursor/revenue-pipeline-3f2a", prUrl = "https://github.com/acme/meridian/pull/214", prState = PullRequestState.Open,
             summary = "Mapped the revenue pipeline surfaces and opened a PR with the metering scaffold.", durationMs = 41 * MIN,
             prompt = "Research how a metering + billing pipeline would attach to the current Convex/Clerk cloud layer and scaffold the entry points.",
             replies = listOf(
@@ -284,11 +284,11 @@ internal object DemoData {
             ),
         ),
         Seed(
-            id = "bc-demo-0003", name = "Atlas Revenue Strategy", repo = REPO_CESIUM, ageMillis = DAY + 4 * HOUR,
+            id = "bc-demo-0003", name = "Meridian Revenue Strategy", repo = REPO_CESIUM, ageMillis = DAY + 4 * HOUR,
             source = AgentSource.SLACK,
             runStatus = "RUNNING", lifecycle = "ACTIVE",
-            prompt = "Theorize and strategize as to how we could monetize this as an open-source tool. I am thinking infrastructure, account limitations for servers, potential subsidized LLM usage for the first-party Atlas agent and transcription, and more.\n\nNot quite sure though. Pick this apart so we can make it maximally incentivizing to pay for this and to simultaneously get us a good ROI please.",
-            liveScript = "atlas",
+            prompt = "Theorize and strategize as to how we could monetize this as an open-source tool. I am thinking infrastructure, account limitations for servers, potential subsidized LLM usage for the first-party Meridian agent and transcription, and more.\n\nNot quite sure though. Pick this apart so we can make it maximally incentivizing to pay for this and to simultaneously get us a good ROI please.",
+            liveScript = "meridian",
         ),
         Seed(
             id = "bc-demo-0004", name = "Cli exploration", repo = REPO_ANDROID, ageMillis = 19 * MIN,
@@ -470,7 +470,7 @@ internal object DemoData {
         ),
         Seed(
             id = "bc-demo-0014", name = "Onboarding copy pass", repo = REPO_CESIUM, ageMillis = DAY + 6 * HOUR,
-            runStatus = "FINISHED", branch = "cursor/onboarding-copy-9b8c", prUrl = "https://github.com/acme/atlas/pull/209", prState = PullRequestState.Merged, durationMs = 15 * MIN,
+            runStatus = "FINISHED", branch = "cursor/onboarding-copy-9b8c", prUrl = "https://github.com/acme/meridian/pull/209", prState = PullRequestState.Merged, durationMs = 15 * MIN,
             prompt = "Tighten the onboarding copy and remove the marketing tone from error states.",
             replies = listOf("Rewrote 23 strings; error states now say what happened and what to do next. PR open."),
             trace = listOf(
@@ -513,7 +513,7 @@ internal object DemoData {
         // replies are its working notes, folded under "Background" in its chat. Its current turn was started by a
         // worker's completion notice.
         Seed(
-            id = PROJECT_ID, name = "Atlas billing launch", repo = REPO_CESIUM, ageMillis = HOUR + 5 * MIN,
+            id = PROJECT_ID, name = "Meridian billing launch", repo = REPO_CESIUM, ageMillis = HOUR + 5 * MIN,
             runStatus = "FINISHED", durationMs = 4 * MIN,
             summary = "Two PRs up: usage aggregation merged, the Stripe webhook handler open and waiting on a proration decision.",
             prompt = WORKER_REPORT,
@@ -529,7 +529,7 @@ internal object DemoData {
             ),
             earlier = listOf(
                 Turn(
-                    prompt = "Take the Atlas billing launch from the metering scaffold to a shippable release: usage aggregation, Stripe checkout and webhooks, the pricing page and a rollout plan. Keep the PRs small and tell me when something needs a decision.",
+                    prompt = "Take the Meridian billing launch from the metering scaffold to a shippable release: usage aggregation, Stripe checkout and webhooks, the pricing page and a rollout plan. Keep the PRs small and tell me when something needs a decision.",
                     replies = listOf("Split the launch into four tracks and started workers on the first two, the usage-event aggregation and the Stripe webhook handler. The pricing copy is a side chat with the marketing brief. I'll report back as each PR opens."),
                     durationMs = 6 * MIN,
                     trace = listOf(
@@ -545,7 +545,7 @@ internal object DemoData {
         ),
         Seed(
             id = "bc-demo-0019", name = "Usage events aggregation", repo = REPO_CESIUM, ageMillis = HOUR + 20 * MIN,
-            runStatus = "FINISHED", branch = "cursor/usage-aggregation-3c7d", prUrl = "https://github.com/acme/atlas/pull/215", prState = PullRequestState.Merged, durationMs = 31 * MIN,
+            runStatus = "FINISHED", branch = "cursor/usage-aggregation-3c7d", prUrl = "https://github.com/acme/meridian/pull/215", prState = PullRequestState.Merged, durationMs = 31 * MIN,
             prompt = "Roll the usage events into hourly and daily aggregates with a backfill for the last 30 days.",
             replies = listOf("Added `usageHourly` and `usageDaily` tables, a cron that rolls events up every ten minutes and an idempotent backfill mutation for the last 30 days. PR merged."),
             trace = listOf(
@@ -556,7 +556,7 @@ internal object DemoData {
         ),
         Seed(
             id = "bc-demo-0020", name = "Stripe webhook handler", repo = REPO_CESIUM, ageMillis = HOUR + 35 * MIN,
-            runStatus = "FINISHED", branch = "cursor/stripe-webhooks-8e1f", prUrl = "https://github.com/acme/atlas/pull/218", prState = PullRequestState.Open, durationMs = 27 * MIN,
+            runStatus = "FINISHED", branch = "cursor/stripe-webhooks-8e1f", prUrl = "https://github.com/acme/meridian/pull/218", prState = PullRequestState.Open, durationMs = 27 * MIN,
             prompt = "Handle Stripe's checkout.session.completed and invoice.paid webhooks, verify the signatures and record each payment against the account.",
             replies = listOf("The HTTP action verifies the `Stripe-Signature` header, dedupes on the event id and records payments on `accounts.billing`. PR open — it needs a decision on whether a mid-cycle upgrade is prorated."),
             trace = listOf(
@@ -586,7 +586,7 @@ internal object DemoData {
      * how it looks, which chats hang off it as its workers or side chat) and, for chats started elsewhere, the model
      * their record names (`requested_model`; the desktop's `default` is Auto) — since the demo stands in for the
      * account service too (see `AgentRepository.applyAccountSnapshots`). The two newest chats (the running machine
-     * chat and the finished Atlas research) carry no model, as a record from before `requested_model` would not.
+     * chat and the finished Meridian research) carry no model, as a record from before `requested_model` would not.
      */
     val composers: List<ComposerSnapshot> = listOf(
         ComposerSnapshot(PROJECT_ID, isProject = true, projectAppearance = ProjectAppearance(icon = "rocket", colorId = "purple")),

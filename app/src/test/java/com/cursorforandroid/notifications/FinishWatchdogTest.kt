@@ -252,7 +252,7 @@ class FinishWatchdogTest {
 
     @Test
     fun `a Project's coordinator and workers are neither read nor announced, and are not counted as something to watch`() = runBlocking {
-        api.addRunningAgent("bc-p", "Atlas billing launch", "run-p")
+        api.addRunningAgent("bc-p", "Meridian billing launch", "run-p")
         api.addRunningAgent("bc-w", "Stripe webhook handler", "run-w")
         api.addRunningAgent("bc-s", "Pricing copy", "run-s")
         api.addRunningAgent("bc-x", "Plain chat", "run-x")
@@ -275,7 +275,7 @@ class FinishWatchdogTest {
 
     @Test
     fun `a Project's chats still running are not what keeps the watchdog watching`() = runBlocking {
-        api.addRunningAgent("bc-p", "Atlas billing launch", "run-p")
+        api.addRunningAgent("bc-p", "Meridian billing launch", "run-p")
         api.addRunningAgent("bc-w", "Stripe webhook handler", "run-w")
         agents.refresh()
         // The account's word: bc-p is a Project, bc-w its worker. Their cards are off, so nothing is worth a read.

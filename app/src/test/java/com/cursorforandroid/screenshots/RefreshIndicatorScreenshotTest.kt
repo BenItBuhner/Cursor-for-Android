@@ -92,9 +92,9 @@ class RefreshIndicatorScreenshotTest {
     private val sections = listOf(
         AgentSection(
             AgentListOrganizer.PROJECTS_KEY, "Projects",
-            listOf(AgentRow(agent("atlas", "Atlas billing launch", 65, running = false, appearance = ProjectAppearance("robot", "purple")), indicator = AgentIndicator.Unread, isPinned = false, isUnread = true, launchedFromThisDevice = false, memberCount = 3)),
+            listOf(AgentRow(agent("meridian", "Meridian billing launch", 65, running = false, appearance = ProjectAppearance("robot", "purple")), indicator = AgentIndicator.Unread, isPinned = false, isUnread = true, launchedFromThisDevice = false, memberCount = 3)),
         ),
-        AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(chat("strategy", "Atlas Revenue Strategy", 26 * 60, pinned = true))),
+        AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(chat("strategy", "Meridian Revenue Strategy", 26 * 60, pinned = true))),
         AgentSection(
             "date:Today", "Today",
             listOf(

@@ -54,7 +54,7 @@ class SidebarShowMoreTest {
 
     private val projectNames = listOf(
         "Zenium", "Polymarket Bot Scaling", "Revenue Scaling Pipeline", "Shopify Competitor", "Noetic", "SSHit",
-        "Grok Build for Android", "Murmur", "Shipyard", "Atlas", "Codex Meter", "Job & Bounty Research",
+        "Grok Build for Android", "Murmur", "Shipyard", "Meridian", "Codex Meter", "Job & Bounty Research",
     )
     private val projects = projectNames.mapIndexed { i, name -> row("p${i + 1}", name, isProject = true) }
 

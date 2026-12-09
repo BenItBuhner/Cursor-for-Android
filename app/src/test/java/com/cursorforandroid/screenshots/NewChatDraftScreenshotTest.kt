@@ -142,7 +142,7 @@ class NewChatDraftScreenshotTest {
         waitForText("Claude Fable 5.1")
         waitForText("cursor/browser-login-copy")
         waitForText("gpu")
-        waitForText("Atlas Revenue Strategy")
+        waitForText("Meridian Revenue Strategy")
         capture("187_new_chat_draft_reopened")
 
         compose.onNodeWithText("Claude Fable 5.1").performClick()

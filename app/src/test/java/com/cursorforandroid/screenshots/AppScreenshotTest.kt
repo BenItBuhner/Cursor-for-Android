@@ -223,7 +223,7 @@ class AppScreenshotTest {
         compose.waitUntil(30_000) { graph.agents.state.value.let { it.hasLoaded && !it.isRefreshing } }
         // A pinned chat, so it sits near the top of the sidebar's list whether the drawer is open or not; nothing is
         // scrolled to find it — the recent list has it a day down, and the home frames start at the composer.
-        compose.waitUntil(30_000) { compose.onAllNodesWithText("Atlas Revenue Strategy").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(30_000) { compose.onAllNodesWithText("Meridian Revenue Strategy").fetchSemanticsNodes().isNotEmpty() }
     }
 
     @Test
@@ -318,10 +318,10 @@ class AppScreenshotTest {
         compose.waitForIdle()
 
         // Conversation with a live-streamed run.
-        scrollListTo("Atlas Revenue Strategy")
-        compose.onAllNodesWithText("Atlas Revenue Strategy").onFirst().performClick()
+        scrollListTo("Meridian Revenue Strategy")
+        compose.onAllNodesWithText("Meridian Revenue Strategy").onFirst().performClick()
         waitForText("Add a follow-up")
-        val cesiumId = graph.agents.state.value.agents.first { it.name == "Atlas Revenue Strategy" }.id
+        val cesiumId = graph.agents.state.value.agents.first { it.name == "Meridian Revenue Strategy" }.id
         compose.waitUntil(90_000) { graph.conversations.state(cesiumId).value.items.any { it is RunFooter } }
         // The screen follows the repository a beat later, through the view model on the main dispatcher; wait for
         // the finished run to have reached it — its footer on, the working row gone — so the capture is the settled
@@ -587,7 +587,7 @@ class AppScreenshotTest {
         // chat: a Project coordinator's transcript, whose steps are the workers it created (a row each), the status
         // check, its message to a worker, its own words to the user, and the worker's completion notice that
         // started the turn. There is no Project view in between.
-        compose.onNode(hasText("Atlas billing launch") and hasAnyAncestor(sidebarList)).performClick()
+        compose.onNode(hasText("Meridian billing launch") and hasAnyAncestor(sidebarList)).performClick()
         // The coordinator's SendMessage update reads as a plain reply: its own text is what says the chat is open.
         waitForText("PR #215 (usage aggregation) is", 30_000)
         compose.waitUntil(30_000) { graph.conversations.state(DemoData.PROJECT_ID).value.items.count { it is ActivityGroup } >= 2 }

@@ -211,7 +211,7 @@ class WhatsNewScreenshotTest {
             AgentRow(agent = agent, indicator = indicator, isPinned = pinned, isUnread = indicator == AgentIndicator.Unread, launchedFromThisDevice = false)
 
         val SECTIONS = listOf(
-            AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Atlas Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true))),
+            AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Meridian Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true))),
             AgentSection(
                 "date:Today", "Today",
                 listOf(

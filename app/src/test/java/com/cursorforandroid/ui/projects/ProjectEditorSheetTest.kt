@@ -230,7 +230,7 @@ class ProjectEditorSheetTest {
 
     @Test
     fun `an existing Project edits its name and look, and lists its repositories as fixed`() {
-        show(ProjectEditorTarget.Edit("bc-p"), name = "Atlas billing", appearance = ProjectAppearance("flag", "green"), owned = listOf("https://github.com/acme/billing"))
+        show(ProjectEditorTarget.Edit("bc-p"), name = "Meridian billing", appearance = ProjectAppearance("flag", "green"), owned = listOf("https://github.com/acme/billing"))
         compose.onNodeWithContentDescription("Preview: Flag icon in Green").assertExists()
         compose.onNodeWithContentDescription("Colour Green").assertIsSelected()
         compose.onNodeWithText("Can't be changed after a Project is created.").assertIsDisplayed()
@@ -243,19 +243,19 @@ class ProjectEditorSheetTest {
         val save = compose.onNode(hasText("Save") and hasClickAction())
         save.assertIsNotEnabled()
         compose.onNodeWithContentDescription("Project name").performTextClearance()
-        compose.onNodeWithContentDescription("Project name").performTextInput("Atlas billing v2")
+        compose.onNodeWithContentDescription("Project name").performTextInput("Meridian billing v2")
         compose.onNodeWithContentDescription("Colour Brand").performScrollTo().performClick()
         save.assertIsEnabled()
         save.performClick()
 
-        assertThat(results).containsExactly(ProjectEditorResult("Atlas billing v2", ProjectAppearance("flag", "brand"), listOf("https://github.com/acme/billing")))
+        assertThat(results).containsExactly(ProjectEditorResult("Meridian billing v2", ProjectAppearance("flag", "brand"), listOf("https://github.com/acme/billing")))
     }
 
     @Test
     fun `a rename alone leaves the look as it is`() {
-        show(ProjectEditorTarget.Edit("bc-p"), name = "Atlas billing", appearance = ProjectAppearance("flag", "green"), owned = listOf("https://github.com/acme/billing"))
+        show(ProjectEditorTarget.Edit("bc-p"), name = "Meridian billing", appearance = ProjectAppearance("flag", "green"), owned = listOf("https://github.com/acme/billing"))
         compose.onNodeWithContentDescription("Project name").performTextClearance()
-        compose.onNodeWithContentDescription("Project name").performTextInput("Atlas billing v2")
+        compose.onNodeWithContentDescription("Project name").performTextInput("Meridian billing v2")
         compose.onNode(hasText("Save") and hasClickAction()).performClick()
         assertThat(results.single().appearance).isNull()
     }
@@ -303,7 +303,7 @@ class ProjectEditorSheetTest {
 
     @Test
     fun `a refusal is shown and the fields kept, in the account's words`() {
-        show(ProjectEditorTarget.Edit("bc-p"), name = "Atlas billing", appearance = ProjectAppearance("flag", "green"), error = "Project creation is not available for this workspace.")
+        show(ProjectEditorTarget.Edit("bc-p"), name = "Meridian billing", appearance = ProjectAppearance("flag", "green"), error = "Project creation is not available for this workspace.")
         compose.onNodeWithTag("project-editor-error").assertIsDisplayed()
         compose.onNodeWithText("Grok Build didn't save the Project").assertIsDisplayed()
         compose.onNodeWithText("Project creation is not available for this workspace.").assertIsDisplayed()

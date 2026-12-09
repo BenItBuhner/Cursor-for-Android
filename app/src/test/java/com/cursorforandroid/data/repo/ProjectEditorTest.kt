@@ -117,7 +117,7 @@ class ProjectEditorTest {
         val backend = CursorBackend(api, FakeRunStreamer(), isDemo = false)
         session = SessionManager(SecureKeyStore(context), prefs, backend, CursorBackend(api, FakeRunStreamer(), isDemo = true), capabilities = capabilities)
         api.addIdleAgent("bc-1", "Chat 1", "run-1")
-        api.addIdleAgent("bc-root", "Atlas billing", "run-root")
+        api.addIdleAgent("bc-root", "Meridian billing", "run-root")
     }
 
     @After
@@ -191,41 +191,41 @@ class ProjectEditorTest {
     fun `renaming and restyling go to the account and show on the row and in the registry at once`() = runBlocking<Unit> {
         val agents = agents()
         agents.refresh()
-        agents.applyAccountSnapshots(listOf(ComposerSnapshot("bc-root", name = "Atlas billing", archived = false, isProject = true, projectAppearance = ProjectAppearance("flag", "green"), record = RecordFields(projectMetadata = "{}"))))
+        agents.applyAccountSnapshots(listOf(ComposerSnapshot("bc-root", name = "Meridian billing", archived = false, isProject = true, projectAppearance = ProjectAppearance("flag", "green"), record = RecordFields(projectMetadata = "{}"))))
         assertThat(agents.knownRoots.value.first { it.id == "bc-root" }.appearance).isEqualTo(ProjectAppearance("flag", "green"))
         val editor = editor(agents)
 
-        editor.update("bc-root", "Atlas billing launch", ProjectAppearance("rocket", "brand")).getOrThrow()
+        editor.update("bc-root", "Meridian billing launch", ProjectAppearance("rocket", "brand")).getOrThrow()
 
-        assertThat(creation.renames).containsExactly("bc-root" to "Atlas billing launch")
+        assertThat(creation.renames).containsExactly("bc-root" to "Meridian billing launch")
         assertThat(actions.appearances).containsExactly("bc-root" to ProjectAppearance("rocket", "brand"))
         val row = agents.agent("bc-root")!!
-        assertThat(row.name).isEqualTo("Atlas billing launch")
+        assertThat(row.name).isEqualTo("Meridian billing launch")
         assertThat(row.projectAppearance).isEqualTo(ProjectAppearance("rocket", "brand"))
         assertThat(row.isProjectRoot).isTrue()
         val root = agents.knownRoots.value.first { it.id == "bc-root" }
-        assertThat(root.name).isEqualTo("Atlas billing launch")
+        assertThat(root.name).isEqualTo("Meridian billing launch")
         assertThat(root.appearance).isEqualTo(ProjectAppearance("rocket", "brand"))
 
         // Nothing changed: nothing is sent. Only the look: only UpdateProjectAppearance. Only the name: only the rename.
-        editor.update("bc-root", "Atlas billing launch", ProjectAppearance("rocket", "brand")).getOrThrow()
+        editor.update("bc-root", "Meridian billing launch", ProjectAppearance("rocket", "brand")).getOrThrow()
         assertThat(creation.renames).hasSize(1)
         assertThat(actions.appearances).hasSize(1)
         editor.update("bc-root", "", ProjectAppearance("moon", "purple")).getOrThrow()
         assertThat(creation.renames).hasSize(1)
         assertThat(actions.appearances).hasSize(2)
-        assertThat(agents.agent("bc-root")!!.name).isEqualTo("Atlas billing launch")
-        editor.update("bc-root", "Atlas", null).getOrThrow()
+        assertThat(agents.agent("bc-root")!!.name).isEqualTo("Meridian billing launch")
+        editor.update("bc-root", "Meridian", null).getOrThrow()
         assertThat(creation.renames).hasSize(2)
         assertThat(actions.appearances).hasSize(2)
-        assertThat(agents.knownRoots.value.first { it.id == "bc-root" }.name).isEqualTo("Atlas")
+        assertThat(agents.knownRoots.value.first { it.id == "bc-root" }.name).isEqualTo("Meridian")
     }
 
     @Test
     fun `with Extended mode off nothing is created or edited, and a refusal is the account's words`() = runBlocking<Unit> {
         val agents = agents()
         agents.refresh()
-        agents.applyAccountSnapshots(listOf(ComposerSnapshot("bc-root", name = "Atlas billing", archived = false, isProject = true, record = RecordFields(projectMetadata = "{}"))))
+        agents.applyAccountSnapshots(listOf(ComposerSnapshot("bc-root", name = "Meridian billing", archived = false, isProject = true, record = RecordFields(projectMetadata = "{}"))))
         val editor = editor(agents)
         extended = false
         assertThat(editor.create("X", null, emptyList()).exceptionOrNull()?.message).isEqualTo(ProjectEditor.NEEDS_EXTENDED_MODE)
@@ -242,7 +242,7 @@ class ProjectEditorTest {
     fun `an over-long name is refused before anything is sent`() = runBlocking<Unit> {
         val agents = agents()
         agents.refresh()
-        agents.applyAccountSnapshots(listOf(ComposerSnapshot("bc-root", name = "Atlas billing", archived = false, isProject = true, record = RecordFields(projectMetadata = "{}"))))
+        agents.applyAccountSnapshots(listOf(ComposerSnapshot("bc-root", name = "Meridian billing", archived = false, isProject = true, record = RecordFields(projectMetadata = "{}"))))
         val result = editor(agents).update("bc-root", "x".repeat(101), null)
         assertThat(result.isFailure).isTrue()
         assertThat(creation.renames).isEmpty()

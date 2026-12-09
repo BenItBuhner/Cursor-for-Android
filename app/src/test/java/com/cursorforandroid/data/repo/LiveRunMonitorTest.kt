@@ -109,7 +109,7 @@ class LiveRunMonitorTest {
 
     @Test
     fun `a Project's coordinator and workers are followed and counted like any running agent, and their finishes are not announced`() = runBlocking<Unit> {
-        api.addRunningAgent("bc-p", "Atlas billing launch", "run-p")
+        api.addRunningAgent("bc-p", "Meridian billing launch", "run-p")
         api.addRunningAgent("bc-w1", "Usage events aggregation", "run-w1")
         api.addRunningAgent("bc-w2", "Stripe webhook handler", "run-w2")
         api.addRunningAgent("bc-x", "Plain chat", "run-x")
@@ -140,7 +140,7 @@ class LiveRunMonitorTest {
 
     @Test
     fun `with the count switch off a Project's chats leave the card, and a worker's finish is not announced either way`() = runBlocking<Unit> {
-        api.addRunningAgent("bc-p", "Atlas billing launch", "run-p")
+        api.addRunningAgent("bc-p", "Meridian billing launch", "run-p")
         api.addRunningAgent("bc-w1", "Usage events aggregation", "run-w1")
         agents.refresh()
         val ownOnly = RunMonitor(agents, hub, runRecord = { agentId, runId -> api.getRun(agentId, runId) }, refreshIntervalMs = 600_000, nowProvider = { now }, notificationPrefs = flowOf(ProjectNotificationPrefs(countProjectAgentsInLive = false)))

@@ -820,7 +820,7 @@ class KeyboardShortcutsFlowTest {
         const val HOUSE_ID = "bc-demo-0005"
         const val HOUSE = "House environment overhaul"
         const val CLI = "Cli exploration"
-        const val PROJECT = "Atlas billing launch"
+        const val PROJECT = "Meridian billing launch"
         val SEARCH_CHATS = hasContentDescription("Search chats")
         val PANEL = hasTestTag("conversation-panel")
         val CHAT_HEADER = hasTestTag("chat-header")

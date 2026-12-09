@@ -95,7 +95,7 @@ class ProjectNotificationIsolationTest {
         conversations = ConversationRepository(session, agents, prefs, hub, attachments)
         scope.launch { monitor.finished.collect { finished += it } }
         // Four running chats the list cannot tell apart yet: a coordinator, its worker, a side chat, a chat of the account's own.
-        api.addRunningAgent("bc-p", "Atlas billing launch", "run-p")
+        api.addRunningAgent("bc-p", "Meridian billing launch", "run-p")
         api.addRunningAgent("bc-w", "Stripe webhook handler", "run-w")
         api.addRunningAgent("bc-s", "Pricing copy", "run-s")
         api.addRunningAgent("bc-x", "Plain chat", "run-x")

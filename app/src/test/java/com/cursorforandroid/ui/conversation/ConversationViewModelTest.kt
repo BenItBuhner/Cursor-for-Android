@@ -80,7 +80,7 @@ class ConversationViewModelTest {
     }
 
     /**
-     * Nothing reports this chat's model — not the documented API, not an account record (the demo's Atlas research
+     * Nothing reports this chat's model — not the documented API, not an account record (the demo's Meridian research
      * carries none): the chip assumes Auto rather than read "Model", nothing is checked, and a follow-up carries no
      * model, so the chat keeps whatever it has been using.
      */
@@ -113,7 +113,7 @@ class ConversationViewModelTest {
         assertThat(picker.chipLabel).isEqualTo("Claude Fable 5.1")
         assertThat(picker.selected).isEqualTo(picker.current)
 
-        // "Atlas Revenue Strategy": Composer 2.5 with `fast` on — the record's parameters pick the variant.
+        // "Meridian Revenue Strategy": Composer 2.5 with `fast` on — the record's parameters pick the variant.
         val composer = open("bc-demo-0003").picker { it.current != null }
         val composerModel = composer.models.first { it.id == "composer-2.5" }
         assertThat(composer.current).isEqualTo(ModelChoice(composerModel, composerModel.variants.first { it.param("fast") == "true" }))

@@ -578,7 +578,7 @@ class NewAgentViewModelTest {
             "storefront",
             "checkout-bot",
             "order-service",
-            "atlas",
+            "meridian",
             "web-docs",
         ).inOrder()
     }
@@ -594,12 +594,12 @@ class NewAgentViewModelTest {
     fun `switching repositories keeps a branch the new one has and drops one it has never seen`() {
         val vm = loadedWithAgents()
         val android = vm.repo("cursor-for-android")
-        val atlas = vm.repo("atlas")
+        val meridian = vm.repo("meridian")
 
         vm.selectRepo(android)
         vm.setRef("cursor/cli-exploration-9c1d")
-        vm.selectRepo(atlas)
-        // Atlas has no such branch: the agent starts from the repository's default branch instead.
+        vm.selectRepo(meridian)
+        // Meridian has no such branch: the agent starts from the repository's default branch instead.
         assertThat(vm.state.value.ref).isEmpty()
 
         vm.setRef("main")
@@ -1231,14 +1231,14 @@ class NewAgentViewModelTest {
         assertThat(opus.defaultVariant?.param("fast")).isEqualTo("false")
         vm.selectModel(opus, opus.defaultVariant)
         vm.selectModel(opus, opus.variantWith(vm.state.value.selectedVariant, "fast", "true"))
-        if (scratch) vm.selectRepo(null) else vm.selectRepo(vm.repo("atlas"))
+        if (scratch) vm.selectRepo(null) else vm.selectRepo(vm.repo("meridian"))
         assertThat(vm.state.value.noRepo).isEqualTo(scratch)
         val fastOn = mapOf("effort" to "high", "fast" to "true")
 
         val id = vm.launchAndWait("Fast, please")
         awaitUntil { accepted(id) }
         val sent = created.last()
-        if (scratch) assertThat(sent.repos).isEmpty() else assertThat(sent.repos?.single()?.url).contains("atlas")
+        if (scratch) assertThat(sent.repos).isEmpty() else assertThat(sent.repos?.single()?.url).contains("meridian")
         assertThat(sent.model?.id).isEqualTo("claude-opus-5.5")
         assertThat(sent.model?.params?.associate { it.id to it.value }).isEqualTo(fastOn)
 

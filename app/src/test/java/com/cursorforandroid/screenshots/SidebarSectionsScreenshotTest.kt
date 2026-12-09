@@ -106,11 +106,11 @@ class SidebarSectionsScreenshotTest {
         AgentSection(
             AgentListOrganizer.PROJECTS_KEY, "Projects",
             listOf(
-                project("billing", "Atlas billing launch", "rocket", "purple", workers = 3),
+                project("billing", "Meridian billing launch", "rocket", "purple", workers = 3),
                 project("shipyard", "Shipyard", "logo-github", "blue", workers = 4, indicator = AgentIndicator.Running),
             ),
         ),
-        AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Atlas Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true))),
+        AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Meridian Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true))),
         AgentSection(
             "date:Today", "Today",
             listOf(
