@@ -29,6 +29,9 @@ import com.cursorforandroid.domain.TranscriptRow
 import com.cursorforandroid.domain.UserMessage
 import com.cursorforandroid.ui.components.ComposerBox
 import com.cursorforandroid.ui.components.ComposerMenuActions
+import com.cursorforandroid.ui.components.CursorIcons
+import com.cursorforandroid.ui.components.FlatIconButton
+import com.cursorforandroid.ui.components.SheetHeader
 import com.cursorforandroid.ui.components.VoiceInput
 import com.cursorforandroid.ui.components.cursorSurface
 import com.cursorforandroid.ui.conversation.TranscriptRowView
@@ -42,6 +45,7 @@ import com.cursorforandroid.ui.voice.VoiceCallReturnTray
 import com.cursorforandroid.ui.voice.VoiceCallTranscript
 import com.cursorforandroid.ui.voice.VoiceCallTray
 import com.cursorforandroid.ui.voice.VoiceCalls
+import com.cursorforandroid.ui.voice.VoiceChatCopy
 import com.cursorforandroid.ui.voice.VoiceChatPhase
 import com.cursorforandroid.ui.voice.VoiceChatState
 import com.cursorforandroid.ui.voice.VoiceTurn
@@ -236,12 +240,13 @@ class VoiceCallScreenshotTest {
     @Test
     @Config(sdk = [35], qualifiers = "w411dp-h420dp-night-420dpi")
     fun transcriptNothingSaid() = frame("1188_voice_chat_transcript_empty") {
-        VoiceCallTranscript(
-            turns = emptyList(),
-            started = "3:42 PM",
-            status = "Ended \u00B7 0:08",
-            modifier = Modifier.background(CursorTheme.colors.elevated),
-        )
+        Column(Modifier.background(CursorTheme.colors.elevated)) {
+            SheetHeader(
+                VoiceChatCopy.TranscriptTitle,
+                trailing = { FlatIconButton(CursorIcons.CallClose, "Close", onClick = {}) },
+            )
+            VoiceCallTranscript(turns = emptyList(), started = "3:42 PM", status = "Ended \u00B7 0:08")
+        }
     }
 
     private object SilentCapture : AudioCapture {
