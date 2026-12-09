@@ -1022,6 +1022,8 @@
     <ID>FunctionNaming:VmSectionViews.kt:@Composable internal fun BranchDiffFiles(files: List&lt;AgentDiffFile&gt;, actions: PanelActions)</ID>
     <ID>FunctionNaming:VmSectionViews.kt:@Composable internal fun WorkspaceBrowser(state: PanelState, actions: PanelActions)</ID>
     <ID>FunctionNaming:VmSectionViews.kt:@Composable private fun WorkspaceEntryRow(entry: RepoEntry, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:VoiceCallCard.kt:@Composable fun VoiceCallCardRow(callId: String, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:VoiceCallCard.kt:@Composable fun VoiceCallCardRow(record: VoiceCalls.Record, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:VoiceCallViews.kt:@Composable fun VoiceCallChip(startedAtMs: Long, modifier: Modifier = Modifier, elapsed: String = rememberElapsed(startedAtMs))</ID>
     <ID>FunctionNaming:VoiceCallViews.kt:@Composable fun VoiceCallHaptics(calls: VoiceCalls)</ID>
     <ID>FunctionNaming:VoiceCallViews.kt:@Composable fun VoiceCallLabel(modifier: Modifier = Modifier)</ID>
@@ -1037,7 +1039,7 @@
     <ID>FunctionNaming:VoiceCallViews.kt:@Composable private fun PageBack(title: String, onBack: () -&gt; Unit)</ID>
     <ID>FunctionNaming:VoiceCallViews.kt:@Composable private fun SettingsRow(label: String, value: String, onClick: () -&gt; Unit)</ID>
     <ID>FunctionNaming:VoiceCallViews.kt:@Composable private fun TrayRoundButton( icon: ImageVector, description: String, onClick: () -&gt; Unit, size: Dp, modifier: Modifier = Modifier, tone: Tone = Tone.Rest, enabled: Boolean = true, pressed: Boolean? = null, )</ID>
-    <ID>FunctionNaming:VoiceCallViews.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun VoiceCallTranscriptSheet(turns: List&lt;VoiceTurn&gt;, startedAtMs: Long, status: String, onDismiss: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:VoiceCallViews.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun VoiceCallTranscriptSheet(turns: List&lt;VoiceTurn&gt;, startedAtWallMs: Long, status: String, onDismiss: () -&gt; Unit)</ID>
     <ID>FunctionNaming:VoiceInput.kt:@Composable internal fun RecordingHalo(voice: VoiceInput, shown: Float)</ID>
     <ID>FunctionNaming:VoiceInput.kt:@Composable internal fun VoiceMicBeside(voice: VoiceInput, glyphStart: Dp, onClick: () -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true)</ID>
     <ID>FunctionNaming:VoiceInput.kt:@Composable internal fun VoiceStatus(voice: VoiceInput, onTap: () -&gt; Unit, cancelTouchShift: Dp, modifier: Modifier = Modifier)</ID>

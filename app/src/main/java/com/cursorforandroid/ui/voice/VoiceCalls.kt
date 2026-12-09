@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.cursorforandroid.util.AppClock
 
 /**
  * The one voice chat the app holds, outside any screen: a call is bound to one chat ([Line]) and lives in the app's
@@ -81,6 +82,27 @@ class VoiceCalls(
         }
     }
 
+    /**
+     * One call of a chat, for its card in the transcript and its transcript once it is over, as Cursor's call records
+     * are: the written line it started after ([anchorId], null when the chat had none yet), when it started (wall
+     * clock, for the transcript's heading), when its line came up and when it ended ([clock] time), and what was said.
+     * [endedAtMs] is also set while the call stands failed; a call that comes back up clears it.
+     */
+    data class Record(
+        val id: String,
+        val agentId: String,
+        val anchorId: String?,
+        val startedAtWallMs: Long,
+        val connectedAtMs: Long? = null,
+        val endedAtMs: Long? = null,
+        val turns: List<VoiceTurn> = emptyList(),
+    ) {
+        val ended: Boolean get() = endedAtMs != null
+
+        /** How long the line was up, once the call is over; null for one that never connected. */
+        val durationMs: Long? get() = connectedAtMs?.let { up -> endedAtMs?.let { (it - up).coerceAtLeast(0) } }
+    }
+
     private val _line = MutableStateFlow<Line?>(null)
     val line: StateFlow<Line?> = _line.asStateFlow()
     private val _state = MutableStateFlow(VoiceChatState())
@@ -99,6 +121,12 @@ class VoiceCalls(
     private var mirror: Job? = null
     private var host: Host? = null
     private var held: String? = null
+    private var recordId: String? = null
+    private var recordSeq = 0
+
+    private val _records = MutableStateFlow<Map<String, List<Record>>>(emptyMap())
+    /** By chat, its calls in this run of the app, oldest first: the live one too, which its card follows. */
+    val records: StateFlow<Map<String, List<Record>>> = _records.asStateFlow()
 
     /** Called once for each phase the call enters, for the haptics. */
     var onPhase: (VoiceChatPhase) -> Unit = {}
@@ -133,7 +161,13 @@ class VoiceCalls(
         callScope = scope
         this.host = host
         _line.value = Line(agentId, title.ifBlank { VoiceChatCopy.UntitledChat }, clock())
-        mirror = scope.launch { next.state.collect { _state.value = it } }
+        openRecord(agentId, host.writtenLines().lastOrNull()?.id)
+        mirror = scope.launch {
+            next.state.collect {
+                _state.value = it
+                noteRecord(it)
+            }
+        }
         chats.hold(agentId)
         held = agentId
         // Where the agent stands reaches the call from the chat itself, whether its screen is open or not.
@@ -197,12 +231,58 @@ class VoiceCalls(
         callScope = null
         held?.let(chats::release)
         held = null
+        closeRecord()
         _line.value = null
         _state.value = VoiceChatState()
         onLive(false)
     }
 
+    private fun openRecord(agentId: String, anchorId: String?) {
+        val record = Record("call-${clock()}-${recordSeq++}", agentId, anchorId, AppClock.now())
+        recordId = record.id
+        _records.update { all -> all + (agentId to (all[agentId].orEmpty() + record).takeLast(KeptRecords)) }
+    }
+
+    private fun updateRecord(change: (Record) -> Record) {
+        val id = recordId ?: return
+        _records.update { all ->
+            all.mapValues { (_, calls) ->
+                if (calls.none { it.id == id }) calls else calls.map { if (it.id == id) change(it) else it }
+            }
+        }
+    }
+
+    /** What the call's state says of its record: when its line came up, when it failed or came back, what was said. */
+    private fun noteRecord(state: VoiceChatState) {
+        val phase = state.phase
+        val now = clock()
+        updateRecord { record ->
+            val up = phase !in Down && phase !is VoiceChatPhase.Failed
+            record.copy(
+                connectedAtMs = record.connectedAtMs ?: now.takeIf { up },
+                endedAtMs = when {
+                    phase is VoiceChatPhase.Failed -> record.endedAtMs ?: now
+                    up -> null
+                    else -> record.endedAtMs
+                },
+                turns = if (phase == VoiceChatPhase.Off) record.turns else state.turns,
+            )
+        }
+    }
+
+    private fun closeRecord() {
+        val now = clock()
+        updateRecord { it.copy(endedAtMs = it.endedAtMs ?: now) }
+        recordId = null
+    }
+
     companion object {
+        /** The phases with no line up. */
+        private val Down = setOf(VoiceChatPhase.Off, VoiceChatPhase.Connecting)
+
+        /** The calls a chat keeps for its cards. */
+        private const val KeptRecords = 20
+
         /** The app's calls: Cursor's realtime voice line, the device's microphone and loudspeaker. */
         fun create(
             context: Context,

@@ -140,7 +140,9 @@ import com.cursorforandroid.ui.panel.rememberPanelTabStates
 import com.cursorforandroid.ui.panel.rememberSidePanelState
 import com.cursorforandroid.ui.theme.CursorDimens
 import com.cursorforandroid.ui.theme.CursorTheme
+import com.cursorforandroid.ui.voice.LocalVoiceCallRecords
 import com.cursorforandroid.ui.voice.LocalVoiceSent
+import com.cursorforandroid.ui.voice.VoiceCallCards
 import com.cursorforandroid.ui.voice.VoiceCallHaptics
 import com.cursorforandroid.ui.voice.VoiceCallReturnTray
 import com.cursorforandroid.ui.voice.VoiceCallTray
@@ -345,6 +347,14 @@ fun ConversationScreen(
     VoiceCallHaptics(voiceCalls)
     // What was said on a call in this chat, so those bubbles wear Cursor's "Voice call" label.
     val voiceSent = voiceCalls.sentByVoice.collectAsStateWithLifecycle().value[agentId].orEmpty()
+    // This chat's calls, each a card among its rows that opens its transcript, during the call and after it.
+    val callRecords = voiceCalls.records.collectAsStateWithLifecycle().value[agentId].orEmpty()
+    val callRecordsById = remember(callRecords) { callRecords.associateBy { it.id } }
+    // The cards move only when a call is added or placed anew, not on each word said on it.
+    val callPlacements = remember(callRecords) {
+        callRecords.filter(VoiceCallCards::shows)
+            .map { it.copy(turns = emptyList(), connectedAtMs = 0L, endedAtMs = null) }
+    }
     val callTitle = agent?.name.orEmpty()
     LaunchedEffect(callTitle, voiceChatOn) { if (voiceChatOn) voiceCalls.title(agentId, callTitle) }
     val startVoiceChat = if (voice == null) null else rememberVoiceCallStarter(
@@ -592,16 +602,26 @@ fun ConversationScreen(
                 sentFades.look(presentedTranscript.userMessages)
                 // The notices among the rows the reader has put away for this chat (see NoticeCard.dismissKey,
                 // NoticeDismissals) are left out.
-                val rows = remember(presentedTranscript, hiddenNotices) {
+                val rows = remember(presentedTranscript, hiddenNotices, callPlacements) {
                     val closed = NoticeDismissals.inlineKeys(hiddenNotices)
-                    if (closed.isEmpty()) presentedTranscript.rows else presentedTranscript.rows.filterNot { row -> row is TranscriptRow.Item && (row.item as? NoticeCard)?.dismissKey in closed }
+                    val shown = if (closed.isEmpty()) {
+                        presentedTranscript.rows
+                    } else {
+                        presentedTranscript.rows.filterNot { row ->
+                            row is TranscriptRow.Item && (row.item as? NoticeCard)?.dismissKey in closed
+                        }
+                    }
+                    VoiceCallCards.place(shown, callPlacements)
                 }
                 val listedRows by remember(rows, openStretches) {
                     derivedStateOf { openStretches.listed(rows, stepCache[0]).also { stepCache[0] = it.steps }.rows }
                 }
                 // A live stretch says "Working" itself; the caption below the list is for a run with nothing on screen
                 // yet, and for a connection being re-established, which only it can say.
-                val showWorking = conversation.showsWorkingRow() && (conversation.isReconnecting || (rows.lastOrNull() as? TranscriptRow.Stretch)?.live != true)
+                // A call's card that sits last stands outside the run: the stretch before it says whether it's live.
+                val newest = rows.lastOrNull { it !is TranscriptRow.VoiceCall }
+                val showWorking = conversation.showsWorkingRow() &&
+                    (conversation.isReconnecting || (newest as? TranscriptRow.Stretch)?.live != true)
                 val hasOlder = conversation.hasOlder
                 val isLoadingOlder = conversation.isLoadingOlder
                 val showTraces = items.isNotEmpty() && conversation.traceStatus.let { it.pending + it.expired + it.failed > 0 }
@@ -743,6 +763,7 @@ fun ConversationScreen(
                     LocalOpenStretches provides openStretches,
                     LocalSentFades provides sentFades,
                     LocalVoiceSent provides voiceSent,
+                    LocalVoiceCallRecords provides callRecordsById,
                 ) {
                     LazyColumn(
                         state = listState,

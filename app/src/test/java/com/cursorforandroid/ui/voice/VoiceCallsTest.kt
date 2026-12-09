@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -69,13 +70,13 @@ class VoiceCallsTest {
         chats = chats,
     )
 
-    private fun host(agentId: String) = object : VoiceCalls.Host {
+    private fun host(agentId: String, lines: List<WrittenLine> = emptyList()) = object : VoiceCalls.Host {
         override fun sendTask(request: String): VoiceChat.TaskSent {
             sent += "$agentId:$request"
             return VoiceChat.TaskSent.UnderWay
         }
 
-        override fun writtenLines(): List<WrittenLine> = emptyList()
+        override fun writtenLines(): List<WrittenLine> = lines
     }
 
     @Before
@@ -191,5 +192,66 @@ class VoiceCallsTest {
         runCurrent()
         assertThat(account.voicesSet).containsExactly("rex")
         calls.end()
+    }
+
+    @Test
+    fun `a call keeps its record after hang-up, with where it sat, how long it was up, and what was said`() = scope.runTest {
+        val calls = calls()
+        val lines = listOf(WrittenLine("u1", true, "Fix the login"), WrittenLine("a1", false, "Done."))
+        calls.start("bc-1", "Fix login", host("bc-1", lines))
+        runCurrent()
+        val dialing = calls.records.value.getValue("bc-1").single()
+        assertThat(dialing.anchorId).isEqualTo("a1")
+        assertThat(dialing.connectedAtMs).isNull()
+        assertThat(VoiceCallCards.status(dialing, "")).isEqualTo(VoiceChatCopy.Connecting)
+
+        dialers.single().open()
+        dialers.single().ready()
+        runCurrent()
+        dialers.single().push(
+            """{"type":"conversation.item.input_audio_transcription.completed",""" +
+                """"item_id":"i1","transcript":"Is it green?"}""",
+        )
+        advanceTimeBy(42_000)
+        runCurrent()
+        calls.end()
+        runCurrent()
+
+        val ended = calls.records.value.getValue("bc-1").single()
+        assertThat(ended.ended).isTrue()
+        assertThat(ended.durationMs).isEqualTo(42_000)
+        assertThat(ended.turns).contains(VoiceTurn(fromUser = true, text = "Is it green?"))
+        assertThat(VoiceCallCards.status(ended, "")).isEqualTo("${VoiceChatCopy.Ended} \u00B7 0:42")
+        assertThat(VoiceCallCards.shows(ended)).isTrue()
+    }
+
+    @Test
+    fun `a call hung up before it connected is kept as never up, and has no card`() = scope.runTest {
+        val calls = calls()
+        calls.start("bc-1", "Fix login", host("bc-1"))
+        runCurrent()
+        calls.end()
+        runCurrent()
+        val record = calls.records.value.getValue("bc-1").single()
+        assertThat(record.anchorId).isNull()
+        assertThat(record.durationMs).isNull()
+        assertThat(VoiceCallCards.shows(record)).isFalse()
+        assertThat(VoiceCallCards.status(record, "")).isEqualTo(VoiceChatCopy.Ended)
+    }
+
+    @Test
+    fun `each chat keeps its own calls, oldest first`() = scope.runTest {
+        val calls = calls()
+        calls.start("bc-1", "Fix login", host("bc-1"))
+        runCurrent()
+        calls.start("bc-2", "Ship docs", host("bc-2"))
+        runCurrent()
+        calls.start("bc-1", "Fix login", host("bc-1"))
+        runCurrent()
+        calls.end()
+        runCurrent()
+        assertThat(calls.records.value.getValue("bc-1")).hasSize(2)
+        assertThat(calls.records.value.getValue("bc-2")).hasSize(1)
+        assertThat(calls.records.value.values.flatten().all { it.ended }).isTrue()
     }
 }

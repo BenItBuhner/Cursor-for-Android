@@ -113,7 +113,12 @@ object VoiceChatCopy {
     const val Return = "Return"
     const val Dismiss = "Dismiss"
     const val VoiceCall = "Voice call"
-    const val NothingSaid = "Nothing was said on this call."
+    const val NothingSaid = "Nothing was said in this voice chat."
+    /** The transcript's title, as Cursor's panel has it. */
+    const val TranscriptTitle = "Voice chat transcript"
+    const val Connecting = "Connecting"
+    const val Ongoing = "Ongoing"
+    const val Ended = "Ended"
     const val Voice = "Voice"
     const val Speed = "Speed"
     const val Language = "Language"
@@ -173,6 +178,8 @@ object VoiceChatTags {
     const val Return = "voice-call-return-button"
     const val Label = "voice-call-label"
     const val Chip = "voice-call-chip"
+    const val Card = "voice-call-card"
+    const val CardStatus = "voice-call-card-status"
 }
 
 /**
@@ -283,8 +290,8 @@ fun VoiceCallTray(calls: VoiceCalls, modifier: Modifier = Modifier) {
     if (transcript) {
         VoiceCallTranscriptSheet(
             turns = state.turns,
-            startedAtMs = line.startedAtMs,
-            status = if (state.active) "Ongoing · $elapsed" else "Ended · $elapsed",
+            startedAtWallMs = System.currentTimeMillis() - (SystemClock.elapsedRealtime() - line.startedAtMs),
+            status = if (state.active) "${VoiceChatCopy.Ongoing} · $elapsed" else "${VoiceChatCopy.Ended} · $elapsed",
             onDismiss = { transcript = false },
         )
     }
@@ -556,10 +563,13 @@ private fun Choice(label: String, selected: Boolean, onClick: () -> Unit) {
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun VoiceCallTranscriptSheet(turns: List<VoiceTurn>, startedAtMs: Long, status: String, onDismiss: () -> Unit) {
+fun VoiceCallTranscriptSheet(turns: List<VoiceTurn>, startedAtWallMs: Long, status: String, onDismiss: () -> Unit) {
     CursorSheet(onDismiss = onDismiss, modifier = Modifier.testTag(VoiceChatTags.TranscriptSheet)) { dismiss ->
-        SheetHeader(VoiceChatCopy.VoiceCall, trailing = { FlatIconButton(CursorIcons.CallClose, "Close", onClick = dismiss) })
-        VoiceCallTranscript(turns = turns, started = startedClock(startedAtMs), status = status)
+        SheetHeader(
+            VoiceChatCopy.TranscriptTitle,
+            trailing = { FlatIconButton(CursorIcons.CallClose, "Close", onClick = dismiss) },
+        )
+        VoiceCallTranscript(turns = turns, started = startedClock(startedAtWallMs), status = status)
     }
 }
 
@@ -684,11 +694,9 @@ internal fun rememberElapsed(startedAtMs: Long): String {
     return VoiceChatCopy.elapsed(now - startedAtMs)
 }
 
-/** The wall-clock time an elapsed-realtime start fell at, in the device's short time format: "3:42 PM". */
-private fun startedClock(startedAtMs: Long): String {
-    val wall = System.currentTimeMillis() - (SystemClock.elapsedRealtime() - startedAtMs)
-    return DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(wall))
-}
+/** A wall-clock start in the device's short time format: "3:42 PM". */
+private fun startedClock(startedAtWallMs: Long): String =
+    DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(startedAtWallMs))
 
 /**
  * The call's line, as Cursor's tray draws it: a spectrum of thin round-ended bars across the tray, 2dp wide with 3dp

@@ -24,17 +24,28 @@ import com.cursorforandroid.data.api.Transcription
 import com.cursorforandroid.data.api.TranscriptionApi
 import com.cursorforandroid.data.media.AudioCapture
 import com.cursorforandroid.data.media.RecordedClip
+import com.cursorforandroid.domain.AssistantMessage
+import com.cursorforandroid.domain.TranscriptRow
+import com.cursorforandroid.domain.UserMessage
 import com.cursorforandroid.ui.components.ComposerBox
 import com.cursorforandroid.ui.components.ComposerMenuActions
+import com.cursorforandroid.ui.components.CursorIcons
+import com.cursorforandroid.ui.components.FlatIconButton
+import com.cursorforandroid.ui.components.SheetHeader
 import com.cursorforandroid.ui.components.VoiceInput
 import com.cursorforandroid.ui.components.cursorSurface
+import com.cursorforandroid.ui.conversation.TranscriptRowView
 import com.cursorforandroid.ui.theme.CursorTheme
 import com.cursorforandroid.ui.theme.ThemeMode
+import com.cursorforandroid.ui.voice.LocalVoiceCallRecords
+import com.cursorforandroid.ui.voice.VoiceCallCards
 import com.cursorforandroid.ui.voice.VoiceCallChip
 import com.cursorforandroid.ui.voice.VoiceCallLabel
 import com.cursorforandroid.ui.voice.VoiceCallReturnTray
 import com.cursorforandroid.ui.voice.VoiceCallTranscript
 import com.cursorforandroid.ui.voice.VoiceCallTray
+import com.cursorforandroid.ui.voice.VoiceCalls
+import com.cursorforandroid.ui.voice.VoiceChatCopy
 import com.cursorforandroid.ui.voice.VoiceChatPhase
 import com.cursorforandroid.ui.voice.VoiceChatState
 import com.cursorforandroid.ui.voice.VoiceTurn
@@ -180,6 +191,61 @@ class VoiceCallScreenshotTest {
                 color = CursorTheme.colors.textPrimary,
                 modifier = Modifier.cursorSurface(CursorTheme.colors.fillFaint, CursorTheme.colors.stroke, CursorTheme.shapes.xl).padding(horizontal = 10.dp, vertical = 8.dp),
             )
+        }
+    }
+
+    /** A chat with a call in it: the prompt, the agent's reply, the call's card after it, and the next prompt. */
+    @Composable
+    private fun ChatWithCall(record: VoiceCalls.Record) {
+        val rows = VoiceCallCards.place(
+            listOf(
+                TranscriptRow.Item(UserMessage("u1", "Fix the flaky login test")),
+                TranscriptRow.Item(AssistantMessage("a1", "Fixed: the test waited on a timer that never fired.")),
+                TranscriptRow.Item(UserMessage("u2", "Run the tests again and tell me which ones fail")),
+            ),
+            listOf(record),
+        )
+        CompositionLocalProvider(LocalVoiceCallRecords provides mapOf(record.id to record)) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                rows.forEach { TranscriptRowView(it) }
+            }
+        }
+        Composer(onStartVoiceChat = {})
+    }
+
+    private val endedCall = VoiceCalls.Record(
+        id = "call-1",
+        agentId = "bc-1",
+        anchorId = "a1",
+        startedAtWallMs = 0L,
+        connectedAtMs = 1_000L,
+        endedAtMs = 135_000L,
+        turns = listOf(VoiceTurn(fromUser = true, text = "Run the tests again and tell me which ones fail")),
+    )
+
+    @Test
+    @Config(sdk = [35], qualifiers = "w411dp-h520dp-night-420dpi")
+    fun callCardEnded() = frame("1185_voice_chat_card_ended") { ChatWithCall(endedCall) }
+
+    @Test
+    @Config(sdk = [35], qualifiers = "w411dp-h520dp-notnight-420dpi")
+    fun callCardEndedLight() = frame("1186_voice_chat_card_ended_light", ThemeMode.Light) { ChatWithCall(endedCall) }
+
+    @Test
+    @Config(sdk = [35], qualifiers = "w411dp-h520dp-night-420dpi")
+    fun callCardConnecting() = frame("1187_voice_chat_card_connecting") {
+        ChatWithCall(endedCall.copy(connectedAtMs = null, endedAtMs = null, turns = emptyList()))
+    }
+
+    @Test
+    @Config(sdk = [35], qualifiers = "w411dp-h420dp-night-420dpi")
+    fun transcriptNothingSaid() = frame("1188_voice_chat_transcript_empty") {
+        Column(Modifier.background(CursorTheme.colors.elevated)) {
+            SheetHeader(
+                VoiceChatCopy.TranscriptTitle,
+                trailing = { FlatIconButton(CursorIcons.CallClose, "Close", onClick = {}) },
+            )
+            VoiceCallTranscript(turns = emptyList(), started = "3:42 PM", status = "Ended \u00B7 0:08")
         }
     }
 
