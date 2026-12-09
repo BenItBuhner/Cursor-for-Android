@@ -137,7 +137,7 @@ class MachineStartWireTest {
     }
 
     /**
-     * Bennett's pick as he made it, with nothing on the account for `dana/checkout-bot`: the desktop too falls back
+     * The pick as it was made, with nothing on the account for `acme/checkout-bot`: the desktop too falls back
      * to `https://github.com/acme/checkout-bot` (`VXS`), and an account that cannot reach it refuses with his words.
      */
     @Test

@@ -5,7 +5,7 @@
       "workers": [
         {
           "workerId": "5f1c9d2a-3b4e-4f60-8a71-92b3c4d5e6f7",
-          "repoOwner": "dana",
+          "repoOwner": "acme",
           "repoName": "checkout-bot",
           "workspaceRootPath": "/home/dev/projects/checkout-bot",
           "connectedAtMs": 1737306900000,
@@ -31,7 +31,7 @@
       "workers": [
         {
           "workerId": "5f1c9d2a-3b4e-4f60-8a71-92b3c4d5e6f7",
-          "repoOwner": "dana",
+          "repoOwner": "acme",
           "repoName": "checkout-bot",
           "workspaceRootPath": "/home/dev/projects/checkout-bot",
           "connectedAtMs": 1737306900000,

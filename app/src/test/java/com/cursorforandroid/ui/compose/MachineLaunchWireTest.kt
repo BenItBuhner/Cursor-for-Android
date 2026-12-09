@@ -166,7 +166,7 @@ class MachineLaunchWireTest {
     }
 
     /**
-     * Bennett's machine as the fleet endpoint describes it: registered as `dana/checkout-bot` — the owner and
+     * Dana's machine as the fleet endpoint describes it: registered as `acme/checkout-bot` — the owner and
      * name of its checkout's origin, the host dropped — which is not a repository Cursor's GitHub app can reach. The
      * request is the documented one all the same, and Cursor's refusal is what the composer shows.
      */
@@ -368,7 +368,7 @@ class MachineFleetServer : Dispatcher() {
 
         /**
          * `scope=personal`, as the reference's example has it: `devbox` with a GitHub remote, `laptop` reporting the
-         * remote the way git spells it, `dana` registered as `dana/checkout-bot` with no `repoUrl`, and
+         * remote the way git spells it, `dana` registered as `acme/checkout-bot` with no `repoUrl`, and
          * `scratch-box`, an any-repo worker ("Empty strings for any-repo workers", `repoUrl` omitted).
          */
         val WORKERS = """
@@ -398,7 +398,7 @@ class MachineFleetServer : Dispatcher() {
                 },
                 {
                   "workerId": "5f1c9d2a-3b4e-4f60-8a71-92b3c4d5e6f7",
-                  "repoOwner": "dana",
+                  "repoOwner": "acme",
                   "repoName": "checkout-bot",
                   "workspaceRootPath": "/home/dev/projects/checkout-bot",
                   "connectedAtMs": 1737306900000,

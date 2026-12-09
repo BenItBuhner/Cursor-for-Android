@@ -6,7 +6,7 @@ import kotlinx.serialization.json.jsonObject
 
 /**
  * `fixtures/machines/machine_start_shapes.json`: the fleet listing for the user's machines (Bennett's shape among
- * them: registered as `dana/checkout-bot`, no `repoUrl`), the account's environments and branch list, the
+ * them: registered as `acme/checkout-bot`, no `repoUrl`), the account's environments and branch list, the
  * desktop's start for a machine picked with its repository — with and without an account environment for it — what
  * the app sent before it resolved the repository the desktop's way, the account's answer, and its refusals.
  */

@@ -476,7 +476,7 @@ internal class DemoCursorApi(private val store: DemoStore) : CursorApi {
                     name = "dana",
                     displayName = "dana",
                     isInUse = true,
-                    repoOwner = "dana",
+                    repoOwner = "acme",
                     repoName = "checkout-bot",
                     repoUrl = "https://github.com/acme/checkout-bot",
                     workspaceRootPath = "/home/dev/projects/checkout-bot",

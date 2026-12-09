@@ -461,7 +461,7 @@ class CatalogRepositoryTest {
     @Test
     fun `workers and pools carry the repository they are checked out at`() = runBlocking<Unit> {
         api.workers = listOf(
-            WorkerDto(workerId = "a8574fe8", name = "dana", isInUse = true, repoOwner = "dana", repoName = "checkout-bot", repoUrl = "https://github.com/acme/checkout-bot", workspaceRootPath = "/home/dev/projects/checkout-bot", scope = "personal"),
+            WorkerDto(workerId = "a8574fe8", name = "dana", isInUse = true, repoOwner = "acme", repoName = "checkout-bot", repoUrl = "https://github.com/acme/checkout-bot", workspaceRootPath = "/home/dev/projects/checkout-bot", scope = "personal"),
             WorkerDto(workerId = "b1", name = "devbox", isInUse = false, repoOwner = "acme", repoName = "infra", scope = "personal"),
         )
         api.pools = listOf(
@@ -488,7 +488,7 @@ class CatalogRepositoryTest {
     @Test
     fun `a machine's worker rides on its row and outlives the machine going offline`() = runBlocking<Unit> {
         api.workers = listOf(
-            WorkerDto(workerId = "5f1c9d2a", name = "dana", repoOwner = "dana", repoName = "checkout-bot", workspaceRootPath = "/home/dev/projects/checkout-bot", userId = 42, scope = "personal"),
+            WorkerDto(workerId = "5f1c9d2a", name = "dana", repoOwner = "acme", repoName = "checkout-bot", workspaceRootPath = "/home/dev/projects/checkout-bot", userId = 42, scope = "personal"),
             WorkerDto(workerId = "9e8d7c6b", name = "Studio.local", repoOwner = "", repoName = "", userId = 42, labels = listOf(WorkerLabelDto("name", "studio")), scope = "personal"),
         )
         val catalog = CatalogRepository(session, cache)
