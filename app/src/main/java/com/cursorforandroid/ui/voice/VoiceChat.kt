@@ -218,11 +218,11 @@ class VoiceChat(
             try {
                 val minted = api.mint(agentId, settings.languageTag)
                 if (call != generation) return@launch
-                val mintedPlan = minted.plan
+                // The desktop dials on its own plan when the account's is missing or unreadable, and so does this.
+                val mintedPlan = minted.plan ?: LocalVoicePlan.build(settings.languageTag)
                 when {
                     !minted.websocketUrl.startsWith(RealtimeVoiceSession.ALLOWED_HOST) -> fail("Realtime voice host is not allowed.")
                     minted.clientSecret.isBlank() || minted.model.isBlank() -> fail("${Brand.name} did not hand out a voice line for this chat.")
-                    mintedPlan == null -> fail("${Brand.name}'s voice plan for this call could not be read.")
                     else -> open(call, minted, mintedPlan)
                 }
             } catch (e: CancellationException) {
