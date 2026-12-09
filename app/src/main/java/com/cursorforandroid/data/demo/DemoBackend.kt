@@ -749,7 +749,8 @@ internal class DemoRunStreamer(private val store: DemoStore, private val pace: D
 
     private suspend fun kotlinx.coroutines.flow.FlowCollector<RunStreamEvent>.codex(): Outcome {
         emit(tool("k1", "run_terminal_cmd", "running", "command" to "kubectl scale deploy/checkout-bot --replicas=12")); delay(pace.step(900))
-        emit(tool("k1", "run_terminal_cmd", "completed", "command" to "kubectl scale deploy/checkout-bot --replicas=12"))
+        val scale = "kubectl scale deploy/checkout-bot --replicas=12"
+        emit(tool("k1", "run_terminal_cmd", "completed", "command" to scale))
         type("Scaling the fleet to 12 workers now. I'll watch the catch-up queue depth and report the drain time.\n\n")
         for (i in 1..6) {
             emit(tool("k${i + 1}", "run_terminal_cmd", "running", "command" to "redis-cli LLEN catchup:queue")); delay(pace.step(1500))
