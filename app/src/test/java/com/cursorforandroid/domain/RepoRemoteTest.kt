@@ -29,7 +29,7 @@ class RepoRemoteTest {
     /** The worker's `repo=` label for its checkout, and the desktop's for a request (`af` / `T1t`): the host dropped on the well-known ones and Origin. */
     @Test
     fun `the repo label is owner and name on the well-known hosts and Origin, host and path elsewhere`() {
-        assertThat(RepoRemote.label("https://github.com/acme/checkout-bot")).isEqualTo("dana/checkout-bot")
+        assertThat(RepoRemote.label("https://github.com/acme/checkout-bot")).isEqualTo("acme/checkout-bot")
         assertThat(RepoRemote.label("git@github.com:Acme/App.git")).isEqualTo("Acme/App")
         assertThat(RepoRemote.label("https://gitlab.com/group/sub/app")).isEqualTo("group/sub/app")
         assertThat(RepoRemote.label("https://git.acme.gitlab.com/team/app")).isEqualTo("team/app")
