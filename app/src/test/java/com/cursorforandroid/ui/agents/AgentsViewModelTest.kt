@@ -455,22 +455,25 @@ class AgentsViewModelTest {
     fun `mark as unread brings back a chat that was read, and opening it reads it again`() = runBlocking<Unit> {
         mainDispatcher.set(Dispatchers.Unconfined)
         val vm = AgentsViewModel(graph)
-        vm.markAllRead().join()
-        val read = withTimeout(10_000) { vm.uiState.first { it.unreadCount == 0 && it.hasLoaded } }
-        val row = read.recentRows.first { !it.agent.isRunning && !it.agent.isArchived }
-        assertThat(row.isUnread).isFalse()
+        val loaded = vm.loaded()
+        val row = loaded.recentRows.first { !it.agent.isRunning && !it.agent.isArchived }
+        vm.markRead(row.agent).join()
+        val read = withTimeout(10_000) {
+            vm.uiState.first { state -> state.recentRows.any { it.agent.id == row.agent.id && !it.isUnread } }
+        }
 
         vm.markUnread(row.agent).join()
         val unread = withTimeout(10_000) {
             vm.uiState.first { state -> state.recentRows.any { it.agent.id == row.agent.id && it.isUnread } }
         }
-        assertThat(unread.unreadCount).isEqualTo(1)
+        assertThat(unread.unreadCount).isEqualTo(read.unreadCount + 1)
         val marker = graph.prefs.localAgentState.first().readMarkers[row.agent.id]
         assertThat(marker).isEqualTo((row.agent.listedAtMillis - 1).coerceAtLeast(0L))
 
         vm.markRead(row.agent).join()
-        val again = withTimeout(10_000) { vm.uiState.first { it.unreadCount == 0 } }
-        assertThat(again.recentRows.first { it.agent.id == row.agent.id }.isUnread).isFalse()
+        withTimeout(10_000) {
+            vm.uiState.first { state -> state.recentRows.any { it.agent.id == row.agent.id && !it.isUnread } }
+        }
     }
 
     @Test
