@@ -1,0 +1,208 @@
+package com.cursorforandroid.ui.voice
+
+import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import org.junit.After
+import org.junit.Before
+import org.junit.Test
+import java.util.Date
+
+/**
+ * A call when things go wrong mid-way: the line dropping, a job that never shows up or runs for ever, and the
+ * device taking the audio away for a phone call.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+class VoiceChatResilienceTest {
+
+    private val dispatcher = StandardTestDispatcher()
+    private val scope = TestScope(dispatcher)
+    private val account = ScriptedVoiceAccount()
+    private val dialers = mutableListOf<ScriptedDialer>()
+    private val mics = mutableListOf<ScriptedMicrophone>()
+    private val speakers = mutableListOf<ScriptedSpeaker>()
+    private val tasks = mutableListOf<String>()
+    private var lines = listOf(WrittenLine("u1", true, "Fix the login bug"))
+
+    private val host = object : VoiceChat.Host {
+        override fun sendTask(request: String): VoiceChat.TaskSent {
+            tasks += request
+            return VoiceChat.TaskSent.UnderWay
+        }
+
+        override fun writtenLines(): List<WrittenLine> = lines
+    }
+
+    private val dialer get() = dialers.last()
+    private val speaker get() = speakers.last()
+
+    private fun chat() = VoiceChat(
+        scope = scope.backgroundScope,
+        agentId = "bc-1",
+        api = account,
+        dialer = object : com.cursorforandroid.data.voice.RealtimeDialer {
+            override fun dial(address: String, clientSecret: String, listener: com.cursorforandroid.data.voice.RealtimeLineListener) =
+                ScriptedDialer().also { dialers += it }.dial(address, clientSecret, listener)
+        },
+        newMicrophone = { ScriptedMicrophone().also { mics += it } },
+        newSpeaker = { ScriptedSpeaker().also { speakers += it } },
+        host = host,
+        clock = { scope.testScheduler.currentTime },
+        errorMessage = { it.message ?: "failed" },
+        now = { Date(0) },
+    )
+
+    @Before
+    fun setUp() = Dispatchers.setMain(dispatcher)
+
+    @After
+    fun tearDown() = Dispatchers.resetMain()
+
+    private fun TestScope.connected(chat: VoiceChat = chat()): VoiceChat {
+        chat.start()
+        runCurrent()
+        dialer.open()
+        runCurrent()
+        dialer.ready()
+        runCurrent()
+        return chat
+    }
+
+    private fun sendTask(request: String) {
+        dialer.push(
+            """{"type":"response.function_call_arguments.done","call_id":"call-1","name":"send_task","arguments":${JsonPrimitive("""{"request":"$request"}""")}}""",
+        )
+    }
+
+    private fun landedText(): List<String> = dialer.frames("async_update.add").map {
+        it["async_update"]!!.jsonObject["payload"]!!.jsonArray.single().jsonObject["message"]!!.jsonObject["content"]!!.jsonPrimitive.content
+    }
+
+    @Test
+    fun `a line that drops mid-call says so, lets go of the audio, keeps the transcript, and a tap calls again`() = scope.runTest {
+        val chat = connected()
+        dialer.push("""{"type":"conversation.item.input_audio_transcription.completed","item_id":"i1","transcript":"Run the tests"}""")
+        runCurrent()
+
+        dialer.listener.onClosed(1006, null)
+        runCurrent()
+
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Failed("The call dropped."))
+        assertThat(mics.single().stopped).isEqualTo(1)
+        assertThat(speakers.single().released).isEqualTo(1)
+        assertThat(chat.state.value.turns).containsExactly(VoiceTurn(fromUser = true, text = "Run the tests"))
+
+        chat.tap()
+        runCurrent()
+        assertThat(account.mints).hasSize(2)
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Connecting)
+        assertThat(chat.state.value.turns).containsExactly(VoiceTurn(fromUser = true, text = "Run the tests"))
+        chat.end()
+    }
+
+    @Test
+    fun `a line that drops with a reason says it, and a late word from the dropped line changes nothing`() = scope.runTest {
+        val chat = connected()
+        val dropped = dialer
+        dropped.listener.onClosed(1011, "server_error")
+        runCurrent()
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Failed("The call dropped: server_error"))
+
+        dropped.push("""{"type":"input_audio_buffer.speech_started"}""")
+        runCurrent()
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Failed("The call dropped: server_error"))
+    }
+
+    @Test
+    fun `a job whose message never reaches the chat stops holding the call on Working`() = scope.runTest {
+        val chat = connected()
+        sendTask("Deploy it")
+        runCurrent()
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Working("Deploy it"))
+
+        advanceTimeBy(VoiceChat.JobUnseenMillis - 1_000)
+        runCurrent()
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Working("Deploy it"))
+
+        advanceTimeBy(2_000)
+        runCurrent()
+        assertThat(landedText()).containsExactly(VoiceChat.JobUnseenLine)
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Listening())
+        chat.end()
+    }
+
+    @Test
+    fun `a job the agent is on is waited for, but not for ever`() = scope.runTest {
+        val chat = connected()
+        sendTask("Refactor the app")
+        runCurrent()
+        lines = lines + WrittenLine("u2", true, "Refactor the app")
+        chat.agent(running = true, lines = lines)
+        runCurrent()
+
+        advanceTimeBy(VoiceChat.JobUnseenMillis * 2)
+        runCurrent()
+        assertThat(landedText()).isEmpty()
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Working("Refactor the app"))
+
+        advanceTimeBy(VoiceChat.JobLimitMillis)
+        runCurrent()
+        assertThat(landedText()).containsExactly(VoiceChat.JobStillRunningLine)
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Listening())
+
+        // The agent's late reply no longer lands: the call let go of that job.
+        chat.agent(running = false, lines = lines + WrittenLine("a2", false, "Done."))
+        runCurrent()
+        assertThat(landedText()).hasSize(1)
+        chat.end()
+    }
+
+    @Test
+    fun `a phone call holds the call - nothing played, the caller muted - and its end gives the call back`() = scope.runTest {
+        val chat = connected()
+        dialer.push("""{"type":"response.output_audio.delta","item_id":"r1","content_index":0,"delta":"AAAA"}""")
+        runCurrent()
+        assertThat(speaker.busy()).isTrue()
+
+        speaker.hold(true)
+        runCurrent()
+        assertThat(speaker.busy()).isFalse()
+        assertThat(dialer.frames("conversation.item.truncate")).hasSize(1)
+        assertThat(chat.state.value.muted).isTrue()
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Muted)
+        val playedBefore = speaker.played.size
+        dialer.push("""{"type":"response.output_audio.delta","item_id":"r2","content_index":0,"delta":"AAAA"}""")
+        runCurrent()
+        assertThat(speaker.played).hasSize(playedBefore)
+
+        speaker.hold(false)
+        runCurrent()
+        assertThat(chat.state.value.muted).isFalse()
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Listening())
+        chat.end()
+    }
+
+    @Test
+    fun `a caller who muted themselves stays muted after the phone call`() = scope.runTest {
+        val chat = connected()
+        chat.toggleMute()
+        runCurrent()
+        speaker.hold(true)
+        runCurrent()
+        speaker.hold(false)
+        runCurrent()
+        assertThat(chat.state.value.muted).isTrue()
+        chat.end()
+    }
+}

@@ -2,6 +2,8 @@ package com.cursorforandroid.ui.voice
 
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -28,7 +30,22 @@ class VoiceCallsTest {
     private val dialers = mutableListOf<ScriptedDialer>()
     private val account = ScriptedVoiceAccount()
 
-    private fun calls(store: VoiceSettingsStore = VoiceSettingsStore.InMemory()) = VoiceCalls(
+    /** The app's side of the chats, as the graph's link is: a host of its own and the chat's agent turn. */
+    private inner class FakeChats : VoiceCalls.Chats {
+        val held = mutableListOf<String>()
+        val turn = MutableStateFlow(VoiceCalls.AgentTurn(running = false, lines = emptyList()))
+        override fun host(agentId: String): VoiceCalls.Host = this@VoiceCallsTest.host(agentId)
+        override fun agent(agentId: String): Flow<VoiceCalls.AgentTurn> = turn
+        override fun hold(agentId: String) {
+            held += agentId
+        }
+
+        override fun release(agentId: String) {
+            held -= agentId
+        }
+    }
+
+    private fun calls(store: VoiceSettingsStore = VoiceSettingsStore.InMemory(), chats: VoiceCalls.Chats = VoiceCalls.Chats.None) = VoiceCalls(
         newChat = { callScope, agentId, host ->
             VoiceChat(
                 scope = callScope,
@@ -46,6 +63,7 @@ class VoiceCallsTest {
         clock = { scope.testScheduler.currentTime },
         store = store,
         saveVoice = account::setVoice,
+        chats = chats,
     )
 
     private fun host(agentId: String) = object : VoiceCalls.Host {
@@ -89,22 +107,40 @@ class VoiceCallsTest {
     }
 
     @Test
-    fun `a job goes to the chat's host and is remembered for its label, and none goes while the host is away`() = scope.runTest {
+    fun `a job goes to the chat's host and is remembered for its label`() = scope.runTest {
         val calls = calls()
-        val first = host("bc-1")
-        calls.start("bc-1", "Fix login", first)
+        calls.start("bc-1", "Fix login", host("bc-1"))
         runCurrent()
         dialers.single().task("Run the tests")
         runCurrent()
         assertThat(sent).containsExactly("bc-1:Run the tests")
         assertThat(calls.sentByVoice.value).containsExactly("bc-1", setOf("Run the tests"))
+        calls.end()
+    }
 
-        calls.detach("bc-1", first)
-        dialers.single().push("""{"type":"response.function_call_arguments.done","call_id":"c2","name":"send_task","arguments":"{\"request\":\"Ship it\"}"}""")
+    @Test
+    fun `with no screen, the chat itself takes the jobs, is held for the call, and tells the call when work lands`() = scope.runTest {
+        val chats = FakeChats()
+        val calls = calls(chats = chats)
+        calls.start("bc-1", "Fix login")
+        runCurrent()
+        assertThat(chats.held).containsExactly("bc-1")
+
+        dialers.single().task("Run the tests")
         runCurrent()
         assertThat(sent).containsExactly("bc-1:Run the tests")
-        assertThat(calls.line.value?.agentId).isEqualTo("bc-1")
+        assertThat(calls.state.value.phase).isEqualTo(VoiceChatPhase.Working("Run the tests"))
+
+        chats.turn.value = VoiceCalls.AgentTurn(running = true, lines = listOf(WrittenLine("u1", true, "Run the tests")))
+        runCurrent()
+        chats.turn.value = VoiceCalls.AgentTurn(running = false, lines = listOf(WrittenLine("u1", true, "Run the tests"), WrittenLine("a1", false, "All green.")))
+        runCurrent()
+        assertThat(dialers.single().frames("async_update.add")).hasSize(1)
+        assertThat(calls.state.value.phase).isEqualTo(VoiceChatPhase.Listening())
+
         calls.end()
+        runCurrent()
+        assertThat(chats.held).isEmpty()
     }
 
     @Test

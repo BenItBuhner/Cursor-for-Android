@@ -3,7 +3,9 @@ package com.cursorforandroid.data.voice
 import android.annotation.SuppressLint
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
+import android.media.AudioFocusRequest
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
@@ -12,6 +14,8 @@ import android.media.MediaRecorder
 import android.media.audiofx.AcousticEchoCanceler
 import android.media.audiofx.NoiseSuppressor
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import java.util.concurrent.LinkedBlockingQueue
 import kotlin.math.ln
 import kotlin.math.sqrt
@@ -45,6 +49,12 @@ interface CallSpeaker {
     fun level(): Float
 
     fun release()
+
+    /**
+     * Tells [listener] when the device takes the call's audio away (true: a phone call, another app's call) and when
+     * it gives it back (false). Off the main thread. Nothing by default.
+     */
+    fun onHold(listener: (held: Boolean) -> Unit) = Unit
 
     data class Heard(val itemId: String, val contentIndex: Int, val audioEndMs: Long)
 }
@@ -129,6 +139,10 @@ class AndroidCallMicrophone : CallMicrophone {
  * [CallSpeaker] on a streaming [AudioTrack] for voice communication, routed to the loudspeaker unless a headset or
  * Bluetooth device is on: a call held at arm's length, as Cursor's is at the desk. Written from its own thread so
  * the socket's thread never waits on the audio.
+ *
+ * It holds the audio focus a call takes for as long as it is open, and tells [onHold] when the device takes the audio
+ * away for a while (a phone call ringing or answered, another app's call) and when it is back. A headset or Bluetooth
+ * device that comes or goes mid-call moves the call's audio to it, or back to the loudspeaker.
  */
 class AndroidCallSpeaker(context: Context) : CallSpeaker {
     private val audio = context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
@@ -146,13 +160,52 @@ class AndroidCallSpeaker(context: Context) : CallSpeaker {
     private class Item(val itemId: String, val contentIndex: Int, val startFrame: Long)
     @Volatile private var generation = 0
 
+    private val main = Handler(Looper.getMainLooper())
+    private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+    @Volatile private var holdListener: ((Boolean) -> Unit)? = null
+    /** Focus lost for a while (a ringtone, a phone call, another app's call); a permanent loss is not a hold. */
+    @Volatile private var focusAway = false
+    /** The phone itself is ringing or on a call (Android 12 and later say so without any permission). */
+    @Volatile private var phoneBusy = false
+    @Volatile private var heldNow = false
+
+    private val focusRequest: AudioFocusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+        .setAudioAttributes(attributes)
+                .setOnAudioFocusChangeListener({ change -> onFocusChange(change) }, main)
+        .build()
+
+    private val devices = object : AudioDeviceCallback() {
+        // A headset or Bluetooth device came or went: the call's audio follows it, or goes back to the loudspeaker.
+        override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>?) {
+            if (running) runCatching { routeToLoudspeaker() }
+        }
+
+        override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>?) {
+            if (running) runCatching { routeToLoudspeaker() }
+        }
+    }
+
+    private val modeListener: Any? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        AudioManager.OnModeChangedListener { mode ->
+            phoneBusy = mode in PHONE_MODES
+            publishHold()
+        }
+    } else {
+        null
+    }
+
     init {
         audio.mode = AudioManager.MODE_IN_COMMUNICATION
         routeToLoudspeaker()
+        runCatching { audio.requestAudioFocus(focusRequest) }
+        runCatching { audio.registerAudioDeviceCallback(devices, main) }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            runCatching { audio.addOnModeChangedListener({ it.run() }, modeListener as AudioManager.OnModeChangedListener) }
+        }
         val rate = RealtimeWire.SAMPLE_RATE
         val min = AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
         track = AudioTrack.Builder()
-            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+            .setAudioAttributes(attributes)
             .setAudioFormat(AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
             .setBufferSizeInBytes(maxOf(min, rate / 5 * 2))
             .setTransferMode(AudioTrack.MODE_STREAM)
@@ -174,6 +227,33 @@ class AndroidCallSpeaker(context: Context) : CallSpeaker {
                 }
             }
         }, "call-speaker").apply { isDaemon = true; start() }
+    }
+
+    override fun onHold(listener: (held: Boolean) -> Unit) {
+        holdListener = listener
+    }
+
+    private fun onFocusChange(change: Int) {
+        when (change) {
+            // A notification's chime (a duck) is no hold: the call just goes on under it.
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> focusAway = true
+            AudioManager.AUDIOFOCUS_GAIN, AudioManager.AUDIOFOCUS_LOSS -> focusAway = false
+        }
+        publishHold()
+    }
+
+    private fun publishHold() {
+        val held = running && (focusAway || phoneBusy)
+        if (held == heldNow) return
+        heldNow = held
+        if (!held && running) {
+            // A phone call leaves the device in its own mode and routing: the call takes them back.
+            runCatching {
+                audio.mode = AudioManager.MODE_IN_COMMUNICATION
+                routeToLoudspeaker()
+            }
+        }
+        holdListener?.invoke(held)
     }
 
     private fun routeToLoudspeaker() {
@@ -225,6 +305,12 @@ class AndroidCallSpeaker(context: Context) : CallSpeaker {
 
     override fun release() {
         running = false
+        holdListener = null
+        runCatching { audio.unregisterAudioDeviceCallback(devices) }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            runCatching { audio.removeOnModeChangedListener(modeListener as AudioManager.OnModeChangedListener) }
+        }
+        runCatching { audio.abandonAudioFocusRequest(focusRequest) }
         writer.interrupt()
         queue.clear()
         runCatching { track.stop() }
@@ -235,6 +321,7 @@ class AndroidCallSpeaker(context: Context) : CallSpeaker {
     }
 
     private companion object {
+        val PHONE_MODES = setOf(AudioManager.MODE_RINGTONE, AudioManager.MODE_IN_CALL, 4) // 4: MODE_CALL_SCREENING (API 30)
         val PERSONAL_OUTPUTS = setOf(
             AudioDeviceInfo.TYPE_WIRED_HEADSET,
             AudioDeviceInfo.TYPE_WIRED_HEADPHONES,

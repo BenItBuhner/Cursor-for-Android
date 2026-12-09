@@ -4,10 +4,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.cursorforandroid.ui.voice.VoiceCalls
-import com.cursorforandroid.ui.voice.VoiceChat
-import com.cursorforandroid.ui.voice.WrittenLine
-import com.cursorforandroid.ui.voice.writtenLinesOf
 import com.cursorforandroid.AppGraph
 import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.data.repo.AgentRepository
@@ -70,7 +66,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -270,51 +265,13 @@ class ConversationViewModel(private val graph: AppGraph, val agentId: String) : 
     }
 
     /**
-     * This chat's side of a voice chat (see [VoiceCalls]): a job the call's voice agent hands over goes out as the
-     * chat's next follow-up on the account, marked as sent by the call (Cursor's `sent_by_voice_call`), behind the turn
-     * under way when there is one; the composer is not touched. Hosted for as long as this view model lives, so a call
-     * goes on with the screen off and the app in the background.
+     * Starts a voice chat with this chat's agent, called [title] on the strip and the notification. The call's side
+     * of the chat is the app's ([com.cursorforandroid.ui.voice.ChatVoiceLink]), not this screen's: it goes on handing
+     * jobs over and telling their answers back after the screen closes.
      */
-    private val voiceHost = object : VoiceCalls.Host {
-        override fun sendTask(request: String): VoiceChat.TaskSent = sendVoiceTask(request)
-        override fun writtenLines(): List<WrittenLine> = writtenLinesOf(presented.value.items)
-    }
+    fun startVoiceCall(title: String) = graph.voiceCalls.start(agentId, title)
 
-    private fun sendVoiceTask(request: String): VoiceChat.TaskSent {
-        val text = request.trim()
-        if (text.isEmpty() || graph.session.isDemo || !capabilities.value.accountQueue) return VoiceChat.TaskSent.Refused
-        val busy = graph.followUps.decide(agentId).busy || controls.value.queue.isNotEmpty()
-        val message = OutgoingMessages.Draft(
-            text = text,
-            typed = text,
-            images = emptyList(),
-            files = emptyList(),
-            mode = null,
-            planMode = null,
-            override = null,
-            sentByVoiceCall = true,
-        )
-        outgoing.send(message, graph.outgoing.accountRoute(agentId, message, queued = busy))
-        return if (busy) VoiceChat.TaskSent.Queued else VoiceChat.TaskSent.UnderWay
-    }
-
-    /** Starts a voice chat with this chat's agent, called [title] on the strip and the notification. */
-    fun startVoiceCall(title: String) = graph.voiceCalls.start(agentId, title, voiceHost)
-
-    fun voiceCallPermissionDenied(title: String, permanently: Boolean) = graph.voiceCalls.permissionDenied(agentId, title, voiceHost, permanently)
-
-    init {
-        // While this chat holds the call: host it, and tell it where the agent's turn stands, screen or no screen.
-        viewModelScope.launch {
-            graph.voiceCalls.line.map { it?.agentId == agentId }.distinctUntilChanged().collectLatest { ours ->
-                if (!ours) return@collectLatest
-                graph.voiceCalls.attach(agentId, voiceHost)
-                presented.map { p ->
-                    (p.state.runStatus?.isActive == true || p.state.isStreaming) to writtenLinesOf(p.items)
-                }.distinctUntilChanged().collect { (running, lines) -> graph.voiceCalls.agent(agentId, running, lines) }
-            }
-        }
-    }
+    fun voiceCallPermissionDenied(title: String, permanently: Boolean) = graph.voiceCalls.permissionDenied(agentId, title, permanently)
 
     val draftText: StateFlow<String> = draft.asStateFlow()
     val pendingAttachments: StateFlow<List<PendingAttachment>> = attachments.asStateFlow()
@@ -475,7 +432,6 @@ class ConversationViewModel(private val graph: AppGraph, val agentId: String) : 
     }
 
     override fun onCleared() {
-        graph.voiceCalls.detach(agentId, voiceHost)
         // The sends go on in the graph's scope; only this composer stops hearing of them.
         if (outgoing.listener === outgoingListener) outgoing.listener = null
         graph.conversations.detach(agentId)
