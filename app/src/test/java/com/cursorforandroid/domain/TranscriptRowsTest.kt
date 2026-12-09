@@ -21,6 +21,9 @@ class TranscriptRowsTest {
         return CoordinatorTranscript.present(items, coordinatorMode = true)
     }
 
+    private fun eventKind(row: TranscriptRow.Event) =
+        "event:${row.line.text}" + if (row.count > 1) " ×${row.count}" else ""
+
     private fun kinds(rows: List<TranscriptRow>) = rows.map { row ->
         when (row) {
             is TranscriptRow.Item -> "item:${row.item::class.simpleName}"
@@ -28,7 +31,7 @@ class TranscriptRowsTest {
             is TranscriptRow.Media -> "media"
             is TranscriptRow.Question -> "question:${row.call.callId}"
             is TranscriptRow.Stretch -> if (row.single != null) "single:${row.single!!.key}" else "stretch:${row.summary.text}"
-            is TranscriptRow.Event -> "event:${row.line.text}" + if (row.count > 1) " ×${row.count}" else ""
+            is TranscriptRow.Event -> eventKind(row)
             is TranscriptRow.Events -> "events:${row.summary.text}"
             is TranscriptRow.Failure -> "failure:${row.footer.id}" + (row.footer.reason?.let { ":$it" } ?: "")
             is TranscriptRow.Step -> "step:${row.key}"
