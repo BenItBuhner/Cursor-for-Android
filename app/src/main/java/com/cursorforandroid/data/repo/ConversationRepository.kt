@@ -127,6 +127,9 @@ import java.util.concurrent.atomic.AtomicLong
  */
 data class CatchUp(val newMessages: Int = 0, val changed: Boolean = false, val error: String? = null)
 
+/** The hold background live sync keeps on a chat (see [ConversationRepository.hold]). */
+const val HOLD_SYNC = "sync"
+
 data class ConversationState(
     val agentId: String,
     val items: List<TimelineItem> = emptyList(),
@@ -1146,8 +1149,9 @@ class ConversationRepository(
          * entries map, not the entry, so eviction sees it without taking the entry's lock.
          */
         var claims = 0
-        /** Kept current with no screen on it (see [hold]). */
-        var held = false
+        /** Who keeps it current with no screen on it (see [hold]): background sync, a voice call. */
+        val holders = mutableSetOf<String>()
+        val held: Boolean get() = holders.isNotEmpty()
         /** The list row's `updatedAt` a held chat last answered (see [syncHeld]). */
         var heldRowAt = 0L
         /**
@@ -2571,15 +2575,19 @@ class ConversationRepository(
      * its live turn followed on the run's stream and each finished turn written to the disk, so opening it paints
      * the turn as it stands and reads nothing. Lighter than a screen: no watch of the account's record while the
      * chat is at rest (those streams are the screens', two at most — the list's refresh wakes a hold instead), no
-     * replays of finished turns' traces and no older pages until a screen asks. Idempotent; undone by [release].
+     * replays of finished turns' traces and no older pages until a screen asks. Idempotent for each [by] (background
+     * sync, a voice call), which each count once; undone by [release] with the same [by].
      */
-    fun hold(agentId: String) {
+    fun hold(agentId: String, by: String = HOLD_SYNC) {
         Breadcrumbs.add("chat hold ${Breadcrumbs.tail(agentId)}")
         val e = claim(agentId)
         try {
             synchronized(e) {
-                if (e.held) return
-                e.held = true
+                if (e.held) {
+                    e.holders += by
+                    return
+                }
+                e.holders += by
                 e.attached++
                 e.trimJob?.cancel()
                 e.trimJob = null
@@ -2600,13 +2608,12 @@ class ConversationRepository(
         synchronized(e) { e.loadJob }?.join()
     }
 
-    /** Ends [hold]: a chat with no screen on it either stops as a detached chat does. */
-    fun release(agentId: String) {
+    /** Ends [by]'s [hold]: once no hold is left, a chat with no screen on it either stops as a detached chat does. */
+    fun release(agentId: String, by: String = HOLD_SYNC) {
         Breadcrumbs.add("chat release ${Breadcrumbs.tail(agentId)}")
         val e = synchronized(entries) { entries[agentId] } ?: return
         synchronized(e) {
-            if (!e.held) return
-            e.held = false
+            if (!e.holders.remove(by) || e.held) return
             leave(e)
         }
     }

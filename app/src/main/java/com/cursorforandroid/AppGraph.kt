@@ -6,6 +6,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.cursorforandroid.ui.voice.VoiceCallService
 import com.cursorforandroid.ui.voice.VoiceCalls
+import com.cursorforandroid.ui.voice.ChatVoiceLink
 import com.cursorforandroid.crash.Breadcrumbs
 import com.cursorforandroid.crash.CrashContext
 import com.cursorforandroid.crash.CrashLog
@@ -190,6 +191,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -463,6 +467,26 @@ class AppGraph(
                 open(handshake.loginUrl)
                 userSession.save(login.awaitTokens(handshake))
             },
+            chats = voiceLink,
+        )
+    }
+
+    /** Where Extended mode stands, read at once by a call handing a job over (see [ChatVoiceLink]). */
+    private val callCapabilities: StateFlow<Capabilities> by lazy {
+        extendedMode.capabilities.stateIn(startupScope, SharingStarted.Eagerly, Capabilities.DOCUMENTED)
+    }
+
+    /** Every chat's side of a call, kept here: a call goes on handing over and reporting work with its screen shut. */
+    private val voiceLink: ChatVoiceLink by lazy {
+        ChatVoiceLink(
+            state = { conversations.state(it) },
+            canSend = { callCapabilities.value.accountQueue && !session.isDemo },
+            busy = { followUps.decide(it).busy || steering.state(it).value.queue.isNotEmpty() },
+            send = { agentId, draft, queued ->
+                outgoing.forAgent(agentId).send(draft, outgoing.accountRoute(agentId, draft, queued = queued))
+            },
+            hold = { conversations.hold(it, by = ChatVoiceLink.HOLD) },
+            release = { conversations.release(it, by = ChatVoiceLink.HOLD) },
         )
     }
 

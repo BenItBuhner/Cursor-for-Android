@@ -12,7 +12,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -25,8 +27,8 @@ import kotlinx.coroutines.launch
  * back to). Starting a call on another chat ends the one under way, as a phone does.
  *
  * The call itself is Cursor's realtime voice call ([VoiceChat]). What it hands the agent and reads of the chat goes
- * through the bound chat's [Host], its view model. A host that goes (its screen left the back stack) leaves the call
- * up, but a job asked for meanwhile is refused until the chat's screen is back.
+ * through [chats], the app's side of every chat, which needs no screen: the chat is kept current for as long as the
+ * call is up ([Chats.hold]), so a job sent after its screen closed still goes, and its answer is still told back.
  */
 class VoiceCalls(
     private val newChat: (scope: CoroutineScope, agentId: String, host: VoiceChat.Host) -> VoiceChat,
@@ -39,6 +41,8 @@ class VoiceCalls(
     private val saveVoice: suspend (agentId: String, voiceId: String) -> Unit = { _, _ -> },
     /** Opens the browser sign-in with the given opener and returns once the account session for calls is kept. */
     private val connect: suspend (open: (String) -> Unit) -> Unit = { error("Connecting the account is not available.") },
+    /** The chats' side of a call, screen or no screen. */
+    private val chats: Chats = Chats.None,
 ) {
     /** The chat a call is bound to, what it is called, and when the call started ([clock] time, for the timer). */
     data class Line(val agentId: String, val title: String, val startedAtMs: Long)
@@ -47,6 +51,34 @@ class VoiceCalls(
     interface Host {
         fun sendTask(request: String): VoiceChat.TaskSent
         fun writtenLines(): List<WrittenLine>
+    }
+
+    /** Where the agent's turn stands: whether it is on one, and the written chat, oldest first. */
+    data class AgentTurn(val running: Boolean, val lines: List<WrittenLine>)
+
+    /** Every chat's side of a call, kept by the app rather than a screen, so a call outlives the chat's screen. */
+    interface Chats {
+        /** Hands jobs to [agentId]'s agent and reads its chat. */
+        fun host(agentId: String): Host
+
+        /** [agentId]'s agent turn as it changes, for as long as it is collected. */
+        fun agent(agentId: String): Flow<AgentTurn>
+
+        /** Keeps [agentId]'s chat current with no screen on it, until [release]. */
+        fun hold(agentId: String)
+
+        fun release(agentId: String)
+
+        /** No chats: every job is refused (tests, and the calls of a graph with no account). */
+        object None : Chats {
+            override fun host(agentId: String): Host = object : Host {
+                override fun sendTask(request: String): VoiceChat.TaskSent = VoiceChat.TaskSent.Refused
+                override fun writtenLines(): List<WrittenLine> = emptyList()
+            }
+            override fun agent(agentId: String): Flow<AgentTurn> = emptyFlow()
+            override fun hold(agentId: String) = Unit
+            override fun release(agentId: String) = Unit
+        }
     }
 
     private val _line = MutableStateFlow<Line?>(null)
@@ -66,6 +98,7 @@ class VoiceCalls(
     private var callScope: CoroutineScope? = null
     private var mirror: Job? = null
     private var host: Host? = null
+    private var held: String? = null
 
     /** Called once for each phase the call enters, for the haptics. */
     var onPhase: (VoiceChatPhase) -> Unit = {}
@@ -74,10 +107,10 @@ class VoiceCalls(
     fun isOn(agentId: String): Boolean = _line.value?.agentId == agentId && _state.value.active
 
     /**
-     * Starts a call with [agentId]'s agent through [host]; a call with another chat is ended first. The microphone
-     * permission is the caller's to have asked for.
+     * Starts a call with [agentId]'s agent, through [host] or else the chat's own side in [chats]; a call with another
+     * chat is ended first. The microphone permission is the caller's to have asked for.
      */
-    fun start(agentId: String, title: String, host: Host) {
+    fun start(agentId: String, title: String, host: Host = chats.host(agentId)) {
         if (isOn(agentId) && _state.value.phase !is VoiceChatPhase.Failed) return
         end()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -101,23 +134,15 @@ class VoiceCalls(
         this.host = host
         _line.value = Line(agentId, title.ifBlank { VoiceChatCopy.UntitledChat }, clock())
         mirror = scope.launch { next.state.collect { _state.value = it } }
+        chats.hold(agentId)
+        held = agentId
+        // Where the agent stands reaches the call from the chat itself, whether its screen is open or not.
+        scope.launch { chats.agent(agentId).collect { next.agent(it.running, it.lines) } }
         onLive(true)
         next.start()
     }
 
-    /** [agentId]'s screen is (back) in place: it hosts the call again. */
-    fun attach(agentId: String, host: Host) {
-        if (_line.value?.agentId != agentId) return
-        this.host = host
-    }
-
-    /** [host] is going: the call stays up, but has no chat to hand a job to until the screen is back. */
-    fun detach(agentId: String, host: Host) {
-        if (_line.value?.agentId != agentId || this.host !== host) return
-        this.host = null
-    }
-
-    /** Where [agentId]'s agent stands, from its host; ignored unless the call is that chat's. */
+    /** Where [agentId]'s agent stands; ignored unless the call is that chat's. The chat's own feed is [Chats.agent]. */
     fun agent(agentId: String, running: Boolean, lines: List<WrittenLine>) {
         if (_line.value?.agentId != agentId) return
         chat?.agent(running, lines)
@@ -149,7 +174,7 @@ class VoiceCalls(
     /** The voices the account offers this call; empty until it is minted. */
     fun voices(): List<VoiceOption> = chat?.voices.orEmpty().map { VoiceOption(it.id, it.label) }
 
-    fun permissionDenied(agentId: String, title: String, host: Host, permanently: Boolean) {
+    fun permissionDenied(agentId: String, title: String, permanently: Boolean, host: Host = chats.host(agentId)) {
         start(agentId, title, host)
         chat?.permissionDenied(permanently)
     }
@@ -170,6 +195,8 @@ class VoiceCalls(
         ended.release()
         callScope?.cancel()
         callScope = null
+        held?.let(chats::release)
+        held = null
         _line.value = null
         _state.value = VoiceChatState()
         onLive(false)
@@ -183,6 +210,7 @@ class VoiceCalls(
             dialer: () -> RealtimeDialer,
             onLive: (Boolean) -> Unit,
             connect: suspend (open: (String) -> Unit) -> Unit,
+            chats: Chats,
         ): VoiceCalls {
             val app = context.applicationContext
             return VoiceCalls(
@@ -203,6 +231,7 @@ class VoiceCalls(
                 store = VoiceSettingsStore.Prefs(app),
                 saveVoice = { agentId, voiceId -> api().setVoice(agentId, voiceId) },
                 connect = connect,
+                chats = chats,
             )
         }
     }

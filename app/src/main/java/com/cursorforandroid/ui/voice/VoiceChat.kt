@@ -167,6 +167,14 @@ class VoiceChat(
     private var agentRunning = false
     private var sawRunningSinceSend = false
     private var latestLines: List<WrittenLine> = emptyList()
+    /** When the newest open job went, and whether its message has been seen in the chat since. */
+    private var jobSentAt = 0L
+    private var jobSeen = false
+
+    /** The device took the audio away (a phone call, another app's call): nothing is played or sent till it is back. */
+    @Volatile private var onHold = false
+    /** The hold muted the caller, so its end unmutes them. */
+    private var mutedForHold = false
 
     private val phase: VoiceChatPhase get() = _state.value.phase
 
@@ -241,6 +249,7 @@ class VoiceChat(
         instructions = VoiceCallPrompt.instructions(plan.instructions, latestLines, now())
         val nextSpeaker = try { newSpeaker() } catch (e: Exception) { return fail("The call's audio could not be opened.") }
         speaker = nextSpeaker
+        nextSpeaker.onHold { held -> scope.launch { if (call == generation) hold(held) } }
         val nextMic = newMicrophone()
         try {
             nextMic.start { chunk -> onMicrophone(call, chunk) }
@@ -263,7 +272,9 @@ class VoiceChat(
                     val event = RealtimeWire.parse(frame)
                     if (event is RealtimeWire.Event.Audio) {
                         // Straight to the speaker from the socket's thread: a frame's audio never waits on the screen.
-                        if (call == generation && !callerSpeaking) speaker?.play(decode(event.base64), event.itemId, event.contentIndex)
+                        if (call == generation && !callerSpeaking && !onHold) {
+                            speaker?.play(decode(event.base64), event.itemId, event.contentIndex)
+                        }
                     }
                     scope.launch { if (call == generation) onEvent(event) }
                 }
@@ -386,6 +397,8 @@ class VoiceChat(
             TaskSent.UnderWay, TaskSent.Queued -> {
                 val receipt = if (agentRunning) plan.queued else plan.underWay
                 openJobs += request
+                jobSentAt = clock()
+                jobSeen = false
                 answer(call.callId, receipt.outputJson.ifBlank { "{\"receipt\":\"sent\"}" }, respond = true, instructions = receipt.instructions.takeIf { it.isNotBlank() })
             }
             TaskSent.Refused -> {
@@ -460,6 +473,7 @@ class VoiceChat(
         // The job's own message in the chat is where its answer starts; until it is there, the turn is not its turn.
         val at = lines.indexOfLast { it.fromUser && it.text.trim() == job }
         if (at < 0) return
+        jobSeen = true
         if (running) {
             sawRunningSinceSend = true
             refresh()
@@ -472,6 +486,24 @@ class VoiceChat(
         openJobs.clear()
         sawRunningSinceSend = false
         landed(text)
+        refresh()
+    }
+
+    /**
+     * A job can't hold the call on "Working" for ever: one whose message never shows up in the chat while the agent is
+     * free ([JobUnseenMillis]), or whose turn runs past [JobLimitMillis], is let go, and the voice agent is told what
+     * to say, so the caller hears where it stands and the call can go quiet (and end itself when idle) again.
+     */
+    private fun checkJobs() {
+        if (openJobs.isEmpty()) return
+        val waited = clock() - jobSentAt
+        val untouched = !jobSeen && !sawRunningSinceSend
+        val unseen = untouched && !agentRunning && waited >= JobUnseenMillis
+        if (!unseen && waited < JobLimitMillis) return
+        openJobs.clear()
+        sawRunningSinceSend = false
+        lastCallerAt = clock()
+        landed(if (unseen) JobUnseenLine else JobStillRunningLine)
         refresh()
     }
 
@@ -506,6 +538,26 @@ class VoiceChat(
         refresh()
     }
 
+    /**
+     * The device took the call's audio away ([held]: a phone call rang or was answered, another app started a call) or
+     * gave it back. While held nothing is played and the caller is muted, so neither side talks over the phone call;
+     * once it is back the caller is unmuted again, unless they muted themselves.
+     */
+    internal fun hold(held: Boolean) {
+        if (held == onHold || phase == VoiceChatPhase.Off || phase is VoiceChatPhase.Failed) return
+        onHold = held
+        if (held) {
+            speaker?.interrupt()?.let { heard -> send(RealtimeWire.truncate(heard.itemId, heard.contentIndex, heard.audioEndMs)) }
+            if (!muted) {
+                toggleMute()
+                mutedForHold = true
+            }
+        } else if (mutedForHold) {
+            mutedForHold = false
+            if (muted) toggleMute()
+        }
+    }
+
     /** The microphone permission was refused; [permanently] when Android will no longer ask. */
     fun permissionDenied(permanently: Boolean) {
         leave()
@@ -538,6 +590,7 @@ class VoiceChat(
         }
         _state.update { it.copy(level = level) }
         refresh()
+        checkJobs()
         val idle = (session?.idleSeconds?.takeIf { it > 0 }?.times(1000L)) ?: IdleEndMillis
         if (openJobs.isEmpty() && !speaking && !responding && clock() - lastCallerAt >= idle) end()
     }
@@ -609,6 +662,8 @@ class VoiceChat(
         sawResponse = false
         callerSpoke = false
         openJobs.clear()
+        onHold = false
+        mutedForHold = false
     }
 
     private fun enter(next: VoiceChatPhase) {
@@ -627,6 +682,16 @@ class VoiceChat(
         /** A call nobody speaks into ends itself after about ten minutes, unless the account says otherwise. */
         internal const val IdleEndMillis = 600_000L
         internal const val RecallMessages = 8
+        /** How long a job may go unseen in the chat, with the agent free, before the call stops waiting on it. */
+        internal const val JobUnseenMillis = 120_000L
+        /** How long the call waits on a job's turn at most before it says the work is still going and moves on. */
+        internal const val JobLimitMillis = 30 * 60_000L
+        internal const val JobUnseenLine =
+            "The request was handed over, but the agent has not picked it up yet. Tell the caller it may still be " +
+                "waiting in the chat's queue, and that its answer will be in the chat."
+        internal const val JobStillRunningLine =
+            "The agent is still working on that request. " +
+                "Tell the caller the work is still going and its answer will be in the chat."
 
         const val SendTask = "send_task"
         const val EndTheCall = "end_the_call"

@@ -135,9 +135,18 @@ internal class ScriptedSpeaker : CallSpeaker {
         return if (was) CallSpeaker.Heard(played.last(), 0, 640) else null
     }
 
+    var holdListener: ((Boolean) -> Unit)? = null
+
     override fun busy(): Boolean = playing
     override fun level(): Float = if (playing) 0.6f else 0f
     override fun release() {
         released++
     }
+
+    override fun onHold(listener: (held: Boolean) -> Unit) {
+        holdListener = listener
+    }
+
+    /** The device takes the call's audio away (a phone call) or gives it back. */
+    fun hold(held: Boolean) = holdListener?.invoke(held)
 }
