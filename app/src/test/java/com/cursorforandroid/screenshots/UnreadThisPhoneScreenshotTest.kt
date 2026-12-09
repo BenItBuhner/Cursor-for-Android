@@ -110,15 +110,15 @@ class UnreadThisPhoneScreenshotTest {
     )
 
     private val agents = listOf(
-        agent("billing", "Cesium billing launch", 50, appearance = ProjectAppearance("rocket", "purple")),
+        agent("billing", "Atlas billing launch", 50, appearance = ProjectAppearance("rocket", "purple")),
         agent("billing-w1", "Stripe webhook handler", 55, parent = "billing", branch = "cursor/webhooks"),
         agent("billing-w2", "Usage events aggregation", 58, parent = "billing", branch = "cursor/usage"),
         agent("shipyard", "Shipyard", 65, running = true, appearance = ProjectAppearance("logo-github", "blue")),
-        agent("strategy", "Cesium Revenue Strategy", 26 * 60, running = true),
+        agent("strategy", "Atlas Revenue Strategy", 26 * 60, running = true),
         agent("notes", "Release notes for 0.3.62", 12, branch = "cursor/release-notes"),
         agent("webhooks", "Refactor billing webhooks", 19, branch = "cursor/billing-webhooks"),
         agent("flaky", "Fix the flaky upload test", 27, branch = "cursor/flaky-upload"),
-        agent("codex", "Codex-Poly-Bot Scaling", 34, running = true),
+        agent("codex", "Checkout-Bot Scaling", 34, running = true),
         agent("audit", "Dependency audit", 48, branch = "cursor/audit"),
         agent("onboarding", "Onboarding copy pass", 2 * 60),
         agent("release", "Latest release process", 28 * 60, branch = "cursor/release"),
@@ -205,6 +205,6 @@ class UnreadThisPhoneScreenshotTest {
         const val NOW = 1_736_949_600_000L
         /** The dot a folded group's header carries while a row it hides is unread (see `SidebarSectionHeader`). */
         const val YESTERDAY_DOT = "section-unread-date:Yesterday"
-        val USER = CursorUser("Grok Build for Android (Pixel 9)", "bennett@example.com", "Bennett", "Buhner", 1L)
+        val USER = CursorUser("Grok Build for Android (Pixel 9)", "dana@example.com", "Bennett", "Buhner", 1L)
     }
 }

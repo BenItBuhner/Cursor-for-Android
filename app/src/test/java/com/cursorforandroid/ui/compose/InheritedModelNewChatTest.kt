@@ -49,7 +49,7 @@ class InheritedModelNewChatTest {
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val api = object : FakeCursorApi() {
-        override suspend fun me() = ApiKeyInfoDto(apiKeyName = "test", userEmail = "bennett@example.com", userId = 7L)
+        override suspend fun me() = ApiKeyInfoDto(apiKeyName = "test", userEmail = "dana@example.com", userId = 7L)
     }
     private lateinit var graph: AppGraph
 
@@ -97,7 +97,7 @@ class InheritedModelNewChatTest {
         assertThat(state.selectedVariant).isEqualTo(opus.variantWith(opus.variantWith(opus.defaultVariant, "effort", "max"), "fast", "true"))
         assertThat(state.modelLabel).isEqualTo("Claude Opus 5.5")
 
-        vm.selectRepo(Repository("https://github.com/bennett/codex-poly-bot"))
+        vm.selectRepo(Repository("https://github.com/acme/checkout-bot"))
         vm.setPrompt("Try the other approach")
         var opened: String? = null
         vm.launch(onOpen = { opened = it })

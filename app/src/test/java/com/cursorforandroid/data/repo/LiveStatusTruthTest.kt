@@ -149,12 +149,12 @@ class LiveStatusTruthTest {
      */
     @Test
     fun `a machine agent with no run record and no stream shows the account's running state and streams from the record`() = runBlocking<Unit> {
-        api.agents[agentId] = com.cursorforandroid.data.api.dto.AgentDto(id = agentId, name = "Codex-Poly-Bot Scaling", status = "ACTIVE", createdAt = iso(now - 3_600_000), updatedAt = iso(now), latestRunId = null, env = AgentEnvDto(type = "machine", name = "bennett"))
-        api.v0[agentId] = com.cursorforandroid.data.api.dto.V0AgentDto(id = agentId, name = "Codex-Poly-Bot Scaling", status = "RUNNING")
+        api.agents[agentId] = com.cursorforandroid.data.api.dto.AgentDto(id = agentId, name = "Checkout-Bot Scaling", status = "ACTIVE", createdAt = iso(now - 3_600_000), updatedAt = iso(now), latestRunId = null, env = AgentEnvDto(type = "machine", name = "dana"))
+        api.v0[agentId] = com.cursorforandroid.data.api.dto.V0AgentDto(id = agentId, name = "Checkout-Bot Scaling", status = "RUNNING")
         api.transcripts[agentId] = listOf(com.cursorforandroid.data.api.dto.V0ConversationMessageDto("m1", "user_message", "Scale the recorders."))
         machineBusy.set(true)
         agents.refresh()
-        agents.applyAccountSnapshots(listOf(ComposerSnapshot(agentId, name = "Codex-Poly-Bot Scaling", archived = false, status = RunStatus.RUNNING)))
+        agents.applyAccountSnapshots(listOf(ComposerSnapshot(agentId, name = "Checkout-Bot Scaling", archived = false, status = RunStatus.RUNNING)))
         val record = GrowingRecord().apply { prompt("Scale the recorders."); read("c1", "recorders/run.py", "def run(): ...") }
 
         val conversations = repository(hub(), record = record, capabilities = Capabilities.EXTENDED)
@@ -196,7 +196,7 @@ class LiveStatusTruthTest {
      */
     @Test
     fun `a cancelled run record older than the account's activity does not end the turn, and no duration is invented`() = runBlocking<Unit> {
-        api.addRunningAgent(agentId, "Codex-Poly-Bot Scaling", "run-1", createdAt = iso(now - 120_000))
+        api.addRunningAgent(agentId, "Checkout-Bot Scaling", "run-1", createdAt = iso(now - 120_000))
         api.transcripts[agentId] = listOf(com.cursorforandroid.data.api.dto.V0ConversationMessageDto("m1", "user_message", "Scale the recorders."))
         api.agents[agentId] = api.agents.getValue(agentId).copy(updatedAt = iso(now))
         agents.refresh()
@@ -238,12 +238,12 @@ class LiveStatusTruthTest {
      */
     @Test
     fun `a run the server cancelled while the account runs on is followed by the next run, not by a dead chat`() = runBlocking<Unit> {
-        api.addRunningAgent(agentId, "Codex-Poly-Bot Scaling", "run-a", createdAt = iso(now - 120_000))
+        api.addRunningAgent(agentId, "Checkout-Bot Scaling", "run-a", createdAt = iso(now - 120_000))
         api.transcripts[agentId] = listOf(com.cursorforandroid.data.api.dto.V0ConversationMessageDto("m1", "user_message", "Get us there."))
         api.agents[agentId] = api.agents.getValue(agentId).copy(updatedAt = iso(now - 90_000))
         agents.refresh()
         // Extended mode: the account list's running set says the chat runs, whatever the run records say.
-        agents.applyAccountSnapshots(listOf(ComposerSnapshot(agentId, name = "Codex-Poly-Bot Scaling", archived = false, status = RunStatus.RUNNING)))
+        agents.applyAccountSnapshots(listOf(ComposerSnapshot(agentId, name = "Checkout-Bot Scaling", archived = false, status = RunStatus.RUNNING)))
         val conversations = repository(hub())
         conversations.attach(agentId)
         awaitUntil { conversations.state(agentId).value.isStreaming && "run-a" in streamer.connections }

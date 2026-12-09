@@ -82,13 +82,13 @@ class CodeBlockCopyTest {
 
     @Test
     fun `the block's button copies the raw code, not the fence, and ticks for a moment`() {
-        show("Run this:\n\n```bash\ncd ~/.cesium/source && bun pm cache rm\necho \"done\"\n```\n\nThen retry.")
+        show("Run this:\n\n```bash\ncd ~/.atlas/source && bun pm cache rm\necho \"done\"\n```\n\nThen retry.")
 
         compose.onNodeWithText("bash").assertExists()
         compose.onNodeWithContentDescription("Copy code").performClick()
         compose.waitForIdle()
 
-        assertThat(clipboard()).isEqualTo("cd ~/.cesium/source && bun pm cache rm\necho \"done\"")
+        assertThat(clipboard()).isEqualTo("cd ~/.atlas/source && bun pm cache rm\necho \"done\"")
         compose.onNodeWithContentDescription("Copied").assertExists()
         compose.onAllNodes(hasContentDescription("Copy code")).assertCountEquals(0)
     }

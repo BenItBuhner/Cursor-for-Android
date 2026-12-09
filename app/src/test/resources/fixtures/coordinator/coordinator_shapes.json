@@ -193,7 +193,7 @@
        "name": "Land merge train and prep release",
        "lifecycle": "IDLE",
        "lastTerminalTurnStatus": "FINISHED",
-       "prUrl": "https://github.com/BenItBuhner/cursor-for-android/pull/117",
+       "prUrl": "https://github.com/acme/cursor-for-android/pull/117",
        "lastActivityAtMs": "1789340000000"
       },
       {
@@ -215,7 +215,7 @@
        "name": "Land merge train and prep release",
        "lifecycle": "IDLE",
        "last_terminal_turn_status": "FINISHED",
-       "pr_url": "https://github.com/BenItBuhner/cursor-for-android/pull/117",
+       "pr_url": "https://github.com/acme/cursor-for-android/pull/117",
        "last_activity_at_ms": "1789340000000"
       },
       {

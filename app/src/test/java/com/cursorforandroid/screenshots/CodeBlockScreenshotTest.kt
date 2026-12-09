@@ -64,11 +64,11 @@ class CodeBlockScreenshotTest {
             If you want to try something in the meantime: this only removes `node_modules` and bun's cache, and often clears this exact error:
 
             ```bash
-            cd ~/.cesium/source && bun pm cache rm && rm -rf node_modules server/node_modules
-            curl -fsSL https://raw.githubusercontent.com/BenItBuhner/Cesium/main/install.sh | bash
+            cd ~/.atlas/source && bun pm cache rm && rm -rf node_modules server/node_modules
+            curl -fsSL https://raw.githubusercontent.com/acme/Atlas/main/install.sh | bash
             ```
 
-            Then re-run `cesium-server update` and paste the output here.
+            Then re-run `atlas-server update` and paste the output here.
         """.trimIndent()
     }
 }

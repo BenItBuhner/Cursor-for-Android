@@ -176,7 +176,7 @@ class NewChatDraftPersistenceTest {
 
     private companion object {
         const val REPO = "https://github.com/acme/app"
-        const val BENNETT = "bennett@example.com"
+        const val BENNETT = "dana@example.com"
         const val SOMEONE_ELSE = "someone@example.com"
     }
 }

@@ -155,11 +155,11 @@ class PullRequestApiTest {
             MockResponse().setBody(
                 """{"threads":[
                      {"id":"t1","path":"a.kt","line":12,"isResolved":true,"comments":[
-                        {"id":"101","authorLogin":"bennett","body":"Why?","createdAt":"2026-09-11T10:00:00Z","diffHunk":"@@ -10 +12 @@"},
+                        {"id":"101","authorLogin":"dana","body":"Why?","createdAt":"2026-09-11T10:00:00Z","diffHunk":"@@ -10 +12 @@"},
                         {"id":"102","authorLogin":"cursor[bot]","body":"Because.","createdAt":"1789124400000"}
                      ]},
                      {"id":"t2","path":"b.kt","startLine":3,"comments":[{"id":"x","authorName":"Someone","body":"   "}]}
-                   ],"topLevelComments":[{"id":"201","authorLogin":"bennett","body":"LGTM overall","createdAt":"2026-09-11T12:00:00Z"}]}""",
+                   ],"topLevelComments":[{"id":"201","authorLogin":"dana","body":"LGTM overall","createdAt":"2026-09-11T12:00:00Z"}]}""",
             ),
         )
 

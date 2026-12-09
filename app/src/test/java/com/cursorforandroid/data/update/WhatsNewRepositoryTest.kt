@@ -91,7 +91,7 @@ class WhatsNewRepositoryTest {
 
         val notes = repo.notes.value!!
         assertThat(notes).isEqualTo(WhatsNewFixtures.notes())
-        assertThat(paths()).containsExactly("/repos/BenItBuhner/cursor-for-android/releases/tags/${WhatsNewFixtures.TAG}")
+        assertThat(paths()).containsExactly("/repos/acme/cursor-for-android/releases/tags/${WhatsNewFixtures.TAG}")
 
         // Again in the same process, and in the next one: the disk answers.
         repo.refreshNow()

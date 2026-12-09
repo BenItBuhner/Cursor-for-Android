@@ -39,13 +39,13 @@ class RunFooterTest {
         status: RunStatus = RunStatus.FINISHED,
         durationMs: Long? = 185_000L,
         branch: String? = "cursor/device-options-dropdown-c4f8",
-        prUrl: String? = "https://github.com/bennett/cursor-for-android/pull/64",
+        prUrl: String? = "https://github.com/acme/cursor-for-android/pull/64",
     ) = RunFooter(
         id = "run-1",
         runId = "run-1",
         status = status,
         durationMs = durationMs,
-        branches = listOf(GitBranch("github.com/bennett/cursor-for-android", branch, prUrl)),
+        branches = listOf(GitBranch("github.com/acme/cursor-for-android", branch, prUrl)),
     )
 
     @Test

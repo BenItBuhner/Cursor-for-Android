@@ -30,7 +30,7 @@ class NewChatHomePickTest {
     private var choice by mutableStateOf<NewChatHomeChoice?>(NewChatHomeChoice(null))
     private var projectsKnown by mutableStateOf<Boolean?>(true)
     private var list by mutableStateOf(AgentListUiState())
-    private var account by mutableStateOf<String?>("bennett@example.com")
+    private var account by mutableStateOf<String?>("dana@example.com")
     private var open by mutableStateOf(true)
 
     /** Every layout the page was drawn with, in order: what a reader would have seen. */

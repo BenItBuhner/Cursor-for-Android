@@ -197,14 +197,14 @@ class NoRepoLaunchWireTest {
 
     @Test
     fun `a machine without a repository hears the server's refusal at once, in its words`() = runBlocking<Unit> {
-        val onMachine = fromScratch.copy(env = DeviceTarget.machine("bennett#/home/dev/app"))
+        val onMachine = fromScratch.copy(env = DeviceTarget.machine("dana#/home/dev/app"))
         val startedAt = System.nanoTime()
         val id = launchAndSettle(onMachine)
 
         // `env` alone went out; the server answered 400 repository_required (its documented refusal for a machine
         // without a repository) and the composer has the message, verbatim, well within the read timeout: an answer
         // the server gave is never waited on or looked up again.
-        assertThat(contract.creates.single().body).contains(""""env":{"type":"machine","name":"bennett"}""")
+        assertThat(contract.creates.single().body).contains(""""env":{"type":"machine","name":"dana"}""")
         assertThat(contract.creates.single().body).doesNotContain("repos")
         val failed = failures.single()
         assertThat(failed.agentId).isEqualTo(id)

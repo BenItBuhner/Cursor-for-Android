@@ -92,9 +92,9 @@ class RefreshIndicatorScreenshotTest {
     private val sections = listOf(
         AgentSection(
             AgentListOrganizer.PROJECTS_KEY, "Projects",
-            listOf(AgentRow(agent("cesium", "Cesium billing launch", 65, running = false, appearance = ProjectAppearance("robot", "purple")), indicator = AgentIndicator.Unread, isPinned = false, isUnread = true, launchedFromThisDevice = false, memberCount = 3)),
+            listOf(AgentRow(agent("atlas", "Atlas billing launch", 65, running = false, appearance = ProjectAppearance("robot", "purple")), indicator = AgentIndicator.Unread, isPinned = false, isUnread = true, launchedFromThisDevice = false, memberCount = 3)),
         ),
-        AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(chat("strategy", "Cesium Revenue Strategy", 26 * 60, pinned = true))),
+        AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(chat("strategy", "Atlas Revenue Strategy", 26 * 60, pinned = true))),
         AgentSection(
             "date:Today", "Today",
             listOf(
@@ -119,7 +119,7 @@ class RefreshIndicatorScreenshotTest {
                     Box(Modifier.fillMaxSize()) {
                         Sidebar(
                             state = AgentListUiState(sections = sections, hasLoaded = true, prefs = ListPreferences(), nowMillis = NOW, isRefreshing = refreshing),
-                            user = CursorUser("key", "bennett@example.com", "Bennett", "Buhner", 1),
+                            user = CursorUser("key", "dana@example.com", "Bennett", "Buhner", 1),
                             isDemo = false,
                             selectedAgentId = "cli",
                             selectedDestination = null,

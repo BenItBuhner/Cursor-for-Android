@@ -91,7 +91,7 @@ class ProjectNavigationTest {
     /** The coordinator's chat is open: its name on the header, its follow-up composer, no Project view's coordinator row. */
     private fun assertCoordinatorChatOpen() {
         waitForText("Add a follow-up")
-        waitForChat("Cesium billing launch")
+        waitForChat("Atlas billing launch")
         assertThat(onScreen("Plans the work and delegates it")).isFalse()
         assertThat(onScreen("Open coordinator chat")).isFalse()
     }
@@ -128,7 +128,7 @@ class ProjectNavigationTest {
         compose.waitUntil(30_000) { compose.onAllNodes(sidebarList).fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodes(sidebarList).onFirst().performScrollToIndex(0)
         waitForText("Projects")
-        compose.onNode(hasText("Cesium billing launch") and hasAnyAncestor(sidebarList)).performClick()
+        compose.onNode(hasText("Atlas billing launch") and hasAnyAncestor(sidebarList)).performClick()
         assertCoordinatorChatOpen()
 
         // The panel opens on the Project tab. Closing it lands on the apps list, whose Project section holds the
@@ -157,7 +157,7 @@ class ProjectNavigationTest {
         compose.onNodeWithTag("panel-sections").performScrollToNode(hasTestTag("project-primary"))
         compose.onNode(hasTestTag("project-primary") and (hasText("Stripe webhook handler", substring = true) or hasAnyDescendant(hasText("Stripe webhook handler", substring = true)))).performClick()
         waitForAgentTab("Stripe webhook handler")
-        waitForChat("Cesium billing launch")
+        waitForChat("Atlas billing launch")
         openSelectedAgentTabAsChat()
         compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("conversation-panel")).fetchSemanticsNodes().isEmpty() }
         waitForChat("Stripe webhook handler")
@@ -171,7 +171,7 @@ class ProjectNavigationTest {
         // That link opens the coordinator as a tab too, and from there the way back: the coordinator's chat as it was
         // left, its panel still open on the primary's tab, not a second copy of it stacked over the primary.
         compose.onNodeWithTag("project-coordinator-link").performClick()
-        waitForAgentTab("Cesium billing launch")
+        waitForAgentTab("Atlas billing launch")
         openSelectedAgentTabAsChat()
         assertCoordinatorChatOpen()
         waitForAgentTab("Stripe webhook handler")
@@ -181,7 +181,7 @@ class ProjectNavigationTest {
         waitForApps()
         dispatcher.onBackPressed()
         compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("conversation-panel")).fetchSemanticsNodes().isEmpty() }
-        waitForChat("Cesium billing launch")
+        waitForChat("Atlas billing launch")
         dispatcher.onBackPressed()
         waitForText("Ask Grok Build to build, fix bugs, explore")
         compose.waitForIdle()

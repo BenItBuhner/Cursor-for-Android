@@ -22,8 +22,8 @@ class DeviceEnvDtoTest {
 
     @Test
     fun `a machine keeps only the worker name, even when the display string carries a workspace`() {
-        assertThat(DeviceTarget.machine("bennett#/home/dev/app").toEnvDto())
-            .isEqualTo(AgentEnvDto(type = "machine", name = "bennett"))
+        assertThat(DeviceTarget.machine("dana#/home/dev/app").toEnvDto())
+            .isEqualTo(AgentEnvDto(type = "machine", name = "dana"))
     }
 
     @Test
@@ -46,7 +46,7 @@ class DeviceEnvDtoTest {
     @Test
     fun `a record without an env type still reads as cloud`() {
         assertThat(CursorJson.decodeFromString(AgentEnvDto.serializer(), """{}""")).isEqualTo(AgentEnvDto(type = "cloud"))
-        assertThat(CursorJson.decodeFromString(AgentEnvDto.serializer(), """{"type":"machine","name":"bennett"}"""))
-            .isEqualTo(AgentEnvDto(type = "machine", name = "bennett"))
+        assertThat(CursorJson.decodeFromString(AgentEnvDto.serializer(), """{"type":"machine","name":"dana"}"""))
+            .isEqualTo(AgentEnvDto(type = "machine", name = "dana"))
     }
 }

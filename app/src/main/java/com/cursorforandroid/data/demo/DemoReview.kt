@@ -78,13 +78,13 @@ object DemoReview : DemoReviewSource {
                 path = "report/nightly.py",
                 line = 20,
                 comments = listOf(
-                    ReviewComment(1, "bennett", "Does `to_pandas()` keep the region order the legacy CSV had? The chart downstream assumes it.", now - 5 * hour),
+                    ReviewComment(1, "dana", "Does `to_pandas()` keep the region order the legacy CSV had? The chart downstream assumes it.", now - 5 * hour),
                     ReviewComment(2, "cursor[bot]", "It does not; I sort by region explicitly in the follow-up commit.", now - 4 * hour),
                 ),
                 diffHunk = "@@ -18,9 +18,8 @@ def build(day: str) -> Report:",
             ),
         )
-        val reviews = listOf(Review(1, "bennett", if (state == PullRequestState.Merged) ReviewVerdict.Approved else ReviewVerdict.Commented, "One question inline, otherwise this reads well.", now - 5 * hour))
+        val reviews = listOf(Review(1, "dana", if (state == PullRequestState.Merged) ReviewVerdict.Approved else ReviewVerdict.Commented, "One question inline, otherwise this reads well.", now - 5 * hour))
         return PullRequestView(details, files, checks, threads, reviews)
     }
 }

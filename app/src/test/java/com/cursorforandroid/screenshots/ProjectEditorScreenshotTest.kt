@@ -172,8 +172,8 @@ class ProjectEditorScreenshotTest {
         compose.setContent {
             Scene(mode) {
                 ProjectEditorSheet(
-                    target = ProjectEditorTarget.Edit("bc-cesium"),
-                    initialName = "Cesium billing launch",
+                    target = ProjectEditorTarget.Edit("bc-atlas"),
+                    initialName = "Atlas billing launch",
                     initialAppearance = ProjectAppearance("rocket", "brand"),
                     repositories = repositories,
                     ownedRepoUrls = listOf("https://github.com/acme/billing"),

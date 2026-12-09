@@ -120,8 +120,8 @@ class GitHubReviewApiTest {
         server.enqueue(
             MockResponse().setBody(
                 """[{"id":3,"in_reply_to_id":1,"path":"a.kt","body":"Reply","user":{"login":"bot"},"created_at":"2026-09-11T10:02:00Z"},
-                    {"id":1,"path":"a.kt","line":12,"body":"Question?","user":{"login":"bennett"},"created_at":"2026-09-11T10:00:00Z","diff_hunk":"@@ -10,3 +10,4 @@","html_url":"https://github.com/acme/app/pull/42#discussion_r1"},
-                    {"id":2,"path":"b.kt","original_line":4,"body":"Nit","user":{"login":"bennett"},"created_at":"2026-09-11T09:00:00Z"},
+                    {"id":1,"path":"a.kt","line":12,"body":"Question?","user":{"login":"dana"},"created_at":"2026-09-11T10:00:00Z","diff_hunk":"@@ -10,3 +10,4 @@","html_url":"https://github.com/acme/app/pull/42#discussion_r1"},
+                    {"id":2,"path":"b.kt","original_line":4,"body":"Nit","user":{"login":"dana"},"created_at":"2026-09-11T09:00:00Z"},
                     {"id":4,"in_reply_to_id":99,"path":"c.kt","body":"Orphan","created_at":"2026-09-11T11:00:00Z"}]""",
             ),
         )
@@ -132,7 +132,7 @@ class GitHubReviewApiTest {
         assertThat(a.line).isEqualTo(12)
         assertThat(a.diffHunk).isEqualTo("@@ -10,3 +10,4 @@")
         assertThat(a.comments.map { it.body }).containsExactly("Question?", "Reply").inOrder()
-        assertThat(a.comments[0].author).isEqualTo("bennett")
+        assertThat(a.comments[0].author).isEqualTo("dana")
         assertThat(a.comments[0].url).endsWith("#discussion_r1")
         assertThat(threads[0].line).isEqualTo(4)
         // A reply to a comment outside the page still shows, as its own thread.
@@ -143,7 +143,7 @@ class GitHubReviewApiTest {
     fun `reviews map their verdicts`() = runBlocking<Unit> {
         server.enqueue(
             MockResponse().setBody(
-                """[{"id":2,"user":{"login":"bennett"},"state":"APPROVED","body":"LGTM","submitted_at":"2026-09-11T12:00:00Z"},
+                """[{"id":2,"user":{"login":"dana"},"state":"APPROVED","body":"LGTM","submitted_at":"2026-09-11T12:00:00Z"},
                     {"id":1,"user":{"login":"cursor[bot]"},"state":"COMMENTED","body":"","submitted_at":"2026-09-11T11:00:00Z"},
                     {"id":3,"user":{"login":"x"},"state":"CHANGES_REQUESTED","body":"No"}]""",
             ),

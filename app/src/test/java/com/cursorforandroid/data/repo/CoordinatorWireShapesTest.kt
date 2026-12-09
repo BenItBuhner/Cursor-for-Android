@@ -131,7 +131,7 @@ class CoordinatorWireShapesTest {
         assertThat(status.workers.map { it.name }).containsExactly("Land merge train and prep release", "Build Projects under Extended mode").inOrder()
         // proto3 JSON leaves a false `turn_in_flight` out: absent reads as not in flight, and the last turn's status decides.
         assertThat(status.workers.map { it.statusLabel }).containsExactly("Finished", "Working").inOrder()
-        assertThat(status.workers.map { it.prUrl }).containsExactly("https://github.com/BenItBuhner/cursor-for-android/pull/117", null).inOrder()
+        assertThat(status.workers.map { it.prUrl }).containsExactly("https://github.com/acme/cursor-for-android/pull/117", null).inOrder()
     }
 
     @Test

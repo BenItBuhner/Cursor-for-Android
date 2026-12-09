@@ -87,7 +87,7 @@ class ReleaseNotesFormatTest {
                 |---|---|
                 | versionName | `0.4.2` |
                 | Remote crash reporting | $row |
-                | CI | https://github.com/BenItBuhner/cursor-for-android/actions/runs/1 |
+                | CI | https://github.com/acme/cursor-for-android/actions/runs/1 |
 
                 **Install:** download `cursor-for-android-0.4.2.apk`.
 
@@ -167,13 +167,13 @@ class ReleaseNotesFormatTest {
 
             ## What's Changed
             ### Other changes
-            * Use the account's own session for thread calls by @BenItBuhner in https://github.com/BenItBuhner/Cursor-for-Android/pull/598
-            * Offer the crash card only for a real crash by @someone-else in https://github.com/BenItBuhner/Cursor-for-Android/pull/589
+            * Use the account's own session for thread calls by @BenItBuhner in https://github.com/acme/Cursor-for-Android/pull/598
+            * Offer the crash card only for a real crash by @someone-else in https://github.com/acme/Cursor-for-Android/pull/589
 
             ## New Contributors
-            * @someone-else made their first contribution in https://github.com/BenItBuhner/Cursor-for-Android/pull/589
+            * @someone-else made their first contribution in https://github.com/acme/Cursor-for-Android/pull/589
 
-            **Full Changelog**: https://github.com/BenItBuhner/Cursor-for-Android/compare/v0.5.0-alpha.2...v0.5.0-alpha.3
+            **Full Changelog**: https://github.com/acme/Cursor-for-Android/compare/v0.5.0-alpha.2...v0.5.0-alpha.3
         """.trimIndent()
         val dto = GitHubReleaseDto(
             tagName = "v0.5.0-alpha.3",

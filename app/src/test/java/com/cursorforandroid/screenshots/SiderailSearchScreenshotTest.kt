@@ -157,7 +157,7 @@ class SiderailSearchScreenshotTest {
         // The composer chips load on a worker; capturing before they settle left CI on "Loading…" against a golden
         // that already had the demo's repository and model.
         compose.waitUntil(30_000) { onScreen("Claude Fable 5.1") }
-        compose.waitUntil(30_000) { onScreen("codex-poly-bot") }
+        compose.waitUntil(30_000) { onScreen("checkout-bot") }
         compose.onNodeWithContentDescription("Search chats").performClick()
         compose.waitUntil(10_000) { tagged(PaletteTags.CARD) }
         compose.waitUntil(20_000) { onScreen(PaletteCopy.PLACEHOLDER) }

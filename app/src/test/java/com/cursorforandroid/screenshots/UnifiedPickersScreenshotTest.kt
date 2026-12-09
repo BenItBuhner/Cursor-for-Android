@@ -214,7 +214,7 @@ class UnifiedPickersScreenshotTest {
         openFromChip(mode) { clickChip(DEVICE_CHIP) }
         compose.waitUntil(20_000) { devicesLoaded() }
         inPicker(REMOTE).performClick()
-        compose.waitUntil(10_000) { submenuOpen() && onScreen("bennett") }
+        compose.waitUntil(10_000) { submenuOpen() && onScreen("dana") }
         capture(frame)
     }
 
@@ -335,7 +335,7 @@ class UnifiedPickersScreenshotTest {
 
         /** What the demo account's newest chat puts on a new chat's composer: the page has settled once it reads these. */
         const val MODEL_CHIP = "Claude Fable 5.1"
-        const val REPO_CHIP = "codex-poly-bot"
+        const val REPO_CHIP = "checkout-bot"
         const val DEVICE_CHIP = "Cloud"
         const val REMOTE = "Remote"
         const val REFRESH_DEVICES = "Refresh devices"

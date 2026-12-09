@@ -147,7 +147,7 @@ class EventRowsTest {
         compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("event-row")).fetchSemanticsNodes().size == 3 }
         // The pull request's row opens onto its sentence and URL.
         compose.onNodeWithText("#64").performClick()
-        compose.waitUntil(5_000) { compose.onAllNodesWithText("https://github.com/BenItBuhner/revenue-scaling-pipeline/pull/64", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("https://github.com/acme/revenue-pipeline/pull/64", substring = true).fetchSemanticsNodes().isNotEmpty() }
         // A cloud subagent's row is a tap from its chat, as its row among the calls is; there is no separate arrow.
         assertThat(compose.onAllNodes(hasTestTag("open-worker")).fetchSemanticsNodes()).isEmpty()
         compose.onNodeWithText("Hand & Arm Renders").performClick()

@@ -54,7 +54,7 @@ class ProjectDiagnosticsRowTest {
         assertThat(report).contains("roots=1")
         assertThat(report).contains("children=3")
         assertThat(report).contains("${DemoData.PROJECT_ID.takeLast(6)} ROOT")
-        assertThat(report).doesNotContain("Cesium billing launch")
+        assertThat(report).doesNotContain("Atlas billing launch")
         assertThat(report).doesNotContain("Stripe webhook handler")
         assertThat(report).doesNotContain(DemoData.PROJECT_ID)
     }

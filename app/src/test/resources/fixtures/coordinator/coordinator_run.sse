@@ -60,7 +60,7 @@ data: {"callId":"c9","name":"create_agent","status":"completed","args":{"tool_ca
 
 event: tool_call
 id: evt-016
-data: {"callId":"c10","name":"getAgentStatus","status":"completed","args":{"toolCallId":"toolu_01Status","agentIds":["bc-24e35e9f-1a2d-5218-8e2e-7464ea74f671","bc-4bb9edb1-ccec-5ae4-80f8-8f515daa7724"]},"result":{"success":{"workers":[{"bcId":"bc-24e35e9f-1a2d-5218-8e2e-7464ea74f671","name":"Land merge train and prep release","lifecycle":"IDLE","lastTerminalTurnStatus":"FINISHED","prUrl":"https://github.com/BenItBuhner/cursor-for-android/pull/117","lastActivityAtMs":"1789340000000"},{"bcId":"bc-4bb9edb1-ccec-5ae4-80f8-8f515daa7724","name":"Build Projects under Extended mode","lifecycle":"ACTIVE","turnInFlight":true,"lastActivityAtMs":"1789341000000"}],"message":"2 workers"}}}
+data: {"callId":"c10","name":"getAgentStatus","status":"completed","args":{"toolCallId":"toolu_01Status","agentIds":["bc-24e35e9f-1a2d-5218-8e2e-7464ea74f671","bc-4bb9edb1-ccec-5ae4-80f8-8f515daa7724"]},"result":{"success":{"workers":[{"bcId":"bc-24e35e9f-1a2d-5218-8e2e-7464ea74f671","name":"Land merge train and prep release","lifecycle":"IDLE","lastTerminalTurnStatus":"FINISHED","prUrl":"https://github.com/acme/cursor-for-android/pull/117","lastActivityAtMs":"1789340000000"},{"bcId":"bc-4bb9edb1-ccec-5ae4-80f8-8f515daa7724","name":"Build Projects under Extended mode","lifecycle":"ACTIVE","turnInFlight":true,"lastActivityAtMs":"1789341000000"}],"message":"2 workers"}}}
 
 event: result
 id: evt-017

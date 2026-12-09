@@ -309,7 +309,7 @@ class AccountSimulationTest {
             val id = "bc-own-${index + 1}"
             all += Chat(id, "Own chat ${index + 1}", now - index * 1_900_000L - 60_000L, running = index % 9 == 0, archived = index % 8 == 7, source = if (index % 3 == 0) AgentSource.EDITOR else null)
         }
-        all += Chat("bc-codex", "Codex-Poly-Bot Scaling", now - 500 * 3_600_000L, running = true, machine = true, source = AgentSource.EDITOR)
+        all += Chat("bc-codex", "Checkout-Bot Scaling", now - 500 * 3_600_000L, running = true, machine = true, source = AgentSource.EDITOR)
         // Bennett's confirmed false positive: pinned, spawned cloud subagents, carries `startedAsNewProject` and no
         // `project_metadata` — the desktop draws it as a chat; 0.3.6–0.3.7 promoted it on the flag it never reads.
         all += Chat("bc-market", "Market Opportunities", now - 26 * 3_600_000L, source = AgentSource.SLACK, newProjectFlag = true)

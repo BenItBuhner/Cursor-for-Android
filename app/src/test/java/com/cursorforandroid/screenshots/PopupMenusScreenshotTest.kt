@@ -273,7 +273,7 @@ class PopupMenusScreenshotTest {
     private val rows = listOf(
         row(agent("cli", "Cli exploration", 19, branch = "cursor/cli")),
         row(agent("revenue", "Revenue Scaling Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread),
-        row(agent("codex", "Codex-Poly-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
+        row(agent("codex", "Checkout-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
         row(agent("release", "Latest release process", 28 * 60, branch = "cursor/release")),
     )
 
@@ -336,7 +336,7 @@ class PopupMenusScreenshotTest {
     private fun draftRow(mode: ThemeMode, name: String) {
         val drafts = listOf(
             DraftRow("draft-1", "Rewrite the sign-in screen's copy for the browser login", "cursor-for-android", NOW - 3 * 60_000L, failed = false),
-            DraftRow("draft-2", "Bump Robolectric to 4.17 and re-record the frames", "codex-poly-bot", NOW - 55 * 60_000L, failed = false),
+            DraftRow("draft-2", "Bump Robolectric to 4.17 and re-record the frames", "checkout-bot", NOW - 55 * 60_000L, failed = false),
         )
         compose.setContent {
             Scene(mode) {
@@ -361,7 +361,7 @@ class PopupMenusScreenshotTest {
         val parent = AgentParent("bc-p", AgentParentKind.PROJECT_WORKER)
         val state = ProjectViewState(
             projectId = "bc-p",
-            root = agent("bc-p", "Cesium billing launch", 60, isProject = true),
+            root = agent("bc-p", "Atlas billing launch", 60, isProject = true),
             workers = listOf(
                 ProjectWorker(agent("bc-w1", "Stripe webhook handler", 10, running = true, branch = "cursor/stripe", parent = parent), WorkerMembership("bc-w1", "bc-p", WorkerSpawnKind.CREATED)),
                 ProjectWorker(agent("bc-w2", "Usage events aggregation", 10, parent = parent), WorkerMembership("bc-w2", "bc-p", WorkerSpawnKind.ADOPTED)),

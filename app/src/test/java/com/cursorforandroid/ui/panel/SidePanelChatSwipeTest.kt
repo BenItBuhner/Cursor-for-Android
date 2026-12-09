@@ -524,7 +524,7 @@ class SidePanelChatSwipeTest {
         createdAtMillis = Now - 3_600_000L,
         updatedAtMillis = Now - 600_000L,
         latestRunId = "run-$id",
-        repoUrl = "https://github.com/benitbuhner/account-cooking-and-campaigning",
+        repoUrl = "https://github.com/acme/account-cooking-and-campaigning",
         startingRef = "main",
     )
 

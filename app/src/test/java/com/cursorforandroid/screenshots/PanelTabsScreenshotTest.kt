@@ -107,7 +107,7 @@ class PanelTabsScreenshotTest {
     private val userStore = AgentStoreRef("st-user", AgentStoreKind.USER)
     private val coordinator = PanelFixtures.agent.copy(id = "bc-root", name = "Grok Build for Android", branches = emptyList(), isProject = true, projectAppearance = ProjectAppearance("rocket", "purple"))
 
-    private val repo = "https://github.com/BenItBuhner/cursor-for-android"
+    private val repo = "https://github.com/acme/cursor-for-android"
     private val notes = ContextDocument(
         projectStore,
         "notes.md",
@@ -143,7 +143,7 @@ class PanelTabsScreenshotTest {
         """
         # Private Edition — Feasibility and Risk
 
-        Repo: `BenItBuhner/cursor-for-android` @ `9120e41` (main). Scope: read-only research and assessment. No code, branches, repo files, or pull requests were created or changed.
+        Repo: `acme/cursor-for-android` @ `9120e41` (main). Scope: read-only research and assessment. No code, branches, repo files, or pull requests were created or changed.
 
         ## Summary
 
@@ -322,7 +322,7 @@ class PanelTabsScreenshotTest {
     fun fileTab() {
         val worker = PanelFixtures.agent.copy(parent = AgentParent(coordinator.id, AgentParentKind.PROJECT_WORKER))
         val path = "app/src/main/java/com/cursorforandroid/ui/theme/CursorTheme.kt"
-        val file = RepoFile(path, THEME_SOURCE.toByteArray(), sizeBytes = 5_812, sha = "4571ac8", downloadUrl = "https://raw.githubusercontent.com/BenItBuhner/cursor-for-android/main/$path")
+        val file = RepoFile(path, THEME_SOURCE.toByteArray(), sizeBytes = 5_812, sha = "4571ac8", downloadUrl = "https://raw.githubusercontent.com/acme/cursor-for-android/main/$path")
         val state = PanelFixtures.withFile(PanelFixtures.loaded().copy(agent = worker, parentAgent = coordinator), FileView.Repository(file))
         compose.setContent { Panel(state) }
         waitForTag("file-caption")

@@ -106,16 +106,16 @@ class SidebarDraftsScreenshotTest {
         AgentSection(
             AgentListOrganizer.PROJECTS_KEY, "Projects",
             listOf(
-                project("billing", "Cesium billing launch", "rocket", "purple", workers = 3),
+                project("billing", "Atlas billing launch", "rocket", "purple", workers = 3),
                 project("shipyard", "Shipyard", "logo-github", "blue", workers = 4, indicator = AgentIndicator.Running),
             ),
         ),
-        AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Cesium Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true))),
+        AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Atlas Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true))),
         AgentSection(
             "date:Today", "Today",
             listOf(
                 row(agent("cli", "Cli exploration", 19, branch = "cursor/cli")),
-                row(agent("codex", "Codex-Poly-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
+                row(agent("codex", "Checkout-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
                 row(agent("revenue", "Revenue Scaling Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread),
             ),
         ),
@@ -131,7 +131,7 @@ class SidebarDraftsScreenshotTest {
     /** Two drafts: the newer written a few minutes ago against one repository, the older an hour ago against another. */
     private val drafts = listOf(
         DraftRow("draft-1", "Rewrite the sign-in screen's copy for the browser login", "cursor-for-android", NOW - 3 * 60_000L, failed = false),
-        DraftRow("draft-2", "Bump Robolectric to 4.17 and re-record the frames", "codex-poly-bot", NOW - 55 * 60_000L, failed = false),
+        DraftRow("draft-2", "Bump Robolectric to 4.17 and re-record the frames", "checkout-bot", NOW - 55 * 60_000L, failed = false),
     )
 
     private fun show(mode: ThemeMode) {
@@ -139,7 +139,7 @@ class SidebarDraftsScreenshotTest {
             Scene(mode) {
                 Sidebar(
                     state = AgentListUiState(sections = sections, hasLoaded = true, prefs = ListPreferences(), nowMillis = NOW),
-                    user = CursorUser("key", "bennett@example.com", "Bennett", "Buhner", 1),
+                    user = CursorUser("key", "dana@example.com", "Bennett", "Buhner", 1),
                     isDemo = false,
                     selectedAgentId = null,
                     selectedDestination = null,

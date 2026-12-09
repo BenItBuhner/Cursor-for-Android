@@ -53,7 +53,7 @@ class PaletteHostTest {
     private fun agent(updatedAt: Long) = Agent(
         id = CHAT_ID, name = TITLE, lifecycle = AgentLifecycle.IDLE, runStatus = RunStatus.FINISHED, envType = EnvType.CLOUD, envName = null,
         url = "https://cursor.com/agents/$CHAT_ID", createdAtMillis = 1L, updatedAtMillis = updatedAt, latestRunId = "run-1",
-        repoUrl = "https://github.com/bennett/visual-engine", startingRef = "main",
+        repoUrl = "https://github.com/acme/storefront", startingRef = "main",
     )
 
     private fun kept(vararg replies: String) = CachedConversation(

@@ -544,7 +544,7 @@ class ProjectRepositoryTest {
 
         projects.refreshView(DemoData.PROJECT_ID)
         val view = projects.view(DemoData.PROJECT_ID).first { it.hasSynced }
-        assertThat(view.root?.name).isEqualTo("Cesium billing launch")
+        assertThat(view.root?.name).isEqualTo("Atlas billing launch")
         assertThat(view.workers.map { it.agent.name }).containsExactly("Usage events aggregation", "Stripe webhook handler").inOrder()
         assertThat(view.sideChats.map { it.name }).containsExactly("Pricing page copy")
         assertThat(view.actionsAvailable).isTrue()

@@ -136,7 +136,7 @@ class RightClickMenusScreenshotTest {
         val rows = listOf(
             row(agent("cli", "Cli exploration", 19, branch = "cursor/cli")),
             row(agent("revenue", "Revenue Scaling Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread),
-            row(agent("codex", "Codex-Poly-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
+            row(agent("codex", "Checkout-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
             row(agent("release", "Latest release process", 28 * 60, branch = "cursor/release")),
         )
         scene {

@@ -580,14 +580,14 @@ class AgentRepositoryLaunchTest {
 
     @Test
     fun `a machine or pool pick is sent as env and stamped on the provisional row`() = runBlocking<Unit> {
-        val machine = request.copy(env = DeviceTarget.machine("bennett#/home/dev/projects/app"))
+        val machine = request.copy(env = DeviceTarget.machine("dana#/home/dev/projects/app"))
         val id = LaunchIdempotency.agentId(machine, "nonce")
         val provisional = agents.beginLaunch(machine.copy(agentId = id), "Auto")!!
         assertThat(provisional.envType).isEqualTo(EnvType.MACHINE)
-        assertThat(provisional.envName).isEqualTo("bennett")
+        assertThat(provisional.envName).isEqualTo("dana")
 
         agents.launch(machine.copy(agentId = id), "Auto").getOrThrow()
-        assertThat(api.createRequests.single().env).isEqualTo(AgentEnvDto(type = "machine", name = "bennett"))
+        assertThat(api.createRequests.single().env).isEqualTo(AgentEnvDto(type = "machine", name = "dana"))
 
         val pool = request.copy(env = DeviceTarget.pool("gpu"), agentId = LaunchIdempotency.agentId(request.copy(env = DeviceTarget.pool("gpu")), "pool"))
         agents.launch(pool, null).getOrThrow()
@@ -699,7 +699,7 @@ class AgentRepositoryLaunchTest {
     fun `a machine the documented create refuses as a usage limit is started on the account with that machine`() = runBlocking<Unit> {
         val start = FakeStart()
         val agents = withAccountStart(start, FakeUploads(), capabilities = Capabilities.DOCUMENTED, includedUsageStart = { start })
-        val machine = request.copy(env = DeviceTarget.machine("bennett"))
+        val machine = request.copy(env = DeviceTarget.machine("dana"))
         val id = LaunchIdempotency.agentId(machine, "nonce")
         api.failNextCreate = onDemandRefusal()
         start.onStart = { api.addRunningAgent(it.agentId, "On the machine", "run-machine") }
@@ -707,7 +707,7 @@ class AgentRepositoryLaunchTest {
         agents.launch(machine.copy(agentId = id), "Auto").getOrThrow()
 
         val sent = start.requests.single()
-        assertThat(sent.machine?.name).isEqualTo("bennett")
+        assertThat(sent.machine?.name).isEqualTo("dana")
         assertThat(sent.repoUrl).isEqualTo(request.repoUrl)
         assertThat(agents.launchDiagnostics(id)!!.via).isEqualTo("account")
     }

@@ -56,7 +56,7 @@ class ComposerErrorLineTest {
 
     @Test
     fun `the documented create's refusal of a machine's repository is the red line, with the Extended-mode line under Cursor's words`() {
-        val words = "The source control provider for repository bennett/codex-poly-bot is not connected to Grok Build. Connect it and try again.\n" +
+        val words = "The source control provider for repository dana/checkout-bot is not connected to Grok Build. Connect it and try again.\n" +
             AgentRepository.MACHINE_NEEDS_EXTENDED
         show(words, asked = null)
 

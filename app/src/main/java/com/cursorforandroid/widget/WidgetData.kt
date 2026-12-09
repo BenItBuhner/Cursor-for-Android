@@ -179,18 +179,18 @@ object WidgetData {
             createdAtMillis = nowMillis - (ageMinutes + 30) * minute,
             updatedAtMillis = nowMillis - ageMinutes * minute,
             latestRunId = "run-$id",
-            repoUrl = "https://github.com/bennett/$repo",
+            repoUrl = "https://github.com/acme/$repo",
             startingRef = "main",
-            branches = if (branch != null) listOf(GitBranch("https://github.com/bennett/$repo", branch, pr)) else emptyList(),
+            branches = if (branch != null) listOf(GitBranch("https://github.com/acme/$repo", branch, pr)) else emptyList(),
         )
         val agents = listOf(
             agent("bc-preview-1", "Cli exploration", 19, "cursor-for-android", branch = "cursor/cli-exploration-9c1d"),
-            agent("bc-preview-2", "House environment overhaul", 30, "visual-engine", branch = "cursor/house-environment-7b3e", pr = "https://github.com/bennett/visual-engine/pull/67"),
-            agent("bc-preview-3", "Codex-Poly-Bot Scaling", 34, "codex-poly-bot", status = RunStatus.RUNNING, lifecycle = AgentLifecycle.ACTIVE, env = EnvType.MACHINE),
-            agent("bc-preview-4", "Market replay engine", 52, "market-replay", status = RunStatus.ERROR),
-            agent("bc-preview-5", "Revenue Scaling Pipeline Research", 120, "cesium", branch = "cursor/revenue-pipeline-3f2a", pr = "https://github.com/techlitnow/cesium/pull/214"),
+            agent("bc-preview-2", "House environment overhaul", 30, "storefront", branch = "cursor/house-environment-7b3e", pr = "https://github.com/acme/storefront/pull/67"),
+            agent("bc-preview-3", "Checkout-Bot Scaling", 34, "checkout-bot", status = RunStatus.RUNNING, lifecycle = AgentLifecycle.ACTIVE, env = EnvType.MACHINE),
+            agent("bc-preview-4", "Market replay engine", 52, "order-service", status = RunStatus.ERROR),
+            agent("bc-preview-5", "Revenue Scaling Pipeline Research", 120, "atlas", branch = "cursor/revenue-pipeline-3f2a", pr = "https://github.com/acme/atlas/pull/214"),
             agent("bc-preview-6", "Latest release process", 180, "cursor-for-android", branch = "cursor/release-process-1a2b"),
-            agent("bc-preview-7", "Realistic city apartment scene", 240, "visual-engine", branch = "cursor/city-apartment-5d6e"),
+            agent("bc-preview-7", "Realistic city apartment scene", 240, "storefront", branch = "cursor/city-apartment-5d6e"),
         )
         return WidgetSnapshot(
             session = SessionState.Loading,
@@ -201,7 +201,7 @@ object WidgetData {
             // alone (the neutral branch glyph); the rest are unread.
             local = LocalAgentState(
                 readMarkers = mapOf("bc-preview-5" to nowMillis, "bc-preview-6" to nowMillis),
-                pullRequests = mapOf("https://github.com/techlitnow/cesium/pull/214" to PullRequestState.Open),
+                pullRequests = mapOf("https://github.com/acme/atlas/pull/214" to PullRequestState.Open),
             ),
             theme = theme,
         )

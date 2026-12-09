@@ -21,7 +21,7 @@ import org.robolectric.annotation.Config
 import java.time.Duration
 
 /**
- * Runs the real Spotlight service against the demo backend: the Cesium chat's scripted run reads, greps and sends
+ * Runs the real Spotlight service against the demo backend: the Atlas chat's scripted run reads, greps and sends
  * out three explore subagents, then finishes, so the Spotlight must show the steps and subagents live, hand over
  * to the finished card, and take itself down.
  */
@@ -56,7 +56,7 @@ class SpotlightServiceTest {
         return graph
     }
 
-    private fun AppGraph.cesium() = agents.state.value.agents.first { it.name == "Cesium Revenue Strategy" }
+    private fun AppGraph.atlas() = agents.state.value.agents.first { it.name == "Atlas Revenue Strategy" }
 
     private fun spotlightService(): ServiceController<SpotlightService> =
         Robolectric.buildService(SpotlightService::class.java).create().startCommand(0, 1)
@@ -67,14 +67,14 @@ class SpotlightServiceTest {
     @Test
     fun `a spotlighted chat shows its steps and subagents live, then hands over to the finished card`() {
         val graph = demo()
-        val cesium = graph.cesium()
-        assertThat(cesium.isRunning).isTrue()
-        graph.spotlight.spotlight(cesium)
+        val atlas = graph.atlas()
+        assertThat(atlas.isRunning).isTrue()
+        graph.spotlight.spotlight(atlas)
         val controller = spotlightService()
         val service = controller.get()
         assertThat(shadowOf(service).lastForegroundNotificationId).isEqualTo(SpotlightRenderer.SPOTLIGHT_ID)
 
-        awaitOnMain(10_000) { manager.getNotification(SpotlightRenderer.SPOTLIGHT_ID)?.title() == "Cesium Revenue Strategy" }
+        awaitOnMain(10_000) { manager.getNotification(SpotlightRenderer.SPOTLIGHT_ID)?.title() == "Atlas Revenue Strategy" }
         val first = manager.getNotification(SpotlightRenderer.SPOTLIGHT_ID)
         assertThat(first.channelId).isEqualTo(LiveNotifications.CHANNEL_SPOTLIGHT)
         assertThat(first.flags and Notification.FLAG_ONGOING_EVENT).isNotEqualTo(0)
@@ -83,15 +83,15 @@ class SpotlightServiceTest {
         awaitOnMain(60_000) { manager.getNotification(SpotlightRenderer.SPOTLIGHT_ID)?.bigText()?.contains("\u2022 Survey") == true }
         val delegating = manager.getNotification(SpotlightRenderer.SPOTLIGHT_ID)
         assertThat(delegating.bigText()).contains("tool call")
-        assertThat(graph.spotlight.covered.value).containsExactly(cesium.id)
+        assertThat(graph.spotlight.covered.value).containsExactly(atlas.id)
 
         // The run finishes: the Spotlight is taken down, the finished card takes over, and the service goes.
         awaitOnMain(90_000) { graph.spotlight.target.value == null }
         awaitOnMain(10_000) { shadowOf(service).isForegroundStopped && shadowOf(service).isStoppedBySelf }
         assertThat(shadowOf(service).notificationShouldRemoved).isTrue()
-        awaitOnMain(5_000) { manager.getNotification(LiveNotificationRenderer.finishedId(cesium.id)) != null }
-        val card = manager.getNotification(LiveNotificationRenderer.finishedId(cesium.id))
-        assertThat(card.title()).isEqualTo("Cesium Revenue Strategy")
+        awaitOnMain(5_000) { manager.getNotification(LiveNotificationRenderer.finishedId(atlas.id)) != null }
+        val card = manager.getNotification(LiveNotificationRenderer.finishedId(atlas.id))
+        assertThat(card.title()).isEqualTo("Atlas Revenue Strategy")
         assertThat(card.channelId).isEqualTo(LiveNotifications.CHANNEL_FINISHED)
         assertThat(graph.spotlight.covered.value).isEmpty()
         controller.destroy()
@@ -100,25 +100,25 @@ class SpotlightServiceTest {
     @Test
     fun `Stop Spotlight from the notification ends it at once while the run goes on`() {
         val graph = demo()
-        val cesium = graph.cesium()
-        graph.spotlight.spotlight(cesium)
+        val atlas = graph.atlas()
+        graph.spotlight.spotlight(atlas)
         val controller = spotlightService()
         val service = controller.get()
-        awaitOnMain(10_000) { manager.getNotification(SpotlightRenderer.SPOTLIGHT_ID)?.title() == "Cesium Revenue Strategy" }
+        awaitOnMain(10_000) { manager.getNotification(SpotlightRenderer.SPOTLIGHT_ID)?.title() == "Atlas Revenue Strategy" }
 
         controller.withIntent(SpotlightService.stopIntent(app)).startCommand(0, 2)
         awaitOnMain(5_000) { shadowOf(service).isForegroundStopped && shadowOf(service).isStoppedBySelf }
         assertThat(graph.spotlight.target.value).isNull()
         assertThat(graph.spotlight.covered.value).isEmpty()
-        assertThat(graph.cesium().isRunning).isTrue()
-        assertThat(manager.getNotification(LiveNotificationRenderer.finishedId(cesium.id))).isNull()
+        assertThat(graph.atlas().isRunning).isTrue()
+        assertThat(manager.getNotification(LiveNotificationRenderer.finishedId(atlas.id))).isNull()
         controller.destroy()
     }
 
     @Test
     fun `the live roster leaves the spotlighted chat to its own card`() {
         val graph = demo()
-        graph.spotlight.spotlight(graph.cesium())
+        graph.spotlight.spotlight(graph.atlas())
         val spotlight = spotlightService()
         val live = Robolectric.buildService(LiveNotificationService::class.java).create().startCommand(0, 1)
 
@@ -126,8 +126,8 @@ class SpotlightServiceTest {
             manager.getNotification(LiveNotificationRenderer.LIVE_ID)?.let { it.title() == "2 agents running" && it.bigText()?.lines()?.size == 2 } == true
         }
         val roster = manager.getNotification(LiveNotificationRenderer.LIVE_ID)
-        assertThat(roster.bigText()).doesNotContain("Cesium")
-        assertThat(manager.getNotification(SpotlightRenderer.SPOTLIGHT_ID).title()).isEqualTo("Cesium Revenue Strategy")
+        assertThat(roster.bigText()).doesNotContain("Atlas")
+        assertThat(manager.getNotification(SpotlightRenderer.SPOTLIGHT_ID).title()).isEqualTo("Atlas Revenue Strategy")
 
         // Out of the Spotlight, it is back on the roster.
         graph.spotlight.stop()

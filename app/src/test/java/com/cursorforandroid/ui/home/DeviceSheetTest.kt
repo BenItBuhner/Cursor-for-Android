@@ -38,9 +38,9 @@ class DeviceSheetTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private val bennett = DeviceOption(
-        target = DeviceTarget.machine("bennett"),
-        subtitle = "Busy · bennett/codex-poly-bot",
+    private val dana = DeviceOption(
+        target = DeviceTarget.machine("dana"),
+        subtitle = "Busy · dana/checkout-bot",
         online = true,
         section = DeviceSection.Machines,
     )
@@ -56,7 +56,7 @@ class DeviceSheetTest {
         online = true,
         section = DeviceSection.Pools,
     )
-    private val devices = listOf(KnownDevices.cloud, bennett, studio, gpu)
+    private val devices = listOf(KnownDevices.cloud, dana, studio, gpu)
 
     private var picked: DeviceTarget? = null
     private var dismissed = false
@@ -93,29 +93,29 @@ class DeviceSheetTest {
         compose.onNodeWithText("This device").assertDoesNotExist()
         compose.onNodeWithText("Local").assertDoesNotExist()
         compose.onAllNodes(hasText("This phone can't run an agent itself", substring = true)).assertCountEquals(0)
-        compose.onNodeWithText("bennett").assertDoesNotExist()
+        compose.onNodeWithText("dana").assertDoesNotExist()
         openRemote()
         compose.onNodeWithText("My machines").assertExists()
-        compose.onNodeWithText("bennett", substring = true).assertExists()
+        compose.onNodeWithText("dana", substring = true).assertExists()
         compose.onNodeWithText("Team pools").assertExists()
         compose.onNodeWithText("gpu", substring = true).assertExists()
     }
 
     @Test
     fun `remote names the machine in use and checks it`() {
-        show(selected = bennett.target)
+        show(selected = dana.target)
         compose.onNodeWithText(REMOTE, substring = true).assertIsSelected()
-        compose.onNodeWithText("bennett", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("dana", useUnmergedTree = true).assertExists()
         openRemote()
-        compose.onNodeWithText("Busy · bennett/codex-poly-bot", substring = true).assertIsSelected()
+        compose.onNodeWithText("Busy · dana/checkout-bot", substring = true).assertIsSelected()
     }
 
     @Test
     fun `picking a machine reports that target and closes the picker`() {
         show()
         openRemote()
-        compose.onNodeWithText("bennett", substring = true).performClick()
-        assertThat(picked).isEqualTo(DeviceTarget.machine("bennett"))
+        compose.onNodeWithText("dana", substring = true).performClick()
+        assertThat(picked).isEqualTo(DeviceTarget.machine("dana"))
         compose.waitUntil(10_000) { dismissed }
     }
 
@@ -161,7 +161,7 @@ class DeviceSheetTest {
         restorer.emulateSavedInstanceStateRestore()
 
         compose.waitUntil(10_000) { compose.onAllNodes(hasText("2 connected \u00b7 1 in use")).fetchSemanticsNodes().isNotEmpty() }
-        assertThat(compose.onAllNodes(hasText("bennett")).fetchSemanticsNodes()).isEmpty()
+        assertThat(compose.onAllNodes(hasText("dana")).fetchSemanticsNodes()).isEmpty()
     }
 
     @Test
@@ -171,6 +171,6 @@ class DeviceSheetTest {
         compose.onNodeWithTag(PickerTags.Search).performTextInput("gpu")
         compose.onNodeWithText("Team pools").assertExists()
         assertThat(compose.onAllNodes(hasText("My machines")).fetchSemanticsNodes()).isEmpty()
-        assertThat(compose.onAllNodes(hasText("bennett")).fetchSemanticsNodes()).isEmpty()
+        assertThat(compose.onAllNodes(hasText("dana")).fetchSemanticsNodes()).isEmpty()
     }
 }

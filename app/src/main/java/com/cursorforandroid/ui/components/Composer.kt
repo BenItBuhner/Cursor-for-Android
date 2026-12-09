@@ -1240,7 +1240,7 @@ internal fun rememberImagePasteReceiver(
 }
 
 /**
- * Plain-text selector with a small chevron: "codex-poly-bot ⌄", "main ⌄", "Claude Fable 5.1 ⌄". Nothing is
+ * Plain-text selector with a small chevron: "checkout-bot ⌄", "main ⌄", "Claude Fable 5.1 ⌄". Nothing is
  * painted around it until pressed; a chip that cannot be changed drops the chevron instead of greying out. Squeezed
  * (the label is what gives, never the glyphs) it ellipsises the label and keeps the chevron, so it still reads as a
  * selector; that takes a row with a bounded width to measure in, which is where every chip sits.

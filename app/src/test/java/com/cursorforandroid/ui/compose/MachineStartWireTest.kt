@@ -67,7 +67,7 @@ class MachineStartWireTest {
     private val accountServer = MockWebServer()
     private val fleet = MachineFleetServer().apply {
         workers = MachineFixtures.workers("online")
-        registered = mapOf("bennett" to "bennett/codex-poly-bot", "studio" to "acme/payments-service")
+        registered = mapOf("dana" to "dana/checkout-bot", "studio" to "acme/payments-service")
     }
     private val account = MachineAccountServer(fleet.contract)
     private lateinit var graph: AppGraph
@@ -131,26 +131,26 @@ class MachineStartWireTest {
     private fun landedOnBennett(id: String, repoUrl: String) {
         val row = graph.agents.agent(id)!!
         assertThat(row.envType).isEqualTo(EnvType.MACHINE)
-        assertThat(row.envName).isEqualTo("bennett")
+        assertThat(row.envName).isEqualTo("dana")
         assertThat(row.repoUrl).isEqualTo(repoUrl)
         assertThat(fleet.creates).isEmpty()
     }
 
     /**
-     * Bennett's pick as he made it, with nothing on the account for `bennett/codex-poly-bot`: the desktop too falls back
-     * to `https://github.com/bennett/codex-poly-bot` (`VXS`), and an account that cannot reach it refuses with his words.
+     * Bennett's pick as he made it, with nothing on the account for `dana/checkout-bot`: the desktop too falls back
+     * to `https://github.com/acme/checkout-bot` (`VXS`), and an account that cannot reach it refuses with his words.
      */
     @Test
     fun `with no account project for the machine's repository the start is the desktop's fallback, and its refusal the compact notice`() {
         val vm = composer()
-        vm.selectDevice(DeviceTarget.machine("bennett"))
+        vm.selectDevice(DeviceTarget.machine("dana"))
         assertThat(vm.state.value.selectedRepo?.url).isEqualTo(MachineFixtures.CODEX_GUESS)
         assertThat(vm.state.value.branchLabel).isEqualTo("current")
 
         vm.send("Test!")
 
         val start = account.starts.single()
-        for ((key, expected) in MachineFixtures.start("bennett")) assertThat(start[key]).isEqualTo(expected)
+        for ((key, expected) in MachineFixtures.start("dana")) assertThat(start[key]).isEqualTo(expected)
         assertThat(start.containsKey("baseBranch")).isFalse()
         val draft = refusedDraft()
         assertThat(draft.error).isEqualTo(MachineFixtures.noAccess["body"]!!.jsonObject["message"]!!.jsonPrimitive.content)
@@ -159,10 +159,10 @@ class MachineStartWireTest {
     }
 
     @Test
-    fun `the account's environment for codex-poly-bot is what the start names, and the chat lands on the machine`() {
+    fun `the account's environment for checkout-bot is what the start names, and the chat lands on the machine`() {
         account.environments = MachineFixtures.environments("withCodexPolyBot")
         val vm = composer()
-        vm.selectDevice(DeviceTarget.machine("bennett"))
+        vm.selectDevice(DeviceTarget.machine("dana"))
         assertThat(vm.state.value.ref).isEmpty()
 
         val id = vm.sendAndOpen("Dig deep and find where accuracy is lost")
@@ -181,7 +181,7 @@ class MachineStartWireTest {
     @Test
     fun `an earlier chat on the account's copy makes it the machine's repository, with its real branches`() {
         val vm = composer()
-        vm.selectDevice(DeviceTarget.machine("bennett"))
+        vm.selectDevice(DeviceTarget.machine("dana"))
         assertThat(vm.state.value.selectedRepo?.url).isEqualTo(MachineFixtures.CODEX_GUESS)
 
         fleet.contract.registerStarted(
@@ -204,11 +204,11 @@ class MachineStartWireTest {
 
         val start = account.starts.single()
         assertThat(start["repoUrl"]?.jsonPrimitive?.content).isEqualTo(MachineFixtures.CODEX_ORIGIN)
-        assertThat(start["snapshotNameOrId"]?.jsonPrimitive?.content).isEqualTo("origin.cursor.com/bennett/codex-poly-bot")
+        assertThat(start["snapshotNameOrId"]?.jsonPrimitive?.content).isEqualTo("origin.cursor.com/dana/checkout-bot")
         assertThat(start["devcontainerStartingPoint"].toString())
-            .isEqualTo("""{"url":"${MachineFixtures.CODEX_ORIGIN}","ref":"feature/accuracy","environmentName":"bennett/codex-poly-bot"}""")
+            .isEqualTo("""{"url":"${MachineFixtures.CODEX_ORIGIN}","ref":"feature/accuracy","environmentName":"dana/checkout-bot"}""")
         assertThat(start["baseBranch"]?.jsonPrimitive?.content).isEqualTo("feature/accuracy")
-        assertThat(start["labels"]).isEqualTo(MachineFixtures.start("bennett")["labels"])
+        assertThat(start["labels"]).isEqualTo(MachineFixtures.start("dana")["labels"])
         landedOnBennett(id, MachineFixtures.CODEX_ORIGIN)
     }
 
@@ -251,7 +251,7 @@ class MachineStartWireTest {
     @Test
     fun `a machine without a repository takes the documented request, as the desktop has no start for one`() {
         val vm = composer()
-        vm.selectDevice(DeviceTarget.machine("bennett"))
+        vm.selectDevice(DeviceTarget.machine("dana"))
         vm.selectRepo(null)
         vm.setPrompt("Sketch a CLI")
         var opened: String? = null
@@ -259,7 +259,7 @@ class MachineStartWireTest {
         runBlocking { withTimeout(10_000) { while (fleet.creates.isEmpty() || opened == null) delay(10) } }
 
         assertThat(account.starts).isEmpty()
-        assertThat(CursorJson.parseToJsonElement(fleet.creates.single()).jsonObject["env"].toString()).isEqualTo("""{"type":"machine","name":"bennett"}""")
+        assertThat(CursorJson.parseToJsonElement(fleet.creates.single()).jsonObject["env"].toString()).isEqualTo("""{"type":"machine","name":"dana"}""")
     }
 
     @Test
@@ -293,7 +293,7 @@ class MachineAccountServer(private val publicApi: DocumentedCloudAgentsServer) :
     @Volatile var environments: String = MachineFixtures.environments("none")
     @Volatile var reachable: Set<String> = setOf(MachineFixtures.CODEX_ORIGIN, "https://github.com/acme/payments-service", "https://github.com/acme/web")
     @Volatile var branches: Map<String, String> = mapOf(MachineFixtures.CODEX_ORIGIN to MachineFixtures.branches("codexPolyBot"))
-    private val workerNames = mapOf("bennett" to MachineFixtures.BENNETT_WORKER, "studio" to MachineFixtures.STUDIO_WORKER)
+    private val workerNames = mapOf("dana" to MachineFixtures.BENNETT_WORKER, "studio" to MachineFixtures.STUDIO_WORKER)
 
     override fun dispatch(request: RecordedRequest): MockResponse {
         val path = request.path.orEmpty()
@@ -321,7 +321,7 @@ class MachineAccountServer(private val publicApi: DocumentedCloudAgentsServer) :
         val name = workerNames.entries.first { it.value == worker }.key
         publicApi.registerStarted(
             bcId,
-            "Codex-Poly-Bot accuracy pass",
+            "Checkout-Bot accuracy pass",
             env = buildJsonObject { put("type", "machine"); put("name", name) },
             repos = buildJsonArray { add(buildJsonObject { put("url", repoUrl) }) },
         )

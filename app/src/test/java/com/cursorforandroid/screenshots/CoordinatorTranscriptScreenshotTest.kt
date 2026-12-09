@@ -96,7 +96,7 @@ class CoordinatorTranscriptScreenshotTest {
 
     private fun agent(id: String, name: String, status: RunStatus) = Agent(
         id = id, name = name, lifecycle = if (status == RunStatus.RUNNING) AgentLifecycle.ACTIVE else AgentLifecycle.IDLE, runStatus = status, envType = EnvType.CLOUD, envName = null,
-        url = "https://cursor.com/agents/$id", createdAtMillis = 1L, updatedAtMillis = 2L, latestRunId = "run-$id", repoUrl = "https://github.com/BenItBuhner/cursor-for-android", startingRef = "main",
+        url = "https://cursor.com/agents/$id", createdAtMillis = 1L, updatedAtMillis = 2L, latestRunId = "run-$id", repoUrl = "https://github.com/acme/cursor-for-android", startingRef = "main",
     )
 
     /** The stream's turn, frame for frame, without the frames that show a message's edge cases (an attachment, a truncated one, a failed one). */

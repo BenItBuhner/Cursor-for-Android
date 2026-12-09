@@ -311,8 +311,8 @@ class PanelScreenshotTest {
     @Test
     fun degradedStates() {
         val state = PanelFixtures.loaded().copy(
-            agent = PanelFixtures.agent.copy(branches = listOf(PanelFixtures.agent.branches.single().copy(prUrl = "https://origin.cursor.com/bennett/cursor-for-android/pulls/97"))),
-            pullRequest = RemoteLoad.Unsupported("This pull request opens in the browser.", "https://origin.cursor.com/bennett/cursor-for-android/pulls/97"),
+            agent = PanelFixtures.agent.copy(branches = listOf(PanelFixtures.agent.branches.single().copy(prUrl = "https://origin.cursor.com/dana/cursor-for-android/pulls/97"))),
+            pullRequest = RemoteLoad.Unsupported("This pull request opens in the browser.", "https://origin.cursor.com/dana/cursor-for-android/pulls/97"),
             artifacts = RemoteLoad.Failed("Too many requests right now. Try again in a few minutes."),
             usage = RemoteLoad.Loading,
         )

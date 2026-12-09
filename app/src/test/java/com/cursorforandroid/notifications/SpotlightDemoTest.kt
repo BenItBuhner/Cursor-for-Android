@@ -651,9 +651,9 @@ class SpotlightDemoTest {
 
     private companion object {
         const val CESIUM = "bc-demo-0003"
-        const val CESIUM_NAME = "Cesium Revenue Strategy"
+        const val CESIUM_NAME = "Atlas Revenue Strategy"
         const val PROJECT = DemoData.PROJECT_ID
-        const val PROJECT_NAME = "Cesium billing launch"
+        const val PROJECT_NAME = "Atlas billing launch"
         const val STOP = "Stop following"
         const val DILATION = 6L
         const val SHADE_MS = 380L

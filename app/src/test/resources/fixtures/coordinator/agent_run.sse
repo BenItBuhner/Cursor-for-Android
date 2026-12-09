@@ -100,11 +100,11 @@ data: {"callId": "turn-0:step:15:tool", "name": "run_terminal_cmd", "status": "c
 
 event: tool_call
 id: evt-026
-data: {"callId": "turn-0:step:16:tool", "name": "run_terminal_cmd", "status": "running", "args": {"command": "cd /workspace && gh api repos/BenItBuhner/cursor-for-android/branches/main/protection 2>&1 | head -40; echo \"---RULESETS", "is_background": false}}
+data: {"callId": "turn-0:step:16:tool", "name": "run_terminal_cmd", "status": "running", "args": {"command": "cd /workspace && gh api repos/acme/cursor-for-android/branches/main/protection 2>&1 | head -40; echo \"---RULESETS", "is_background": false}}
 
 event: tool_call
 id: evt-027
-data: {"callId": "turn-0:step:16:tool", "name": "run_terminal_cmd", "status": "completed", "args": {"command": "cd /workspace && gh api repos/BenItBuhner/cursor-for-android/branches/main/protection 2>&1 | head -40; echo \"---RULESETS", "is_background": false}, "result": {"success": {"exitCode": 0, "output": ""}}}
+data: {"callId": "turn-0:step:16:tool", "name": "run_terminal_cmd", "status": "completed", "args": {"command": "cd /workspace && gh api repos/acme/cursor-for-android/branches/main/protection 2>&1 | head -40; echo \"---RULESETS", "is_background": false}, "result": {"success": {"exitCode": 0, "output": ""}}}
 
 event: tool_call
 id: evt-028

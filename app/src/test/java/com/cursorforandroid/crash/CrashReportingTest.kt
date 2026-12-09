@@ -123,7 +123,7 @@ class CrashReportingTest {
     fun `a report leaves without the user, the host or the request, whatever an integration put there`() {
         val event = SentryEvent(IllegalStateException("boom")).apply {
             user = User().apply { email = "a@b.c"; ipAddress = "10.0.0.1" }
-            serverName = "pixel-of-bennett"
+            serverName = "pixel-of-dana"
             request = Request().apply { url = "https://api.cursor.com/v0/agents"; headers = mapOf("Authorization" to "Bearer key") }
         }
         val scrubbed = reporting(dsn = DSN).scrub(event)

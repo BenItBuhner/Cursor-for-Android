@@ -119,8 +119,8 @@ class SpotlightScreenshotTest {
 
     private val rows = listOf(
         row(agent("limbs", "Hyper-realistic human limbs", 1, branch = "cursor/limbs")),
-        row(agent("cesium", "Cesium Revenue Strategy", 3, running = true), indicator = AgentIndicator.Running),
-        row(agent("codex", "Codex-Poly-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
+        row(agent("atlas", "Atlas Revenue Strategy", 3, running = true), indicator = AgentIndicator.Running),
+        row(agent("codex", "Checkout-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
         row(agent("cli", "Cli exploration", 19, branch = "cursor/cli")),
     )
 
@@ -134,7 +134,7 @@ class SpotlightScreenshotTest {
             }
         }
         compose.waitForIdle()
-        compose.onNodeWithText("Cesium Revenue Strategy").performTouchInput { longClick() }
+        compose.onNodeWithText("Atlas Revenue Strategy").performTouchInput { longClick() }
         capture(name)
     }
 
@@ -146,11 +146,11 @@ class SpotlightScreenshotTest {
     fun menuLight() = menu(ThemeMode.Light, "741_spotlight_menu_light")
 
     @Test
-    fun stopMenuDark() = menu(ThemeMode.Dark, "742_spotlight_menu_stop_dark", spotlighted = "cesium")
+    fun stopMenuDark() = menu(ThemeMode.Dark, "742_spotlight_menu_stop_dark", spotlighted = "atlas")
 
     private val subagents = SpotlightView(
-        agentId = "cesium",
-        title = "Cesium Revenue Strategy",
+        agentId = "atlas",
+        title = "Atlas Revenue Strategy",
         step = "Delegating to 3 subagents",
         lines = listOf(
             "\u2022 Survey cloud sync layer",
@@ -163,8 +163,8 @@ class SpotlightScreenshotTest {
 
     private val project = SpotlightView(
         agentId = "billing",
-        title = "Cesium billing launch",
-        step = "Reading handoff/cesium.md",
+        title = "Atlas billing launch",
+        step = "Reading handoff/atlas.md",
         lines = listOf(
             "\u2022 Stripe webhook handler \u00B7 Editing webhooks.ts",
             "\u2022 Usage events aggregation \u00B7 Running tests",

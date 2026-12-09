@@ -75,7 +75,7 @@ class InjectedTurnsTest {
         assertThat(synced.kind).isEqualTo(SystemNotification.Kind.Other)
         assertThat(synced.title).isEqualTo("GitHub notification")
         assertThat(synced.summary).isEqualTo("#59 · synchronize · cursor[bot]")
-        assertThat(synced.body).isEqualTo("A subscribed pull request changed. Use the linked PR for details if needed.\n\nhttps://github.com/BenItBuhner/cursor-for-android/pull/59")
+        assertThat(synced.body).isEqualTo("A subscribed pull request changed. Use the linked PR for details if needed.\n\nhttps://github.com/acme/cursor-for-android/pull/59")
         assertThat(parse("github_pull_request_synchronize").prompt).isNull()
         val merged = parse("github_pull_request_merged").notifications.single()
         assertThat(merged.summary).isEqualTo("#59 · merged · cursor[bot]")

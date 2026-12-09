@@ -381,12 +381,12 @@ class InlineMarkdownTest {
     @Test
     fun `a PR link with a hash in the label becomes the label and a url, not raw markup`() {
         // The shape an agent writes after opening a pull request — the bug in the conversation screenshot.
-        val md = "Opened [PR #66](https://github.com/BenItBuhner/cursor-for-android/pull/66) against `main`."
+        val md = "Opened [PR #66](https://github.com/acme/cursor-for-android/pull/66) against `main`."
         val rendered = render(md)
         assertThat(rendered.text).isEqualTo("Opened PR #66 against  main .")
         assertThat(rendered.text).doesNotContain("](")
         val links = rendered.getLinkAnnotations(0, rendered.length).map { it.item }.filterIsInstance<LinkAnnotation.Url>()
-        assertThat(links.map { it.url }).containsExactly("https://github.com/BenItBuhner/cursor-for-android/pull/66")
+        assertThat(links.map { it.url }).containsExactly("https://github.com/acme/cursor-for-android/pull/66")
     }
 
     @Test

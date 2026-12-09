@@ -461,7 +461,7 @@ class CatalogRepositoryTest {
     @Test
     fun `workers and pools carry the repository they are checked out at`() = runBlocking<Unit> {
         api.workers = listOf(
-            WorkerDto(workerId = "a8574fe8", name = "bennett", isInUse = true, repoOwner = "bennett", repoName = "codex-poly-bot", repoUrl = "https://github.com/bennett/codex-poly-bot", workspaceRootPath = "/home/dev/projects/codex-poly-bot", scope = "personal"),
+            WorkerDto(workerId = "a8574fe8", name = "dana", isInUse = true, repoOwner = "dana", repoName = "checkout-bot", repoUrl = "https://github.com/acme/checkout-bot", workspaceRootPath = "/home/dev/projects/checkout-bot", scope = "personal"),
             WorkerDto(workerId = "b1", name = "devbox", isInUse = false, repoOwner = "acme", repoName = "infra", scope = "personal"),
         )
         api.pools = listOf(
@@ -470,9 +470,9 @@ class CatalogRepositoryTest {
         )
         val listed = CatalogRepository(session, cache).loadDevices().getOrThrow()
 
-        val bennett = listed.first { it.target == DeviceTarget.machine("bennett") }
-        assertThat(bennett.repoUrl).isEqualTo("https://github.com/bennett/codex-poly-bot")
-        assertThat(bennett.subtitle).isEqualTo("Busy · /home/dev/projects/codex-poly-bot")
+        val dana = listed.first { it.target == DeviceTarget.machine("dana") }
+        assertThat(dana.repoUrl).isEqualTo("https://github.com/acme/checkout-bot")
+        assertThat(dana.subtitle).isEqualTo("Busy · /home/dev/projects/checkout-bot")
         val devbox = listed.first { it.target == DeviceTarget.machine("devbox") }
         assertThat(devbox.repoUrl).isEqualTo("https://github.com/acme/infra")
         assertThat(devbox.subtitle).isEqualTo("acme/infra")
@@ -488,20 +488,20 @@ class CatalogRepositoryTest {
     @Test
     fun `a machine's worker rides on its row and outlives the machine going offline`() = runBlocking<Unit> {
         api.workers = listOf(
-            WorkerDto(workerId = "5f1c9d2a", name = "bennett", repoOwner = "bennett", repoName = "codex-poly-bot", workspaceRootPath = "/home/dev/projects/codex-poly-bot", userId = 42, scope = "personal"),
+            WorkerDto(workerId = "5f1c9d2a", name = "dana", repoOwner = "dana", repoName = "checkout-bot", workspaceRootPath = "/home/dev/projects/checkout-bot", userId = 42, scope = "personal"),
             WorkerDto(workerId = "9e8d7c6b", name = "Studio.local", repoOwner = "", repoName = "", userId = 42, labels = listOf(WorkerLabelDto("name", "studio")), scope = "personal"),
         )
         val catalog = CatalogRepository(session, cache)
         val listed = catalog.loadDevices().getOrThrow()
 
-        assertThat(listed.first { it.target == DeviceTarget.machine("bennett") }.worker)
-            .isEqualTo(MachineWorker(workerId = "5f1c9d2a", name = "bennett", repoLabel = "bennett/codex-poly-bot", ownerUserId = 42))
+        assertThat(listed.first { it.target == DeviceTarget.machine("dana") }.worker)
+            .isEqualTo(MachineWorker(workerId = "5f1c9d2a", name = "dana", repoLabel = "dana/checkout-bot", ownerUserId = 42))
         assertThat(listed.first { it.target == DeviceTarget.machine("Studio.local") }.worker)
             .isEqualTo(MachineWorker(workerId = "9e8d7c6b", name = "studio", repoLabel = null, ownerUserId = 42))
 
         api.workers = emptyList()
         assertThat(catalog.loadDevices(force = true).getOrThrow()).isEmpty()
-        assertThat(catalog.lastSeenWorker(DeviceTarget.machine("bennett"))?.workerId).isEqualTo("5f1c9d2a")
-        assertThat(CatalogRepository(session, cache).also { it.loadDevices() }.lastSeenWorker(DeviceTarget.machine("bennett"))?.workerId).isEqualTo("5f1c9d2a")
+        assertThat(catalog.lastSeenWorker(DeviceTarget.machine("dana"))?.workerId).isEqualTo("5f1c9d2a")
+        assertThat(CatalogRepository(session, cache).also { it.loadDevices() }.lastSeenWorker(DeviceTarget.machine("dana"))?.workerId).isEqualTo("5f1c9d2a")
     }
 }

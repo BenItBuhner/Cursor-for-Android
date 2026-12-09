@@ -106,7 +106,7 @@ class NewChatDraftScreenshotTest {
                     createdAtMillis = FIXED_NOW - 5 * 60_000L,
                     updatedAtMillis = FIXED_NOW - 3 * 60_000L,
                     prompt = PROMPT,
-                    repoUrl = "https://github.com/bennett/cursor-for-android",
+                    repoUrl = "https://github.com/acme/cursor-for-android",
                     ref = "cursor/browser-login-copy",
                     device = DeviceTarget.pool("gpu"),
                     modelId = "claude-fable-5.1-thinking",
@@ -142,7 +142,7 @@ class NewChatDraftScreenshotTest {
         waitForText("Claude Fable 5.1")
         waitForText("cursor/browser-login-copy")
         waitForText("gpu")
-        waitForText("Cesium Revenue Strategy")
+        waitForText("Atlas Revenue Strategy")
         capture("187_new_chat_draft_reopened")
 
         compose.onNodeWithText("Claude Fable 5.1").performClick()
