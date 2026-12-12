@@ -142,7 +142,7 @@ class PanelScreenshotTest {
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    private fun Panel(state: PanelState, systemBars: Boolean = false) {
+    private fun Panel(state: PanelState, systemBars: Boolean = false, mode: ThemeMode = ThemeMode.Dark) {
         val context = ApplicationProvider.getApplicationContext<Context>()
         // The strip's tabs switch as the view model would switch them; everything else is the fixture as given.
         var shown by remember(state) { mutableStateOf(state) }
@@ -155,7 +155,7 @@ class PanelScreenshotTest {
         }
         val loader = remember { MediaLoader(context, OkHttpClient(), ArtifactRepository(api = { AssetApi() })) }
         val media = remember(loader) { MarkdownMediaContext("bc-demo", loader) }
-        CursorTheme(mode = ThemeMode.Dark) {
+        CursorTheme(mode = mode) {
             CompositionLocalProvider(LocalRippleConfiguration provides null, LocalMarkdownMedia provides media) {
                 // The panel as it sits on a phone: over the chat's canvas, the width the host gives it, on the same canvas.
                 Box(Modifier.fillMaxSize().background(CursorTheme.colors.canvas).testTag("scene")) {
@@ -294,6 +294,42 @@ class PanelScreenshotTest {
         val button = hasTestTag("pull-request-action")
         compose.waitUntil(10_000) { compose.onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
         capture("1173_panel_pull_request_merge")
+    }
+
+    /** The apps list, light. */
+    @Test
+    fun declutteredLight() {
+        compose.setContent { Panel(PanelFixtures.loaded(), mode = ThemeMode.Light) }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("app-changes")).fetchSemanticsNodes().isNotEmpty() }
+        scrollToTop()
+        capture("1196_panel_decluttered_light")
+    }
+
+    /** The pull request tab, light: its Description with the Merge button, then its Checks. */
+    @Test
+    fun pullRequestLight() {
+        val extended = PanelFixtures.loaded().copy(capabilities = Capabilities.EXTENDED)
+        compose.setContent { Panel(extended, mode = ThemeMode.Light) }
+        selectTab(PanelTab.PullRequest)
+        val action = hasTestTag("pull-request-action")
+        compose.waitUntil(10_000) { compose.onAllNodes(action).fetchSemanticsNodes().isNotEmpty() }
+        capture("1193_panel_pull_request_light")
+        compose.onNodeWithTag("pr-pane-${PullRequestPane.Checks.name}").performClick()
+        compose.waitForIdle()
+        capture("1194_panel_pr_checks_light")
+    }
+
+    /** Another chat in its tab with its composer, light. */
+    @Test
+    fun agentTabComposerLight() {
+        val side = PanelFixtures.sideChats.first().copy(runStatus = RunStatus.RUNNING)
+        val tab = PanelTab.Agent(side.id)
+        val tabs = PanelTabsState(open = listOf(tab), selectedKey = tab.key)
+        val state = PanelFixtures.loaded().copy(tabs = tabs, tabAgents = mapOf(side.id to side))
+        compose.setContent { Panel(state, mode = ThemeMode.Light) }
+        val composer = hasTestTag("composer-main") and hasAnyAncestor(hasTestTag("agent-composer"))
+        compose.waitUntil(10_000) { compose.onAllNodes(composer).fetchSemanticsNodes().isNotEmpty() }
+        capture("1195_panel_agent_composer_light")
     }
 
     /** The Artifacts section: the gallery of what the chat produced and the files under it. */

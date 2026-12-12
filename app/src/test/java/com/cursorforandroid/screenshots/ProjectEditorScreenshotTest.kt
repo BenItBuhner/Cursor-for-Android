@@ -156,7 +156,7 @@ class ProjectEditorScreenshotTest {
     fun createProjectSheetDark() = createFlow(ThemeMode.Dark, "165_project_create_empty", "166_project_create_needs_repository", "76_project_create_sheet", picker = "167_project_repository_picker", look = "1183_new_project_icon_dropdown")
 
     @Test
-    fun createProjectSheetLight() = createFlow(ThemeMode.Light, "168_project_create_empty_light", "169_project_create_needs_repository_light", "170_project_create_sheet_light")
+    fun createProjectSheetLight() = createFlow(ThemeMode.Light, "168_project_create_empty_light", "169_project_create_needs_repository_light", "170_project_create_sheet_light", look = "1192_new_project_icon_dropdown_light")
 
     @Test
     fun iconSearch() {

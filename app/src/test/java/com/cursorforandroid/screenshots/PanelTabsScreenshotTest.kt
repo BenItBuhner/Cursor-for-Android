@@ -224,11 +224,11 @@ class PanelTabsScreenshotTest {
         )
 
     @Composable
-    private fun Panel(state: PanelState, graph: AppGraph? = null) {
+    private fun Panel(state: PanelState, graph: AppGraph? = null, mode: ThemeMode = ThemeMode.Dark) {
         val appContext = ApplicationProvider.getApplicationContext<Context>()
         val loader = remember { MediaLoader(appContext, OkHttpClient(), ArtifactRepository(api = { FakeCursorApi() })) }
         val media = remember(loader) { MarkdownMediaContext("bc-root", loader) }
-        CursorTheme(mode = ThemeMode.Dark) {
+        CursorTheme(mode = mode) {
             CompositionLocalProvider(LocalRippleConfiguration provides null, LocalMarkdownMedia provides media, LocalPanelGraph provides graph) {
                 // The panel as it sits on a phone: the sheet over the chat's canvas at the width the host gives it
                 // there, on the canvas colour as the web's panel is.
@@ -255,6 +255,14 @@ class PanelTabsScreenshotTest {
         compose.setContent { Panel(coordinatorState(thumbnail())) }
         compose.waitUntil(10_000) { compose.onAllNodes(hasText("Shipping")).fetchSemanticsNodes().isNotEmpty() }
         capture("500_panel_tab_project")
+    }
+
+    /** The Project tab with its document tabs on the strip, light. */
+    @Test
+    fun projectTabLight() {
+        compose.setContent { Panel(coordinatorState(thumbnail()), mode = ThemeMode.Light) }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Shipping")).fetchSemanticsNodes().isNotEmpty() }
+        capture("1198_panel_tab_project_light")
     }
 
     /** All Files: the Project's tree and the user's, each entry with when it was written, then Recents with its thumbnails (reference 03). */
@@ -289,7 +297,12 @@ class PanelTabsScreenshotTest {
      * transcript, read from the demo as the live panel reads it.
      */
     @Test
-    fun agentTab() {
+    fun agentTab() = agentTab(ThemeMode.Dark, "504_panel_tab_agent")
+
+    @Test
+    fun agentTabLight() = agentTab(ThemeMode.Light, "1197_panel_tab_agent_light")
+
+    private fun agentTab(mode: ThemeMode, name: String) {
         val appContext = ApplicationProvider.getApplicationContext<Context>()
         val graph = AppGraph(appContext, SecureKeyStore(appContext) { appContext.getSharedPreferences("stand-in-secure", Context.MODE_PRIVATE) })
         runBlocking {
@@ -298,11 +311,11 @@ class PanelTabsScreenshotTest {
         }
         val project = checkNotNull(graph.agents.agent(DemoData.PROJECT_ID))
         val worker = checkNotNull(graph.agents.agent(WORKER_ID))
-        compose.setContent { Panel(agentState(project, worker), graph) }
+        compose.setContent { Panel(agentState(project, worker), graph, mode) }
         waitForTag("agent-transcript", timeoutMillis = 60_000)
         compose.waitUntil(60_000) { compose.onAllNodes(hasText("The HTTP action verifies", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         compose.waitUntil(20_000) { compose.onAllNodes(hasText("Handle Stripe", substring = true)).fetchSemanticsNodes().isNotEmpty() }
-        capture("504_panel_tab_agent")
+        capture(name)
     }
 
     private fun agentState(project: Agent, worker: Agent): PanelState {

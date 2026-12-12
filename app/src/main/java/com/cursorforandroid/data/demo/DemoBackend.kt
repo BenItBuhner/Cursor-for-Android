@@ -472,7 +472,7 @@ internal class DemoCursorApi(private val store: DemoStore) : CursorApi {
         ListWorkersResponseDto(
             workers = listOf(
                 WorkerDto(
-                    id = "pw_bennett",
+                    id = "pw_dana",
                     name = "dana",
                     displayName = "dana",
                     isInUse = true,
@@ -742,7 +742,7 @@ internal class DemoRunStreamer(private val store: DemoStore, private val pace: D
         delay(pace.step(400))
         think("One down, and it confirmed the thing I was hoping for: the first-party agent is pure BYOK with costUsd null everywhere, and the only hosted inference surface is a stateless CORS relay on Vercel.")
         delay(pace.step(200))
-        val closing = "\n\nOne down, and it confirmed the thing I was hoping for: the first-party agent is pure BYOK with `costUsd: null` everywhere, and the only \"hosted\" inference surface is a stateless CORS relay on Vercel. That means the subsidized-inference lever is wide open, and the env bootstrap (`CESIUM_BASE_URL` / `CESIUM_PROVIDER_ID`) is already the exact seam where a Meridian-operated gateway would plug in.\n\n**The teardown**\n\n1. **Hosted control plane as the paid tier.** Keep the engine and client AGPL, charge for the Convex + Clerk cloud: pairing, sync, history. Free tier caps at 1 engine and 7 days of history.\n2. **Metered subsidized inference.** Ship a Meridian gateway behind `CESIUM_BASE_URL` with included credits per seat; BYOK stays free forever so the community never feels held hostage.\n3. **Transcription minutes** as the cleanest usage meter: predictable COGS, obviously valuable, trivially enforced server-side.\n4. **Team surfaces** (shared engines, SSO, audit log) at a per-seat price for the people who already pay for Codespaces."
+        val closing = "\n\nOne down, and it confirmed the thing I was hoping for: the first-party agent is pure BYOK with `costUsd: null` everywhere, and the only \"hosted\" inference surface is a stateless CORS relay on Vercel. That means the subsidized-inference lever is wide open, and the env bootstrap (`MERIDIAN_BASE_URL` / `MERIDIAN_PROVIDER_ID`) is already the exact seam where a Meridian-operated gateway would plug in.\n\n**The teardown**\n\n1. **Hosted control plane as the paid tier.** Keep the engine and client AGPL, charge for the Convex + Clerk cloud: pairing, sync, history. Free tier caps at 1 engine and 7 days of history.\n2. **Metered subsidized inference.** Ship a Meridian gateway behind `MERIDIAN_BASE_URL` with included credits per seat; BYOK stays free forever so the community never feels held hostage.\n3. **Transcription minutes** as the cleanest usage meter: predictable COGS, obviously valuable, trivially enforced server-side.\n4. **Team surfaces** (shared engines, SSO, audit log) at a per-seat price for the people who already pay for Codespaces."
         type(closing)
         return Outcome(finalText = closing.trim(), reportedDurationMs = 185_000)
     }

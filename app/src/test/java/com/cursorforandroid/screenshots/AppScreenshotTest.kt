@@ -321,8 +321,8 @@ class AppScreenshotTest {
         scrollListTo("Meridian Revenue Strategy")
         compose.onAllNodesWithText("Meridian Revenue Strategy").onFirst().performClick()
         waitForText("Add a follow-up")
-        val cesiumId = graph.agents.state.value.agents.first { it.name == "Meridian Revenue Strategy" }.id
-        compose.waitUntil(90_000) { graph.conversations.state(cesiumId).value.items.any { it is RunFooter } }
+        val meridianId = graph.agents.state.value.agents.first { it.name == "Meridian Revenue Strategy" }.id
+        compose.waitUntil(90_000) { graph.conversations.state(meridianId).value.items.any { it is RunFooter } }
         // The screen follows the repository a beat later, through the view model on the main dispatcher; wait for
         // the finished run to have reached it — its footer on, the working row gone — so the capture is the settled
         // chat and not a frame of the one still streaming.
