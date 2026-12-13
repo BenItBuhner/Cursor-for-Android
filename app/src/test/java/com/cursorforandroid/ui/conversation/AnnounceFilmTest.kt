@@ -175,6 +175,21 @@ class AnnounceFilmTest {
 
     private fun first(matcher: SemanticsMatcher) = compose.onAllNodes(matcher).onFirst()
 
+    /** The match furthest left: the sidebar's row when the home list behind it holds the same chat. */
+    private fun leftmost(matcher: SemanticsMatcher): androidx.compose.ui.test.SemanticsNodeInteraction {
+        val nodes = compose.onAllNodes(matcher).fetchSemanticsNodes()
+        val index = nodes.indices.minByOrNull { nodes[it].boundsInWindow.left } ?: 0
+        return compose.onAllNodes(matcher)[index]
+    }
+
+    private fun tapLeft(what: String, matcher: SemanticsMatcher, lead: Int = 24, after: Int = 60) {
+        frames(lead)
+        val b = leftmost(matcher).fetchSemanticsNode().boundsInWindow
+        log.append("$scene,$frame,tap:$what,${b.left},${b.top},${b.right},${b.bottom}\n")
+        leftmost(matcher).performClick()
+        frames(after)
+    }
+
     private fun note(what: String) { log.append("$scene,$frame,$what,,,,\n") }
 
     /** A tap the film shows: a lead-in at rest, where the tap lands logged for the cursor, then what it sets off. */
@@ -294,12 +309,23 @@ class AnnounceFilmTest {
     }
 
     @Test
+    fun models() = film("models") {
+        frames(30)
+        tap("model", hasText("Claude Fable 5.1", substring = true) and homeComposer, after = 80)
+        tap("variants", hasText("Cursor Grok 4.6"), after = 100)
+        frames(40)
+    }
+
+    @Test
     fun sidebar() = film("sidebar") {
         frames(30)
         tap("open", hasContentDescription("Open sidebar"), after = 80)
         tap("filter", hasContentDescription("Filter and group chats"), after = 80)
         back(40)
-        tap("chat", hasText("Cli exploration"), after = 90)
+        tap("search", hasContentDescription("Search chats"), after = 50)
+        type(hasSetTextAction(), "release")
+        frames(50)
+        tapLeft("chat", hasText("Latest release process"), after = 90)
     }
 
     @Test
@@ -320,7 +346,7 @@ class AnnounceFilmTest {
         tap("chat", hasText("Cli exploration"), after = 70)
         tap("panel", hasContentDescription("Open panel"), after = 80)
         tap("files", hasText("Files"), after = 90)
-        tap("file", hasText("cli-notes.md"), after = 100)
+        tap("file", hasText("NewAgentViewModel.kt"), after = 120)
     }
 
     @Test
@@ -330,9 +356,10 @@ class AnnounceFilmTest {
         tap("new", hasContentDescription("New Project"), after = 70)
         type(hasSetTextAction() and hasAnyAncestor(hasTestTag(NewProjectTags.DIALOG)), "Billing launch")
         frames(40)
-        tap("icons", hasTestTag(NewProjectTags.ICON_BUTTON), after = 90)
-        back(40)
-        tap("create", hasTestTag(NewProjectTags.CREATE), after = 200)
+        tap("repos", hasTestTag("project-repos"), after = 80)
+        tap("repo", hasText("storefront", substring = true) and hasAnyAncestor(hasTestTag("repo-picker-list")), after = 50)
+        tap("done", hasTestTag("repo-picker-done"), after = 70)
+        tap("create", hasTestTag(NewProjectTags.CREATE), after = 220)
     }
 
     @Test
@@ -341,9 +368,10 @@ class AnnounceFilmTest {
         tap("open", hasContentDescription("Open sidebar"), after = 70)
         val row = hasText("Latest release process")
         frames(20)
-        mark("hold", row)
+        val b = leftmost(row).fetchSemanticsNode().boundsInWindow
+        log.append("$scene,$frame,hold,${b.left},${b.top},${b.right},${b.bottom}\n")
         compose.mainClock.autoAdvance = true
-        first(row).performTouchInput { longClick() }
+        leftmost(row).performTouchInput { longClick() }
         compose.mainClock.autoAdvance = false
         frames(70)
         tap("delete", hasText("Delete"), after = 60)
@@ -355,7 +383,10 @@ class AnnounceFilmTest {
         frames(30)
         tap("open", hasContentDescription("Open sidebar"), after = 70)
         tap("account", hasText("Demo User"), after = 110)
-        frames(60)
+        tap("layout", hasText("Projects +", substring = true), after = 70)
+        tap("layout2", hasText("Recent agents"), after = 70)
+        tap("shorten", hasTestTag("settings_shorten_projects"), after = 60)
+        tap("shortcuts", hasTestTag("settings_keyboard_shortcuts"), after = 120)
     }
 
     @Test
