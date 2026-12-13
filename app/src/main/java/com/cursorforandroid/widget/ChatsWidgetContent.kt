@@ -1,5 +1,6 @@
 package com.cursorforandroid.widget
 
+import com.cursorforandroid.domain.Brand
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.res.ColorStateList
@@ -116,6 +117,9 @@ object WidgetSizes {
  * and nothing to refresh. [refreshing] is the widget's own refresh (the header button, or a periodic pass) being under
  * way: the button gives way to a spinner for as long as it is.
  */
+/** The widget before the app has loaded the list once, in the app's own name (Settings › Cursor naming). */
+val OPEN_APP_NOTICE: String get() = "Open ${Brand.name} to load your chats"
+
 @Composable
 fun ChatsWidgetContent(
     snapshot: WidgetSnapshot,
@@ -158,7 +162,7 @@ fun ChatsWidgetContent(
                     // Nothing on disk and nothing fetched yet: while a fetch is on its way the widget says so, otherwise
                     // it asks for the app, whose start is what fills the cache.
                     rows.isEmpty() && !snapshot.hasLoaded && refreshing -> Notice(context.getString(R.string.widget_loading), palette, body)
-                    rows.isEmpty() && !snapshot.hasLoaded -> Notice(context.getString(R.string.widget_open_app), palette, body)
+                    rows.isEmpty() && !snapshot.hasLoaded -> Notice(OPEN_APP_NOTICE, palette, body)
                     rows.isEmpty() -> Notice(emptyText(context, snapshot, settings.mode), palette, body)
                     else -> LazyColumn(body.padding(horizontal = 8.dp)) {
                         itemsIndexed(rows, itemId = { index, row -> (index.toLong() shl 32) or (row.agent.id.hashCode().toLong() and 0xFFFFFFFFL) }) { _, row ->
@@ -313,7 +317,7 @@ private fun smallDetail(context: Context, snapshot: WidgetSnapshot, rows: List<A
     snapshot.isSignedOut -> context.getString(R.string.widget_sign_in)
     settings.mode == WidgetMode.Project && settings.projectId == null -> context.getString(R.string.widget_pick_project)
     rows.isEmpty() && !snapshot.hasLoaded && refreshing -> context.getString(R.string.widget_loading)
-    rows.isEmpty() && !snapshot.hasLoaded -> context.getString(R.string.widget_open_app)
+    rows.isEmpty() && !snapshot.hasLoaded -> OPEN_APP_NOTICE
     rows.isEmpty() -> emptyText(context, snapshot, settings.mode, oneLine = true)
     else -> smallDetail(rows, settings.mode)
 }

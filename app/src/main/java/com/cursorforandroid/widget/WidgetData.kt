@@ -53,6 +53,8 @@ data class WidgetSnapshot(
     val memberCounts: Map<String, Int> = emptyMap(),
     /** Extended mode is on: the only way the account says which chats are Projects (see `Capabilities.projects`). */
     val extendedMode: Boolean = false,
+    /** Settings › Cursor naming: the widgets say Cursor rather than Grok Build, as the app does. */
+    val cursorNaming: Boolean = false,
 ) {
     val isSignedOut: Boolean get() = session is SessionState.SignedOut
 
@@ -102,9 +104,12 @@ object WidgetData {
         combine(graph.prefs.listPreferences, graph.extendedMode.enabled, ::Pair),
         // The Git filter goes by the pull request states the app last read; the widget itself never asks GitHub.
         combine(graph.prefs.localAgentState, graph.pullRequests.states) { local, states -> local.copy(pullRequests = states) },
-        combine(graph.prefs.themeMode, graph.prefs.oledBlack, ::Pair),
+        combine(graph.prefs.themeMode, graph.prefs.oledBlack, graph.prefs.cursorNaming, ::Triple),
     ) { session, (list, roots, counts), (prefs, extended), local, appearance ->
-        WidgetSnapshot(session, list.hasLoaded, list.shownAgents, prefs, local, appearance.first, appearance.second, knownRoots = roots, memberCounts = counts, extendedMode = extended)
+        WidgetSnapshot(
+            session, list.hasLoaded, list.shownAgents, prefs, local, appearance.first, appearance.second,
+            knownRoots = roots, memberCounts = counts, extendedMode = extended, cursorNaming = appearance.third,
+        )
     }.distinctUntilChanged()
 
     suspend fun snapshot(graph: AppGraph): WidgetSnapshot = snapshots(graph).first()

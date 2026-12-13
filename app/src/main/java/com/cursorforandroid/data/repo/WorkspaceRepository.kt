@@ -1,5 +1,7 @@
 package com.cursorforandroid.data.repo
 
+import com.cursorforandroid.data.api.plainMessage
+import com.cursorforandroid.data.api.SOMETHING_WENT_WRONG
 import com.cursorforandroid.data.api.ConnectRpcException
 import com.cursorforandroid.data.api.DiffDetailsApi
 import com.cursorforandroid.data.api.WorkspaceFilesApi
@@ -158,7 +160,7 @@ class WorkspaceRepository(
                 }
             }
             is IOException -> VmRead.Failed(t.userMessage())
-            else -> VmRead.Failed(t.message ?: "Something went wrong.")
+            else -> VmRead.Failed(t.plainMessage() ?: SOMETHING_WENT_WRONG)
         }
 
         /** The method itself is gone, as opposed to this call refused. */

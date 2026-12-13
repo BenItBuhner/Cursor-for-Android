@@ -2,6 +2,13 @@ package com.cursorforandroid.ui.projects
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.pointer.pointerInput
@@ -53,6 +60,7 @@ import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.ModelChoice
 import com.cursorforandroid.domain.ProjectAppearance
 import com.cursorforandroid.domain.Repository
+import com.cursorforandroid.ui.components.fadingVerticalScroll
 import com.cursorforandroid.ui.components.CursorButton
 import com.cursorforandroid.ui.components.CursorIcons
 import com.cursorforandroid.ui.components.FlatIconButton
@@ -76,6 +84,8 @@ object NewProjectCopy {
     const val CREATING = "Creating…"
     const val CHOOSE_REPOSITORIES = "Choose repositories"
     const val EDIT_ICON = "Edit project icon"
+    const val MODELS_FAILED = "Couldn't load models."
+    const val RETRY = "Retry"
 }
 
 /** Test tags of the icon and colour dropdown. */
@@ -89,6 +99,10 @@ object IconColorTags {
 object NewProjectTags {
     const val DIALOG = "new-project-dialog"
     const val ICON_BUTTON = "new-project-icon"
+    const val RETRY_MODELS = "new-project-retry-models"
+    const val CREATE = "new-project-create"
+    /** The screen around the card, where a tap off it lands. */
+    const val SCRIM = "new-project-scrim"
 }
 
 /**
@@ -113,6 +127,7 @@ internal fun NewProjectDialog(
     modelsLoading: Boolean,
     modelsUnavailable: Boolean,
     onOpenModels: () -> Unit,
+    onRetryModels: () -> Unit = {},
 ) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
@@ -128,21 +143,39 @@ internal fun NewProjectDialog(
     val trimmed = name.trim()
     val ready = trimmed.isNotEmpty() && repos.isNotEmpty()
     val tone = colors.projectTone(colorId)
+    // Something typed or picked, which a stray tap off the card must not throw away: only Close or back does then.
+    val touched = name != initialName || repos.isNotEmpty() || icon != startIcon || colorId != startColor
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    val keyboardUp = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     Dialog(
         onDismissRequest = { if (!busy) onDismiss() },
         properties = DialogProperties(
             usePlatformDefaultWidth = false,
             dismissOnBackPress = !busy,
             dismissOnClickOutside = false,
+            decorFitsSystemWindows = false,
         ),
     ) {
         // The dialog's window is the screen and the card sits at its centre, so the icon's dropdown has the room below
-        // it that a menu has anywhere else; a tap off the card closes the dialog, as a tap outside a dialog does.
+        // it that a menu has anywhere else. A tap off the card puts the keyboard away when it is up, and closes the
+        // dialog only while nothing has been entered; the card rides above the keyboard and scrolls when it is short.
         var card by remember { mutableStateOf(Rect.Zero) }
         Box(
             Modifier
                 .fillMaxSize()
-                .pointerInput(busy) { detectTapGestures { if (!busy && !card.contains(it)) onDismiss() } },
+                .systemBarsPadding()
+                .imePadding()
+                .testTag(NewProjectTags.SCRIM)
+                .pointerInput(busy, touched, keyboardUp) {
+                    detectTapGestures {
+                        if (busy || card.contains(it)) return@detectTapGestures
+                        when {
+                            keyboardUp -> { focus.clearFocus(); keyboard?.hide() }
+                            !touched -> onDismiss()
+                        }
+                    }
+                },
             contentAlignment = Alignment.Center,
         ) {
             Column(
@@ -152,6 +185,7 @@ internal fun NewProjectDialog(
                     .fillMaxWidth()
                     .onGloballyPositioned { card = it.boundsInRoot() }
                     .cursorSurface(colors.elevated, colors.strokeSubtle, DialogShape)
+                    .fadingVerticalScroll(rememberScrollState())
                     .testTag(NewProjectTags.DIALOG),
             ) {
                 Row(Modifier.fillMaxWidth().padding(start = Gutter, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -199,7 +233,19 @@ internal fun NewProjectDialog(
                     Trigger(label, placeholder = false, onClick = onOpenModels, modifier = Modifier.testTag("project-model"))
                 }
                 if (modelsUnavailable && model == null) {
-                    Text("Couldn't load models. Close and try again.", style = type.small, color = colors.red, modifier = Modifier.padding(horizontal = Gutter, vertical = 4.dp))
+                    Row(Modifier.fillMaxWidth().padding(start = Gutter, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            NewProjectCopy.MODELS_FAILED,
+                            style = type.small,
+                            color = colors.red,
+                            modifier = Modifier.weight(1f),
+                        )
+                        CursorButton(
+                            NewProjectCopy.RETRY,
+                            onClick = onRetryModels,
+                            modifier = Modifier.testTag(NewProjectTags.RETRY_MODELS),
+                        )
+                    }
                 }
                 error?.let {
                     Text(
@@ -224,6 +270,7 @@ internal fun NewProjectDialog(
                             onClick = { onConfirm(ProjectEditorResult(name, look, repos, model)) },
                             enabled = ready,
                             primary = true,
+                            modifier = Modifier.testTag(NewProjectTags.CREATE),
                         )
                     }
                 }

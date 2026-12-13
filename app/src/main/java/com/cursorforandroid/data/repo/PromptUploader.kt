@@ -6,6 +6,8 @@ import com.cursorforandroid.data.api.PromptUploadApi
 import com.cursorforandroid.data.api.PromptUploadCompletion
 import com.cursorforandroid.data.api.UploadedFile
 import com.cursorforandroid.data.api.await
+import com.cursorforandroid.data.api.plainMessage
+import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.PromptFile
 import com.cursorforandroid.domain.UploadRef
@@ -90,9 +92,10 @@ class PromptUploader(
                 progress(total, total)
                 return UploadedFile(file.name, mimeType, uploadId = null, data = file.bytes)
             }
-            throw PromptUploadException(file.name, "Couldn't upload ${file.name}: ${e.message}", e)
+            val reason = e.plainMessage()?.trimEnd('.') ?: "the server refused it"
+            throw PromptUploadException(file.name, "Couldn't upload ${file.name}: $reason.", e)
         } catch (e: IOException) {
-            throw PromptUploadException(file.name, "Couldn't upload ${file.name}: ${e.message ?: "the connection failed"}", e)
+            throw PromptUploadException(file.name, "Couldn't upload ${file.name}: ${e.userMessage().trimEnd('.')}.", e)
         }
         if (presigned.parts.isEmpty()) {
             abortQuietly(presigned)
@@ -120,7 +123,7 @@ class PromptUploader(
             throw e
         } catch (e: IOException) {
             abortQuietly(presigned)
-            throw PromptUploadException(file.name, "Couldn't upload ${file.name}: ${e.message ?: "the connection failed"}", e)
+            throw PromptUploadException(file.name, "Couldn't upload ${file.name}: ${e.userMessage().trimEnd('.')}.", e)
         }
         return UploadedFile(file.name, mimeType, uploadId = presigned.uploadId, s3UploadId = presigned.s3UploadId)
     }

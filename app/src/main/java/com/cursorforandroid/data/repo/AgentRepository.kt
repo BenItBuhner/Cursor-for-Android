@@ -31,6 +31,7 @@ import com.cursorforandroid.data.local.CachedRecord
 import com.cursorforandroid.data.local.AttachmentStore
 import com.cursorforandroid.data.local.PreferencesStore
 import com.cursorforandroid.data.local.PromptKey
+import com.cursorforandroid.data.runCatchingCancellable
 import com.cursorforandroid.domain.AccountModel
 import com.cursorforandroid.domain.Agent
 import com.cursorforandroid.domain.AgentLifecycle
@@ -898,7 +899,7 @@ class AgentRepository(
                 val gone = (failure as? CursorApiException)?.httpCode == 404
                 // The public API's refusal is not the last word while the account still has the record: the row
                 // stands in from the record (its name, look and archive flag), as a pinned chat's does.
-                val asked = runCatching { recordById(id) }
+                val asked = runCatchingCancellable { recordById(id) }
                 val record = asked.getOrNull()
                 val accountAnswered = asked.isSuccess && !session.isDemo && capabilities().accountSession
                 when {
@@ -1368,7 +1369,11 @@ class AgentRepository(
         try {
             coroutineScope {
                 // The legacy list enriches the rows and never gates them: its page is read alongside, best effort.
-                val legacyPage = async { legacy?.let { runCatching { api.listAgentsV0(limit = PAGE_SIZE, cursor = it) }.getOrNull() } }
+                val legacyPage = async {
+                    legacy?.let { cursor ->
+                        runCatchingCancellable { api.listAgentsV0(limit = PAGE_SIZE, cursor = cursor) }.getOrNull()
+                    }
+                }
                 val page = pending.track("list page (older)") { api.listAgents(limit = PAGE_SIZE, cursor = cursor, includeArchived = true) }
                 val enrichment = legacyPage.await()
                 val more = page.nextCursor?.isNotBlank() == true
@@ -1795,7 +1800,7 @@ class AgentRepository(
                     pinnedUnresolved.remove(id)
                     return@byId
                 }
-                val record = runCatching { recordById(id) }.getOrNull()
+                val record = runCatchingCancellable { recordById(id) }.getOrNull()
                 if (record != null && generation.get() == startedIn) {
                     upsert(record.toStandIn(), startedIn)
                     pinnedUnresolved.remove(id)
@@ -2208,14 +2213,14 @@ class AgentRepository(
         val run: RunDto? = if (knownRun != null && (dto.latestRunId == null || dto.latestRunId == knownRun.id)) {
             knownRun
         } else {
-            dto.latestRunId?.let { runId -> runCatching { runById(id, runId, api) }.getOrNull() }
+            dto.latestRunId?.let { runId -> runCatchingCancellable { runById(id, runId, api) }.getOrNull() }
         }
         // Extended mode: the row lands with its account record, as every row of the desktop's list does, so it is
         // published placed rather than published bare and moved once the record has been read — unless the account
         // service is refusing or not answering (see [materializeRecords]): then the row lands bare and is placed
         // once the account answers again, rather than waiting on it.
         val askRecord = agent(id)?.record == null && !session.isDemo && capabilities().accountSession && !accountListUnread && !accountPaused()
-        val record = if (askRecord) runCatching { recordById(id) }.getOrNull() else null
+        val record = if (askRecord) runCatchingCancellable { recordById(id) }.getOrNull() else null
         // Merged into the row as it is at publication, under the lock a cancel patches under, and with the run as
         // this device knows it (see [known]): a Stop that landed while the record was on its way — the read a chat's
         // load launched before it — is not undone by a record that predates it. A record whose latest run began
@@ -2625,7 +2630,9 @@ class AgentRepository(
     /** The agent an earlier attempt created under the client-minted [id], with its latest run when that can be read. */
     private suspend fun adopt(api: CursorApi, id: String): Pair<AgentDto, RunDto?> {
         val existing = api.getAgent(id)
-        return existing to existing.latestRunId?.let { runId -> runCatching { api.getRun(existing.id, runId) }.getOrNull() }
+        return existing to existing.latestRunId?.let { runId ->
+            runCatchingCancellable { api.getRun(existing.id, runId) }.getOrNull()
+        }
     }
 
     /**
@@ -2646,7 +2653,11 @@ class AgentRepository(
             } catch (t: Throwable) {
                 if (t.toCursorError()?.httpCode == 404) null else return null
             }
-            if (found != null) return found to found.latestRunId?.let { runId -> runCatching { api.getRun(found.id, runId) }.getOrNull() }
+            if (found != null) {
+                return found to found.latestRunId?.let { runId ->
+                    runCatchingCancellable { api.getRun(found.id, runId) }.getOrNull()
+                }
+            }
         }
         return null
     }
@@ -2903,6 +2914,19 @@ class AgentRepository(
         }
         if (!wrote) throw lastError ?: IllegalStateException(if (archived) "Couldn't archive this chat." else "Couldn't unarchive this chat.")
         patch(agentId, startedIn) { it.copy(lifecycle = if (archived) AgentLifecycle.ARCHIVED else AgentLifecycle.IDLE) }
+    }
+
+    /**
+     * Forks the chat the way the Agents Window does (`ForkBackgroundComposer`, conversation mode): a new chat that
+     * carries this one's conversation. Extended mode only; the public API has no fork. The new chat's row is read
+     * before this returns, so it can be opened at once. Returns the new chat's id.
+     */
+    suspend fun fork(agentId: String): Result<String> = runCatching {
+        if (session.isDemo || !capabilities().accountLifecycle) throw IllegalStateException(FORK_NEEDS_EXTENDED_MODE)
+        val api = account ?: throw IllegalStateException("Can't fork this chat from here.")
+        val forked = api.fork(agentId)
+        loadDetail(forked)
+        forked
     }
 
     /**
@@ -3206,11 +3230,24 @@ class AgentRepository(
     /** The stamp on [agentId], for the diagnostics; null when the row is placed by its record alone. */
     fun placementOf(agentId: String): Pair<AgentParent?, LineageSignal>? = placements[agentId]?.let { it.parent to it.signal }
 
-    suspend fun delete(agentId: String): Result<Unit> = runCatching {
+    suspend fun delete(agentId: String): Result<Unit> {
         val startedIn = token()
-        session.current.api.delete(agentId)
+        // The row leaves the list at once, so the tap is answered while the server is asked; a delete that was
+        // refused or never went out puts it back.
+        val removed = _state.value.agent(agentId)
         publish(null, startedIn) { s -> s.copy(agents = s.agents.filterNot { it.id == agentId }) }
-        attachments.delete(agentId)
+        val result = try {
+            runCatchingCancellable {
+                session.current.api.delete(agentId)
+                attachments.delete(agentId)
+                Unit
+            }
+        } catch (e: CancellationException) {
+            removed?.let { upsert(it, startedIn) }
+            throw e
+        }
+        result.onFailure { removed?.let { upsert(it, startedIn) } }
+        return result
     }
 
     /** [startedIn] is the account the caller's operation started under; a reset since then drops the row. */
@@ -3336,5 +3373,6 @@ class AgentRepository(
         private const val MAX_NAME_LENGTH = 100
         /** Why [rename] refuses with Extended mode off; the screens hide the action, this is for whatever still asks. */
         const val RENAME_NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to rename chats."
+        const val FORK_NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to fork chats."
     }
 }

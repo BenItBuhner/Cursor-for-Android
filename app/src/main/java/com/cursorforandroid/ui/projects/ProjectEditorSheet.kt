@@ -300,6 +300,7 @@ fun ProjectEditorSheet(
             modelsLoading = modelsLoading,
             modelsUnavailable = modelsUnavailable,
             onOpenModels = { modelSheetOpen = true },
+            onRetryModels = onRefreshModels,
         )
     } else CursorSheet(onDismiss = onDismiss) { dismiss ->
         SheetHeader(if (creating) "New Project" else "Edit Project")

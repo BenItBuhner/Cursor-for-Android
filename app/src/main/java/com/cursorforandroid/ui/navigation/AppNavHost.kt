@@ -498,6 +498,8 @@ private fun AppShell(
             spotlightedId = spotlightedId,
             onToggleRead = { row -> if (row.isUnread) agentsViewModel.markRead(row.agent) else agentsViewModel.markUnread(row.agent) },
             onDelete = { row -> agentsViewModel.delete(row.agent.id) },
+            onFork = if (extendedMode && !isDemo) ({ row -> agentsViewModel.fork(row.agent.id) }) else null,
+            onArchivePrior = { row -> agentsViewModel.archivePrior(row) },
         )
     }
     val destination = when (topScreen) {
@@ -753,6 +755,12 @@ private fun AppShell(
 
     val shellSnackbar = remember { SnackbarHostState() }
     LaunchedEffect(agentsViewModel) { agentsViewModel.notices.collect { shellSnackbar.showSnackbar(it) } }
+    // A fork opens as soon as its row is in, as the Agents Window selects the chat it made.
+    LaunchedEffect(agentsViewModel) { agentsViewModel.forked.collect { id -> switchToAgent(id) } }
+    // The chat on screen was deleted (from the sidebar beside it, or the drawer over it): back to New Chat.
+    LaunchedEffect(agentsViewModel) {
+        agentsViewModel.deleted.collect { id -> if (stack.top.screen == Screen.Agent(id)) navigateTop(Screen.Home) }
+    }
 
     val shareOffer by graph.share.offer.collectAsStateWithLifecycle()
     val shareLoading by graph.share.loading.collectAsStateWithLifecycle()

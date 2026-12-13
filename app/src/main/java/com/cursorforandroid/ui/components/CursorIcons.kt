@@ -114,6 +114,17 @@ object CursorIcons {
         }
     }
 
+    /** Lucide's git-fork: the Agents Window's Fork. */
+    val GitFork: ImageVector by lazy {
+        icon("GitFork") {
+            circle(12f, 18f, 3f)
+            circle(6f, 6f, 3f)
+            circle(18f, 6f, 3f)
+            path("M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9")
+            path("M12 12v3")
+        }
+    }
+
     val GitPullRequest: ImageVector by lazy {
         icon("GitPullRequest") {
             circle(18f, 18f, 3f)

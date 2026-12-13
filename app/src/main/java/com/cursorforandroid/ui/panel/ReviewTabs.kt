@@ -1,5 +1,10 @@
 package com.cursorforandroid.ui.panel
 
+import androidx.compose.ui.unit.Dp
+import com.cursorforandroid.ui.components.CursorMenuItem
+import com.cursorforandroid.ui.components.CursorMenu
+import com.cursorforandroid.domain.ScmHost
+import com.cursorforandroid.domain.MergeMethod
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -457,7 +462,12 @@ internal fun PullRequestTab(state: PanelState, actions: PanelActions, modifier: 
         }
         val pr = state.pullRequest
         if (pr is RemoteLoad.Loaded) {
-            PullRequestPaneView(pr.value, actions, canAct = state.capabilities.scmPullRequests && !state.isDemo)
+            PullRequestPaneView(
+                pr.value,
+                actions,
+                canAct = state.capabilities.scmPullRequests && !state.isDemo,
+                mergeMethod = state.mergeMethod,
+            )
             return@Column
         }
         Column(Modifier.fillMaxSize().fadingVerticalScroll().padding(top = 10.dp).testTag(PanelBodyTag)) {
@@ -476,7 +486,7 @@ internal fun PullRequestTab(state: PanelState, actions: PanelActions, modifier: 
 }
 
 @Composable
-private fun PullRequestPaneView(view: PullRequestView, actions: PanelActions, canAct: Boolean) {
+private fun PullRequestPaneView(view: PullRequestView, actions: PanelActions, canAct: Boolean, mergeMethod: MergeMethod) {
     var paneName by rememberSaveable { mutableStateOf(PullRequestPane.Description.name) }
     val pane = PullRequestPane.valueOf(paneName)
     val expanded = rememberExpandedFiles()
@@ -503,7 +513,7 @@ private fun PullRequestPaneView(view: PullRequestView, actions: PanelActions, ca
             }
             if (view.missing.isNotEmpty()) item(key = "pr-missing") { PanelNote("Could not read the ${view.missing.sorted().joinToString(", ")} from ${view.details.host.label}.") }
         }
-        PullRequestFooter(view, actions, canAct)
+        PullRequestFooter(view, actions, canAct, mergeMethod)
     }
 }
 
@@ -687,7 +697,7 @@ private fun LazyListScope.reviewsPane(view: PullRequestView) {
 
 /** The pinned bar: the primary button across, Open in browser and Refresh beside it. */
 @Composable
-private fun PullRequestFooter(view: PullRequestView, actions: PanelActions, canAct: Boolean) {
+private fun PullRequestFooter(view: PullRequestView, actions: PanelActions, canAct: Boolean, mergeMethod: MergeMethod) {
     val colors = CursorTheme.colors
     val details = view.details
     val action = PullRequestAction.of(details.state, details.mergeableState, checksPending = view.checksSummary.pending > 0).takeIf { canAct }
@@ -695,13 +705,88 @@ private fun PullRequestFooter(view: PullRequestView, actions: PanelActions, canA
         HairlineDivider()
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             if (action != null) {
-                CursorButton(action.label, { actions.pullRequestAction(action) }, primary = true, icon = CursorIcons.GitPullRequest, height = 36.dp, modifier = Modifier.weight(1f).testTag("pull-request-action"))
+                PullRequestPrimaryButton(
+                    action,
+                    details.host,
+                    mergeMethod,
+                    actions,
+                    height = 36.dp,
+                    modifier = Modifier.weight(1f),
+                    fill = true,
+                )
                 Spacer(Modifier.width(6.dp))
                 FlatIconButton(CursorIcons.ExternalLink, "Open in browser", onClick = { actions.openUrl(details.url) }, size = 36.dp, iconSize = 15.dp, tint = colors.iconSecondary)
             } else {
                 CursorButton("Open on ${details.host.label}", { actions.openUrl(details.url) }, icon = CursorIcons.ExternalLink, height = 36.dp, modifier = Modifier.weight(1f))
             }
             FlatIconButton(CursorIcons.Refresh, "Refresh", onClick = { actions.loadPullRequest(force = true) }, size = 36.dp, iconSize = 15.dp, tint = colors.iconSecondary)
+        }
+    }
+}
+
+/**
+ * The pull request's primary button. On GitHub a merge says its method ("Squash & merge"), and the chevron beside it
+ * opens the methods, as the desktop's split button does; the pick is kept for every chat. Merge when ready keeps its
+ * own words and merges by the method picked once the checks pass. With [fill] the button takes the row's width (the
+ * PR tab's foot) rather than its own.
+ */
+@Composable
+internal fun PullRequestPrimaryButton(
+    action: PullRequestAction,
+    host: ScmHost,
+    method: MergeMethod,
+    actions: PanelActions,
+    height: Dp,
+    modifier: Modifier = Modifier,
+    fill: Boolean = false,
+) {
+    val picksMethod = action.merges && host == ScmHost.GitHub
+    val label = if (picksMethod && action == PullRequestAction.Merge) method.label else action.label
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        CursorButton(
+            label,
+            { actions.pullRequestAction(action) },
+            primary = true,
+            icon = CursorIcons.GitPullRequest,
+            height = height,
+            modifier = (if (fill) Modifier.weight(1f) else Modifier).testTag("pull-request-action"),
+        )
+        if (picksMethod) {
+            var open by remember { mutableStateOf(false) }
+            Box {
+                FlatIconButton(
+                    CursorIcons.ChevronDown,
+                    "Merge method",
+                    onClick = { open = true },
+                    size = height,
+                    iconSize = 15.dp,
+                    modifier = Modifier.testTag("pull-request-merge-method"),
+                )
+                CursorMenu(expanded = open, onDismissRequest = { open = false }) {
+                    MergeMethod.entries.forEach { option ->
+                        CursorMenuItem(
+                            if (action == PullRequestAction.MergeWhenReady) option.autoLabel else option.label,
+                            icon = null,
+                            trailing = if (option == method) {
+                                {
+                                    Icon(
+                                        CursorIcons.Check,
+                                        null,
+                                        tint = CursorTheme.colors.iconSecondary,
+                                        modifier = Modifier.size(14.dp),
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                            modifier = Modifier.testTag("merge-method-${option.wire}"),
+                        ) {
+                            open = false
+                            actions.setMergeMethod(option)
+                        }
+                    }
+                }
+            }
         }
     }
 }
