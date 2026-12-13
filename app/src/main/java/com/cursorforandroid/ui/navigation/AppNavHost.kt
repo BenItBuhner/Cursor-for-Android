@@ -753,6 +753,10 @@ private fun AppShell(
 
     val shellSnackbar = remember { SnackbarHostState() }
     LaunchedEffect(agentsViewModel) { agentsViewModel.notices.collect { shellSnackbar.showSnackbar(it) } }
+    // The chat on screen was deleted (from the sidebar beside it, or the drawer over it): back to New Chat.
+    LaunchedEffect(agentsViewModel) {
+        agentsViewModel.deleted.collect { id -> if (stack.top.screen == Screen.Agent(id)) navigateTop(Screen.Home) }
+    }
 
     val shareOffer by graph.share.offer.collectAsStateWithLifecycle()
     val shareLoading by graph.share.loading.collectAsStateWithLifecycle()

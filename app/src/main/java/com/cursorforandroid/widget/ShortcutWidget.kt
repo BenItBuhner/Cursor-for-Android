@@ -1,5 +1,6 @@
 package com.cursorforandroid.widget
 
+import com.cursorforandroid.domain.Brand
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.collectAsState
@@ -78,6 +79,8 @@ abstract class ShortcutWidget(private val previewVariant: ShortcutVariant) : Gla
         val graph = context.appGraph
         val appearance = combine(graph.prefs.themeMode, graph.prefs.oledBlack, ::Pair)
         val initial = appearance.first()
+        // A render often runs in a process no activity has started, where the name has not been read yet.
+        Brand.cursorNaming = graph.prefs.cursorNaming.first()
         // A theme change while the app is alive reaches this widget the way it reaches the Chats one.
         WidgetSync.follow(context, graph)
         provideContent {

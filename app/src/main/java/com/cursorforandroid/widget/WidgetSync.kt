@@ -178,7 +178,7 @@ object WidgetSync {
                 val current = snapshots.first()
                 if (current == rendered) return@collect
                 // The shortcut widgets draw nothing of the list; the theme changing is the one thing that is news to them.
-                val themeChanged = rendered?.let { it.theme != current.theme || it.oledBlack != current.oledBlack } ?: true
+                val themeChanged = rendered?.let { it.theme != current.theme || it.oledBlack != current.oledBlack || it.cursorNaming != current.cursorNaming } ?: true
                 rendered = current
                 // A render in progress is finished even if the follower is stopped meanwhile; the next change starts another.
                 withContext(NonCancellable) {

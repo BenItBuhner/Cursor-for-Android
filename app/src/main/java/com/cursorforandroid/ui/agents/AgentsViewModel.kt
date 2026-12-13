@@ -301,6 +301,10 @@ class AgentsViewModel(
     private val _notices = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val notices: SharedFlow<String> = _notices.asSharedFlow()
 
+    /** Chats the server has deleted from this list, for the shell to leave one that is open. */
+    private val _deleted = MutableSharedFlow<String>(extraBufferCapacity = 4)
+    val deleted: SharedFlow<String> = _deleted.asSharedFlow()
+
     /** Consecutive polls whose fetch could not reach the server; a success or a refresh by hand clears it. */
     @Volatile private var pollFailures = 0
 
@@ -634,6 +638,9 @@ class AgentsViewModel(
      */
     fun delete(agentId: String) = viewModelScope.launch {
         if (report(graph.agents.delete(agentId))) {
+            // A call with the chat has nothing left to talk to.
+            if (graph.voiceCalls.line.value?.agentId == agentId) graph.voiceCalls.end()
+            _deleted.tryEmit(agentId)
             graph.conversations.forget(agentId)
             graph.presenters.forget(agentId)
             _notices.tryEmit(DELETED_NOTICE)
