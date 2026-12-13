@@ -72,7 +72,7 @@ import java.io.File
 
 /**
  * A coordinator's update pointing into the Project's Agent Store (see [CoordinatorFixtures], `store_paths_message.json`:
- * the image line Bennett quoted, the coordinator's own link and code-span shapes, a recording). In Extended mode the
+ * the image line Alex quoted, the coordinator's own link and code-span shapes, a recording). In Extended mode the
  * picture is fetched through the account's presigned read and drawn inline, the documents are links, the recording a
  * player; without the account each is a card that opens the Project on cursor.com — where "Image isn't available"
  * used to be. Written to `screenshots/` beside the walkthrough and compared pixel for pixel in CI.
@@ -109,7 +109,7 @@ class StoreMediaScreenshotTest {
         captureScreenRoboImage(File(outDir, "$name.png").path, RoborazziOptions())
     }
 
-    /** The turn: Bennett's report, the coordinator's update carrying the store references, the run's footer. */
+    /** The turn: Alex's report, the coordinator's update carrying the store references, the run's footer. */
     private fun turn(): List<TranscriptRow> {
         val items: List<TimelineItem> = listOf(
             UserMessage("u1", "Where are the landscape frames and the spec for the tabbed panel?", timestampMillis = 1_789_350_000_000L),

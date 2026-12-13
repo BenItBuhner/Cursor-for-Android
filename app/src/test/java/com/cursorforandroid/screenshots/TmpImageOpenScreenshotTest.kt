@@ -59,7 +59,7 @@ import java.io.File
 import java.io.IOException
 
 /**
- * A picture the agent read in `/tmp`, tapped in a chat (Bennett's 2026-09-22 frames): the media viewer on the
+ * A picture the agent read in `/tmp`, tapped in a chat (Alex's 2026-09-22 frames): the media viewer on the
  * picture the read carried; and, when only the agent's machine holds it, what stops the read in the app's compact
  * notice with the request refused — the machine asleep with Wake and Retry, and the `not_found` that v0.3.70 showed
  * full screen as "Cursor changed a private endpoint", named as the missing file it is. Written to `screenshots/`

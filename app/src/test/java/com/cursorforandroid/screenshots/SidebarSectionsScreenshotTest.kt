@@ -116,7 +116,7 @@ class SidebarSectionsScreenshotTest {
             listOf(
                 row(agent("cli", "Cli exploration", 19, branch = "cursor/cli")),
                 row(agent("codex", "Checkout-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
-                row(agent("revenue", "Revenue Scaling Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread),
+                row(agent("revenue", "Billing Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread),
             ),
         ),
         AgentSection(
@@ -134,7 +134,7 @@ class SidebarSectionsScreenshotTest {
             Scene {
                 Sidebar(
                     state = AgentListUiState(sections = sections, hasLoaded = true, prefs = ListPreferences(), collapsedSections = collapsed, nowMillis = NOW),
-                    user = CursorUser("key", "dana@example.com", "Bennett", "Buhner", 1),
+                    user = CursorUser("key", "dana@example.com", "Alex", "Buhner", 1),
                     isDemo = false,
                     selectedAgentId = null,
                     selectedDestination = null,

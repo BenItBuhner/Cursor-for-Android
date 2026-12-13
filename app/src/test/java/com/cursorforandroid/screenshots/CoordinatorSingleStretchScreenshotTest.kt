@@ -53,7 +53,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Bennett's coordinator chat as v0.3.21 lost it (internal/reference/coordinator-0.3.21-missing-updates.jpg), read
+ * Alex's coordinator chat as v0.3.21 lost it (internal/reference/coordinator-0.3.21-missing-updates.jpg), read
  * from the account's record through the app's own parser (see [CoordinatorFixtures], `record_coordinator_pages.json`):
  * his message, the coordinator's update — recorded whole, in streamed pieces, streamed back — as the message it is,
  * and everything between two messages as one stretch: "Worked 29m 48s · 148 events", the wall behind one line

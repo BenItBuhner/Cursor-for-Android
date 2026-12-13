@@ -55,7 +55,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Bennett's v0.3.39 coordinator, whose turn an infrastructure error cut off mid-tool-call ("Tool result not found")
+ * Alex's v0.3.39 coordinator, whose turn an infrastructure error cut off mid-tool-call ("Tool result not found")
  * and whose run the server recorded as failed (`record_error_continued.json`, read through the app's own parser):
  * first as the chat stood right after — the failure one compact line of its own under the turn's stretch, the
  * server's reason and the time on it, the chat's state — then as it stands once the conversation went on: the same

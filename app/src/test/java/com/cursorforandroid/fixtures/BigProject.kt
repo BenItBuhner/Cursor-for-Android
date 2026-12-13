@@ -12,7 +12,7 @@ import java.time.Instant
 import kotlin.random.Random
 
 /**
- * Bennett's 2026-09-23 frame (`internal/reference/big-project-beta-2026-09-23-0028/full.png`): a long-running Project
+ * Alex's 2026-09-23 frame (`internal/reference/big-project-beta-2026-09-23-0028/full.png`): a long-running Project
  * whose transcript showed "Older messages" and one "10 events" stretch, nothing else. Two thousand turns over two
  * days — a prompt of the user's every fifty, every other turn a worker's report, a subscribed pull request's change,
  * or a goal's continuation — most of which the coordinator answered without a word to the user: its notes read and
@@ -26,7 +26,7 @@ import kotlin.random.Random
  */
 object BigProject {
     const val AGENT_ID = "bc-big-coordinator-000000000000000000000001"
-    const val AGENT_NAME = "Polymarket Bot"
+    const val AGENT_NAME = "Checkout Bot"
     const val TURNS = 2_000
     /** Every [USER_EVERY]th turn is the user's, from the first. */
     const val USER_EVERY = 50
@@ -86,7 +86,7 @@ object BigProject {
                 prompt = userPrompt(i / USER_EVERY)
                 message = messageText(messages++)
                 calls += Call(i - 1, 1, "SendMessage", sendMessageArgs(message), sent("msg_big_$i"))
-                calls += Call(i - 1, 2, "send_to_agent", toAgent(worker, "Bennett's word: ${prompt.take(60)}"), delivered(worker))
+                calls += Call(i - 1, 2, "send_to_agent", toAgent(worker, "Alex's word: ${prompt.take(60)}"), delivered(worker))
             } else {
                 prompt = when {
                     i % 11 == 0 -> github(i, startedAt)
@@ -143,7 +143,7 @@ object BigProject {
     }
 
     /**
-     * One of the Project's workers' own chat (one of [WORKERS]), the kind Bennett opened on 2026-09-23 when the notice
+     * One of the Project's workers' own chat (one of [WORKERS]), the kind Alex opened on 2026-09-23 when the notice
      * read "HTTP 502": [turns] turns, each the coordinator's word as its prompt — an ordinary prompt, not Project
      * mode, for the worker is not a coordinator — a read of the notes, an edit, and the worker's reply.
      */
@@ -227,7 +227,7 @@ object BigProject {
 
     private val REMARKS = listOf(
         "Noted; the scanner carries on with the order book.",
-        "Filed under research; nothing for Bennett in this one.",
+        "Filed under research; nothing for Alex in this one.",
         "Notes updated; the next worker starts on the fee table.",
     )
 

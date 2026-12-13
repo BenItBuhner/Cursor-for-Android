@@ -53,7 +53,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Bennett's 2026-09-23 frame, the fixture's way (see [BigProject]): a Project of two thousand turns, the newest
+ * Alex's 2026-09-23 frame, the fixture's way (see [BigProject]): a Project of two thousand turns, the newest
  * fourteen silent worker reports, its run list served oldest first, opened under the Beta transcript engine through
  * the real pipeline on the fault harness. The screen opens on its newest rows with "Older messages" above them: each
  * report's stretch and the worker the coordinator queued work for after it, a subagent row as the desktop draws

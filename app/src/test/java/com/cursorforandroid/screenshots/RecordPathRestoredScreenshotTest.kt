@@ -63,7 +63,7 @@ import java.io.File
 /**
  * The same Project chat twice, on the newest turns of the 240-turn fixture (see [LongProject]):
  *
- *  - before: what Bennett's phone showed on 2026-09-20 once Cursor had removed `FetchBackgroundComposer` — the
+ *  - before: what Alex's phone showed on 2026-09-20 once Cursor had removed `FetchBackgroundComposer` — the
  *    documented path standing in: his prompts and the coordinator's notes from `/v0`, the turns whose logs the
  *    server had let go named as expired, the coordinator's messages to him gone with those logs, and over the
  *    composer the record's refusal in the server's words;
@@ -84,7 +84,7 @@ class RecordPathRestoredScreenshotTest {
     private val outDir = File(System.getProperty("user.dir"), "../screenshots").normalize()
     private val firstAt = 1_800_000_000_000L - LongProject.TURNS * LongProject.TURN_SPACING_MS
     private val turns = LongProject.turns(firstAt)
-    /** The newest turns the frame is cut to: from the last of Bennett's own turns (every sixteenth is his) to the live one. */
+    /** The newest turns the frame is cut to: from the last of Alex's own turns (every sixteenth is his) to the live one. */
     private val newest = turns.drop(turns.indexOfLast { it.isUser })
 
     @Before
@@ -175,7 +175,7 @@ class RecordPathRestoredScreenshotTest {
         val rows = rowsBefore()
         // No coordinator message survives the logs' expiry on the documented path; the expired rows say why.
         assertThat(rows.filterIsInstance<TranscriptRow.Message>()).isEmpty()
-        // Bennett's phone, 2026-09-21: the server's words, and under them what was asked, byte for byte.
+        // Alex's phone, 2026-09-21: the server's words, and under them what was asked, byte for byte.
         val fallback = RecordFallback("getLatestAgentConversationState has been removed", sinceMillis = AppClock.now(), readMillis = 133L, retryAfterMillis = null, path = "/aiserver.v1.BackgroundComposerService/GetLatestAgentConversationState", httpCode = 404, code = "unimplemented")
         show(fallback) { rows.takeLast(7).forEach { TranscriptRowView(it) } }
         compose.waitUntil(10_000) { compose.onAllNodesWithText(TimelineBuilder.EXPIRED_TITLE).fetchSemanticsNodes().isNotEmpty() }

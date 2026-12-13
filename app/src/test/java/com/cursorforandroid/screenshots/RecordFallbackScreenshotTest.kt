@@ -59,7 +59,7 @@ import java.io.File
  * The account's record refused and the documented endpoints standing in, said as such (see
  * `ConversationState.recordFallback`): the newest runs of the 240-turn Project bare, and over the composer a card
  * naming the refusal in the server's words and what is on screen because of it, with Retry and the diagnostics as
- * buttons inside it and an X in its corner — what Bennett's 2026-09-20 frames showed without a word, then as bare
+ * buttons inside it and an X in its corner — what Alex's 2026-09-20 frames showed without a word, then as bare
  * lines over the box, then as a card with no way to put it away; and the same screen with the X tapped. Written to
  * `screenshots/` and compared pixel for pixel in CI.
  */
@@ -154,7 +154,7 @@ class RecordFallbackScreenshotTest {
 
     /**
      * The X tapped: the card is gone, the dock is the composer alone under the transcript, and nothing else moved —
-     * the screen real estate Bennett's 2026-09-20 frame asked for back.
+     * the screen real estate Alex's 2026-09-20 frame asked for back.
      */
     @Test
     fun recordFallbackDismissed() {

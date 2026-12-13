@@ -656,13 +656,13 @@ class AppScreenshotTest {
         enterDemo(graph)
         waitForSidebarSections()
         capture("09_tablet_home")
-        compose.onAllNodesWithText("Revenue Scaling Pipeline Research").onFirst().performClick()
+        compose.onAllNodesWithText("Billing Pipeline Research").onFirst().performClick()
         waitForText("Worked", 30_000)
         // The finished run's thinking / tool / subagent trace is replayed from its retained stream a beat after the
         // transcript; capture once it has been spliced in — the frame's word, not the state's: the state can hold the
         // group a frame before the transcript draws it, and a trace still loading shows its row meanwhile (the frame
         // used to be taken between the two, one run in three).
-        val revenueId = graph.agents.state.value.agents.first { it.name == "Revenue Scaling Pipeline Research" }.id
+        val revenueId = graph.agents.state.value.agents.first { it.name == "Billing Pipeline Research" }.id
         compose.waitUntil(30_000) {
             val state = graph.conversations.state(revenueId).value
             state.items.any { it is ActivityGroup } && state.traceStatus.pending == 0 &&

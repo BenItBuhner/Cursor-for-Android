@@ -119,7 +119,7 @@ class RefreshIndicatorScreenshotTest {
                     Box(Modifier.fillMaxSize()) {
                         Sidebar(
                             state = AgentListUiState(sections = sections, hasLoaded = true, prefs = ListPreferences(), nowMillis = NOW, isRefreshing = refreshing),
-                            user = CursorUser("key", "dana@example.com", "Bennett", "Buhner", 1),
+                            user = CursorUser("key", "dana@example.com", "Alex", "Buhner", 1),
                             isDemo = false,
                             selectedAgentId = "cli",
                             selectedDestination = null,

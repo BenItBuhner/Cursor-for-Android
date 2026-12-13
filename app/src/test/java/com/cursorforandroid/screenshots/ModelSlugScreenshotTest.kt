@@ -50,7 +50,7 @@ import java.util.Locale
 import java.util.TimeZone
 
 /**
- * Bennett's frame (v0.3.78): a Project worker whose coordinator started it on `claude-opus-5-5-max-fast`. The chip
+ * Alex's frame (v0.3.78): a Project worker whose coordinator started it on `claude-opus-5-5-max-fast`. The chip
  * read the slug; it reads the catalogue's name now (`197`), and the picker opens on Claude Opus 5.5 with Effort on Max
  * and Fast on (`198`), as a hand pick leaves it. Driven through the real screen over a catalogue shaped like the live
  * one ([LiveModelCatalog]). Written to `screenshots/`; CI compares them pixel for pixel.

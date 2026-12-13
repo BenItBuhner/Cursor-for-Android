@@ -58,7 +58,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * The wall of eighteen injected turns Bennett's coordinator chat showed as eighteen rows (see [CoordinatorFixtures],
+ * The wall of eighteen injected turns Alex's coordinator chat showed as eighteen rows (see [CoordinatorFixtures],
  * `event_wall.json`), between two of the coordinator's updates and before two newer events: everything between two
  * messages one stretch — "Worked 38s · 18 events" — with the wall behind one line of its own inside it ("18 events ·
  * 11 GitHub · 6 subagents · 1h 59m span", the subagent that reported twice counted once); then the stretch and the
@@ -102,7 +102,7 @@ class CoordinatorEventGroupsScreenshotTest {
     private fun turn(index: Int, id: String = "inject-$index"): List<TimelineItem> =
         SystemNotifications.parse(id, wall[index].getValue("text").jsonPrimitive.content, wall[index].getValue("timestampMillis").jsonPrimitive.long)!!.items
 
-    /** The chat: an update, the eighteen silent turns, Bennett asking, the answer, two newer silent turns. */
+    /** The chat: an update, the eighteen silent turns, Alex asking, the answer, two newer silent turns. */
     private fun items(): List<TimelineItem> {
         val firstAt = wall.first().getValue("timestampMillis").jsonPrimitive.long
         val newer = listOf(

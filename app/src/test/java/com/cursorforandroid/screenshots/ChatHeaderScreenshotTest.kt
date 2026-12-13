@@ -115,7 +115,7 @@ class ChatHeaderScreenshotTest {
 
     /** The finished run's trace spliced in, by the frame's word (see [AppScreenshotTest.tabletTwoPane]). */
     private fun chat(mode: ThemeMode, name: String, menuOpen: Boolean = false) {
-        val (graph, id) = show(mode, agentName = "Revenue Scaling Pipeline Research")
+        val (graph, id) = show(mode, agentName = "Billing Pipeline Research")
         compose.waitUntil(60_000) {
             val state = graph.conversations.state(id).value
             state.items.any { it is ActivityGroup } && state.traceStatus.pending == 0 && !onScreen("Loading the activity") && onScreen("1 thought")

@@ -41,7 +41,7 @@ import java.util.TimeZone
 
 /**
  * Links to agents in a reply, each opening with its status icon (see [AgentLinkIcon]): the dot grid on the four lanes
- * still working, the arrowhead on the two that have finished. The chat is the one Bennett reported (a coordinator
+ * still working, the arrowhead on the two that have finished. The chat is the one Alex reported (a coordinator
  * listing the lanes it runs), served through the demo seat of the graph with every lane a chat of the list, so the
  * icons read the list the sidebar reads. Dark and light; the grid is caught on a fixed step of its animation.
  *
@@ -86,7 +86,7 @@ class AgentLinkStatusScreenshotTest {
             if (lane.running) api.addRunningAgent(lane.id, lane.name, "run-${lane.id}", createdAt = STARTED_AT)
             else api.addIdleAgent(lane.id, lane.name, "run-${lane.id}", createdAt = STARTED_AT)
         }
-        api.addFinishedAgent(COORDINATOR, "Revenue Scaling Pipeline", Triple("run-coordinator", PROMPT, REPLY), firstRunAt = STARTED_AT)
+        api.addFinishedAgent(COORDINATOR, "Billing Pipeline", Triple("run-coordinator", PROMPT, REPLY), firstRunAt = STARTED_AT)
         // The finished run's log is served whole, so its activity is read and no "Loading the activity" spinner turns above it.
         streamer.emit("run-coordinator", RunStreamEvent.Assistant(REPLY))
         streamer.emit("run-coordinator", RunStreamEvent.Result("run-coordinator", RunStatus.FINISHED, REPLY, 60_000, null))

@@ -54,7 +54,7 @@ import java.util.TimeZone
  * effort, the Plan pill put on, and a line typed:
  *
  *  - before (`181`): the draft as 0.3.61 kept it — the text alone, which is all it wrote — restored: the text is back,
- *    the chip has gone back to the chat's model and the pill is gone (Bennett's report);
+ *    the chip has gone back to the chat's model and the pill is gone (Alex's report);
  *  - after (`182`): the draft as it is kept now, restored: text, pill and model;
  *  - after, the picker (`183`): the model sheet opened on the restored pick, its Context and Effort where they were left.
  *

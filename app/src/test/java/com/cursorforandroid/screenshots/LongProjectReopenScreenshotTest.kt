@@ -54,7 +54,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * The 240-turn Project of Bennett's 2026-09-20 frame (see [LongProject]) reopened a moment after it was left, drawn
+ * The 240-turn Project of Alex's 2026-09-20 frame (see [LongProject]) reopened a moment after it was left, drawn
  * two ways: as 0.3.46 drew it — the chat read again from the network, the fallback's newest runs bare while their
  * logs replay and the older turns page in behind the spinner ("Loading older…", "Loading the activity of 9 turns…",
  * one stretch, "Working…") — and as it is drawn now: the transcript as the reader left it, from memory, the

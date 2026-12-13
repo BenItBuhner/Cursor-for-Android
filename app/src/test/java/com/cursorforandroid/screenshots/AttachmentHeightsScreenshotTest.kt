@@ -50,7 +50,7 @@ import java.io.File
 
 /**
  * Pictures and files side by side, all one height: the composer's row with a pasted picture beside an archive's chip
- * (the frame Bennett sent: the picture stood taller than "Burrow diagnostics- samsung SM-S948U.zip"), the same row
+ * (the frame Alex sent: the picture stood taller than "Burrow diagnostics- samsung SM-S948U.zip"), the same row
  * with a recording, a document going up and one that failed, and a sent prompt's row in the transcript — on a phone
  * and on a tablet, dark and light.
  */

@@ -40,7 +40,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Bennett's 2026-09-19 frame put right (internal/reference/duplicate-coordinator-messages/, see
+ * Alex's 2026-09-19 frame put right (internal/reference/duplicate-coordinator-messages/, see
  * [SevenRunCoordinator]): the seven runs' logs as the phone read them on the documented path — the silent runs'
  * logs carrying run 2's message again — drawn as the three messages the coordinator sent, each once, with one
  * stretch between two of them summing the runs it covers ("Worked 3m 10s") and the running run's stretch live.

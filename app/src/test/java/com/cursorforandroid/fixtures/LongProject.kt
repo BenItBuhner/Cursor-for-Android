@@ -12,7 +12,7 @@ import java.time.Instant
 import kotlin.random.Random
 
 /**
- * Bennett's 2026-09-20 frame (`internal/reference/empty-transcript-reload-2026-09-20/full.png`): a Project of 240
+ * Alex's 2026-09-20 frame (`internal/reference/empty-transcript-reload-2026-09-20/full.png`): a Project of 240
  * turns, four and a half hours of a coordinator working through its workers' reports — 225 injected turns, 15 of
  * the user's — the newest turn under way. Every source the app reads is here for every turn, in the shapes the
  * wire has (see `SevenRunCoordinator`): the account's record of the turn (`FetchBackgroundComposer` steps, the
@@ -25,7 +25,7 @@ import kotlin.random.Random
  */
 object LongProject {
     const val AGENT_ID = "bc-shopify-competitor"
-    const val AGENT_NAME = "Shopify Competitor"
+    const val AGENT_NAME = "Storefront redesign"
     const val TURNS = 240
     /** Every [USER_EVERY]th turn is the user's, from the first: 15 of 240. */
     const val USER_EVERY = 16
@@ -50,7 +50,7 @@ object LongProject {
         val log: List<Pair<String, String>>,
         /**
          * The run has no message in the `/v0` transcript at all — a turn resumed after a usage limit, a turn the
-         * account opened on its own: Bennett's Polymarket Project had 26 such runs among 324 (2026-09-21). The
+         * account opened on its own: Alex's Checkout Project had 26 such runs among 324 (2026-09-21). The
          * record still carries the turn; the documented transcript does not.
          */
         val promptless: Boolean = false,
@@ -94,8 +94,8 @@ object LongProject {
             if (isUser) {
                 message = messageText(userIndex)
                 calls += Call(i - 1, 1, "SendMessage", sendMessageArgs(message), sent("msg_${i}_user"))
-                calls += Call(i - 1, 2, "send_to_agent", toAgent(PRIMARY, "Bennett's word on the storefront: ${message.take(80)}"), delivered(PRIMARY))
-                narration += "Bennett has the state of the storefront and the research; the primary is told what comes next."
+                calls += Call(i - 1, 2, "send_to_agent", toAgent(PRIMARY, "Alex's word on the storefront: ${message.take(80)}"), delivered(PRIMARY))
+                narration += "Alex has the state of the storefront and the research; the primary is told what comes next."
             } else {
                 when (random.nextInt(10)) {
                     // Most worker reports: the notes edited, the worker told what comes next, a remark.
@@ -116,7 +116,7 @@ object LongProject {
                         narration += "The primary is mid-turn on the pricing table; nothing to do until it reports."
                     }
                     // Narration alone: the record kept the words and no calls.
-                    else -> narration += "Noted; nothing for Bennett in this one."
+                    else -> narration += "Noted; nothing for Alex in this one."
                 }
             }
             val record = ArrayList<JsonObject>()
@@ -192,7 +192,7 @@ object LongProject {
 
     private val REMARKS = listOf(
         "Noted; the primary carries on with the checkout comparison.",
-        "The report is filed under research; nothing for Bennett in this one.",
+        "The report is filed under research; nothing for Alex in this one.",
         "Notes updated; the next worker starts on the pricing table.",
         "Nothing to route: the worker's findings are already in the notes.",
     )

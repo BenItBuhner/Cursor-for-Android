@@ -135,7 +135,7 @@ class RightClickMenusScreenshotTest {
     fun sidebarChat() {
         val rows = listOf(
             row(agent("cli", "Cli exploration", 19, branch = "cursor/cli")),
-            row(agent("revenue", "Revenue Scaling Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread),
+            row(agent("revenue", "Billing Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread),
             row(agent("codex", "Checkout-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
             row(agent("release", "Latest release process", 28 * 60, branch = "cursor/release")),
         )
@@ -144,7 +144,7 @@ class RightClickMenusScreenshotTest {
                 rows.forEach { AgentRowItem(it, selected = false, prefs = ListPreferences(), actions = actions, nowMillis = NOW) }
             }
         }
-        compose.onNodeWithText("Revenue Scaling Pipeline Research").rightClickAt(260f, 20f)
+        compose.onNodeWithText("Billing Pipeline Research").rightClickAt(260f, 20f)
         capture("596_right_click_sidebar_chat")
     }
 

@@ -114,7 +114,7 @@ class ProjectFilterScreenshotTest {
     private fun worker(project: String) = AgentParent(project, AgentParentKind.PROJECT_WORKER)
 
     /**
-     * Bennett's account in miniature: three Projects — the billing launch, whose coordinator's own pull request is
+     * Alex's account in miniature: three Projects — the billing launch, whose coordinator's own pull request is
      * merged; Shipyard, at work with an open one; the design system, with none — and the chats of the account's own,
      * three of them with merged pull requests. Every pull request's state as GitHub last reported it is in [local].
      */
@@ -134,7 +134,7 @@ class ProjectFilterScreenshotTest {
         agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "acme/storefront", parent = worker("bc-design")),
         agent("bc-type", "Type scale audit", 4 * 60, repo = "acme/storefront", parent = worker("bc-design")),
         agent("bc-codex", "Checkout-Bot Scaling", 34, repo = "acme/checkout-bot", running = true, source = AgentSource.EDITOR),
-        agent("bc-revenue", "Revenue Scaling Pipeline Research", 2 * 60, pr = 209),
+        agent("bc-revenue", "Billing Pipeline Research", 2 * 60, pr = 209),
         agent("bc-release", "Latest release process", 3 * 60, repo = "acme/mobile-app", pr = 3, source = AgentSource.API),
         agent("bc-cli", "Cli exploration", 19, repo = "acme/mobile-app", source = AgentSource.CLI),
         agent("bc-onboarding", "Onboarding copy pass", 5 * 60, pr = 201),
@@ -174,7 +174,7 @@ class ProjectFilterScreenshotTest {
             Scene {
                 Sidebar(
                     state = state,
-                    user = CursorUser("key", "dana@example.com", "Bennett", "Buhner", 1),
+                    user = CursorUser("key", "dana@example.com", "Alex", "Buhner", 1),
                     isDemo = false,
                     selectedAgentId = null,
                     selectedDestination = null,
@@ -199,7 +199,7 @@ class ProjectFilterScreenshotTest {
         val state = state(ListPreferences())
         assertThat(state.sections.map { it.title }).containsExactly("Projects", "Pinned", "Today").inOrder()
         assertThat(state.sections.last().rows.map { it.agent.name })
-            .containsExactly("Cli exploration", "Checkout-Bot Scaling", "Revenue Scaling Pipeline Research", "Latest release process", "Onboarding copy pass", "Weekly dependency bump").inOrder()
+            .containsExactly("Cli exploration", "Checkout-Bot Scaling", "Billing Pipeline Research", "Latest release process", "Onboarding copy pass", "Weekly dependency bump").inOrder()
         show(state)
         capture("56_sidebar_filter_all")
     }
@@ -213,7 +213,7 @@ class ProjectFilterScreenshotTest {
         assertThat(projects.map { it.agent.name }).containsExactly("Shipyard", "Meridian billing launch", "Design system").inOrder()
         assertThat(projects.map { it.descendants().size }).containsExactly(3, 3, 2).inOrder()
         assertThat(state.sections.filterNot { it.key == AgentListOrganizer.PROJECTS_KEY }.flatMap { it.rows }.map { it.agent.name })
-            .containsExactly("Meridian Revenue Strategy", "Cli exploration", "Checkout-Bot Scaling", "Revenue Scaling Pipeline Research").inOrder()
+            .containsExactly("Meridian Revenue Strategy", "Cli exploration", "Checkout-Bot Scaling", "Billing Pipeline Research").inOrder()
         show(state)
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Latest release process").fetchSemanticsNodes().isEmpty() }
         capture("57_sidebar_filter_projects_kept")

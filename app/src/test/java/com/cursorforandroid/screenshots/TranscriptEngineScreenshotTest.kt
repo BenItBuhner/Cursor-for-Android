@@ -62,7 +62,7 @@ import java.io.File
 
 /**
  * The 240-turn Project opened under the Stable transcript engine (see [TranscriptEngine]), through the real pipeline
- * on the fault harness with the account's record refused the way Bennett's phone met it on 2026-09-21 — and never
+ * on the fault harness with the account's record refused the way Alex's phone met it on 2026-09-21 — and never
  * asked: the transcript from the documented endpoints, the coordinator's messages among the rows from the runs'
  * logs, a turn whose log expired named by its calm row, and no "Account transcript unavailable" notice over the
  * composer, because under Stable the documented path is the design and not a fallback. Written to `screenshots/`
@@ -98,7 +98,7 @@ class TranscriptEngineScreenshotTest {
         server.v0[agentId] = V0AgentDto(id = agentId, name = LongProject.AGENT_NAME, status = "RUNNING")
         server.transcripts[agentId] = LongProject.v0Transcript(turns)
         server.records[agentId] = turns.flatMap { it.record }
-        // The record refused in the server's words, as on Bennett's phone — never met under Stable.
+        // The record refused in the server's words, as on Alex's phone — never met under Stable.
         server.outage(Route.RecordState, Fault.Status(404, "unimplemented", FaultServer.REMOVED_UNARY))
         server.outage(Route.Stream, Fault.StreamCut(events = live.log.size), path = "/${live.runId}/")
         // The logs of the window's older turns are gone (Cursor keeps a log about a day), the newest finished turn's

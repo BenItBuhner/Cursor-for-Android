@@ -15,7 +15,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 /**
- * Bennett's 2026-09-19 frame (`internal/reference/duplicate-coordinator-messages/`, the "Polymarket Bot Scaling &
+ * Alex's 2026-09-19 frame (`internal/reference/duplicate-coordinator-messages/`, the "Checkout Bot Scaling &
  * Research" Project): seven consecutive runs of a coordinator, the coordinator's word to the user in runs 1, 2 and 6
  * alone. Runs 3, 4 and 5 were worker-completion turns that edited the notes and addressed workers and said nothing
  * to the user; run 7 is the user's prompt, under way. The phone drew run 2's message four times — once per run of 2
@@ -30,7 +30,7 @@ import kotlinx.serialization.json.put
  */
 object SevenRunCoordinator {
     const val AGENT_ID = "bc-polymarket"
-    const val AGENT_NAME = "Polymarket Bot Scaling & Research"
+    const val AGENT_NAME = "Checkout Bot Scaling & Research"
 
     const val M1 = "Both deep books are registered with their counts and boundaries, the recorders are back on the tape, and PR #6 is in review; the cancel-latency notes are already in."
     const val M2 = "Done: one message, queued as its next turn (it is mid-turn on the outage now, so a steer would have interrupted that). It replaces everything you cleared and states plainly that the queue was cleared and nothing else is pending.\n\n" +
@@ -74,7 +74,7 @@ object SevenRunCoordinator {
             // Run 1: the earlier update — the message, then two workers addressed and two notes; 59 s.
             run(
                 id = "run-1", index = 1, prompt = injected("Register the two deep books", PRIMARY), at = stamp(), durationMs = 59_000L,
-                narration = listOf("Both books registered; the recorders are on the tape again.", "Bennett has the state of the books and the review."),
+                narration = listOf("Both books registered; the recorders are on the tape again.", "Alex has the state of the books and the review."),
                 calls = listOf(
                     call(0, 1, "sendMessage", message(M1), sent("msg_01Books")),
                     call(0, 2, "sendToAgent", toAgent(PRIMARY, "Confirm the counts and boundaries as registered."), delivered(PRIMARY)),
@@ -85,7 +85,7 @@ object SevenRunCoordinator {
             // Run 2: the message the frame repeats, then a worker addressed, the notes edited, a status check, two notes; 20 s.
             run(
                 id = "run-2", index = 2, prompt = injected("Clear the queue and consolidate", PRIMARY), at = stamp(), durationMs = 20_000L,
-                narration = listOf("Queue cleared; one consolidated message queued for the primary.", "Bennett is told what was queued and in what order."),
+                narration = listOf("Queue cleared; one consolidated message queued for the primary.", "Alex is told what was queued and in what order."),
                 calls = listOf(
                     call(1, 1, "sendMessage", m2Args, m2Result),
                     call(1, 2, "sendToAgent", toAgent(PRIMARY, "Outage follow-through first, then the second deep book, then the cancel-latency research."), delivered(PRIMARY)),
@@ -97,7 +97,7 @@ object SevenRunCoordinator {
             // Runs 3, 4 and 5: silent turns — the notes edited, workers addressed or checked, nothing to the user.
             run(
                 id = "run-3", index = 3, prompt = injected("Outage follow-through", PRIMARY), at = stamp(), durationMs = 21_000L,
-                narration = listOf("The primary is back on the tape window; the notes carry the 17:09Z reading.", "Nothing for Bennett in this one."),
+                narration = listOf("The primary is back on the tape window; the notes carry the 17:09Z reading.", "Nothing for Alex in this one."),
                 calls = listOf(
                     call(2, 1, "search_replace", edit("notes.md"), edited(1, 1)),
                     call(2, 2, "sendToAgent", toAgent(PRIMARY, "Mark the tape window before the next fill."), delivered(PRIMARY)),

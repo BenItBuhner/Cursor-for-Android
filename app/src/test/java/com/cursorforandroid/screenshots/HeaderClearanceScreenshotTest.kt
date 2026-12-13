@@ -56,7 +56,7 @@ import java.util.TimeZone
  * stand in the margin beside the column the header keeps no band and the transcript runs up to the status bar; where
  * they reach the column the band is kept as it always was.
  *
- * - `470`/`471`: a 1280dp tablet with the rail open (Bennett's Pixel Tablet), dark and light — clear of the column.
+ * - `470`/`471`: a 1280dp tablet with the rail open (Alex's Pixel Tablet), dark and light — clear of the column.
  * - `472`: a 1000dp tablet with the rail open, where the column reaches the panel and menu buttons — the band stays.
  * - `473`: the inner screen of a Pixel Fold with the rail open — the band stays; `474`: the rail collapsed, in the
  *   Project's chat, whose header has no pull request button — clear.

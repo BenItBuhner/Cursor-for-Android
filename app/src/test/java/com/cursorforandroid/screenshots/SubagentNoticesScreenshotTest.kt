@@ -61,7 +61,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * The reports of a Project coordinator's subagents and workers as they come in after its answer (Bennett's chat):
+ * The reports of a Project coordinator's subagents and workers as they come in after its answer (Alex's chat):
  * inside the group of work they arrived in, the run of them behind one line. A cloud subagent reported twice, a
  * second cloud subagent, a worker whose notice the coordinator answered with a remark, and a local subagent that
  * failed — closed, then open. Written to `screenshots/` and compared pixel for pixel in CI.

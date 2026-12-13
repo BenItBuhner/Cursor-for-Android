@@ -136,7 +136,7 @@ internal object DemoPerfSeeds {
             }
         }
         return DemoData.Seed(
-            id = COORDINATOR_ID, name = "Perf: Revenue Scaling Pipeline (coordinator)", repo = "https://github.com/acme/revenue-pipeline", ageMillis = 3 * MIN,
+            id = COORDINATOR_ID, name = "Perf: Billing Pipeline (coordinator)", repo = "https://github.com/acme/revenue-pipeline", ageMillis = 3 * MIN,
             source = AgentSource.WEBSITE, runStatus = "RUNNING", lifecycle = "ACTIVE",
             prompt = "Prompt $COORDINATOR_TURNS: land the kitchen PR and re-run the limb pass with the new weights; report as each lands.",
             liveScript = "meridian",

@@ -60,7 +60,7 @@ import java.net.URI
 
 /**
  * A picture the agent read in `/tmp`, opened in a chat, now that the machine's cursor-server serves it the way
- * Cursor's own app does (Bennett's frame: `ReadBinaryFile → invalid_argument "File path must stay within the
+ * Cursor's own app does (Alex's frame: `ReadBinaryFile → invalid_argument "File path must stay within the
  * workspace."`): the picture in the media viewer, and — when no source has it — the plain notice offering to ask the
  * agent to copy it in. Written to `screenshots/` and compared pixel for pixel in CI.
  */

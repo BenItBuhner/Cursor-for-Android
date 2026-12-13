@@ -120,8 +120,8 @@ class ProjectIconsScreenshotTest {
                     project("linear", "Linear triage", "logo-linear", "blue", workers = 2),
                     project("py", "Data pipeline", "logo-python", "yellow", workers = 6),
                     project("slack", "Slack digest bot", "logo-slack", "green", workers = 1),
-                    project("revenue", "Revenue Scaling Pipeline", "rocket", "brand", indicator = AgentIndicator.Running, workers = 115),
-                    project("murmur", "Murmur", "target", "cyan", workers = 6),
+                    project("revenue", "Billing Pipeline", "rocket", "brand", indicator = AgentIndicator.Running, workers = 115),
+                    project("murmur", "Echo", "target", "cyan", workers = 6),
                     project("android", "Grok Build for Android", "cursor-logo", "red", workers = 17),
                 ),
             ),
@@ -148,7 +148,7 @@ class ProjectIconsScreenshotTest {
             Scene {
                 Sidebar(
                     state = sidebarState,
-                    user = CursorUser("key", "dana@example.com", "Bennett", "Buhner", 1),
+                    user = CursorUser("key", "dana@example.com", "Alex", "Buhner", 1),
                     isDemo = false,
                     selectedAgentId = null,
                     selectedDestination = null,

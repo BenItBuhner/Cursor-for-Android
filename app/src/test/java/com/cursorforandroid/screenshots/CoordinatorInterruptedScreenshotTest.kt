@@ -59,7 +59,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Bennett's coordinator chat as v0.3.25 showed it (internal/reference/coordinator-0.3.25-no-replies-cancelled.jpg):
+ * Alex's coordinator chat as v0.3.25 showed it (internal/reference/coordinator-0.3.25-no-replies-cancelled.jpg):
  * his messages with the coordinator's replies missing between them, and two "Run cancelled" warning rows for the
  * runs his next messages cut short. Here the same chat as this build reads it: the coordinator's `SendMessage`
  * whose streamed pieces the record cut short (the shape-dump fixture, `shape_dump_0325.txt`) shown from those
@@ -108,7 +108,7 @@ class CoordinatorInterruptedScreenshotTest {
             val value = when (path) {
                 "humanMessage.text" -> "So where we at rn"
                 // The narration's step only: the message-done marker's empty text stays empty.
-                "text" -> "Bennett wants the phone renders checked; the phone worker has the Fold8 pair on its list.".takeIf { index == 4022 }
+                "text" -> "Alex wants the phone renders checked; the phone worker has the Fold8 pair on its list.".takeIf { index == 4022 }
                 "toolCall.toolCallId", "finalToolResult.toolCallId" -> "toolu_01SendPieces"
                 "toolCall.rawArgs" -> pieces.getOrNull(index - 4023)
                 else -> null
@@ -122,13 +122,13 @@ class CoordinatorInterruptedScreenshotTest {
     private fun event(index: Int, id: String, at: Long): List<TimelineItem> =
         SystemNotifications.parse(id, wall[index].getValue("text").jsonPrimitive.content, at)!!.items.map { (it as SystemNotification).copy(timestampMillis = at) }
 
-    /** Silent turns between two of Bennett's messages: [count] injected turns a minute apart from [from], each closed by its footer. */
+    /** Silent turns between two of Alex's messages: [count] injected turns a minute apart from [from], each closed by its footer. */
     private fun silent(prefix: String, from: Long, count: Int): List<TimelineItem> = (0 until count).flatMap { i ->
         event(i % wall.size, "$prefix-$i", from + i * 60_000L) + RunFooter("$prefix-footer-$i", "run-$prefix-$i", RunStatus.FINISHED, 12_000, emptyList(), endedAtMillis = from + i * 60_000L + 12_000)
     }
 
     /**
-     * The chat: Bennett's message and the recovered update; three silent turns; his next message, the coordinator
+     * The chat: Alex's message and the recovered update; three silent turns; his next message, the coordinator
      * working on it until the message after that cancelled the run (a warning notice an earlier build wrote for it,
      * still in the trace); the same again; his last message and a finished run of silent turns.
      */

@@ -46,11 +46,11 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * The newest turns of a Project in Bennett's Polymarket shape (see [PromptlessFixture]: 324 runs, 26 of them no
+ * The newest turns of a Project in Alex's Checkout shape (see [PromptlessFixture]: 324 runs, 26 of them no
  * prompt started, 298 prompts, the record refused), twice:
  *
  *  - before: the transcript laid over the runs by position, as 0.3.56 did — the frame of 2026-09-21 09:17: the
- *    coordinator's replies one after another, each with its stretch, and not one of Bennett's prompts between them,
+ *    coordinator's replies one after another, each with its stretch, and not one of Alex's prompts between them,
  *    the prompts that started those turns standing twenty-six turns up;
  *  - after: the runs attached to the prompts by evidence ([TurnPairing]) — every prompt in the transcript's order,
  *    directly above the turn it started, the live one above the live stretch.
@@ -126,14 +126,14 @@ class PromptOrderScreenshotTest {
     private fun bubbles(rows: List<TranscriptRow>): List<String> = rows.filterIsInstance<TranscriptRow.Item>().mapNotNull { (it.item as? UserMessage)?.text }
 
     private companion object {
-        /** Bennett's frame held the newest four coordinator replies and their stretches: the turns behind them. */
+        /** Alex's frame held the newest four coordinator replies and their stretches: the turns behind them. */
         const val WINDOW = 12
     }
 
     @Test
     fun promptOrderBefore() {
         val rows = rows(TurnPairing.positional(messages, runs))
-        // The frame: the replies and their stretches, and no prompt of Bennett's between them — by position the
+        // The frame: the replies and their stretches, and no prompt of Alex's between them — by position the
         // newest 26 runs have none, and the window's 12 are among them.
         assertThat(bubbles(rows)).isEmpty()
         assertThat(rows.filterIsInstance<TranscriptRow.Message>().size).isAtLeast(2)
@@ -144,7 +144,7 @@ class PromptOrderScreenshotTest {
     @Test
     fun promptOrderAfter() {
         val rows = rows(TurnPairing.pair(messages, runs).turns)
-        // Bennett's prompts back between the replies, each above the turn it started; the newest above the live stretch.
+        // Alex's prompts back between the replies, each above the turn it started; the newest above the live stretch.
         val prompts = bubbles(rows)
         assertThat(prompts).isNotEmpty()
         assertThat(prompts.last()).isEqualTo(turns.last().prompt)

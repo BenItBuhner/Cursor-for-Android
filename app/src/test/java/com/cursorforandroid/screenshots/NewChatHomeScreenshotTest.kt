@@ -215,7 +215,7 @@ class NewChatHomeScreenshotTest {
 
     private fun recentPage(mode: ThemeMode, tablet: Boolean, frame: String) {
         showPage(NewChatHome.RECENT, mode, tablet)
-        compose.waitUntil(10_000) { onScreen("Revenue Scaling Pipeline Research") }
+        compose.waitUntil(10_000) { onScreen("Billing Pipeline Research") }
         assertThat(shortcuts()).isEqualTo(0)
         capture(frame)
     }
@@ -389,7 +389,7 @@ class NewChatHomeScreenshotTest {
     @Test
     fun recentInsetGuides() {
         showPage(NewChatHome.RECENT, overlay = { InsetGuides() })
-        compose.waitUntil(10_000) { onScreen("Revenue Scaling Pipeline Research") }
+        compose.waitUntil(10_000) { onScreen("Billing Pipeline Research") }
         capture("458_new_chat_inset_guides_recent")
     }
 

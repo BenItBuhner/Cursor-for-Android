@@ -266,7 +266,7 @@ internal object DemoData {
             liveScript = "codex",
         ),
         Seed(
-            id = "bc-demo-0002", name = "Revenue Scaling Pipeline Research", repo = REPO_MERIDIAN, ageMillis = 2 * HOUR,
+            id = "bc-demo-0002", name = "Billing Pipeline Research", repo = REPO_MERIDIAN, ageMillis = 2 * HOUR,
             runStatus = "FINISHED", branch = "cursor/revenue-pipeline-3f2a", prUrl = "https://github.com/acme/meridian/pull/214", prState = PullRequestState.Open,
             summary = "Mapped the revenue pipeline surfaces and opened a PR with the metering scaffold.", durationMs = 41 * MIN,
             prompt = "Research how a metering + billing pipeline would attach to the current Convex/Clerk cloud layer and scaffold the entry points.",

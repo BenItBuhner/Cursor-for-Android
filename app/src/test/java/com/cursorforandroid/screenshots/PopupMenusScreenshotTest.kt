@@ -272,7 +272,7 @@ class PopupMenusScreenshotTest {
 
     private val rows = listOf(
         row(agent("cli", "Cli exploration", 19, branch = "cursor/cli")),
-        row(agent("revenue", "Revenue Scaling Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread),
+        row(agent("revenue", "Billing Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread),
         row(agent("codex", "Checkout-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running),
         row(agent("release", "Latest release process", 28 * 60, branch = "cursor/release")),
     )
@@ -291,7 +291,7 @@ class PopupMenusScreenshotTest {
             }
         }
         compose.waitForIdle()
-        compose.onNodeWithText("Revenue Scaling Pipeline Research").performTouchInput { longClick() }
+        compose.onNodeWithText("Billing Pipeline Research").performTouchInput { longClick() }
         capture(name)
     }
 
@@ -305,7 +305,7 @@ class PopupMenusScreenshotTest {
     /** A Project's row in the sidebar, long-pressed: Edit Project where a chat has Pin and Rename; no pin, even one the account holds. */
     private fun projectRow(mode: ThemeMode, name: String) {
         val projectRows = listOf(
-            row(agent("project", "Revenue Scaling Pipeline", 12, isProject = true), pinned = true),
+            row(agent("project", "Billing Pipeline", 12, isProject = true), pinned = true),
             row(agent("cli", "Cli exploration", 19, branch = "cursor/cli")),
             row(agent("release", "Latest release process", 28 * 60, branch = "cursor/release")),
         )
@@ -318,7 +318,7 @@ class PopupMenusScreenshotTest {
             }
         }
         compose.waitForIdle()
-        compose.onNodeWithText("Revenue Scaling Pipeline").performTouchInput { longClick() }
+        compose.onNodeWithText("Billing Pipeline").performTouchInput { longClick() }
         compose.waitForIdle()
         compose.onNodeWithText("Edit Project").assertExists()
         compose.onAllNodesWithText("Pin").assertCountEquals(0)

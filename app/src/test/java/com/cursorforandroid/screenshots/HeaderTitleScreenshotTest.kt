@@ -217,7 +217,7 @@ class HeaderTitleScreenshotTest {
     private companion object {
         const val STATUS_BAR_DP = 24
         const val REVENUE_ID = "bc-demo-0002"
-        const val LONG_TITLE = "Revenue Scaling Pipeline Research across every regional billing ledger and the quarterly forecast"
+        const val LONG_TITLE = "Billing Pipeline Research across every regional billing ledger and the quarterly forecast"
 
         /** Wednesday 2025-01-15 14:00 UTC, as in [AppScreenshotTest]. */
         val FIXED_NOW: Long = Instant.parse("2025-01-15T14:00:00Z").toEpochMilli()
