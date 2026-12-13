@@ -24,6 +24,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -95,7 +96,20 @@ class AnnounceFilmTest {
         AppClock.nowMillis = { base + filmed * FRAME_MS }
         val onCall = testName.methodName == "voice"
         if (onCall) shadowOf(ApplicationProvider.getApplicationContext<android.app.Application>()).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
-        graph = if (!onCall) AppGraph(ApplicationProvider.getApplicationContext()) else AppGraph(
+        val scene = testName.methodName
+        graph = if (scene == "whatsnew") {
+            val context = ApplicationProvider.getApplicationContext<android.app.Application>()
+            val notes = com.cursorforandroid.domain.ReleaseNotes(
+                tagName = "v0.5.0",
+                versionName = "0.5.0",
+                publishedAtMs = System.currentTimeMillis(),
+                htmlUrl = "https://github.com/acme/mobile-app/releases/tag/v0.5.0",
+                markdown = NOTES,
+                lead = "Voice chat, right pane tabs, a simpler New Project, and a new name.",
+            )
+            val folder = java.io.File(context.cacheDir, "film-notes").apply { mkdirs() }
+            AppGraph(context, appVersion = "0.5.0", releaseNotes = com.cursorforandroid.data.update.WhatsNewFixtures.repository(com.cursorforandroid.data.local.PreferencesStore(context), folder, versionName = "0.5.0", notes = notes))
+        } else if (!onCall) AppGraph(ApplicationProvider.getApplicationContext()) else AppGraph(
             ApplicationProvider.getApplicationContext(),
             voiceInputOverride = true,
             voiceCallsOverride = com.cursorforandroid.ui.voice.VoiceCalls(
@@ -115,7 +129,7 @@ class AnnounceFilmTest {
             ),
         )
         runBlocking { graph.prefs.setNewChatHome(NewChatHome.RECENT) }
-        runBlocking {
+        if (scene != "signin") runBlocking {
             graph.session.enterDemo()
             graph.drafts.clear()
         }
@@ -126,6 +140,7 @@ class AnnounceFilmTest {
                 }
             }
         }
+        if (scene == "signin") { compose.waitForIdle(); return }
         waitForText(NewChatHomeCopy.PLACEHOLDER, 30_000)
         compose.waitUntil(30_000) { graph.agents.state.value.let { it.hasLoaded && !it.isRefreshing } }
         compose.waitForIdle()
@@ -381,6 +396,38 @@ class AnnounceFilmTest {
     }
 
     @Test
+    fun whatsnew() = film("whatsnew") {
+        frames(30)
+        tap("open", hasContentDescription("Open sidebar"), after = 90)
+        tap("card", hasTestTag("sidebar_whats_new_hint"), after = 150)
+        tap("done", hasTestTag("whats_new_done"), after = 80)
+        tap("account", hasText("Demo User"), after = 100)
+        compose.mainClock.autoAdvance = true
+        compose.onNodeWithTag("settings_alpha_channel").performScrollTo()
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        note("scrolled")
+        frames(40)
+        tap("alpha", hasTestTag("settings_alpha_channel"), after = 120)
+    }
+
+    @Test
+    fun signin() = film("signin") {
+        frames(80)
+        tap("demo", hasText("Try the demo"), after = 200)
+    }
+
+    @Test
+    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-notnight-320dpi")
+    fun tablet() = film("tablet") {
+        frames(40)
+        tapLeft("chat", hasText("Billing Pipeline Research"), after = 90)
+        tap("panel", hasContentDescription("Open panel"), after = 90)
+        tap("pr", hasText("#214", substring = true), after = 100)
+        tap("changes", hasText("Changes", substring = true), after = 100)
+    }
+
+    @Test
     fun sidebar() = film("sidebar") {
         frames(30)
         tap("open", hasContentDescription("Open sidebar"), after = 80)
@@ -510,6 +557,24 @@ class AnnounceFilmTest {
     private companion object {
         const val PROMPT = "Add a dark mode toggle to the settings page"
         const val FRAME_MS = 16L
+        val NOTES = """
+            ### Voice chat
+            - **Talk to a chat's agent.** You speak, the agent does the work, and the call tells you what it did.
+            - **Leave the chat, keep talking.** A call keeps going after you leave its chat or switch to another app.
+            - **Calls leave a card.** After you hang up, the chat keeps a "Voice chat · Ended" line. Tap it to read the transcript.
+
+            ### Right pane
+            - **Tabs you open, plus "+".** Add Project, Changes, Pull request, Files, a side chat or all files.
+            - **Apps list.** With no tab open, the pane lists what the chat has.
+
+            ### New Project
+            - **A simple dialog.** Name it, pick its repositories, model, icon and colour, and create it.
+
+            ### Chats
+            - **Delete a chat.** It leaves the list at once and comes back if the server refuses.
+            - **Fork a chat.** Start a new chat from another chat's conversation.
+            - **Mark as unread.** Keep a chat bold until you come back to it.
+        """.trimIndent()
         const val REAL_MS = 200L
         const val MAX_FRAMES = 1500
     }
