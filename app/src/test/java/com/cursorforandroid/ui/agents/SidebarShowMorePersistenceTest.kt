@@ -63,7 +63,7 @@ class SidebarShowMorePersistenceTest {
         "bc-demo-0003" to "Meridian Revenue Strategy",
         "bc-demo-0004" to "Cli exploration",
         "bc-demo-0005" to "House environment overhaul",
-        "bc-demo-0006" to "Market replay engine",
+        "bc-demo-0006" to "Search indexing engine",
         "bc-demo-0007" to "Latest release process",
     )
 

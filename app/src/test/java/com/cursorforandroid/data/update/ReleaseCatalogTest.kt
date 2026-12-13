@@ -18,12 +18,12 @@ class ReleaseCatalogTest {
         assertThat(release.versionCode).isEqualTo(20099)
         assertThat(release.isPreRelease).isFalse()
         assertThat(release.publishedAtMs).isEqualTo(1_788_800_000_000L)
-        assertThat(release.htmlUrl).isEqualTo("https://github.com/acme/cursor-for-android/releases/tag/v0.2.0")
-        assertThat(release.apk.name).isEqualTo("cursor-for-android-0.2.0.apk")
-        assertThat(release.apk.url).isEqualTo("https://github.com/acme/cursor-for-android/releases/download/v0.2.0/cursor-for-android-0.2.0.apk")
+        assertThat(release.htmlUrl).isEqualTo("https://github.com/acme/mobile-app/releases/tag/v0.2.0")
+        assertThat(release.apk.name).isEqualTo("mobile-app-0.2.0.apk")
+        assertThat(release.apk.url).isEqualTo("https://github.com/acme/mobile-app/releases/download/v0.2.0/mobile-app-0.2.0.apk")
         assertThat(release.apk.sizeBytes).isEqualTo(2_300_000L)
         assertThat(release.apk.sha256).isEqualTo(GitHubFixtures.APK_020_SHA256)
-        assertThat(release.checksumsUrl).isEqualTo("https://github.com/acme/cursor-for-android/releases/download/v0.2.0/SHA256SUMS.txt")
+        assertThat(release.checksumsUrl).isEqualTo("https://github.com/acme/mobile-app/releases/download/v0.2.0/SHA256SUMS.txt")
         assertThat(release.signingCertSha256).isEqualTo(GitHubFixtures.RELEASE_CERT_SHA256)
     }
 
@@ -77,7 +77,7 @@ class ReleaseCatalogTest {
 
     @Test
     fun `a stable tag published as a GitHub pre-release is never offered`() {
-        val json = """[{"tag_name":"v0.9.0","prerelease":true,"assets":[{"name":"cursor-for-android-0.9.0.apk","size":1,"browser_download_url":"https://x/a.apk"}]}]"""
+        val json = """[{"tag_name":"v0.9.0","prerelease":true,"assets":[{"name":"mobile-app-0.9.0.apk","size":1,"browser_download_url":"https://x/a.apk"}]}]"""
         val release = releases(json).single()
         assertThat(release.isPreRelease).isTrue()
         assertThat(ReleaseCatalog.newest(listOf(release), 0)).isNull()
@@ -86,8 +86,8 @@ class ReleaseCatalogTest {
     @Test
     fun `among several APKs the one named after the version is preferred`() {
         val json = """[{"tag_name":"v1.0.0","assets":[
-            {"name":"cursor-for-android-1.0.0-arm64.apk","size":1,"browser_download_url":"https://x/arm64.apk"},
-            {"name":"cursor-for-android-1.0.0.apk","size":2,"browser_download_url":"https://x/universal.apk"}]}]"""
+            {"name":"mobile-app-1.0.0-arm64.apk","size":1,"browser_download_url":"https://x/arm64.apk"},
+            {"name":"mobile-app-1.0.0.apk","size":2,"browser_download_url":"https://x/universal.apk"}]}]"""
         assertThat(releases(json).single().apk.url).isEqualTo("https://x/universal.apk")
     }
 
@@ -95,15 +95,15 @@ class ReleaseCatalogTest {
     fun `SHA256SUMS lines parse in sha256sum's format`() {
         val sums = ReleaseCatalog.parseChecksums(
             """
-            |${GitHubFixtures.APK_020_SHA256.uppercase()}  cursor-for-android-0.2.0.apk
-            |0000000000000000000000000000000000000000000000000000000000000000 *cursor-for-android-0.2.0.aab
+            |${GitHubFixtures.APK_020_SHA256.uppercase()}  mobile-app-0.2.0.apk
+            |0000000000000000000000000000000000000000000000000000000000000000 *mobile-app-0.2.0.aab
             |not a checksum line
             |
             """.trimMargin(),
         )
         assertThat(sums).containsExactly(
-            "cursor-for-android-0.2.0.apk", GitHubFixtures.APK_020_SHA256,
-            "cursor-for-android-0.2.0.aab", "0".repeat(64),
+            "mobile-app-0.2.0.apk", GitHubFixtures.APK_020_SHA256,
+            "mobile-app-0.2.0.aab", "0".repeat(64),
         )
     }
 

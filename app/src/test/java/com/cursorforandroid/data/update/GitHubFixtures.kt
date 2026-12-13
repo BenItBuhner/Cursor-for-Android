@@ -8,7 +8,7 @@ package com.cursorforandroid.data.update
 object GitHubFixtures {
     const val RELEASE_CERT_SHA256 = "3f2a9c0d1e8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a29"
     const val APK_020_SHA256 = "07ed1912c66a412b829974ab7a22cf4f7e3427f21b1d5eeddf2e58e240a35568"
-    const val OWNER_REPO = "acme/cursor-for-android"
+    const val OWNER_REPO = "acme/mobile-app"
     private const val DOWNLOADS = "https://github.com/$OWNER_REPO/releases/download"
 
     private fun notes(version: String, code: Int, signingRow: String) = """
@@ -19,7 +19,7 @@ object GitHubFixtures {
         || Commit | 731de660b7773fd5e9678deb9e3bfb650ee4c386 |
         |$signingRow
         |
-        |**Install:** download `cursor-for-android-$version.apk`, then `adb install -r cursor-for-android-$version.apk`.
+        |**Install:** download `mobile-app-$version.apk`, then `adb install -r mobile-app-$version.apk`.
         |
         |## What's Changed
         |* Something by @BenItBuhner in https://github.com/$OWNER_REPO/pull/40
@@ -54,7 +54,7 @@ object GitHubFixtures {
             "html_url": "https://github.com/$OWNER_REPO/releases/tag/v0.3.0-rc.1",
             "body": "${notes("0.3.0-rc.1", 30051, SIGNED_ROW)}",
             "assets": [
-              ${asset("v0.3.0-rc.1", "cursor-for-android-0.3.0-rc.1.apk", rcSize, "application/vnd.android.package-archive")},
+              ${asset("v0.3.0-rc.1", "mobile-app-0.3.0-rc.1.apk", rcSize, "application/vnd.android.package-archive")},
               ${asset("v0.3.0-rc.1", "SHA256SUMS.txt", 190, "text/plain")}
             ]
           },
@@ -63,14 +63,14 @@ object GitHubFixtures {
             "published_at": null,
             "html_url": "https://github.com/$OWNER_REPO/releases/tag/untagged-1",
             "body": "",
-            "assets": [ ${asset("v0.3.0", "cursor-for-android-0.3.0.apk", 1, "application/vnd.android.package-archive")} ]
+            "assets": [ ${asset("v0.3.0", "mobile-app-0.3.0.apk", 1, "application/vnd.android.package-archive")} ]
           },
           {
             "tag_name": "screenshots-2026-09", "name": "Screenshot refresh", "draft": false, "prerelease": false,
             "published_at": "2026-09-08T12:00:00Z",
             "html_url": "https://github.com/$OWNER_REPO/releases/tag/screenshots-2026-09",
             "body": "Not an app release.",
-            "assets": [ ${asset("screenshots-2026-09", "cursor-for-android-0.2.0.apk", 1, "application/vnd.android.package-archive")} ]
+            "assets": [ ${asset("screenshots-2026-09", "mobile-app-0.2.0.apk", 1, "application/vnd.android.package-archive")} ]
           },
           {
             "tag_name": "v0.2.0", "name": "v0.2.0", "draft": false, "prerelease": false,
@@ -78,9 +78,9 @@ object GitHubFixtures {
             "html_url": "https://github.com/$OWNER_REPO/releases/tag/v0.2.0",
             "body": "${notes("0.2.0", 20099, SIGNED_ROW)}",
             "assets": [
-              ${asset("v0.2.0", "cursor-for-android-0.2.0-mapping.txt", 37272606, "text/plain", "53974e4f29e1dcf2d03c6036eea5a7715dd6193f944f59cc633afa15d64bbe4a")},
-              ${asset("v0.2.0", "cursor-for-android-0.2.0.aab", 4857291, "application/x-authorware-bin", "a43d83c9a44a16c5c02c85fa6d03e075d3b30769a563ddbc853e9482a8635fff")},
-              ${asset("v0.2.0", "cursor-for-android-0.2.0.apk", apk020Size, "application/vnd.android.package-archive", apk020Sha256)},
+              ${asset("v0.2.0", "mobile-app-0.2.0-mapping.txt", 37272606, "text/plain", "53974e4f29e1dcf2d03c6036eea5a7715dd6193f944f59cc633afa15d64bbe4a")},
+              ${asset("v0.2.0", "mobile-app-0.2.0.aab", 4857291, "application/x-authorware-bin", "a43d83c9a44a16c5c02c85fa6d03e075d3b30769a563ddbc853e9482a8635fff")},
+              ${asset("v0.2.0", "mobile-app-0.2.0.apk", apk020Size, "application/vnd.android.package-archive", apk020Sha256)},
               ${asset("v0.2.0", "SHA256SUMS.txt", 190, "text/plain", "117bdc3aa83b526dd1663d22cda47dabb0c19c22a3759919a0df4ff309125bf4")}
             ]
           },
@@ -97,7 +97,7 @@ object GitHubFixtures {
             "html_url": "https://github.com/$OWNER_REPO/releases/tag/v0.1.0",
             "body": "${notes("0.1.0", 10099, DEBUG_ROW)}",
             "assets": [
-              ${asset("v0.1.0", "cursor-for-android-0.1.0.apk", 2281764, "application/vnd.android.package-archive", "07ed1912c66a412b829974ab7a22cf4f7e3427f21b1d5eeddf2e58e240a35568")},
+              ${asset("v0.1.0", "mobile-app-0.1.0.apk", 2281764, "application/vnd.android.package-archive", "07ed1912c66a412b829974ab7a22cf4f7e3427f21b1d5eeddf2e58e240a35568")},
               ${asset("v0.1.0", "SHA256SUMS.txt", 190, "text/plain")}
             ]
           }

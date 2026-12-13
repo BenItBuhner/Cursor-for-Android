@@ -186,7 +186,7 @@ class RefreshFaultsTest {
 
     @Test
     fun `a host that does not resolve is said as being offline when the phone has no network, and as the lookup when it has`() = runBlocking<Unit> {
-        val offline = FaultRig("http://cursor-for-android.invalid/", folder.newFolder("offline"))
+        val offline = FaultRig("http://mobile-app.invalid/", folder.newFolder("offline"))
         try {
             DeviceNetwork.install { false }
             offline.agents.refresh()

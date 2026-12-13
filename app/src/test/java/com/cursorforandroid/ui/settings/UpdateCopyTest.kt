@@ -21,7 +21,7 @@ class UpdateCopyTest {
         isPreRelease = false,
         publishedAtMs = 0L,
         htmlUrl = "https://github.com/x/y/releases/tag/v0.3.9",
-        apk = ReleaseAsset("cursor-for-android-0.3.9.apk", "https://example.invalid/app.apk", 3L),
+        apk = ReleaseAsset("mobile-app-0.3.9.apk", "https://example.invalid/app.apk", 3L),
     )
 
     @Test

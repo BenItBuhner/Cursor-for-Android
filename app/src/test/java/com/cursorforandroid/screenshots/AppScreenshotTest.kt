@@ -440,9 +440,9 @@ class AppScreenshotTest {
     @Test
     fun deviceDrivesRepository() {
         val graph = launchApp()
-        // The last launch on Cloud was against cursor-for-android: that is what the composer opens on.
-        runBlocking { graph.prefs.setComposerDefaults(repoUrl = "https://github.com/acme/cursor-for-android", ref = "", modelId = null, params = emptyMap()) }
-        enterDemo(graph, repoChip = "cursor-for-android")
+        // The last launch on Cloud was against mobile-app: that is what the composer opens on.
+        runBlocking { graph.prefs.setComposerDefaults(repoUrl = "https://github.com/acme/mobile-app", ref = "", modelId = null, params = emptyMap()) }
+        enterDemo(graph, repoChip = "mobile-app")
 
         compose.onNodeWithText("Cloud").performClick()
         waitForText("Remote")
@@ -466,7 +466,7 @@ class AppScreenshotTest {
         compose.onNodeWithText("dana").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Cloud").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Cloud").performClick()
-        compose.waitUntil(20_000) { compose.onAllNodesWithText("cursor-for-android").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("mobile-app").fetchSemanticsNodes().isNotEmpty() }
     }
 
     @Test

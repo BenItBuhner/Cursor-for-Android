@@ -190,7 +190,7 @@ class SendFaultsTest {
 
     @Test
     fun `a host that does not resolve on a phone with no network is said plainly, with nothing sent`() = runBlocking<Unit> {
-        val offline = FaultRig("http://cursor-for-android.invalid/", folder.newFolder("offline"))
+        val offline = FaultRig("http://mobile-app.invalid/", folder.newFolder("offline"))
         try {
             DeviceNetwork.install { false }
             val result = offline.conversations.sendFollowUp("bc-1", "Now the tests")

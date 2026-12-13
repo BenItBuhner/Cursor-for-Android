@@ -217,9 +217,9 @@ class ConversationPanelTest {
         show()
         // No Overview: no status, repository, branch or model rows, and no title over the list.
         assertThat(shown("Overview")).isFalse()
-        assertThat(shown("acme/cursor-for-android")).isFalse()
+        assertThat(shown("acme/mobile-app")).isFalse()
         assertThat(compose.onAllNodesWithTag("details-title").fetchSemanticsNodes()).isEmpty()
-        compose.onNodeWithText("On cursor-for-android").assertIsDisplayed()
+        compose.onNodeWithText("On mobile-app").assertIsDisplayed()
         // Three files changed: the Changes row counts the lines and opens the Changes tab.
         compose.onNodeWithTag("app-changes").assertIsDisplayed()
         compose.onNodeWithTag("app-changes").performClick()
@@ -312,7 +312,7 @@ class ConversationPanelTest {
         assertThat(compose.onAllNodesWithTag("changed-file").fetchSemanticsNodes()).isNotEmpty()
         // Without Extended mode there is no Merge; the pinned button opens it on its host.
         compose.onNodeWithText("Open on GitHub").performClick()
-        assertThat(asked).contains("open:https://github.com/acme/cursor-for-android/pull/97")
+        assertThat(asked).contains("open:https://github.com/acme/mobile-app/pull/97")
     }
 
     @Test

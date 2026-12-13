@@ -229,7 +229,7 @@ class TranscriptFaultsTest {
 
     @Test
     fun `a host that does not resolve with the phone online is said as the lookup that failed, not as being offline, with the way to ask again`() = runBlocking<Unit> {
-        val offline = FaultRig("http://cursor-for-android.invalid/", folder.newFolder("offline"))
+        val offline = FaultRig("http://mobile-app.invalid/", folder.newFolder("offline"))
         try {
             DeviceNetwork.install { true }
             offline.conversations.attach("bc-1")

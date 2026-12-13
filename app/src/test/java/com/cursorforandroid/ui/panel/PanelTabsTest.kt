@@ -207,7 +207,7 @@ class PanelTabsTest {
         assertThat(hasTab("details")).isFalse()
         assertThat(hasTab("project")).isFalse()
         compose.onNodeWithTag("panel-sections").assertIsDisplayed()
-        compose.onNodeWithText("On cursor-for-android").assertIsDisplayed()
+        compose.onNodeWithText("On mobile-app").assertIsDisplayed()
         compose.onNodeWithTag("app-changes").assertIsDisplayed()
         compose.onNodeWithTag("app-pull-request").assertIsDisplayed()
         compose.onNodeWithTag("app-files").assertIsDisplayed()
@@ -450,7 +450,7 @@ class PanelTabsTest {
         compose.onNodeWithTag("agent-tab").assertIsDisplayed()
         compose.onNodeWithTag("panel-tab-${tab.key}").assertTextContains(sideChat.name)
         // No header over it: no back arrow, title, caption or open button; the strip's chip names it.
-        assertThat(shown("Running · cursor-for-android")).isFalse()
+        assertThat(shown("Running · mobile-app")).isFalse()
         assertThat(compose.onAllNodesWithContentDescription("Open chat").fetchSemanticsNodes()).isEmpty()
         // The same composer as the chat's own.
         compose.onNodeWithTag("agent-composer").assertIsDisplayed()
@@ -564,8 +564,8 @@ class PanelTabsTest {
         assertThat(fileCaption(FileView.Transcript(PanelFixtures.themeRead))).isEqualTo("As the agent read it · 141 lines")
         assertThat(fileCaption(FileView.Loading("a.kt"))).isNull()
         assertThat(agentCaption(null)).isNull()
-        assertThat(agentCaption(PanelFixtures.agent)).isEqualTo("Finished · cursor-for-android · cursor/theme-toggle-4f2a")
-        assertThat(agentCaption(sideChat)).isEqualTo("Running · cursor-for-android")
+        assertThat(agentCaption(PanelFixtures.agent)).isEqualTo("Finished · mobile-app · cursor/theme-toggle-4f2a")
+        assertThat(agentCaption(sideChat)).isEqualTo("Running · mobile-app")
 
         assertThat(withoutLeadingTitle("# Meridian\n\n## Shipping")).isEqualTo("## Shipping")
         assertThat(withoutLeadingTitle("## Shipping\n\nText")).isEqualTo("## Shipping\n\nText")

@@ -64,7 +64,7 @@ class ReleaseNotesFormatTest {
             | versionName | `0.4.0` |
             | Signing | **Debug key** - release signing secrets were not configured for this build. |
 
-            **Install:** download `cursor-for-android-0.4.0.apk`.
+            **Install:** download `mobile-app-0.4.0.apk`.
 
             Some notes.
 
@@ -87,9 +87,9 @@ class ReleaseNotesFormatTest {
                 |---|---|
                 | versionName | `0.4.2` |
                 | Remote crash reporting | $row |
-                | CI | https://github.com/acme/cursor-for-android/actions/runs/1 |
+                | CI | https://github.com/acme/mobile-app/actions/runs/1 |
 
-                **Install:** download `cursor-for-android-0.4.2.apk`.
+                **Install:** download `mobile-app-0.4.2.apk`.
 
                 ## Queue
 

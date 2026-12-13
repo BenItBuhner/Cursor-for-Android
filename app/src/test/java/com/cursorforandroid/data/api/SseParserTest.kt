@@ -325,7 +325,7 @@ class SseParserTest {
         val second = server.takeRequest()
         assertThat(first.getHeader("Authorization")).isEqualTo("Bearer key_test")
         assertThat(first.getHeader("Accept")).isEqualTo("text/event-stream")
-        assertThat(first.getHeader("User-Agent")).startsWith("cursor-for-android/")
+        assertThat(first.getHeader("User-Agent")).startsWith("mobile-app/")
         assertThat(first.getHeader("Last-Event-ID")).isNull()
         assertThat(second.getHeader("Last-Event-ID")).isEqualTo("10-0")
         server.shutdown()

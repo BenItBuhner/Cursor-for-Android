@@ -43,7 +43,7 @@ class PaletteSearchTest {
     @Test
     fun `the repository counts toward the name, below the title`() {
         val entries = listOf(
-            entry("repo", "Tidy the build", repo = "acme/cursor-for-android", at = 50),
+            entry("repo", "Tidy the build", repo = "acme/mobile-app", at = 50),
             entry("title", "Android widgets", at = 1),
         )
         assertThat(ids(PaletteSearch.search("android", entries, emptyMap()))).containsExactly("title", "repo").inOrder()

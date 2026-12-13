@@ -100,7 +100,7 @@ class RefreshIndicatorScreenshotTest {
             listOf(
                 chat("cli", "Cli exploration", 12, AgentIndicator.Unread),
                 chat("house", "House environment overhaul", 34, AgentIndicator.Running),
-                chat("replay", "Market replay engine", 51, AgentIndicator.Error),
+                chat("replay", "Search indexing engine", 51, AgentIndicator.Error),
                 chat("release", "Latest release process", 2 * 60),
                 chat("city", "Realistic city apartment scene", 3 * 60),
             ),

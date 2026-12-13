@@ -57,7 +57,7 @@ class UpdateGlueTest {
         isPreRelease = false,
         publishedAtMs = 0L,
         htmlUrl = "https://github.com/x/y/releases/tag/v9.0.0",
-        apk = ReleaseAsset("cursor-for-android-9.0.0.apk", "https://example.invalid/app.apk", 3L),
+        apk = ReleaseAsset("mobile-app-9.0.0.apk", "https://example.invalid/app.apk", 3L),
     )
 
     @Test

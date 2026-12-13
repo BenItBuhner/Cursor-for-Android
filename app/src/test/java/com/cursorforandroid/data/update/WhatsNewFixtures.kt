@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit
 object WhatsNewFixtures {
     const val VERSION = "0.3.11"
     const val TAG = "v0.3.11"
-    const val HTML_URL = "https://github.com/acme/cursor-for-android/releases/tag/v0.3.11"
+    const val HTML_URL = "https://github.com/acme/mobile-app/releases/tag/v0.3.11"
     /** Within the screenshot clock's year (2025-01-15 14:00 UTC), so the header reads "Released Jan 14". */
     const val PUBLISHED_AT = "2025-01-14T15:12:11Z"
     const val PUBLISHED_AT_MS = 1_736_867_531_000L
@@ -32,7 +32,7 @@ object WhatsNewFixtures {
         | Signing certificate (SHA-256) | `379a87854ada552f58933bf981624333bf8f6a170cd70999d3d35060da2be56b` |
         | Crash reports | None - this build was made without a project to report to. |
 
-        **Install:** download `cursor-for-android-0.3.11.apk`, then `adb install -r cursor-for-android-0.3.11.apk` (or open it on the device). `SHA256SUMS.txt` holds the checksums of the APK and AAB; `*-mapping.txt` is the R8 mapping for de-obfuscating stack traces. Installs of **v0.2.0 and later** update in place — same signing key.
+        **Install:** download `mobile-app-0.3.11.apk`, then `adb install -r mobile-app-0.3.11.apk` (or open it on the device). `SHA256SUMS.txt` holds the checksums of the APK and AAB; `*-mapping.txt` is the R8 mapping for de-obfuscating stack traces. Installs of **v0.2.0 and later** update in place — same signing key.
     """.trimIndent()
 
     const val LEAD = "Active Goals are shown above the composer with the objective, active time and status, and as events in the transcript."
@@ -50,7 +50,7 @@ object WhatsNewFixtures {
     val REINSTALL_NOTICE = """
         ## Upgrading from v0.1.0: uninstall, then install
 
-        **v0.2.0 and later are signed with the project's release key; v0.1.0 was signed with a debug key.** Android cannot update between the two, so the update check in v0.1.0 cannot install this in place. Download `cursor-for-android-0.3.11.apk` above, **uninstall Cursor, install the APK, and sign in again.** From v0.2.0 on, updates install in place, and the app refuses any APK not signed with the certificate named in the header.
+        **v0.2.0 and later are signed with the project's release key; v0.1.0 was signed with a debug key.** Android cannot update between the two, so the update check in v0.1.0 cannot install this in place. Download `mobile-app-0.3.11.apk` above, **uninstall Cursor, install the APK, and sign in again.** From v0.2.0 on, updates install in place, and the app refuses any APK not signed with the certificate named in the header.
     """.trimIndent()
 
     val GENERATED = """
@@ -58,11 +58,11 @@ object WhatsNewFixtures {
 
         ## What's Changed
         ### Other changes
-        * Bump app.versionName to 0.3.11 now that v0.3.10 is tagged by @BenItBuhner in https://github.com/acme/cursor-for-android/pull/134
-        * Goal strip above the composer; goal events as rows in the transcript by @BenItBuhner in https://github.com/acme/cursor-for-android/pull/133
+        * Bump app.versionName to 0.3.11 now that v0.3.10 is tagged by @BenItBuhner in https://github.com/acme/mobile-app/pull/134
+        * Goal strip above the composer; goal events as rows in the transcript by @BenItBuhner in https://github.com/acme/mobile-app/pull/133
 
 
-        **Full Changelog**: https://github.com/acme/cursor-for-android/compare/v0.3.10...v0.3.11
+        **Full Changelog**: https://github.com/acme/mobile-app/compare/v0.3.10...v0.3.11
     """.trimIndent()
 
     /** The whole body, the parts joined as GitHub holds them. */
@@ -96,10 +96,10 @@ object WhatsNewFixtures {
               "draft": $draft,
               "prerelease": $prerelease,
               "published_at": ${jsonString(publishedAt)},
-              "html_url": ${jsonString("https://github.com/acme/cursor-for-android/releases/tag/$tag")},
+              "html_url": ${jsonString("https://github.com/acme/mobile-app/releases/tag/$tag")},
               "body": ${if (body == null) "null" else jsonString(body)},
               "assets": [
-                {"name": "cursor-for-android-$version.apk", "size": 5818614, "browser_download_url": "https://github.com/acme/cursor-for-android/releases/download/$tag/cursor-for-android-$version.apk", "content_type": "application/vnd.android.package-archive"}
+                {"name": "mobile-app-$version.apk", "size": 5818614, "browser_download_url": "https://github.com/acme/mobile-app/releases/download/$tag/mobile-app-$version.apk", "content_type": "application/vnd.android.package-archive"}
               ]
             }
         """.trimIndent()
@@ -110,7 +110,7 @@ object WhatsNewFixtures {
         tagName = "v$versionName",
         versionName = versionName,
         publishedAtMs = PUBLISHED_AT_MS,
-        htmlUrl = "https://github.com/acme/cursor-for-android/releases/tag/v$versionName",
+        htmlUrl = "https://github.com/acme/mobile-app/releases/tag/v$versionName",
         markdown = CURATED,
         lead = LEAD,
     )

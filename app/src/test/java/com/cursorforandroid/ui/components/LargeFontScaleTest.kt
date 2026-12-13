@@ -51,7 +51,7 @@ class LargeFontScaleTest {
                 CursorHeader(
                     modifier = Modifier.testTag("header"),
                     title = "Fix the composer caret",
-                    subtitle = "cursor-for-android on main",
+                    subtitle = "mobile-app on main",
                     leading = { Box(Modifier.testTag("tall").width(24.dp).height(72.dp)) },
                 )
             }

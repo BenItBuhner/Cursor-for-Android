@@ -553,7 +553,7 @@ class NewAgentViewModelTest {
     @Test
     fun `the branch picker lists what agents of the selected repository started from and pushed, newest first`() {
         val vm = loadedWithAgents()
-        vm.selectRepo(vm.repo("cursor-for-android"))
+        vm.selectRepo(vm.repo("mobile-app"))
 
         val branches = vm.state.value.branches
         assertThat(branches.map { it.name }).containsExactly(
@@ -574,7 +574,7 @@ class NewAgentViewModelTest {
         // Demo chats from the last day cover every catalogue repository; none is older than a week, so the recent
         // block is the whole list, ordered by the newest chat in each repository — not the alphabetical catalogue.
         assertThat(vm.state.value.recentRepositories.map { it.shortName }).containsExactly(
-            "cursor-for-android",
+            "mobile-app",
             "storefront",
             "checkout-bot",
             "order-service",
@@ -593,7 +593,7 @@ class NewAgentViewModelTest {
     @Test
     fun `switching repositories keeps a branch the new one has and drops one it has never seen`() {
         val vm = loadedWithAgents()
-        val android = vm.repo("cursor-for-android")
+        val android = vm.repo("mobile-app")
         val meridian = vm.repo("meridian")
 
         vm.selectRepo(android)
@@ -740,7 +740,7 @@ class NewAgentViewModelTest {
      */
     private fun writeEverything(vm: NewAgentViewModel, bytes: ByteArray) {
         vm.selectDevice(DeviceTarget.pool("gpu"))
-        vm.selectRepo(vm.repo("cursor-for-android"))
+        vm.selectRepo(vm.repo("mobile-app"))
         vm.setRef("cursor/cli-exploration-9c1d")
         val grok = vm.state.value.models.first { it.id == "cursor-grok-4.6" }
         vm.selectModel(grok, grok.variantWithParams(mapOf("effort" to "medium", "fast" to "false")))
@@ -754,7 +754,7 @@ class NewAgentViewModelTest {
         assertThat(attachments.single().image.bytes).isEqualTo(bytes)
         assertThat(attachments.single().image.mimeType).isEqualTo("image/png")
         assertThat(selectedDevice).isEqualTo(DeviceTarget.pool("gpu"))
-        assertThat(selectedRepo?.shortName).isEqualTo("cursor-for-android")
+        assertThat(selectedRepo?.shortName).isEqualTo("mobile-app")
         assertThat(ref).isEqualTo("cursor/cli-exploration-9c1d")
         assertThat(selectedModel?.id).isEqualTo("cursor-grok-4.6")
         assertThat(selectedVariant?.params?.associate { it.id to it.value }).containsExactly("effort", "medium", "fast", "false")
@@ -820,7 +820,7 @@ class NewAgentViewModelTest {
         assertThat(fresh.state.value.prompt).isEmpty()
         val rows = DraftRow.listed(next.newChatDrafts.state.value.drafts, open = fresh.draftId.value)
         assertThat(rows.map { it.title }).containsExactly("Half a thought")
-        assertThat(rows.single().repoShortName).isEqualTo("cursor-for-android")
+        assertThat(rows.single().repoShortName).isEqualTo("mobile-app")
 
         next.newChatDrafts.request(NewChatDrafts.Request.Open(rows.single().id))
         val state = withTimeout(10_000) { fresh.state.first { it.prompt.isNotEmpty() && it.attachments.isNotEmpty() } }
@@ -855,7 +855,7 @@ class NewAgentViewModelTest {
     @Test
     fun `starting a new chat keeps the one being written as a draft, and several drafts are kept side by side`() = runBlocking<Unit> {
         val vm = loadedWithAgents(draftSaveDelayMs = 20)
-        vm.selectRepo(vm.repo("cursor-for-android"))
+        vm.selectRepo(vm.repo("mobile-app"))
         vm.setPrompt("First idea")
         val first = vm.draftId.value
 
@@ -880,7 +880,7 @@ class NewAgentViewModelTest {
         // Opening one puts it back and leaves the other alone.
         graph.newChatDrafts.request(NewChatDrafts.Request.Open(first))
         awaitUntil { vm.state.value.prompt == "First idea" }
-        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("cursor-for-android")
+        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("mobile-app")
         assertThat(listed(vm).map { it.title }).containsExactly("Second idea")
     }
 
@@ -891,7 +891,7 @@ class NewAgentViewModelTest {
     @Test
     fun `a draft asked for before the composer exists opens in it when it starts`() = runBlocking {
         val vm = loadedWithAgents(draftSaveDelayMs = 20)
-        vm.selectRepo(vm.repo("cursor-for-android"))
+        vm.selectRepo(vm.repo("mobile-app"))
         vm.setPrompt("Asked for from the drawer")
         awaitUntil { onDisk().isNotEmpty() }
         val id = vm.draftId.value
@@ -903,7 +903,7 @@ class NewAgentViewModelTest {
 
         val state = withTimeout(10_000) { revived.state.first { it.prompt.isNotEmpty() && it.selectedRepo != null } }
         assertThat(state.prompt).isEqualTo("Asked for from the drawer")
-        assertThat(state.selectedRepo?.shortName).isEqualTo("cursor-for-android")
+        assertThat(state.selectedRepo?.shortName).isEqualTo("mobile-app")
         assertThat(revived.draftId.value).isEqualTo(id)
         // Answered once: a composer started after it opens fresh.
         assertThat(next.newChatDrafts.takePending()).isNull()
@@ -1046,7 +1046,7 @@ class NewAgentViewModelTest {
     @Test
     fun `picking a machine moves the repository to its checkout and refreshes the branches`() {
         val vm = loadedWithAgents()
-        vm.selectRepo(vm.repo("cursor-for-android"))
+        vm.selectRepo(vm.repo("mobile-app"))
         vm.setRef("cursor/cli-exploration-9c1d")
         assertThat(vm.state.value.branches.map { it.name }).contains("cursor/cli-exploration-9c1d")
 
@@ -1070,7 +1070,7 @@ class NewAgentViewModelTest {
     @Test
     fun `going back to Cloud restores the repository and branch chosen there`() {
         val vm = loadedWithAgents()
-        vm.selectRepo(vm.repo("cursor-for-android"))
+        vm.selectRepo(vm.repo("mobile-app"))
         vm.setRef("cursor/cli-exploration-9c1d")
         vm.selectDevice(dana)
         assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("checkout-bot")
@@ -1079,7 +1079,7 @@ class NewAgentViewModelTest {
 
         val s = vm.state.value
         assertThat(s.selectedDevice).isEqualTo(DeviceTarget.Cloud)
-        assertThat(s.selectedRepo?.shortName).isEqualTo("cursor-for-android")
+        assertThat(s.selectedRepo?.shortName).isEqualTo("mobile-app")
         assertThat(s.ref).isEqualTo("cursor/cli-exploration-9c1d")
         assertThat(s.deviceRepoUrl).isNull()
         assertThat(s.repoFollowsDevice).isFalse()
@@ -1111,7 +1111,7 @@ class NewAgentViewModelTest {
     @Test
     fun `a repository picked over the machine's stays until the device changes`() {
         val vm = loadedWithAgents()
-        vm.selectRepo(vm.repo("cursor-for-android"))
+        vm.selectRepo(vm.repo("mobile-app"))
         vm.selectDevice(dana)
         vm.selectRepo(vm.repo("storefront"))
         assertThat(vm.state.value.repoFollowsDevice).isFalse()
@@ -1128,20 +1128,20 @@ class NewAgentViewModelTest {
 
         // ...and Cloud still comes back to what was chosen on Cloud.
         vm.selectDevice(DeviceTarget.Cloud)
-        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("cursor-for-android")
+        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("mobile-app")
     }
 
     /** A machine's repository is the machine's: it does not travel to a device that pins none. */
     @Test
     fun `a device-driven repository goes back to Cloud's on a device that pins none`() {
         val vm = loadedWithAgents()
-        vm.selectRepo(vm.repo("cursor-for-android"))
+        vm.selectRepo(vm.repo("mobile-app"))
         vm.selectDevice(dana)
         assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("checkout-bot")
 
         vm.selectDevice(DeviceTarget.pool("gpu"))
 
-        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("cursor-for-android")
+        assertThat(vm.state.value.selectedRepo?.shortName).isEqualTo("mobile-app")
         assertThat(vm.state.value.deviceRepoUrl).isNull()
         // Still the device's to set: should the fleet name the pool's repository later, the selection follows it.
         assertThat(vm.state.value.repoFollowsDevice).isTrue()
@@ -1197,7 +1197,7 @@ class NewAgentViewModelTest {
     @Test
     fun `a launch on a machine sends the machine's repository as the target`() {
         val vm = loadedWithAgents()
-        vm.selectRepo(vm.repo("cursor-for-android"))
+        vm.selectRepo(vm.repo("mobile-app"))
         vm.selectDevice(dana)
         vm.launchAndWait("Scale the fleet")
         val request = created.last()

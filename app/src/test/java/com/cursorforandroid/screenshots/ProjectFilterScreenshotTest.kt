@@ -135,10 +135,10 @@ class ProjectFilterScreenshotTest {
         agent("bc-type", "Type scale audit", 4 * 60, repo = "acme/storefront", parent = worker("bc-design")),
         agent("bc-codex", "Checkout-Bot Scaling", 34, repo = "acme/checkout-bot", running = true, source = AgentSource.EDITOR),
         agent("bc-revenue", "Revenue Scaling Pipeline Research", 2 * 60, pr = 209),
-        agent("bc-release", "Latest release process", 3 * 60, repo = "acme/cursor-for-android", pr = 3, source = AgentSource.API),
-        agent("bc-cli", "Cli exploration", 19, repo = "acme/cursor-for-android", source = AgentSource.CLI),
+        agent("bc-release", "Latest release process", 3 * 60, repo = "acme/mobile-app", pr = 3, source = AgentSource.API),
+        agent("bc-cli", "Cli exploration", 19, repo = "acme/mobile-app", source = AgentSource.CLI),
         agent("bc-onboarding", "Onboarding copy pass", 5 * 60, pr = 201),
-        agent("bc-deps", "Weekly dependency bump", 7 * 60, repo = "acme/cursor-for-android", pr = 1, source = AgentSource.AUTOMATIONS),
+        agent("bc-deps", "Weekly dependency bump", 7 * 60, repo = "acme/mobile-app", pr = 1, source = AgentSource.AUTOMATIONS),
         agent("bc-strategy", "Meridian Revenue Strategy", 26 * 60, running = true, source = AgentSource.SLACK),
     )
 
@@ -154,9 +154,9 @@ class ProjectFilterScreenshotTest {
             "https://github.com/acme/shipyard/pull/41" to PullRequestState.Draft,
             "https://github.com/acme/shipyard/pull/36" to PullRequestState.Merged,
             "https://github.com/acme/meridian/pull/209" to PullRequestState.Open,
-            "https://github.com/acme/cursor-for-android/pull/3" to PullRequestState.Merged,
+            "https://github.com/acme/mobile-app/pull/3" to PullRequestState.Merged,
             "https://github.com/acme/meridian/pull/201" to PullRequestState.Merged,
-            "https://github.com/acme/cursor-for-android/pull/1" to PullRequestState.Merged,
+            "https://github.com/acme/mobile-app/pull/1" to PullRequestState.Merged,
         ),
     )
 

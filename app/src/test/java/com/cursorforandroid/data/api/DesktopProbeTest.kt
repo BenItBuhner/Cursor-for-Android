@@ -32,12 +32,12 @@ class DesktopProbeTest {
     @Test
     fun `a URL whose handshake completes is reachable, and the socket is closed at once`() = runBlocking<Unit> {
         server.enqueue(upgrade())
-        val probe = DesktopProbe({ client }, origin = "https://desktop.cursor-for-android.invalid", timeoutMs = 5_000)
+        val probe = DesktopProbe({ client }, origin = "https://desktop.mobile-app.invalid", timeoutMs = 5_000)
 
         assertThat(probe.probe(url("/websockify?network_token=t"))).isEqualTo(ProbeResult.Reachable)
         val request = server.takeRequest()
         assertThat(request.getHeader("Upgrade")).isEqualTo("websocket")
-        assertThat(request.getHeader("Origin")).isEqualTo("https://desktop.cursor-for-android.invalid")
+        assertThat(request.getHeader("Origin")).isEqualTo("https://desktop.mobile-app.invalid")
         // The Agents Window's pod viewer names no subprotocol; neither does the probe.
         assertThat(request.getHeader("Sec-WebSocket-Protocol")).isNull()
         assertThat(request.path).isEqualTo("/websockify?network_token=t")

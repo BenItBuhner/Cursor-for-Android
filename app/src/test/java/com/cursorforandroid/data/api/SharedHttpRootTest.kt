@@ -223,7 +223,7 @@ class SharedHttpRootTest {
             val seen = mutableListOf<Request>()
             interceptor.intercept(FakeChain(seen))
             val sent = seen.single()
-            check(sent.header("User-Agent") == "cursor-for-android/${BuildConfig.VERSION_NAME}" && sent.headers.size == 1) { "unexpected interceptor $interceptor" }
+            check(sent.header("User-Agent") == "mobile-app/${BuildConfig.VERSION_NAME}" && sent.headers.size == 1) { "unexpected interceptor $interceptor" }
             "UserAgent"
         }
     }

@@ -335,7 +335,7 @@ class PopupMenusScreenshotTest {
 
     private fun draftRow(mode: ThemeMode, name: String) {
         val drafts = listOf(
-            DraftRow("draft-1", "Rewrite the sign-in screen's copy for the browser login", "cursor-for-android", NOW - 3 * 60_000L, failed = false),
+            DraftRow("draft-1", "Rewrite the sign-in screen's copy for the browser login", "mobile-app", NOW - 3 * 60_000L, failed = false),
             DraftRow("draft-2", "Bump Robolectric to 4.17 and re-record the frames", "checkout-bot", NOW - 55 * 60_000L, failed = false),
         )
         compose.setContent {

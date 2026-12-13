@@ -145,7 +145,7 @@ internal object Bytes {
         val files = AgentFileRepository(
             WorkspaceRepository(vm, vm, capabilities = { if (extended) Capabilities.EXTENDED else Capabilities.DOCUMENTED }),
             { _, _, _ -> Result.failure(java.io.IOException("unused")) },
-            agent = { agentOn(it, repoUrl = "https://github.com/acme/cursor-for-android", branch = "main") },
+            agent = { agentOn(it, repoUrl = "https://github.com/acme/mobile-app", branch = "main") },
         )
         return FullFileResolver(files, { extended }) { _, name -> "file:///cache/$name" }
     }

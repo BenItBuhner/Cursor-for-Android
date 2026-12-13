@@ -107,8 +107,8 @@ class UpdateManagerTest {
                             )
                         }
                     }
-                    path.endsWith("/v0.2.0/cursor-for-android-0.2.0.apk") -> { downloadRequests += path; MockResponse().setBody(Buffer().write(stableApkBytes)) }
-                    path.endsWith("/v0.2.0/SHA256SUMS.txt") -> { downloadRequests += path; MockResponse().setBody("${sha256(stableApk)}  cursor-for-android-0.2.0.apk\n") }
+                    path.endsWith("/v0.2.0/mobile-app-0.2.0.apk") -> { downloadRequests += path; MockResponse().setBody(Buffer().write(stableApkBytes)) }
+                    path.endsWith("/v0.2.0/SHA256SUMS.txt") -> { downloadRequests += path; MockResponse().setBody("${sha256(stableApk)}  mobile-app-0.2.0.apk\n") }
                     else -> MockResponse().setResponseCode(404)
                 }
             }
@@ -169,7 +169,7 @@ class UpdateManagerTest {
         val downloaded = manager.download() as UpdateState.Downloaded
         assertThat(downloaded.apk).isEqualTo(apk(20099))
         assertThat(downloaded.apk.readBytes()).isEqualTo(stableApk)
-        assertThat(downloadRequests).containsExactly("/download/v0.2.0/cursor-for-android-0.2.0.apk")
+        assertThat(downloadRequests).containsExactly("/download/v0.2.0/mobile-app-0.2.0.apk")
         val progress = seen.filterIsInstance<UpdateState.Downloading>()
         assertThat(progress.first().bytesRead).isEqualTo(0L)
         assertThat(progress.last().bytesRead).isEqualTo(stableApk.size.toLong())
@@ -239,7 +239,7 @@ class UpdateManagerTest {
 
         val downloaded = manager.download() as UpdateState.Downloaded
         assertThat(downloaded.apk).isEqualTo(apk(20099))
-        assertThat(downloadRequests).containsExactly("/download/v0.2.0/SHA256SUMS.txt", "/download/v0.2.0/cursor-for-android-0.2.0.apk").inOrder()
+        assertThat(downloadRequests).containsExactly("/download/v0.2.0/SHA256SUMS.txt", "/download/v0.2.0/mobile-app-0.2.0.apk").inOrder()
     }
 
     @Test
@@ -413,7 +413,7 @@ class UpdateManagerTest {
         fun releaseList(vararg tags: Pair<String, Boolean>) = tags.joinToString(",", "[", "]") { (tag, prerelease) ->
             val version = tag.removePrefix("v")
             """{"tag_name":"$tag","prerelease":$prerelease,"assets":[
-                {"name":"cursor-for-android-$version.apk","size":1,"browser_download_url":"${server.url("/download")}/$tag/x.apk"}]}"""
+                {"name":"mobile-app-$version.apk","size":1,"browser_download_url":"${server.url("/download")}/$tag/x.apk"}]}"""
         }
         val firstPage = releaseList(*(1..20).map { "v0.3.0-rc.$it" to true }.toTypedArray())
         server.dispatcher = object : Dispatcher() {

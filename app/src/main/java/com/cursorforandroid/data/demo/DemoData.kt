@@ -241,7 +241,7 @@ internal object DemoData {
     private const val REPO_MERIDIAN = "https://github.com/acme/meridian"
     private const val REPO_CODEX = "https://github.com/acme/checkout-bot"
     private const val REPO_VISUAL = "https://github.com/acme/storefront"
-    private const val REPO_ANDROID = "https://github.com/acme/cursor-for-android"
+    private const val REPO_ANDROID = "https://github.com/acme/mobile-app"
     private const val REPO_ZEN = "https://github.com/acme/web-docs"
     private const val REPO_MARKET = "https://github.com/acme/order-service"
     private const val ARTIFACT_ROOT = ArtifactPaths.VM_ROOT
@@ -319,7 +319,7 @@ internal object DemoData {
             ),
         ),
         Seed(
-            id = "bc-demo-0006", name = "Market replay engine", repo = REPO_MARKET, ageMillis = 52 * MIN,
+            id = "bc-demo-0006", name = "Search indexing engine", repo = REPO_MARKET, ageMillis = 52 * MIN,
             source = AgentSource.SDK,
             runStatus = "ERROR", durationMs = 9 * MIN,
             prompt = "Build a deterministic replay engine over the tick archive with a 10x fast-forward mode.",
@@ -334,7 +334,7 @@ internal object DemoData {
         Seed(
             id = "bc-demo-0007", name = "Latest release process", repo = REPO_ANDROID, ageMillis = 3 * HOUR,
             source = AgentSource.API,
-            runStatus = "FINISHED", branch = "cursor/release-process-1a2b", prUrl = "https://github.com/acme/cursor-for-android/pull/3", prState = PullRequestState.Merged, durationMs = 22 * MIN,
+            runStatus = "FINISHED", branch = "cursor/release-process-1a2b", prUrl = "https://github.com/acme/mobile-app/pull/3", prState = PullRequestState.Merged, durationMs = 22 * MIN,
             prompt = "Document the release process and add a GitHub Action that builds a signed release APK on tags.",
             replies = listOf("Added `.github/workflows/release.yml` that assembles a release build on `v*` tags and uploads the APK as a release asset. Signing uses the `ANDROID_KEYSTORE_B64` secret."),
             trace = listOf(
@@ -502,7 +502,7 @@ internal object DemoData {
         Seed(
             id = "bc-demo-0017", name = "Weekly dependency bump", repo = REPO_ANDROID, ageMillis = 16 * DAY,
             source = AgentSource.AUTOMATIONS,
-            runStatus = "FINISHED", branch = "cursor/deps-bump-2f3a", prUrl = "https://github.com/acme/cursor-for-android/pull/1", prState = PullRequestState.Merged, durationMs = 6 * MIN,
+            runStatus = "FINISHED", branch = "cursor/deps-bump-2f3a", prUrl = "https://github.com/acme/mobile-app/pull/1", prState = PullRequestState.Merged, durationMs = 6 * MIN,
             prompt = "Bump Gradle plugins and Compose to the latest stable versions.",
             replies = listOf("Bumped AGP, Kotlin and the Compose BOM; build and tests green."),
         ),

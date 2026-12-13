@@ -61,9 +61,9 @@ object PanelFixtures {
         createdAtMillis = NOW - 3 * HOUR,
         updatedAtMillis = NOW - HOUR,
         latestRunId = "run-2",
-        repoUrl = "https://github.com/acme/cursor-for-android",
+        repoUrl = "https://github.com/acme/mobile-app",
         startingRef = "main",
-        branches = listOf(GitBranch("https://github.com/acme/cursor-for-android", "cursor/theme-toggle-4f2a", "https://github.com/acme/cursor-for-android/pull/97")),
+        branches = listOf(GitBranch("https://github.com/acme/mobile-app", "cursor/theme-toggle-4f2a", "https://github.com/acme/mobile-app/pull/97")),
         modelDisplayName = "Claude Fable 5.1",
         durationMs = 34 * 60_000L,
     )
@@ -109,7 +109,7 @@ object PanelFixtures {
 
     val pullRequest = PullRequestView(
         details = PullRequestDetails(
-            url = "https://github.com/acme/cursor-for-android/pull/97",
+            url = "https://github.com/acme/mobile-app/pull/97",
             host = ScmHost.GitHub,
             number = 97,
             title = "Settings: a dark theme toggle beside the theme row",
@@ -133,9 +133,9 @@ object PanelFixtures {
             ChangedFile("app/src/main/java/com/cursorforandroid/ui/settings/OldToggle.kt", ChangedFileStatus.Removed, 0, 10, null),
         ),
         checks = listOf(
-            CheckRun("Build & lint", CheckStatus.Completed, CheckConclusion.Success, "https://github.com/acme/cursor-for-android/actions/runs/1", "GitHub Actions"),
-            CheckRun("Unit tests", CheckStatus.Completed, CheckConclusion.Success, "https://github.com/acme/cursor-for-android/actions/runs/2", "GitHub Actions"),
-            CheckRun("Screenshot tests", CheckStatus.InProgress, null, "https://github.com/acme/cursor-for-android/actions/runs/3", "GitHub Actions"),
+            CheckRun("Build & lint", CheckStatus.Completed, CheckConclusion.Success, "https://github.com/acme/mobile-app/actions/runs/1", "GitHub Actions"),
+            CheckRun("Unit tests", CheckStatus.Completed, CheckConclusion.Success, "https://github.com/acme/mobile-app/actions/runs/2", "GitHub Actions"),
+            CheckRun("Screenshot tests", CheckStatus.InProgress, null, "https://github.com/acme/mobile-app/actions/runs/3", "GitHub Actions"),
         ),
         threads = listOf(
             ReviewThread(

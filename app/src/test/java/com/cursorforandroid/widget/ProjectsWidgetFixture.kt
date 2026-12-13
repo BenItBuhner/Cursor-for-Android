@@ -62,7 +62,7 @@ internal object ProjectsWidgetFixture {
             agent(id, "Worker $id", ageMinutes, null, if (running) RunStatus.RUNNING else RunStatus.FINISHED, if (running) AgentLifecycle.ACTIVE else AgentLifecycle.IDLE, parent = parent)
 
         val agents = listOf(
-            project("p-android", "Grok Build for Android", 2, "cursor-for-android", ProjectAppearance("rocket", "purple"), RunStatus.RUNNING, AgentLifecycle.ACTIVE),
+            project("p-android", "Grok Build for Android", 2, "mobile-app", ProjectAppearance("rocket", "purple"), RunStatus.RUNNING, AgentLifecycle.ACTIVE),
             worker("w-a1", "p-android", 3, running = true),
             worker("w-a2", "p-android", 20),
             worker("w-a3", "p-android", 60),
@@ -79,7 +79,7 @@ internal object ProjectsWidgetFixture {
             project("p-poly", "Codex Poly Bot", 180, "checkout-bot", ProjectAppearance("robot", "cyan")),
             project("p-notes", "Notes", 300, "notes", appearance = null),
             project("p-old", "Old prototype", 400, "prototype", ProjectAppearance("flask", "red"), lifecycle = AgentLifecycle.ARCHIVED),
-            agent("c-login", "Fix the login flow", 1, "cursor-for-android", RunStatus.RUNNING, AgentLifecycle.ACTIVE),
+            agent("c-login", "Fix the login flow", 1, "mobile-app", RunStatus.RUNNING, AgentLifecycle.ACTIVE),
         )
         val roots = listOf(
             KnownRoot("p-home", name = "Home automation", appearance = ProjectAppearance("globe", "blue"), signal = LineageSignal.ACCOUNT_RECORD),

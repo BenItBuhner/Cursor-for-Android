@@ -76,7 +76,7 @@ class AgentRepositoryLaunchTest {
 
     private val request = LaunchRequest(
         prompt = "merge and chat states often fail to sync between these two for some reason",
-        repoUrl = "https://github.com/acme/cursor-for-android",
+        repoUrl = "https://github.com/acme/mobile-app",
         ref = "main",
         modelId = "auto-smart",
         modelParams = emptyList(),
@@ -130,7 +130,7 @@ class AgentRepositoryLaunchTest {
         assertThat(provisional.isRunning).isTrue()
         assertThat(provisional.runStatus).isEqualTo(RunStatus.CREATING)
         assertThat(provisional.latestRunId).isNull()
-        assertThat(provisional.repoShortName).isEqualTo("cursor-for-android")
+        assertThat(provisional.repoShortName).isEqualTo("mobile-app")
         assertThat(provisional.startingRef).isEqualTo("main")
         assertThat(provisional.modelDisplayName).isEqualTo("Auto")
         assertThat(agents.state.value.agents.map { it.id }).containsExactly(id)

@@ -158,7 +158,7 @@ internal object DemoPerfSeeds {
             )
         }
         return DemoData.Seed(
-            id = ORDINARY_ID, name = "Perf: long ordinary chat", repo = "https://github.com/acme/cursor-for-android", ageMillis = 2 * MIN,
+            id = ORDINARY_ID, name = "Perf: long ordinary chat", repo = "https://github.com/acme/mobile-app", ageMillis = 2 * MIN,
             runStatus = "RUNNING", lifecycle = "ACTIVE",
             prompt = "Prompt $ORDINARY_TURNS: refactor the last module and summarise every change made so far in this chat.",
             liveScript = "meridian",
@@ -214,7 +214,7 @@ internal object DemoPerfSeeds {
             seeds += DemoData.Seed(
                 id = id,
                 name = name,
-                repo = "https://github.com/acme/cursor-for-android",
+                repo = "https://github.com/acme/mobile-app",
                 ageMillis = age,
                 runStatus = if (running) "RUNNING" else "FINISHED",
                 lifecycle = if (running) "ACTIVE" else "IDLE",
