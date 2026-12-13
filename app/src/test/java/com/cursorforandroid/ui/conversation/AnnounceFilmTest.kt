@@ -341,6 +341,35 @@ class AnnounceFilmTest {
     }
 
     @Test
+    fun queue() = film("queue") {
+        val home = hasSetTextAction() and homeComposer
+        val go = hasContentDescription("Send") and homeComposer
+        frames(10)
+        type(home, PROMPT)
+        compose.mainClock.autoAdvance = true
+        compose.waitUntil(20_000) { compose.onAllNodes(go and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        tap("send", go, lead = 20, after = 170)
+        val field = hasSetTextAction() and chatComposer
+        val send = hasContentDescription("Send") and chatComposer
+        type(field, "Also add it to the tablet layout")
+        tap("queue1", send, lead = 20, after = 50)
+        type(field, "Then update the changelog")
+        tap("queue2", send, lead = 20, after = 60)
+        tap("now", hasContentDescription("Send now"), lead = 20, after = 200)
+    }
+
+    @Test
+    fun transcript() = film("transcript") {
+        bringUp("Cli exploration")
+        frames(20)
+        tap("chat", hasText("Cli exploration"), after = 70)
+        tap("group", hasText("2 commands", substring = true), after = 110)
+        frames(40)
+    }
+
+    @Test
     fun sidebar() = film("sidebar") {
         frames(30)
         tap("open", hasContentDescription("Open sidebar"), after = 80)
