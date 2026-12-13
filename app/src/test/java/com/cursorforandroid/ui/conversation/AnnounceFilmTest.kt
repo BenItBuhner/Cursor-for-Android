@@ -74,6 +74,12 @@ class AnnounceFilmTest {
     private var scene = ""
     @get:org.junit.Rule
     val testName = org.junit.rules.TestName()
+    private var talking = false
+
+    /** A voice's loudness as the film's clock has it: quiet between words, uneven while someone speaks. */
+    private fun loudness(): Float =
+        if (!talking) 0.02f else (0.22 + 0.7 * kotlin.math.abs(kotlin.math.sin(filmed * 0.23)) * kotlin.math.abs(kotlin.math.sin(filmed * 0.051 + 1.0))).toFloat()
+
     private val dialers = mutableListOf<com.cursorforandroid.ui.voice.ScriptedDialer>()
     private var frame = 0
     private var filmed = 0L
@@ -99,14 +105,13 @@ class AnnounceFilmTest {
                         agentId = agentId,
                         api = com.cursorforandroid.ui.voice.ScriptedVoiceAccount(),
                         dialer = com.cursorforandroid.ui.voice.ScriptedDialer().also { dialers += it },
-                        newMicrophone = { com.cursorforandroid.ui.voice.ScriptedMicrophone() },
-                        newSpeaker = { com.cursorforandroid.ui.voice.ScriptedSpeaker() },
+                        newMicrophone = { object : com.cursorforandroid.data.voice.CallMicrophone by com.cursorforandroid.ui.voice.ScriptedMicrophone() { override fun level() = loudness() } },
+                        newSpeaker = { object : com.cursorforandroid.data.voice.CallSpeaker by com.cursorforandroid.ui.voice.ScriptedSpeaker() { override fun level() = loudness() } },
                         host = host,
-                        clock = { filmed * FRAME_MS },
+                        clock = android.os.SystemClock::elapsedRealtime,
                         errorMessage = { it.message ?: "failed" },
                     )
                 },
-                clock = { filmed * FRAME_MS },
             ),
         )
         runBlocking { graph.prefs.setNewChatHome(NewChatHome.RECENT) }
@@ -189,6 +194,7 @@ class AnnounceFilmTest {
             val started = System.nanoTime()
             compose.mainClock.advanceTimeByFrame()
             filmed++
+            if (testName.methodName == "voice") org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(FRAME_MS))
             compose.waitForIdle()
             capture()
             val took = (System.nanoTime() - started) / 1_000_000
@@ -362,7 +368,7 @@ class AnnounceFilmTest {
         tap("queue1", send, lead = 20, after = 50)
         type(field, "Then update the changelog")
         tap("queue2", send, lead = 20, after = 60)
-        tap("now", hasContentDescription("Send now"), lead = 20, after = 200)
+        tap("now", hasContentDescription("Steer: send now into this turn"), lead = 20, after = 200)
     }
 
     @Test
@@ -469,21 +475,28 @@ class AnnounceFilmTest {
         tap("call", hasContentDescription("Start voice chat"), after = 50)
         val line = dialers.last()
         say { line.open(); line.ready() }
-        frames(70)
+        frames(60)
+        talking = true
         say { line.push("""{"type":"input_audio_buffer.speech_started"}""") }
-        frames(70)
+        frames(85)
+        talking = false
         say { line.push("""{"type":"conversation.item.input_audio_transcription.completed","item_id":"u1","transcript":"Which flags are worth mirroring in the app?"}""") }
-        frames(40)
         say { line.push("""{"type":"response.created","response":{"id":"r1"}}""") }
+        frames(50)
         val audio = java.util.Base64.getEncoder().encodeToString(ByteArray(8))
+        talking = true
         for (words in listOf("Three of them: ", "model, plan ", "and auto PR. ", "The notes are ", "on a branch.")) {
             say {
                 line.push("""{"type":"response.output_audio_transcript.delta","item_id":"i1","delta":"$words"}""")
                 line.push("""{"type":"response.output_audio.delta","item_id":"i1","content_index":0,"delta":"$audio"}""")
             }
-            frames(22)
+            frames(24)
         }
-        frames(60)
+        frames(20)
+        talking = false
+        frames(30)
+        tap("transcript", hasContentDescription("View transcript"), after = 90)
+        back(40)
         tap("hangup", hasContentDescription("Hang up"), after = 120)
     }
 
