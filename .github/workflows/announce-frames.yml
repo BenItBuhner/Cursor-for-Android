@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scene: [tablet]
+        scene: [voice]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,6 +31,7 @@ jobs:
       - uses: ./.github/actions/android-toolchain
 
       - name: Film the app on the demo
+        timeout-minutes: 14
         env:
           ANNOUNCE_LIGHT: "1"
           ANNOUNCE_PACE: "12.5"

@@ -210,7 +210,6 @@ class AnnounceFilmTest {
             val started = System.nanoTime()
             compose.mainClock.advanceTimeByFrame()
             filmed++
-            if (testName.methodName == "voice") org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(FRAME_MS))
             compose.waitForIdle()
             capture()
             val took = (System.nanoTime() - started) / 1_000_000
