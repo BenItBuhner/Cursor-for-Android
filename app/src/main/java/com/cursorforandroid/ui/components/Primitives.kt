@@ -603,6 +603,25 @@ fun ShimmerText(
         return
     }
     val ticker = sharedAnimationTicker()
+    // TEMPORARY, announcement films only (never merge): the same shimmer as a text brush, which a software canvas
+    // (the film's frames) can draw; the offscreen layer below comes out as a grey block there.
+    if (System.getenv("ANNOUNCE_FILM_DIR") != null) {
+        val millis = ticker.millis.longValue
+        val phase = if (millis == Long.MIN_VALUE) 0f else (millis % SHIMMER_PERIOD_MS) / SHIMMER_PERIOD_MS.toFloat()
+        val brush = object : androidx.compose.ui.graphics.ShaderBrush() {
+            override fun createShader(size: androidx.compose.ui.geometry.Size): androidx.compose.ui.graphics.Shader {
+                val band = size.width * SHIMMER_BAND
+                val center = -band / 2f + phase * (size.width + band)
+                return androidx.compose.ui.graphics.LinearGradientShader(
+                    from = androidx.compose.ui.geometry.Offset(center - band / 2f, 0f),
+                    to = androidx.compose.ui.geometry.Offset(center + band / 2f, 0f),
+                    colors = listOf(color, highlight, color),
+                )
+            }
+        }
+        Text(text, style = style.copy(brush = brush), maxLines = maxLines, overflow = overflow, modifier = modifier)
+        return
+    }
     val restAlpha = if (highlight.alpha > 0f) (color.alpha / highlight.alpha).coerceIn(0f, 1f) else 1f
     val rest = Color.White.copy(alpha = restAlpha)
     val peak = Color.White
