@@ -3,7 +3,9 @@ package com.cursorforandroid.ui.navigation
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -27,6 +29,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -51,6 +54,7 @@ import com.cursorforandroid.ui.agents.SidebarCallbacks
 import com.cursorforandroid.ui.agents.SidebarDestination
 import com.cursorforandroid.ui.components.rememberPopoverAnchor
 import com.cursorforandroid.ui.components.CursorDrawer
+import com.cursorforandroid.ui.components.CursorSnackbarHost
 import com.cursorforandroid.ui.components.rememberCursorDrawerState
 import com.cursorforandroid.ui.conversation.ConversationScreen
 import com.cursorforandroid.ui.customize.CustomizeSheet
@@ -747,6 +751,9 @@ private fun AppShell(
         onDispose { keyboard?.handler = null }
     }
 
+    val shellSnackbar = remember { SnackbarHostState() }
+    LaunchedEffect(agentsViewModel) { agentsViewModel.notices.collect { shellSnackbar.showSnackbar(it) } }
+
     val shareOffer by graph.share.offer.collectAsStateWithLifecycle()
     val shareLoading by graph.share.loading.collectAsStateWithLifecycle()
     val pendingShare = shareOffer
@@ -813,6 +820,12 @@ private fun AppShell(
         CompositionLocalProvider(LocalShortcutBindings provides shortcutBindings) {
             PaletteHost(shortcuts, listState, graph.transcriptSearch) { entry, hit -> byKey { openFromKeyboard(entry.agentId, hit) } }
         }
+
+        // A word once a row's action went through, wherever the row was: the sidebar, the drawer or the New Chat list.
+        CursorSnackbarHost(
+            shellSnackbar,
+            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().testTag("shell-snackbar"),
+        )
 
         if (customizeOpen) {
             CustomizeSheet(viewModel = agentsViewModel, onDismiss = { customizeOpen = false }, anchor = customizeAnchor)

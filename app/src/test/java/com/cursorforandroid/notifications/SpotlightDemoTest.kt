@@ -138,11 +138,11 @@ class SpotlightDemoTest {
     }
 
     @Test
-    fun chatLifecycleDark() = record("chat-lifecycle-phone-dark", chatLifecycle(), chatCaptions, maxMs = 110_000L) { cesiumFinishedFor(HOLD_MS) }
+    fun chatLifecycleDark() = record("chat-lifecycle-phone-dark", chatLifecycle(), chatCaptions, maxMs = 110_000L) { meridianFinishedFor(HOLD_MS) }
 
     @Test
     @Config(qualifiers = PHONE_LIGHT)
-    fun chatLifecycleLight() = record("chat-lifecycle-phone-light", chatLifecycle(), chatCaptions, maxMs = 110_000L) { cesiumFinishedFor(HOLD_MS) }
+    fun chatLifecycleLight() = record("chat-lifecycle-phone-light", chatLifecycle(), chatCaptions, maxMs = 110_000L) { meridianFinishedFor(HOLD_MS) }
 
     @Test
     fun interactionsDark() = record("interactions-phone-dark", interactions(), interactionCaptions, maxMs = 58_000L) { false }
@@ -154,15 +154,15 @@ class SpotlightDemoTest {
     private fun chatLifecycle(): List<Pair<Long, () -> Unit>> = listOf(
         1_400L to { touch(node { compose.onNodeWithContentDescription("Open sidebar") }) },
         1_750L to { compose.onNodeWithContentDescription("Open sidebar").performClick(); release() },
-        3_300L to { touch(node { row(CESIUM_NAME) }) },
-        3_800L to { row(CESIUM_NAME).performTouchInput { longClick() } },
+        3_300L to { touch(node { row(MERIDIAN_NAME) }) },
+        3_800L to { row(MERIDIAN_NAME).performTouchInput { longClick() } },
         4_300L to { release() },
         6_400L to { touch(node { compose.onAllNodesWithText("Follow live").onFirst() }) },
         6_700L to { compose.onAllNodesWithText("Follow live").onFirst().performClick(); release() },
         7_600L to { shade(true) },
         34_500L to { shade(false) },
-        35_700L to { touch(node { row(CESIUM_NAME) }) },
-        36_000L to { row(CESIUM_NAME).performClick(); release() },
+        35_700L to { touch(node { row(MERIDIAN_NAME) }) },
+        36_000L to { row(MERIDIAN_NAME).performClick(); release() },
         50_000L to { back() },
         51_500L to { shade(true) },
     )
@@ -181,8 +181,8 @@ class SpotlightDemoTest {
 
     private fun interactions(): List<Pair<Long, () -> Unit>> = listOf(
         1_200L to { compose.onNodeWithContentDescription("Open sidebar").performClick() },
-        2_400L to { touch(node { row(CESIUM_NAME) }) },
-        2_800L to { row(CESIUM_NAME).performTouchInput { longClick() } },
+        2_400L to { touch(node { row(MERIDIAN_NAME) }) },
+        2_800L to { row(MERIDIAN_NAME).performTouchInput { longClick() } },
         3_200L to { release() },
         4_600L to { touch(node { compose.onAllNodesWithText("Follow live").onFirst() }) },
         4_900L to { compose.onAllNodesWithText("Follow live").onFirst().performClick(); release() },
@@ -195,16 +195,16 @@ class SpotlightDemoTest {
         21_900L to { tapAction(STOP); release() },
         27_500L to { shade(false) },
         28_600L to { compose.onNodeWithContentDescription("Open sidebar").performClick() },
-        29_800L to { row(CESIUM_NAME).performTouchInput { longClick() } },
+        29_800L to { row(MERIDIAN_NAME).performTouchInput { longClick() } },
         31_000L to { compose.onAllNodesWithText("Follow live").onFirst().performClick() },
-        32_600L to { touch(node { row(CESIUM_NAME) }) },
-        33_000L to { row(CESIUM_NAME).performTouchInput { longClick() } },
+        32_600L to { touch(node { row(MERIDIAN_NAME) }) },
+        33_000L to { row(MERIDIAN_NAME).performTouchInput { longClick() } },
         33_400L to { release() },
         35_400L to { touch(node { compose.onAllNodesWithText(STOP).onFirst() }) },
         35_700L to { compose.onAllNodesWithText(STOP).onFirst().performClick(); release() },
         36_400L to { shade(true) },
         39_400L to { shade(false) },
-        40_400L to { row(CESIUM_NAME).performTouchInput { longClick() } },
+        40_400L to { row(MERIDIAN_NAME).performTouchInput { longClick() } },
         41_600L to { compose.onAllNodesWithText("Follow live").onFirst().performClick() },
         42_600L to { shade(true) },
         46_000L to { startSwipe() },
@@ -278,7 +278,7 @@ class SpotlightDemoTest {
 
         val store = DemoStore(DemoData.seeds)
         // The seeded live run is dated with its chat, a day old; this one started a few seconds before the recording.
-        store.runsOf(CESIUM)?.firstOrNull()?.let { run -> store.updateRun(CESIUM, run.id) { it.copy(createdAt = store.iso(AppClock.now() - 6_000L)) } }
+        store.runsOf(MERIDIAN)?.firstOrNull()?.let { run -> store.updateRun(MERIDIAN, run.id) { it.copy(createdAt = store.iso(AppClock.now() - 6_000L)) } }
         setup(store)
         val pace = DemoPace.Realistic.let {
             it.copy(typeDelayMs = it.typeDelayMs * DILATION, thinkDelayMs = it.thinkDelayMs * DILATION, stepScale = it.stepScale * DILATION)
@@ -322,13 +322,13 @@ class SpotlightDemoTest {
         File(frames, "times.txt").writeText(times.toString())
     }
 
-    private var cesiumFinishedAt = -1L
-    private fun cesiumFinishedFor(ms: Long): Boolean {
+    private var meridianFinishedAt = -1L
+    private fun meridianFinishedFor(ms: Long): Boolean {
         val finished = manager.allNotifications.any {
-            it.channelId == LiveNotifications.CHANNEL_FINISHED && it.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString() == CESIUM_NAME
+            it.channelId == LiveNotifications.CHANNEL_FINISHED && it.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString() == MERIDIAN_NAME
         }
-        if (cesiumFinishedAt < 0 && finished) cesiumFinishedAt = videoNow()
-        return cesiumFinishedAt >= 0 && videoNow() - cesiumFinishedAt > ms
+        if (meridianFinishedAt < 0 && finished) meridianFinishedAt = videoNow()
+        return meridianFinishedAt >= 0 && videoNow() - meridianFinishedAt > ms
     }
 
     private var spotlightSeen = false
@@ -650,8 +650,8 @@ class SpotlightDemoTest {
     }
 
     private companion object {
-        const val CESIUM = "bc-demo-0003"
-        const val CESIUM_NAME = "Meridian Revenue Strategy"
+        const val MERIDIAN = "bc-demo-0003"
+        const val MERIDIAN_NAME = "Meridian Revenue Strategy"
         const val PROJECT = DemoData.PROJECT_ID
         const val PROJECT_NAME = "Meridian billing launch"
         const val STOP = "Stop following"

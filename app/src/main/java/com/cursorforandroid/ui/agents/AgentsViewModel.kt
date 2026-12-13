@@ -31,9 +31,12 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -293,6 +296,10 @@ class AgentsViewModel(
 
     /** An archive / unarchive / delete the server refused, until the next one is attempted. */
     private val actionError = MutableStateFlow<String?>(null)
+
+    /** A word for the shell's toast once an action went through (a delete leaves no row behind to show it). */
+    private val _notices = MutableSharedFlow<String>(extraBufferCapacity = 4)
+    val notices: SharedFlow<String> = _notices.asSharedFlow()
 
     /** Consecutive polls whose fetch could not reach the server; a success or a refresh by hand clears it. */
     @Volatile private var pollFailures = 0
@@ -626,7 +633,11 @@ class AgentsViewModel(
      * that was refused or never went out leaves the chat, its transcript and its trace where they are, and says so.
      */
     fun delete(agentId: String) = viewModelScope.launch {
-        if (report(graph.agents.delete(agentId))) { graph.conversations.forget(agentId); graph.presenters.forget(agentId) }
+        if (report(graph.agents.delete(agentId))) {
+            graph.conversations.forget(agentId)
+            graph.presenters.forget(agentId)
+            _notices.tryEmit(DELETED_NOTICE)
+        }
     }
 
     /** Silences notifications for the chat until [untilMillis]; `Long.MAX_VALUE` until they unsnooze. */
@@ -644,6 +655,8 @@ class AgentsViewModel(
     private fun <T> Set<T>.toggle(item: T): Set<T> = if (item in this) this - item else this + item
 
     companion object {
+        /** The toast after a delete, as Cursor's own after removing something it listed. */
+        const val DELETED_NOTICE = "Chat deleted"
         /** A scroll's pause before the rows on screen have their pull requests looked up. */
         const val VISIBLE_DEBOUNCE_MS = 400L
         /** Rows whose badges are read while the sidebar has not yet said what is on screen: about a screenful. */

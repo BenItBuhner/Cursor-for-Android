@@ -238,7 +238,7 @@ internal object DemoData {
         <user_query>The beginning of the above agent result is already visible to the user. Perform any follow-up actions (if needed). DO NOT regurgitate or reiterate its result unless asked.</user_query>
     """.trimIndent()
 
-    private const val REPO_CESIUM = "https://github.com/acme/meridian"
+    private const val REPO_MERIDIAN = "https://github.com/acme/meridian"
     private const val REPO_CODEX = "https://github.com/acme/checkout-bot"
     private const val REPO_VISUAL = "https://github.com/acme/storefront"
     private const val REPO_ANDROID = "https://github.com/acme/cursor-for-android"
@@ -266,7 +266,7 @@ internal object DemoData {
             liveScript = "codex",
         ),
         Seed(
-            id = "bc-demo-0002", name = "Revenue Scaling Pipeline Research", repo = REPO_CESIUM, ageMillis = 2 * HOUR,
+            id = "bc-demo-0002", name = "Revenue Scaling Pipeline Research", repo = REPO_MERIDIAN, ageMillis = 2 * HOUR,
             runStatus = "FINISHED", branch = "cursor/revenue-pipeline-3f2a", prUrl = "https://github.com/acme/meridian/pull/214", prState = PullRequestState.Open,
             summary = "Mapped the revenue pipeline surfaces and opened a PR with the metering scaffold.", durationMs = 41 * MIN,
             prompt = "Research how a metering + billing pipeline would attach to the current Convex/Clerk cloud layer and scaffold the entry points.",
@@ -284,7 +284,7 @@ internal object DemoData {
             ),
         ),
         Seed(
-            id = "bc-demo-0003", name = "Meridian Revenue Strategy", repo = REPO_CESIUM, ageMillis = DAY + 4 * HOUR,
+            id = "bc-demo-0003", name = "Meridian Revenue Strategy", repo = REPO_MERIDIAN, ageMillis = DAY + 4 * HOUR,
             source = AgentSource.SLACK,
             runStatus = "RUNNING", lifecycle = "ACTIVE",
             prompt = "Theorize and strategize as to how we could monetize this as an open-source tool. I am thinking infrastructure, account limitations for servers, potential subsidized LLM usage for the first-party Meridian agent and transcription, and more.\n\nNot quite sure though. Pick this apart so we can make it maximally incentivizing to pay for this and to simultaneously get us a good ROI please.",
@@ -469,7 +469,7 @@ internal object DemoData {
             ),
         ),
         Seed(
-            id = "bc-demo-0014", name = "Onboarding copy pass", repo = REPO_CESIUM, ageMillis = DAY + 6 * HOUR,
+            id = "bc-demo-0014", name = "Onboarding copy pass", repo = REPO_MERIDIAN, ageMillis = DAY + 6 * HOUR,
             runStatus = "FINISHED", branch = "cursor/onboarding-copy-9b8c", prUrl = "https://github.com/acme/meridian/pull/209", prState = PullRequestState.Merged, durationMs = 15 * MIN,
             prompt = "Tighten the onboarding copy and remove the marketing tone from error states.",
             replies = listOf("Rewrote 23 strings; error states now say what happened and what to do next. PR open."),
@@ -481,7 +481,7 @@ internal object DemoData {
             ),
         ),
         Seed(
-            id = "bc-demo-0015", name = "Flaky transcription test", repo = REPO_CESIUM, ageMillis = 2 * DAY,
+            id = "bc-demo-0015", name = "Flaky transcription test", repo = REPO_MERIDIAN, ageMillis = 2 * DAY,
             source = AgentSource.BUGBOT_AUTOFIX,
             runStatus = "FINISHED", branch = "cursor/flaky-transcription-0d1e", durationMs = 26 * MIN,
             prompt = "Find out why `transcription.spec.ts` flakes on CI and fix it.",
@@ -494,7 +494,7 @@ internal object DemoData {
             ),
         ),
         Seed(
-            id = "bc-demo-0016", name = "Rendezvous registry cleanup", repo = REPO_CESIUM, ageMillis = 9 * DAY,
+            id = "bc-demo-0016", name = "Rendezvous registry cleanup", repo = REPO_MERIDIAN, ageMillis = 9 * DAY,
             runStatus = "FINISHED", lifecycle = "ARCHIVED", durationMs = 8 * MIN,
             prompt = "Remove the dead code paths in the Upstash rendezvous registry.",
             replies = listOf("Removed 412 lines of unused pairing fallbacks."),
@@ -513,7 +513,7 @@ internal object DemoData {
         // replies are its working notes, folded under "Background" in its chat. Its current turn was started by a
         // worker's completion notice.
         Seed(
-            id = PROJECT_ID, name = "Meridian billing launch", repo = REPO_CESIUM, ageMillis = HOUR + 5 * MIN,
+            id = PROJECT_ID, name = "Meridian billing launch", repo = REPO_MERIDIAN, ageMillis = HOUR + 5 * MIN,
             runStatus = "FINISHED", durationMs = 4 * MIN,
             summary = "Two PRs up: usage aggregation merged, the Stripe webhook handler open and waiting on a proration decision.",
             prompt = WORKER_REPORT,
@@ -544,7 +544,7 @@ internal object DemoData {
             ),
         ),
         Seed(
-            id = "bc-demo-0019", name = "Usage events aggregation", repo = REPO_CESIUM, ageMillis = HOUR + 20 * MIN,
+            id = "bc-demo-0019", name = "Usage events aggregation", repo = REPO_MERIDIAN, ageMillis = HOUR + 20 * MIN,
             runStatus = "FINISHED", branch = "cursor/usage-aggregation-3c7d", prUrl = "https://github.com/acme/meridian/pull/215", prState = PullRequestState.Merged, durationMs = 31 * MIN,
             prompt = "Roll the usage events into hourly and daily aggregates with a backfill for the last 30 days.",
             replies = listOf("Added `usageHourly` and `usageDaily` tables, a cron that rolls events up every ten minutes and an idempotent backfill mutation for the last 30 days. PR merged."),
@@ -555,7 +555,7 @@ internal object DemoData {
             ),
         ),
         Seed(
-            id = "bc-demo-0020", name = "Stripe webhook handler", repo = REPO_CESIUM, ageMillis = HOUR + 35 * MIN,
+            id = "bc-demo-0020", name = "Stripe webhook handler", repo = REPO_MERIDIAN, ageMillis = HOUR + 35 * MIN,
             runStatus = "FINISHED", branch = "cursor/stripe-webhooks-8e1f", prUrl = "https://github.com/acme/meridian/pull/218", prState = PullRequestState.Open, durationMs = 27 * MIN,
             prompt = "Handle Stripe's checkout.session.completed and invoice.paid webhooks, verify the signatures and record each payment against the account.",
             replies = listOf("The HTTP action verifies the `Stripe-Signature` header, dedupes on the event id and records payments on `accounts.billing`. PR open — it needs a decision on whether a mid-cycle upgrade is prorated."),
@@ -566,7 +566,7 @@ internal object DemoData {
             ),
         ),
         Seed(
-            id = "bc-demo-0021", name = "Pricing page copy", repo = REPO_CESIUM, ageMillis = HOUR + 50 * MIN,
+            id = "bc-demo-0021", name = "Pricing page copy", repo = REPO_MERIDIAN, ageMillis = HOUR + 50 * MIN,
             runStatus = "FINISHED", durationMs = 7 * MIN,
             prompt = "Draft the pricing page copy for the three tiers from the marketing brief, in the product's voice.",
             replies = listOf("Three tiers, one line of promise each and the limits stated plainly; the draft is in the reply above, ready to paste into the pricing page once the tiers are final."),

@@ -389,6 +389,8 @@ fun DeleteChatDialog(name: String, onConfirm: () -> Unit, onDismiss: () -> Unit)
         textContentColor = colors.textSecondary,
         shape = CursorTheme.shapes.xl,
         title = { Text("Delete \u201C${name.ifBlank { "this chat" }}\u201D?", style = type.sectionTitle, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        // Cursor's own delete confirmations carry the one fact the title leaves out.
+        text = { Text("This cannot be undone.", style = type.base) },
         confirmButton = {
             TextButton(onClick = onConfirm, modifier = Modifier.testTag("delete-chat-confirm")) {
                 Text("Delete", style = type.baseMedium, color = colors.red)

@@ -23,7 +23,9 @@ import com.cursorforandroid.util.AppClock
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -482,9 +484,11 @@ class AgentsViewModelTest {
         val vm = AgentsViewModel(graph)
         val id = vm.loaded().recentRows.first().agent.id
         graph.caches.conversations.write(CachedConversation(id, emptyList(), emptyList()))
+        val notice = async(start = CoroutineStart.UNDISPATCHED) { vm.notices.first() }
 
         vm.delete(id).join()
 
+        assertThat(withTimeout(10_000) { notice.await() }).isEqualTo("Chat deleted")
         graph.agents.state.first { it.agents.none { agent -> agent.id == id } }
         withTimeout(10_000) { vm.uiState.first { state -> state.allAgents.none { it.id == id } } }
         withTimeout(10_000) {
