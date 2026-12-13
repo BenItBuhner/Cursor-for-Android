@@ -168,6 +168,11 @@ class AnnounceFilmTest {
                 }
                 val at = IntArray(2)
                 view.getLocationOnScreen(at)
+                // A dialog smaller than the screen is centred by the window manager, which this runtime leaves out.
+                if (params != null && at[0] == 0 && at[1] == 0 && params.gravity == android.view.Gravity.CENTER && (view.width < root.width || view.height < root.height)) {
+                    at[0] = (root.width - view.width) / 2
+                    at[1] = (root.height - view.height) / 2
+                }
                 val count = canvas.save()
                 canvas.translate(at[0].toFloat(), at[1].toFloat())
                 try { view.draw(canvas) } catch (_: IllegalArgumentException) { }
@@ -336,8 +341,8 @@ class AnnounceFilmTest {
     fun models() = film("models") {
         frames(30)
         tap("model", hasText("Claude Fable 5.1", substring = true) and homeComposer, after = 80)
-        tap("variants", hasText("Cursor Grok 4.6"), after = 100)
-        frames(40)
+        tap("variants", hasText("Cursor Grok 4.6"), after = 90)
+        tap("effort", hasText("Extra High"), after = 70)
     }
 
     @Test
