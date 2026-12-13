@@ -504,8 +504,9 @@ class AgentsViewModelTest {
         val state = vm.loaded()
         val rows = state.sections.flatMap { it.rows }.filter { !it.agent.isArchived && !it.agent.isProjectRoot }
         val anchor = rows.sortedByDescending { it.agent.listedAtMillis }[1]
-        val older = rows.filter { !it.isPinned && it.agent.listedAtMillis < anchor.agent.listedAtMillis }.map { it.agent.id }.toSet()
-        val kept = rows.filter { it.isPinned || it.agent.listedAtMillis >= anchor.agent.listedAtMillis }.map { it.agent.id }.toSet()
+        val cut = anchor.agent.listedAtMillis
+        val older = rows.filter { !it.isPinned && it.agent.listedAtMillis < cut }.map { it.agent.id }.toSet()
+        val kept = rows.filter { it.isPinned || it.agent.listedAtMillis >= cut }.map { it.agent.id }.toSet()
         assertThat(older).isNotEmpty()
 
         vm.archivePrior(anchor).join()

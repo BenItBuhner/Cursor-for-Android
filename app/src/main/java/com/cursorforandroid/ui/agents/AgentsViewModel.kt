@@ -665,7 +665,8 @@ class AgentsViewModel(
     fun archivePrior(row: AgentRow) = viewModelScope.launch {
         val before = row.agent.listedAtMillis
         val older = uiState.value.sections.asSequence().flatMap { it.rows.asSequence() }
-            .filter { !it.isPinned && !it.agent.isArchived && !it.agent.isProjectRoot && it.agent.listedAtMillis < before }
+            .filter { !it.isPinned && !it.agent.isArchived && !it.agent.isProjectRoot }
+            .filter { it.agent.listedAtMillis < before }
             .map { it.agent.id }.distinct().toList()
         older.forEach { report(graph.agents.archive(it)) }
     }

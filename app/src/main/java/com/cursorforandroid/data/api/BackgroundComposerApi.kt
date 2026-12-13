@@ -469,9 +469,15 @@ class BackgroundComposerApi(
     }
 
     override suspend fun fork(id: String): String {
-        val response = call("ForkBackgroundComposer", ForkComposerDto(id, FORK_MODE_CONVERSATION), ForkComposerDto.serializer(), ForkResponseDto.serializer())
+        val response = call(
+            "ForkBackgroundComposer",
+            ForkComposerDto(id, FORK_MODE_CONVERSATION),
+            ForkComposerDto.serializer(),
+            ForkResponseDto.serializer(),
+        )
         // The desktop reads the composer's id first and the bare one after it, and refuses an empty answer.
-        return (response.composer?.bcId ?: response.bcId).orEmpty().trim().ifEmpty { throw IOException("Fork did not return a new chat.") }
+        return (response.composer?.bcId ?: response.bcId).orEmpty().trim()
+            .ifEmpty { throw IOException("Fork did not return a new chat.") }
     }
 
     override suspend fun mergeStatus(prUrl: String): PullRequestState? {
