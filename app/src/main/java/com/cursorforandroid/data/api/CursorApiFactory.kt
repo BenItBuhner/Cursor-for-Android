@@ -160,10 +160,38 @@ fun Throwable.userMessage(): String {
         is java.net.UnknownHostException -> if (online == true) LOOKUP_FAILED_ONLINE else LOOKUP_FAILED
         is java.net.SocketTimeoutException -> "${Brand.name} took too long to respond."
         is java.net.ConnectException -> "${Brand.name} couldn't be reached. Check your connection."
-        is IOException -> transportWords() ?: message ?: "Something went wrong."
-        else -> message ?: "Something went wrong."
+        is IOException -> transportWords() ?: plainMessage() ?: SOMETHING_WENT_WRONG
+        else -> plainMessage() ?: SOMETHING_WENT_WRONG
     }
 }
+
+/** Said of a failure that has no words of its own fit to show. */
+const val SOMETHING_WENT_WRONG = "Something went wrong."
+
+/**
+ * The failure's own message when it reads as a sentence for people — the app's own exceptions carry those — or null
+ * when it is a library's diagnostic (a JSON decoder's "Unexpected JSON token at offset 12", a class name, a stack
+ * frame), which says nothing to the reader and reads as a crash. An app sentence with a diagnostic after its colon
+ * ("Grok Build's answer to ListEnvironments could not be read: Unexpected JSON token…") keeps the sentence.
+ */
+fun Throwable.plainMessage(): String? = message?.trim()?.takeIf { it.isNotEmpty() }?.let { text ->
+    if (!text.looksTechnical()) {
+        text
+    } else {
+        text.substringBefore(": ", missingDelimiterValue = "").trim()
+            .takeIf { it.split(' ').size >= MIN_LEAD_WORDS && !it.looksTechnical() }
+            ?.let { "$it." }
+    }
+}
+
+private const val MIN_LEAD_WORDS = 3
+
+private val TECHNICAL = Regex(
+    """(Exception|Error:|kotlinx\.|java\.|javax\.|okhttp3\.""" +
+        """|\bat path\b|JSON|offset \d|\$\.|[{}<>]|\bnull\b)""",
+)
+
+private fun String.looksTechnical(): Boolean = TECHNICAL.containsMatchIn(this)
 
 /**
  * A rate limit, framed by the app and carrying the server's own words and the wait it named, so the reader knows

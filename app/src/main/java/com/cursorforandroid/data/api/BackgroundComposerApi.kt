@@ -1,5 +1,6 @@
 package com.cursorforandroid.data.api
 
+import java.io.IOException
 import com.cursorforandroid.data.auth.SessionTokenProvider
 import kotlinx.coroutines.CancellationException
 import com.cursorforandroid.domain.AccountModel
@@ -208,6 +209,12 @@ interface ComposerLifecycleApi {
     suspend fun archive(id: String)
     suspend fun unarchive(id: String)
     suspend fun rename(id: String, name: String)
+
+    /**
+     * `ForkBackgroundComposer {sourceBcId, mode: CONVERSATION}`: a new chat with this one's conversation, as the
+     * Agents Window's Fork makes one. Returns the new chat's id.
+     */
+    suspend fun fork(id: String): String = throw UnsupportedOperationException("Fork is not available in this build.")
 }
 
 /** Where one pull request stands according to the account service; null when it does not know. */
@@ -461,6 +468,18 @@ class BackgroundComposerApi(
         call("RenameBackgroundComposer", RenameComposerDto(id, name), RenameComposerDto.serializer(), EmptyResponseDto.serializer())
     }
 
+    override suspend fun fork(id: String): String {
+        val response = call(
+            "ForkBackgroundComposer",
+            ForkComposerDto(id, FORK_MODE_CONVERSATION),
+            ForkComposerDto.serializer(),
+            ForkResponseDto.serializer(),
+        )
+        // The desktop reads the composer's id first and the bare one after it, and refuses an empty answer.
+        return (response.composer?.bcId ?: response.bcId).orEmpty().trim()
+            .ifEmpty { throw IOException("Fork did not return a new chat.") }
+    }
+
     override suspend fun mergeStatus(prUrl: String): PullRequestState? {
         val status = call("GetPullRequestMergeStatus", PrUrlDto(prUrl), PrUrlDto.serializer(), MergeStatusDto.serializer())
         return when {
@@ -594,6 +613,17 @@ class BackgroundComposerApi(
     @Serializable
     private data class RenameComposerDto(val bcId: String, val newName: String)
 
+    /** `ForkBackgroundComposerRequest {source_bc_id, mode}`; the mode has no default, so it is always sent. */
+    @Serializable
+    private data class ForkComposerDto(val sourceBcId: String, val mode: String)
+
+    /** `ForkBackgroundComposerResponse {composer, bc_id, …}`: the corner read here. */
+    @Serializable
+    private data class ForkResponseDto(val composer: ForkedComposerDto? = null, val bcId: String? = null)
+
+    @Serializable
+    private data class ForkedComposerDto(val bcId: String? = null)
+
     @Serializable
     private data class PrUrlDto(val prUrl: String)
 
@@ -611,6 +641,9 @@ class BackgroundComposerApi(
     private class EmptyResponseDto
 
     companion object {
+        /** `aiserver.v1.ForkBackgroundComposerMode.CONVERSATION`: the chat's conversation, not its machine. */
+        const val FORK_MODE_CONVERSATION = "FORK_BACKGROUND_COMPOSER_MODE_CONVERSATION"
+
         /** The wait before a page that failed in passing is asked for again (see [pageWithRetry]). */
         private const val PAGE_RETRY_DELAY_MS = 750L
         const val SERVICE = "aiserver.v1.BackgroundComposerService"

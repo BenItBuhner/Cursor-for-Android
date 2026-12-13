@@ -23,9 +23,23 @@ class PullRequestActionTest {
     }
 
     @Test
-    fun `conflicts, a merge and a close leave only the browser`() {
-        assertThat(PullRequestAction.of(PullRequestState.Open, "dirty", checksPending = false)).isNull()
+    fun `conflicts ask the agent to fix them`() {
+        assertThat(PullRequestAction.of(PullRequestState.Open, "dirty", checksPending = false))
+            .isEqualTo(PullRequestAction.FixConflicts)
+        assertThat(PullRequestAction.FixConflicts.merges).isFalse()
+    }
+
+    @Test
+    fun `a merge and a close leave only the browser`() {
         assertThat(PullRequestAction.of(PullRequestState.Merged, null, checksPending = false)).isNull()
         assertThat(PullRequestAction.of(PullRequestState.Closed, null, checksPending = false)).isNull()
+    }
+
+    @Test
+    fun `the merge method defaults to squash, as the desktop's first option, and reads back what was stored`() {
+        assertThat(MergeMethod.of(null)).isEqualTo(MergeMethod.Squash)
+        assertThat(MergeMethod.of("rebase")).isEqualTo(MergeMethod.Rebase)
+        assertThat(MergeMethod.of("octopus")).isEqualTo(MergeMethod.Squash)
+        assertThat(MergeMethod.entries.map { it.wire }).containsExactly("squash", "merge", "rebase").inOrder()
     }
 }

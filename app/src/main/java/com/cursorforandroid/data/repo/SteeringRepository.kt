@@ -1,5 +1,7 @@
 package com.cursorforandroid.data.repo
 
+import com.cursorforandroid.data.api.plainMessage
+import com.cursorforandroid.data.api.SOMETHING_WENT_WRONG
 import com.cursorforandroid.data.api.AccountFollowup
 import com.cursorforandroid.data.api.ConnectRpcException
 import com.cursorforandroid.data.api.FollowupQueueApi
@@ -441,7 +443,7 @@ class SteeringRepository(
         is SessionUnavailableException -> if (t.code == SessionUnavailableException.EXTENDED_MODE_OFF) NEEDS_EXTENDED_MODE else t.message ?: NO_SESSION
         is ConnectRpcException -> if (t.isNotOffered) ENDPOINT_CHANGED else "${Brand.name} refused (${t.message})."
         is IOException -> t.userMessage()
-        else -> t.message ?: "Something went wrong."
+        else -> t.plainMessage() ?: SOMETHING_WENT_WRONG
     }
 
     /** A refusal that says the method is not offered (gone, gated or not for this account) rather than that the request was wrong. */

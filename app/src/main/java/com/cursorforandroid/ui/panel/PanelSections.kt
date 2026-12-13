@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.cursorforandroid.domain.MergeMethod
 import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.AgentDiffFile
 import com.cursorforandroid.domain.AgentStoreRef
@@ -108,6 +109,8 @@ interface PanelActions {
     fun createPullRequest()
     /** Merges the pull request, merges it when ready, or marks a draft ready (see [PullRequestAction]). */
     fun pullRequestAction(action: PullRequestAction) = Unit
+    /** Picks how a GitHub pull request is merged, from the merge button's menu; kept for every chat. */
+    fun setMergeMethod(method: MergeMethod) = Unit
 
     // The chat's controls on the account (Extended mode; see SteeringRepository). Each reports its outcome through [notify].
     /** Answers the `ask_question` call [callId] the agent is waiting on. */

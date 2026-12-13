@@ -1,5 +1,7 @@
 package com.cursorforandroid.data.repo
 
+import com.cursorforandroid.data.api.plainMessage
+import com.cursorforandroid.data.api.SOMETHING_WENT_WRONG
 import com.cursorforandroid.data.api.AgentStoreApi
 import com.cursorforandroid.data.api.ConnectRpcException
 import com.cursorforandroid.data.api.StoreReadTarget
@@ -205,7 +207,7 @@ class AgentStoreRepository(
                 else -> VmRead.Failed("${Brand.name} refused (${t.message}).")
             }
             is IOException -> VmRead.Failed(t.userMessage())
-            else -> VmRead.Failed(t.message ?: "Something went wrong.")
+            else -> VmRead.Failed(t.plainMessage() ?: SOMETHING_WENT_WRONG)
         }
     }
 }

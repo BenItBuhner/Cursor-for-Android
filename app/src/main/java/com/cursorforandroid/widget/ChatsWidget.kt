@@ -1,5 +1,6 @@
 package com.cursorforandroid.widget
 
+import com.cursorforandroid.domain.Brand
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
@@ -66,6 +67,8 @@ class ChatsWidget internal constructor(private val source: suspend (Context) -> 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val snapshots = source(context)
         val initial = snapshots.first()
+        // A render often runs in a process no activity has started, where the name has not been read yet.
+        Brand.cursorNaming = initial.cursorNaming
         val appWidgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
         provideContent {
             val settings = WidgetSettingsState.read(currentState())
@@ -73,6 +76,7 @@ class ChatsWidget internal constructor(private val source: suspend (Context) -> 
             // Keeps following the repository for as long as the render session lives (a refresh landing behind a
             // cache-first render, a run finishing); after that, WidgetSync starts a new one.
             val snapshot by snapshots.collectAsState(initial)
+            Brand.cursorNaming = snapshot.cursorNaming
             ChatsWidgetContent(snapshot, settings, appWidgetId, refreshing)
         }
     }

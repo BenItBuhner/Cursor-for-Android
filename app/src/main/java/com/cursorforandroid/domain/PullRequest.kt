@@ -17,25 +17,50 @@ enum class PullRequestState(val label: String) {
 
 /**
  * What the pull request's primary button does, as the Agents Window picks it: a draft is marked ready, an open one
- * that can go in now is merged, and one still waiting on checks or reviews merges when they pass (auto-merge).
+ * that can go in now is merged, one still waiting on checks or reviews merges when they pass (auto-merge), and one
+ * that conflicts with its base asks the agent to fix the conflicts.
  */
 enum class PullRequestAction(val label: String) {
     MarkReady("Mark as ready"),
     Merge("Merge"),
     MergeWhenReady("Merge when ready"),
+    FixConflicts("Fix merge conflicts"),
     ;
 
+    /** The merge actions, the ones a [MergeMethod] applies to. */
+    val merges: Boolean get() = this == Merge || this == MergeWhenReady
+
     companion object {
-        /** None for a merged or closed one, or one with conflicts (which the browser resolves). */
+        /** The words the agent is sent for [FixConflicts]: the desktop's own description of its action. */
+        const val FIX_CONFLICTS_PROMPT = "Fix merge conflicts with the base branch."
+
+        /** None for a merged or closed one. */
         fun of(state: PullRequestState, mergeableState: String?, checksPending: Boolean): PullRequestAction? = when (state) {
             PullRequestState.Draft -> MarkReady
             PullRequestState.Open -> when (mergeableState?.lowercase()) {
-                "dirty" -> null
+                "dirty" -> FixConflicts
                 "blocked", "unstable", "behind" -> MergeWhenReady
                 else -> if (checksPending) MergeWhenReady else Merge
             }
             PullRequestState.Merged, PullRequestState.Closed -> null
         }
+    }
+}
+
+/**
+ * How a GitHub pull request is merged, as the desktop's split button offers it (`github-header-action.js`): Squash &
+ * Merge first and the default, then Merge and Rebase Merge. [label] names the merge button, [autoLabel] the method in
+ * the auto-merge menu, and [wire] is `merge_method` on `MergePullRequest` and `EnablePullRequestAutoMerge`.
+ */
+enum class MergeMethod(val wire: String, val label: String, val autoLabel: String) {
+    Squash("squash", "Squash & merge", "Squash"),
+    Merge("merge", "Merge", "Merge"),
+    Rebase("rebase", "Rebase merge", "Rebase"),
+    ;
+
+    companion object {
+        val Default = Squash
+        fun of(wire: String?): MergeMethod = entries.firstOrNull { it.wire == wire } ?: Default
     }
 }
 

@@ -49,7 +49,6 @@
     <string name="widget_description">Recent, running or pinned chats, or your Projects, one tap from the home screen.</string>
     <string name="widget_loading">Loading chats…</string>
     <string name="widget_sign_in">Sign in to see your chats</string>
-    <string name="widget_open_app">Open Grok Build to load your chats</string>
     <string name="widget_new_chat">New chat</string>
     <string name="widget_refresh">Refresh</string>
     <string name="widget_pick_project">Tap to choose a Project</string>

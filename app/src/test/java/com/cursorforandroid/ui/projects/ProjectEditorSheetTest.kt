@@ -353,7 +353,8 @@ class ProjectEditorSheetTest {
     @Test
     fun `models that could not load say so, and the Project can still be created on Auto`() {
         show(ProjectEditorTarget.Create, name = "Billing launch", modelsUnavailable = true)
-        compose.onNodeWithText("Couldn't load models. Close and try again.").assertIsDisplayed()
+        compose.onNodeWithText(NewProjectCopy.MODELS_FAILED).assertIsDisplayed()
+        compose.onNodeWithTag(NewProjectTags.RETRY_MODELS).assertIsDisplayed()
         confirmRepositories("web")
         create().performClick()
         assertThat(results.single().model).isNull()

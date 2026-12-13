@@ -305,7 +305,7 @@
     <ID>CyclomaticComplexMethod:NewAgentViewModel.kt:NewAgentViewModel$fun launch(onOpen: (agentId: String) -&gt; Unit, awaitServer: Boolean = false): Boolean</ID>
     <ID>CyclomaticComplexMethod:NewAgentViewModel.kt:NewAgentViewModel$private suspend fun handle(request: NewChatDrafts.Request)</ID>
     <ID>CyclomaticComplexMethod:NewChatHomeContent.kt:internal fun homeBlocks(home: NewChatHome?, list: AgentListUiState, projectsAvailable: Boolean): List&lt;HomeBlock&gt;</ID>
-    <ID>CyclomaticComplexMethod:NewProjectDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun NewProjectDialog( initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:NewProjectDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun NewProjectDialog( initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, onRetryModels: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:NoRepoLaunchWireTest.kt:DocumentedCloudAgentsServer$private fun create(request: RecordedRequest): MockResponse</ID>
     <ID>CyclomaticComplexMethod:PaletteSearch.kt:PaletteSearch$fun search( query: String, entries: List&lt;PaletteEntry&gt;, transcripts: Map&lt;String, List&lt;TranscriptPassage&gt;&gt;, limit: Int = DEFAULT_LIMIT, ): List&lt;PaletteResult&gt;</ID>
     <ID>CyclomaticComplexMethod:PaneWidths.kt:PaneWidths.Companion$fun of(window: Dp, railExpanded: Boolean, railWidth: Dp, panelOpen: Boolean, panelFraction: Float?, hinge: Hinge? = null): PaneWidths</ID>
@@ -367,7 +367,7 @@
     <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable internal fun OverviewSection(state: PanelState, actions: PanelActions)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable internal fun RepositoryBrowser(state: PanelState, actions: PanelActions)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@Composable internal fun TouchedFiles(state: PanelState, actions: PanelActions)</ID>
-    <ID>CyclomaticComplexMethod:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false)</ID>
+    <ID>CyclomaticComplexMethod:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false, mergeMethod: MergeMethod = MergeMethod.Default)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class) @Composable internal fun ArtifactsSection(state: PanelState, actions: PanelActions)</ID>
     <ID>CyclomaticComplexMethod:SectionViews.kt:internal fun mediaTiles(state: PanelState): List&lt;MediaTile&gt;</ID>
     <ID>CyclomaticComplexMethod:SendDiagnostics.kt:SendDiagnostics$fun render(): String</ID>
@@ -716,7 +716,7 @@
     <ID>FunctionNaming:NewProjectDialog.kt:@Composable private fun ProjectNameField(value: String, onValueChange: (String) -&gt; Unit, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:NewProjectDialog.kt:@Composable private fun SettingRow(label: String, picker: @Composable () -&gt; Unit)</ID>
     <ID>FunctionNaming:NewProjectDialog.kt:@Composable private fun Trigger(label: String, placeholder: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier)</ID>
-    <ID>FunctionNaming:NewProjectDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun NewProjectDialog( initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:NewProjectDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun NewProjectDialog( initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, onRetryModels: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:OlderPaging.kt:@Composable internal fun OlderPagingEffect( key: Any, list: LazyListState, rows: List&lt;TranscriptRow&gt;, canPage: Boolean, areaHeight: IntState? = null, loadOlder: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:OpenStretches.kt:@Composable internal fun StepRow(step: TranscriptRow.Step, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:PageCentring.kt:PageCentring$@Composable fun Lead()</ID>
@@ -842,12 +842,13 @@
     <ID>FunctionNaming:ReviewTabs.kt:@Composable internal fun FilesTabContent(state: PanelState, actions: PanelActions, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable internal fun PatchView(patch: String, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable internal fun PullRequestTab(state: PanelState, actions: PanelActions, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:ReviewTabs.kt:@Composable internal fun PullRequestPrimaryButton( action: PullRequestAction, host: ScmHost, method: MergeMethod, actions: PanelActions, height: Dp, modifier: Modifier = Modifier, fill: Boolean = false, )</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun BranchChip(name: String, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun ChangesEmpty(state: PanelState, actions: PanelActions)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun ChecksSummaryBar(view: PullRequestView)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun DescriptionPane(view: PullRequestView)</ID>
-    <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun PullRequestFooter(view: PullRequestView, actions: PanelActions, canAct: Boolean)</ID>
-    <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun PullRequestPaneView(view: PullRequestView, actions: PanelActions, canAct: Boolean)</ID>
+    <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun PullRequestFooter(view: PullRequestView, actions: PanelActions, canAct: Boolean, mergeMethod: MergeMethod)</ID>
+    <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun PullRequestPaneView(view: PullRequestView, actions: PanelActions, canAct: Boolean, mergeMethod: MergeMethod)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun StatsHeader( count: Int, added: Int, removed: Int, source: String?, allOpen: Boolean, onToggleAll: (() -&gt; Unit)?, onRefresh: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun StatusLetter(status: ChangedFileStatus)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun PullRequestHeader(view: PullRequestView)</ID>
@@ -888,7 +889,7 @@
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun RepoEntryRow(entry: RepoEntry, onClick: () -&gt; Unit)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun TabChip(label: String, selected: Boolean, onClick: () -&gt; Unit)</ID>
     <ID>FunctionNaming:SectionViews.kt:@Composable private fun UsageBody(usage: AgentUsage)</ID>
-    <ID>FunctionNaming:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false)</ID>
+    <ID>FunctionNaming:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false, mergeMethod: MergeMethod = MergeMethod.Default)</ID>
     <ID>FunctionNaming:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class) @Composable internal fun ArtifactsSection(state: PanelState, actions: PanelActions)</ID>
     <ID>FunctionNaming:SegmentedSwitch.kt:@Composable internal fun &lt;T&gt; SegmentedSwitch( options: List&lt;T&gt;, selected: T, label: (T) -&gt; String, onSelect: (T) -&gt; Unit, modifier: Modifier = Modifier, optionTag: ((T) -&gt; String)? = null, )</ID>
     <ID>FunctionNaming:SegmentedSwitch.kt:@Composable internal fun ThemeSwitch(selected: ThemeMode, onSelect: (ThemeMode) -&gt; Unit, modifier: Modifier = Modifier)</ID>
@@ -1163,7 +1164,7 @@
     <ID>LongMethod:ModeChoiceScreen.kt:@Composable fun ModeChoiceScreen(graph: AppGraph)</ID>
     <ID>LongMethod:NetworkFanoutScaleBenchmarkTest.kt:NetworkFanoutScaleBenchmarkTest$private suspend fun runExtendedOpenBackstackAndBackground(fixture: ScaleFleetServer)</ID>
     <ID>LongMethod:NewAgentViewModel.kt:NewAgentViewModel$fun launch(onOpen: (agentId: String) -&gt; Unit, awaitServer: Boolean = false): Boolean</ID>
-    <ID>LongMethod:NewProjectDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun NewProjectDialog( initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, )</ID>
+    <ID>LongMethod:NewProjectDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun NewProjectDialog( initialName: String, initialAppearance: ProjectAppearance?, repositories: List&lt;Repository&gt;, repositoriesLoading: Boolean, busy: Boolean, error: String?, onRefreshRepositories: () -&gt; Unit, onConfirm: (ProjectEditorResult) -&gt; Unit, onDismiss: () -&gt; Unit, model: ModelChoice?, modelsLoading: Boolean, modelsUnavailable: Boolean, onOpenModels: () -&gt; Unit, onRetryModels: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:OutgoingMessages.kt:OutgoingMessages$private suspend fun run(message: Outgoing, ticket: Ticket)</ID>
     <ID>LongMethod:PaneResizeEdge.kt:@Composable fun PaneResizeEdge( side: PaneSide, paneWidth: () -&gt; Dp, onResize: (Dp) -&gt; Unit, onResizeDone: () -&gt; Unit, contentDescription: String, edges: BackGestureEdges?, modifier: Modifier = Modifier, onResizeCancelled: (from: Dp) -&gt; Unit = onResize, )</ID>
     <ID>LongMethod:PanelTabs.kt:@OptIn(ExperimentalFoundationApi::class) @Composable private fun TabChip( label: String, badge: String?, selected: Boolean, closable: Boolean, italic: Boolean, leading: @Composable () -&gt; Unit, onSelect: () -&gt; Unit, onClose: () -&gt; Unit, menu: List&lt;StripAction&gt;, modifier: Modifier = Modifier, )</ID>
@@ -1192,7 +1193,7 @@
     <ID>LongMethod:ReviewTabs.kt:@Composable internal fun ChangesTab(state: PanelState, actions: PanelActions, modifier: Modifier = Modifier)</ID>
     <ID>LongMethod:RichContent.kt:@Composable fun QuestionCard( question: ToolPayload.Question, pending: Boolean, modifier: Modifier = Modifier, onOpenInBrowser: (() -&gt; Unit)? = null, onAnswer: ((List&lt;ToolPayload.Question.Answer&gt;) -&gt; Unit)? = null, answered: Boolean = false, answering: Boolean = false, )</ID>
     <ID>LongMethod:RunStreamMultiplexBenchmarkTest.kt:RunStreamMultiplexBenchmarkTest$private fun measure(workers: Int)</ID>
-    <ID>LongMethod:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false)</ID>
+    <ID>LongMethod:SectionViews.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false, mergeMethod: MergeMethod = MergeMethod.Default)</ID>
     <ID>LongMethod:SettingsScreen.kt:@Composable fun SettingsScreen( graph: AppGraph, user: CursorUser, isDemo: Boolean, onOpenSidebar: (() -&gt; Unit)?, onBack: (() -&gt; Unit)?, modifier: Modifier = Modifier, /** Opens the What's new page, from the row beneath the version while the installed version's notes are unread. */ onOpenWhatsNew: () -&gt; Unit = {}, /** The chats list the New Chat pane draws from, for the New chat page picker's miniatures of it. */ newChatList: AgentListUiState = AgentListUiState(), /** Opens the Keyboard shortcuts page. */ onOpenKeyboardShortcuts: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:SettingsScreen.kt:@Composable private fun UpdateRows(graph: AppGraph, open: (String) -&gt; Unit, onDebug: () -&gt; Unit, onOpenWhatsNew: () -&gt; Unit)</ID>
     <ID>LongMethod:SevenRunCoordinator.kt:SevenRunCoordinator$fun runs(firstAt: Long, leak: Boolean = true): List&lt;Run&gt;</ID>
