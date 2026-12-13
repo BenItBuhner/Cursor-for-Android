@@ -381,7 +381,7 @@ class AnnounceFilmTest {
         tap("filter", hasContentDescription("Filter and group chats"), after = 80)
         back(40)
         tap("search", hasContentDescription("Search chats"), after = 50)
-        type(hasSetTextAction(), "release")
+        type(hasSetTextAction() and homeComposer.not(), "release")
         frames(50)
         tapLeft("chat", hasText("Latest release process"), after = 90)
     }
