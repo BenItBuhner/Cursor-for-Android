@@ -22,7 +22,7 @@ import org.robolectric.annotation.GraphicsMode
 /** The Project panel's composing sheets take a physical Enter as their action, as the chat's composer takes it as send. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class ProjectSheetsEnterTest {
 
     @get:Rule

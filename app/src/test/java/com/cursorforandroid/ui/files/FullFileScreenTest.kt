@@ -24,7 +24,7 @@ import org.robolectric.annotation.GraphicsMode
 /** The full-file viewer's states: the text with its marks and Copy, a file handed on, and a failure that asks again. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class FullFileScreenTest {
 
     @get:Rule

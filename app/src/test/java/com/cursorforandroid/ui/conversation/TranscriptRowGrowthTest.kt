@@ -36,7 +36,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-840dpi")
 class TranscriptRowGrowthTest {
 
     @get:Rule

@@ -41,7 +41,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w1280dp-h800dp-night-240dpi")
+@Config(sdk = [35], qualifiers = "w1280dp-h800dp-notnight-240dpi")
 class PaletteHostTest {
 
     @get:Rule

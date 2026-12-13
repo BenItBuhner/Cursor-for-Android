@@ -34,7 +34,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class SiderailSearchFlowTest {
 
     @get:Rule
@@ -83,7 +83,7 @@ class SiderailSearchFlowTest {
     }
 
     @Test
-    @Config(qualifiers = "w1024dp-h768dp-night-mdpi")
+    @Config(qualifiers = "w1024dp-h768dp-notnight-mdpi")
     fun `on a wide window the rail search button opens the palette and not the in-rail field`() {
         showShell(wide = true)
         compose.waitUntil(20_000) { described("Search chats") }

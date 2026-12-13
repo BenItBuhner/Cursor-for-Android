@@ -49,7 +49,7 @@ import java.nio.ByteBuffer
 /** Renders a user bubble with images through Robolectric's native graphics so the files are really decoded. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class MessageAttachmentsTest {
 
     @get:Rule

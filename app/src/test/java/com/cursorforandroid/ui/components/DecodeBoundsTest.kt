@@ -10,7 +10,7 @@ class DecodeBoundsTest {
     @Test
     fun `a decode request is capped by area, not left to grow with the screen`() {
         // The viewer used to ask for twice the screen in each direction — four times its area, ~41 MB of
-        // ARGB_8888 on a 420dpi phone, with nothing between it and OutOfMemoryError.
+        // ARGB_8888 on a 840dpi phone, with nothing between it and OutOfMemoryError.
         val huge = boundedPixels(2158, 4798)
         assertThat(huge.width.toLong() * huge.height).isAtMost(3_000_000L)
         // Proportions are kept, so Scale.FIT still fits the same box.

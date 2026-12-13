@@ -92,7 +92,7 @@ import kotlin.math.roundToInt
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class SidePanelChatSwipeTest {
 
     @get:Rule
@@ -349,7 +349,7 @@ class SidePanelChatSwipeTest {
     private fun menuShown() = compose.onAllNodesWithText(CopyMessage).fetchSemanticsNodes().isNotEmpty()
 
     @Test
-    @Config(qualifiers = "w841dp-h701dp-land-night-420dpi")
+    @Config(qualifiers = "w841dp-h701dp-land-notnight-840dpi")
     fun `beside a pinned panel a slow drag toward the start across a message moves nothing and is not its menu, and a hold still is`() {
         for (open in listOf(true, false)) {
             for (content in listOf(Content.Reply, Content.Message)) {

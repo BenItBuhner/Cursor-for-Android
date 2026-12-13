@@ -74,7 +74,7 @@ import java.util.TimeZone
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalRoborazziApi::class)
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class WhatsNewScreenshotTest {
 
     @get:Rule
@@ -128,7 +128,7 @@ class WhatsNewScreenshotTest {
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
     fun pageLight() {
         page(ThemeMode.Light, "164_whats_new_page_light")
     }

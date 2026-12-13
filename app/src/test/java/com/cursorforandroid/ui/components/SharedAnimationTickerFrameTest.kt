@@ -29,7 +29,7 @@ import java.util.concurrent.atomic.AtomicInteger
 /** Fixed-clock visual evidence that [RunningGlyph]'s eight 175 ms steps keep their exact geometry. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w160dp-h96dp-night-160dpi")
+@Config(sdk = [35], qualifiers = "w160dp-h96dp-notnight-160dpi")
 class SharedAnimationTickerFrameTest {
 
     @get:Rule

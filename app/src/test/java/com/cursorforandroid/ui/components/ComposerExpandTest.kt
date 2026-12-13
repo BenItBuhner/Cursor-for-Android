@@ -53,7 +53,7 @@ import org.robolectric.annotation.Config
  * Laid out as a chat docks it: a transcript taking what is left over a composer at the foot of the window.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class ComposerExpandTest {
 
     @get:Rule

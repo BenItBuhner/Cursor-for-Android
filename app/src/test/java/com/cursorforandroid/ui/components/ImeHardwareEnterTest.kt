@@ -51,7 +51,7 @@ import android.view.KeyEvent as NativeKeyEvent
  * turn included; the IME answers Enter in each of the ways one can put a newline in.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi", shadows = [ShadowFakeImeInputMethodManager::class])
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi", shadows = [ShadowFakeImeInputMethodManager::class])
 class ImeHardwareEnterTest {
 
     @get:Rule

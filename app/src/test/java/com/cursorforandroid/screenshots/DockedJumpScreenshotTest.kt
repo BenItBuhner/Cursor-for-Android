@@ -336,7 +336,7 @@ class DockedJumpScreenshotTest {
     }
 }
 
-private const val PHONE_DARK = "w411dp-h640dp-night-420dpi"
-private const val PHONE_LIGHT = "w411dp-h640dp-notnight-420dpi"
-private const val TABLET_DARK = "w1000dp-h640dp-night-320dpi"
-private const val TABLET_LIGHT = "w1000dp-h640dp-notnight-320dpi"
+private const val PHONE_DARK = "w411dp-h640dp-notnight-840dpi"
+private const val PHONE_LIGHT = "w411dp-h640dp-notnight-840dpi"
+private const val TABLET_DARK = "w1000dp-h640dp-notnight-640dpi"
+private const val TABLET_LIGHT = "w1000dp-h640dp-notnight-640dpi"

@@ -665,6 +665,6 @@ class SpotlightDemoTest {
     }
 }
 
-private const val PHONE_DARK = "w411dp-h914dp-night-420dpi"
-private const val PHONE_LIGHT = "w411dp-h914dp-notnight-420dpi"
-private const val TABLET_DARK = "w1280dp-h800dp-land-night-160dpi"
+private const val PHONE_DARK = "w411dp-h914dp-notnight-840dpi"
+private const val PHONE_LIGHT = "w411dp-h914dp-notnight-840dpi"
+private const val TABLET_DARK = "w1280dp-h800dp-land-notnight-160dpi"

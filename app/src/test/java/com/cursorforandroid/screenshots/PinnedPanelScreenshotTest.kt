@@ -278,6 +278,6 @@ class PinnedPanelScreenshotTest {
     }
 }
 
-private const val TABLET = "w1280dp-h800dp-night-320dpi"
-private const val TABLET_PORTRAIT = "w800dp-h1280dp-night-320dpi"
-private const val FOLDABLE = "w840dp-h700dp-night-320dpi"
+private const val TABLET = "w1280dp-h800dp-notnight-640dpi"
+private const val TABLET_PORTRAIT = "w800dp-h1280dp-notnight-640dpi"
+private const val FOLDABLE = "w840dp-h700dp-notnight-640dpi"

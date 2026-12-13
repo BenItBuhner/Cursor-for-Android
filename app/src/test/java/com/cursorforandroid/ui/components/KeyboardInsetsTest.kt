@@ -44,7 +44,7 @@ import org.robolectric.annotation.Config
  * a bottom-anchored transcript keeps its place against the composer throughout.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class KeyboardInsetsTest {
 
     @get:Rule
@@ -195,7 +195,7 @@ class KeyboardInsetsTest {
     }
 
     private companion object {
-        /** 48dp at 420dpi, the gesture navigation bar of the reference device. */
+        /** 48dp at 840dpi, the gesture navigation bar of the reference device. */
         const val NavigationBar = 126
         /** A Gboard of the reference recording's proportions on this window. */
         const val Keyboard = 900

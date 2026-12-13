@@ -38,7 +38,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w960dp-h720dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w960dp-h720dp-notnight-840dpi")
 class NewChatDraftsFlowTest {
 
     @get:Rule

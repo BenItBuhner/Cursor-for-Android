@@ -35,7 +35,7 @@ import org.robolectric.annotation.GraphicsMode
  * ([GraphicsMode.Mode.NATIVE]) and set the font scale the way the system does, on the configuration.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class LargeFontScaleTest {
 
     @get:Rule

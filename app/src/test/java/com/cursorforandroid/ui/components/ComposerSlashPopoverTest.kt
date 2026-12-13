@@ -27,7 +27,7 @@ import org.robolectric.annotation.GraphicsMode
 /** The composer's `/` popover, driven as a person types: one character at a time, then a tap. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class ComposerSlashPopoverTest {
 
     @get:Rule

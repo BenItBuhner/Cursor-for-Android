@@ -48,7 +48,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class OlderMessagesPaginationDemoTest {
 
     @get:Rule
@@ -194,7 +194,7 @@ class OlderMessagesPaginationDemoTest {
     fun phone() = open("phone")
 
     @Test
-    @Config(sdk = [35], qualifiers = "w1280dp-h800dp-night-320dpi")
+    @Config(sdk = [35], qualifiers = "w1280dp-h800dp-notnight-640dpi")
     fun tablet() = open("tablet")
 
     private companion object {

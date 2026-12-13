@@ -20,7 +20,7 @@ import org.robolectric.annotation.Config
 
 /** That the fold the platform reports for the activity's window reaches the shell ([com.cursorforandroid.ui.panel.LocalHinge]). */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w841dp-h701dp-320dpi")
+@Config(sdk = [35], qualifiers = "w841dp-h701dp-640dpi")
 class MainActivityHingeTest {
 
     @get:Rule

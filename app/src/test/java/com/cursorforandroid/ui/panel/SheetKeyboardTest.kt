@@ -90,7 +90,7 @@ import org.robolectric.annotation.Config
  * starts from the window's coordinates and moves once a 16 ms frame.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class SheetKeyboardTest {
 
     /**

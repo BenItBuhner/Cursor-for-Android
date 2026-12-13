@@ -66,7 +66,7 @@ import java.util.TimeZone
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class WidgetScreenshotTest {
 
     @get:Rule
@@ -184,7 +184,7 @@ class WidgetScreenshotTest {
      * told to stay. On a landscape screen, so the placement's width fits it.
      */
     @Test
-    @Config(qualifiers = "w914dp-h411dp-land-night-420dpi")
+    @Config(qualifiers = "w914dp-h411dp-land-notnight-840dpi")
     fun headersLandscape() {
         val dark = WidgetData.sample(ThemeMode.Dark, FIXED_NOW)
         capture("411_widget_header_auto_hidden", dark, ChatsWidgetSettings(), FOUR_BY_TWO_LANDSCAPE)

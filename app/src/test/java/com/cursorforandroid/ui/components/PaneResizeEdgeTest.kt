@@ -59,7 +59,7 @@ import android.view.PointerIcon as AndroidPointerIcon
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w800dp-h600dp-night-mdpi")
+@Config(sdk = [35], qualifiers = "w800dp-h600dp-notnight-mdpi")
 class PaneResizeEdgeTest {
 
     @get:Rule

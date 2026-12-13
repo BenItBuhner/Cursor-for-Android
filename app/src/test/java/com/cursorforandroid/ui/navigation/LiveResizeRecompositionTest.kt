@@ -43,7 +43,7 @@ import java.time.Instant
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w1240dp-h900dp-land-night-mdpi")
+@Config(sdk = [35], qualifiers = "w1240dp-h900dp-land-notnight-mdpi")
 class LiveResizeRecompositionTest {
 
     @get:Rule
@@ -129,7 +129,7 @@ class LiveResizeRecompositionTest {
     }
 
     private fun resize(width: Int, height: Int, orientation: String) {
-        RuntimeEnvironment.setQualifiers("w${width}dp-h${height}dp-$orientation-night-mdpi")
+        RuntimeEnvironment.setQualifiers("w${width}dp-h${height}dp-$orientation-notnight-mdpi")
         activity!!.configurationChange()
         shadowOf(Looper.getMainLooper()).idle()
         compose.mainClock.advanceTimeByFrame()
@@ -157,7 +157,7 @@ class LiveResizeRecompositionTest {
     }
 
     @Test
-    @Config(qualifiers = "w590dp-h900dp-port-night-mdpi")
+    @Config(qualifiers = "w590dp-h900dp-port-notnight-mdpi")
     fun `a phone window resized live recomposes nothing of the chat`() {
         launchOnChat()
         val sweep = sweep(from = 590, to = 390, height = 900, orientation = "port")

@@ -71,7 +71,7 @@ import java.util.TimeZone
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalRoborazziApi::class)
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class SettingsScreenshotTest {
 
     @get:Rule
@@ -155,13 +155,13 @@ class SettingsScreenshotTest {
 
     /** The whole list at once, on a canvas tall enough to hold it: the account first and the disclaimer last. */
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h2050dp-night-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h2050dp-notnight-840dpi")
     fun settingsEssentials() {
         essentials(ThemeMode.Dark, "65_settings_essentials")
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h2050dp-notnight-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h2050dp-notnight-840dpi")
     fun settingsEssentialsLight() {
         essentials(ThemeMode.Light, "160_settings_essentials_light")
     }
@@ -200,19 +200,19 @@ class SettingsScreenshotTest {
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
     fun scrollFadeTopLight() {
         scrollFade(ThemeMode.Light, 0f, "202_settings_scroll_fade_top_light")
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
     fun scrollFadeMiddleLight() {
         scrollFade(ThemeMode.Light, 0.5f, "203_settings_scroll_fade_middle_light")
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
     fun scrollFadeBottomLight() {
         scrollFade(ThemeMode.Light, 1f, "204_settings_scroll_fade_bottom_light")
     }
@@ -299,7 +299,7 @@ class SettingsScreenshotTest {
 
     /** Light, with the mode off: sending to the Project is the one row that needs the mode, dimmed with the reason. */
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
     fun debugSheetLight() {
         composeSettings(ThemeMode.Light)
         scrollToBottom()

@@ -177,5 +177,5 @@ class SiderailSearchScreenshotTest {
     }
 }
 
-private const val PHONE = "w411dp-h914dp-night-420dpi"
-private const val TABLET = "w1280dp-h800dp-night-320dpi"
+private const val PHONE = "w411dp-h914dp-notnight-840dpi"
+private const val TABLET = "w1280dp-h800dp-notnight-640dpi"

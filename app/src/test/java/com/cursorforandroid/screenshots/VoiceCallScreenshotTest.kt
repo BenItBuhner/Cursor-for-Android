@@ -67,7 +67,7 @@ import java.io.File
 @OptIn(ExperimentalMaterial3Api::class)
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h220dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h220dp-notnight-840dpi")
 class VoiceCallScreenshotTest {
 
     @get:Rule
@@ -140,7 +140,7 @@ class VoiceCallScreenshotTest {
     fun failed() = tray("1166_voice_chat_failed", VoiceChatState(VoiceChatPhase.Failed("Couldn't reach Grok Build. Check the connection and try again.")))
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h220dp-notnight-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h220dp-notnight-840dpi")
     fun hearingLight() = tray("1167_voice_chat_hearing_light", VoiceChatState(VoiceChatPhase.Listening(heard = true), level = 0.8f), mode = ThemeMode.Light)
 
     @Test
@@ -158,11 +158,11 @@ class VoiceCallScreenshotTest {
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h420dp-night-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h420dp-notnight-840dpi")
     fun settingsMenu() = tray("1169_voice_chat_settings", VoiceChatState(VoiceChatPhase.Listening()), settingsOpen = true)
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h420dp-night-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h420dp-notnight-840dpi")
     fun transcript() = frame("1171_voice_chat_transcript") {
         VoiceCallTranscript(
             turns = listOf(
@@ -224,21 +224,21 @@ class VoiceCallScreenshotTest {
     )
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h520dp-night-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h520dp-notnight-840dpi")
     fun callCardEnded() = frame("1185_voice_chat_card_ended") { ChatWithCall(endedCall) }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h520dp-notnight-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h520dp-notnight-840dpi")
     fun callCardEndedLight() = frame("1186_voice_chat_card_ended_light", ThemeMode.Light) { ChatWithCall(endedCall) }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h520dp-night-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h520dp-notnight-840dpi")
     fun callCardConnecting() = frame("1187_voice_chat_card_connecting") {
         ChatWithCall(endedCall.copy(connectedAtMs = null, endedAtMs = null, turns = emptyList()))
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h420dp-night-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h420dp-notnight-840dpi")
     fun transcriptNothingSaid() = frame("1188_voice_chat_transcript_empty") {
         Column(Modifier.background(CursorTheme.colors.elevated)) {
             SheetHeader(

@@ -133,6 +133,6 @@ class ComposerFocusScreenshotTest {
     fun tabletDarkFocused() = focused(ThemeMode.Dark, "945_composer_focus_tablet_dark_focused")
 }
 
-private const val PHONE = "w411dp-h914dp-night-420dpi"
-private const val PHONE_LIGHT = "w411dp-h914dp-notnight-420dpi"
-private const val TABLET = "w1000dp-h720dp-night-320dpi"
+private const val PHONE = "w411dp-h914dp-notnight-840dpi"
+private const val PHONE_LIGHT = "w411dp-h914dp-notnight-840dpi"
+private const val TABLET = "w1000dp-h720dp-notnight-640dpi"

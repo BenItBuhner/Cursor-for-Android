@@ -26,7 +26,7 @@ import org.robolectric.annotation.Config
  * interrupts, so both are saved state. Nothing here is a credential.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class AgentRowStateTest {
 
     @get:Rule

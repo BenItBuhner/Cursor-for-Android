@@ -37,7 +37,7 @@ import java.io.File
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class ProjectShortcutWorkingCountScreenshotTest {
 
     @get:Rule
@@ -67,11 +67,11 @@ class ProjectShortcutWorkingCountScreenshotTest {
     fun phoneDark() = capture("510_project_shortcuts_working_count_phone_dark", ThemeMode.Dark)
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
     fun phoneLight() = capture("511_project_shortcuts_working_count_phone_light", ThemeMode.Light)
 
     @Test
-    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-night-320dpi")
+    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-notnight-640dpi")
     fun tabletDark() = capture("512_project_shortcuts_working_count_tablet_dark", ThemeMode.Dark)
 
     @Test

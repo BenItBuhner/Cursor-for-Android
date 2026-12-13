@@ -126,11 +126,11 @@ class RailAccountFilterScreenshotTest {
     }
 }
 
-private const val PHONE = "w411dp-h914dp-night-420dpi"
-private const val PHONE_LIGHT = "w411dp-h914dp-notnight-420dpi"
+private const val PHONE = "w411dp-h914dp-notnight-840dpi"
+private const val PHONE_LIGHT = "w411dp-h914dp-notnight-840dpi"
 
 /** An unfolded book-style foldable, held as it opens: Material's 840dp expanded width. */
-private const val FOLDABLE = "w840dp-h700dp-night-320dpi"
+private const val FOLDABLE = "w840dp-h700dp-notnight-640dpi"
 
 /** A 11" tablet held sideways (SM-X700: 2560×1600 at xhdpi). */
-private const val TABLET = "w1280dp-h800dp-night-320dpi"
+private const val TABLET = "w1280dp-h800dp-notnight-640dpi"

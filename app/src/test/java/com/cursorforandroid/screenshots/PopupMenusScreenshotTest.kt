@@ -108,7 +108,7 @@ import java.io.File
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class PopupMenusScreenshotTest {
 
     @get:Rule
@@ -496,7 +496,7 @@ class PopupMenusScreenshotTest {
     fun customizePickerLight() = customizePicker(ThemeMode.Light, "262_popup_customize_picker_light")
 
     private companion object {
-        const val LIGHT = "w411dp-h914dp-notnight-420dpi"
+        const val LIGHT = "w411dp-h914dp-notnight-840dpi"
 
         /** Wednesday 2025-01-15 14:00 UTC, the walkthrough's clock; ages read against it. */
         const val NOW = 1_736_949_600_000L

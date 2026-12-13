@@ -414,15 +414,15 @@ class TabletLayoutsScreenshotTest {
     }
 }
 
-private const val PHONE = "w411dp-h914dp-night-420dpi"
+private const val PHONE = "w411dp-h914dp-notnight-840dpi"
 
 /** A large phone (Pixel 8 Pro: 1344×2992 at xxhdpi) and a small one. */
-private const val LARGE_PHONE = "w448dp-h997dp-night-480dpi"
-private const val SMALL_PHONE = "w360dp-h780dp-night-420dpi"
+private const val LARGE_PHONE = "w448dp-h997dp-notnight-480dpi"
+private const val SMALL_PHONE = "w360dp-h780dp-notnight-840dpi"
 
 /** An unfolded book-style foldable, held as it opens: Material's 840dp expanded width. */
-private const val FOLDABLE = "w840dp-h700dp-night-320dpi"
+private const val FOLDABLE = "w840dp-h700dp-notnight-640dpi"
 
 /** A 11" tablet held sideways (SM-X700: 2560×1600 at xhdpi), then upright. */
-private const val TABLET = "w1280dp-h800dp-night-320dpi"
-private const val TABLET_PORTRAIT = "w800dp-h1280dp-night-320dpi"
+private const val TABLET = "w1280dp-h800dp-notnight-640dpi"
+private const val TABLET_PORTRAIT = "w800dp-h1280dp-notnight-640dpi"

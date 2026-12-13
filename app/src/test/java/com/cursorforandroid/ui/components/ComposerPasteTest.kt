@@ -31,7 +31,7 @@ import java.io.InputStream
  */
 @OptIn(ExperimentalFoundationApi::class)
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class ComposerPasteTest {
 
     @get:Rule

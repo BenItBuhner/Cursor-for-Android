@@ -31,7 +31,7 @@ import org.robolectric.annotation.Config
  * from instance state is left the way it was rather than the way the field happens to start.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class ComposerFocusTest {
 
     @get:Rule

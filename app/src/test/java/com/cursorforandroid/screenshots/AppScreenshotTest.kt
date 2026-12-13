@@ -84,7 +84,7 @@ import java.util.TimeZone
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class AppScreenshotTest {
 
     @get:Rule
@@ -520,7 +520,7 @@ class AppScreenshotTest {
 
     /** The Chats menu on a wide screen, scrolled to its foot where Read all and Reset sit, before and after Read all. */
     @Test
-    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-night-320dpi")
+    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-notnight-640dpi")
     fun chatsFilterReadAllWide() {
         val graph = launchApp { graph -> graph.prefs.updateListPreferences { it.copy(showRuntime = true) } }
         enterDemo(graph)
@@ -650,7 +650,7 @@ class AppScreenshotTest {
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-night-320dpi")
+    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-notnight-640dpi")
     fun tabletTwoPane() {
         val graph = launchApp()
         enterDemo(graph)

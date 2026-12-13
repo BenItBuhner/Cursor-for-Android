@@ -262,4 +262,4 @@ class ConfigChangeInPlaceTest {
 }
 
 /** A phone at mdpi, so that a pixel is a dp before the density changes. */
-private const val PHONE = "w411dp-h914dp-port-night-mdpi"
+private const val PHONE = "w411dp-h914dp-port-notnight-mdpi"

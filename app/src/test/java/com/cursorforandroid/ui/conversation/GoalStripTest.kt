@@ -32,7 +32,7 @@ import org.robolectric.annotation.GraphicsMode
 /** The goal strip's states, and its place above the queue's rows and the composer. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class GoalStripTest {
 
     @get:Rule

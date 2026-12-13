@@ -33,7 +33,7 @@ import android.view.KeyEvent as NativeKeyEvent
  * Enter or Tab completes the highlighted command instead of sending, Esc closes the popover and leaves the text.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class ComposerSlashKeysTest {
 
     @get:Rule

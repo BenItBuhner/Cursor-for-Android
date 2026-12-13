@@ -25,7 +25,7 @@ import org.robolectric.annotation.Config
  * composition for the space a host lays the widget out in, which [WidgetPlacement.bestFit] has to agree with.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-840dpi")
 class WidgetPlacementTest {
 
     @Test

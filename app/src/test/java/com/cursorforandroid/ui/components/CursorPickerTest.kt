@@ -45,7 +45,7 @@ import android.view.KeyEvent as NativeKeyEvent
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class CursorPickerTest {
 
     @get:Rule
@@ -273,7 +273,7 @@ class CursorPickerTest {
     }
 
     @Test
-    @Config(qualifiers = "w1280dp-h800dp-night-320dpi")
+    @Config(qualifiers = "w1280dp-h800dp-notnight-640dpi")
     fun `on a tablet a submenu cascades beside the picker, which stays as it was`() {
         show()
         press(NativeKeyEvent.KEYCODE_DPAD_DOWN)
@@ -300,7 +300,7 @@ class CursorPickerTest {
     }
 
     @Test
-    @Config(qualifiers = "w1280dp-h800dp-night-320dpi")
+    @Config(qualifiers = "w1280dp-h800dp-notnight-640dpi")
     fun `a submenu's own search takes typing while it is open, and Esc goes back one level at a time`() {
         show()
         press(NativeKeyEvent.KEYCODE_DPAD_DOWN)
@@ -318,7 +318,7 @@ class CursorPickerTest {
     }
 
     @Test
-    @Config(qualifiers = "w1280dp-h800dp-night-320dpi")
+    @Config(qualifiers = "w1280dp-h800dp-notnight-640dpi")
     fun `Space flips a switch and keeps the submenu open`() {
         show()
         press(NativeKeyEvent.KEYCODE_DPAD_DOWN)
@@ -364,7 +364,7 @@ class CursorPickerTest {
     }
 
     @Test
-    @Config(qualifiers = "w1280dp-h800dp-night-320dpi")
+    @Config(qualifiers = "w1280dp-h800dp-notnight-640dpi")
     fun `tablet rows are 44dp, tighter for a pointer`() {
         show()
         val row = compose.onNodeWithText("Banana").fetchSemanticsNode().boundsInWindow

@@ -37,7 +37,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w1000dp-h720dp-night-320dpi")
+@Config(sdk = [35], qualifiers = "w1000dp-h720dp-notnight-640dpi")
 class SidebarRailTest {
 
     @get:Rule

@@ -44,7 +44,7 @@ import kotlin.concurrent.thread
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w840dp-h700dp-night-xhdpi")
+@Config(sdk = [35], qualifiers = "w840dp-h700dp-notnight-xhdpi")
 class RailBesidePinnedPanelTest {
 
     @get:Rule

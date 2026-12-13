@@ -28,7 +28,7 @@ import android.view.KeyEvent as NativeKeyEvent
  * the ends, Enter and Tab pick the row it is on, Esc closes. Nothing here knows what the rows are.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class PopoverKeysTest {
 
     @get:Rule

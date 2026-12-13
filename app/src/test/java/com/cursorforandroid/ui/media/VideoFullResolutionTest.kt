@@ -43,7 +43,7 @@ import java.io.File
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w1280dp-h800dp-night-320dpi")
+@Config(sdk = [35], qualifiers = "w1280dp-h800dp-notnight-640dpi")
 class VideoFullResolutionTest {
 
     @get:Rule

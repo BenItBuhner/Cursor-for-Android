@@ -26,7 +26,7 @@ import org.robolectric.annotation.GraphicsMode
 /** The composer's file chips and the "+" menu's two pickers — Images and videos, Files — on and off with the Extended mode. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class ComposerFilesTest {
 
     @get:Rule

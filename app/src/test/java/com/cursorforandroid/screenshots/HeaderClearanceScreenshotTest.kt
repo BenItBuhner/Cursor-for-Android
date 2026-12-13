@@ -68,7 +68,7 @@ import java.util.TimeZone
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class HeaderClearanceScreenshotTest {
 
     @get:Rule
@@ -194,15 +194,15 @@ class HeaderClearanceScreenshotTest {
     }
 
     @Test
-    @Config(qualifiers = "w1280dp-h800dp-night-320dpi")
+    @Config(qualifiers = "w1280dp-h800dp-notnight-640dpi")
     fun tabletClearDark() = tabletClear(ThemeMode.Dark, "470_header_clear_tablet_dark")
 
     @Test
-    @Config(qualifiers = "w1280dp-h800dp-night-320dpi")
+    @Config(qualifiers = "w1280dp-h800dp-notnight-640dpi")
     fun tabletClearLight() = tabletClear(ThemeMode.Light, "471_header_clear_tablet_light")
 
     @Test
-    @Config(qualifiers = "w1000dp-h720dp-night-320dpi")
+    @Config(qualifiers = "w1000dp-h720dp-notnight-640dpi")
     fun tabletRailReachesTheControls() {
         val graph = show(ThemeMode.Dark, wide = true, agentId = REVENUE_ID)
         waitForRail()
@@ -211,7 +211,7 @@ class HeaderClearanceScreenshotTest {
     }
 
     @Test
-    @Config(qualifiers = "w841dp-h701dp-night-420dpi")
+    @Config(qualifiers = "w841dp-h701dp-notnight-840dpi")
     fun foldableRailOpen() {
         val graph = show(ThemeMode.Dark, wide = true, agentId = REVENUE_ID)
         waitForRail()
@@ -220,7 +220,7 @@ class HeaderClearanceScreenshotTest {
     }
 
     @Test
-    @Config(qualifiers = "w841dp-h701dp-night-420dpi")
+    @Config(qualifiers = "w841dp-h701dp-notnight-840dpi")
     fun foldableRailCollapsed() {
         val graph = show(ThemeMode.Dark, wide = true, agentId = DemoData.PROJECT_ID)
         waitForRail()
@@ -230,7 +230,7 @@ class HeaderClearanceScreenshotTest {
     }
 
     @Test
-    @Config(qualifiers = "w914dp-h411dp-night-420dpi")
+    @Config(qualifiers = "w914dp-h411dp-notnight-840dpi")
     fun phoneOnItsSide() {
         val graph = show(ThemeMode.Dark, wide = true, agentId = DemoData.PROJECT_ID)
         waitForRail()

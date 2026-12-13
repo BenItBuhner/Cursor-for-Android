@@ -35,7 +35,7 @@ import org.robolectric.annotation.Config
  * heights: a short eased scroll however far up the reader is — never a snap, never the whole distance.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-840dpi")
 class JumpToBottomGlideTest {
 
     @get:Rule

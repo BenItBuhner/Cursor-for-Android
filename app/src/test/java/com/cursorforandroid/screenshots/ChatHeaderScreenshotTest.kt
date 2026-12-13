@@ -50,7 +50,7 @@ import java.util.TimeZone
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class ChatHeaderScreenshotTest {
 
     @get:Rule
@@ -171,7 +171,7 @@ class ChatHeaderScreenshotTest {
     fun projectMenuLight() = project(ThemeMode.Light, "526_chat_menu_project_light", menuOpen = true)
 
     private companion object {
-        /** The reference device's status bar at 420dpi. */
+        /** The reference device's status bar at 840dpi. */
         const val STATUS_BAR_DP = 24
 
         /** Wednesday 2025-01-15 14:00 UTC, as in [AppScreenshotTest]. */

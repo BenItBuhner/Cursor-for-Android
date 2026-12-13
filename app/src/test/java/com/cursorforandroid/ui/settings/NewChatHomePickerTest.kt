@@ -63,7 +63,7 @@ import android.view.KeyEvent.KEYCODE_TAB as TAB
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class NewChatHomePickerTest {
 
     @get:Rule
@@ -98,21 +98,21 @@ class NewChatHomePickerTest {
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w360dp-h780dp-night-420dpi")
+    @Config(sdk = [35], qualifiers = "w360dp-h780dp-notnight-840dpi")
     fun `on a narrow phone the four still stand abreast, their names whole`() {
         composeSettings(isDemo = true, list = NewChatHomeFixtures.list())
         laidOut()
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-night-320dpi")
+    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-notnight-640dpi")
     fun `on a tablet the four share one row, each name on one line`() {
         composeSettings(isDemo = true, list = NewChatHomeFixtures.list())
         laidOut(linesAtMost = 1)
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w840dp-h900dp-night-420dpi")
+    @Config(sdk = [35], qualifiers = "w840dp-h900dp-notnight-840dpi")
     fun `on a foldable's inner screen the four share one row`() {
         composeSettings(isDemo = true, list = NewChatHomeFixtures.list())
         laidOut()

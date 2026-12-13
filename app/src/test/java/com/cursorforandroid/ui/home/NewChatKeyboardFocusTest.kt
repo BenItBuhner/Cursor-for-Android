@@ -372,6 +372,6 @@ class NewChatKeyboardFocusTest {
     }
 }
 
-private const val PHONE = "w411dp-h914dp-night-420dpi"
-private const val TABLET_PORTRAIT = "w800dp-h1280dp-night-320dpi"
-private const val TABLET_LANDSCAPE = "w1000dp-h720dp-night-320dpi"
+private const val PHONE = "w411dp-h914dp-notnight-840dpi"
+private const val TABLET_PORTRAIT = "w800dp-h1280dp-notnight-640dpi"
+private const val TABLET_LANDSCAPE = "w1000dp-h720dp-notnight-640dpi"

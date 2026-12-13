@@ -29,7 +29,7 @@ import org.robolectric.annotation.GraphicsMode
 /** The sheet's header actions on their own: compact controls that read their state, take a tap while enabled, and dim otherwise. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class SheetActionsTest {
 
     @get:Rule

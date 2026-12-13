@@ -45,7 +45,7 @@ import android.view.KeyEvent as NativeKeyEvent
  * narrowed by a model's name as it is typed, and a pick puts the mode on or sets the model with its parameters.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class ComposerModesAndModelsTest {
 
     @get:Rule

@@ -248,5 +248,5 @@ class HingeSplitScreenshotTest {
     }
 }
 
-private const val FOLD_INNER = "w841dp-h701dp-night-320dpi"
-private const val TABLET = "w1280dp-h800dp-night-320dpi"
+private const val FOLD_INNER = "w841dp-h701dp-notnight-640dpi"
+private const val TABLET = "w1280dp-h800dp-notnight-640dpi"

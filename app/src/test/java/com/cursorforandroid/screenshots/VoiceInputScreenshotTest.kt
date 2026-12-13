@@ -45,7 +45,7 @@ import kotlin.math.sin
 @OptIn(ExperimentalMaterial3Api::class)
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h220dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h220dp-notnight-840dpi")
 class VoiceInputScreenshotTest {
 
     @get:Rule
@@ -98,7 +98,7 @@ class VoiceInputScreenshotTest {
         frame("576_voice_composer_permission_denied", state = VoiceState.Failed("Microphone access is off. Tap to open Settings.", opensSettings = true))
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h220dp-notnight-420dpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h220dp-notnight-840dpi")
     fun micAsMainButtonLight() = frame("577_voice_composer_mic_main_light", mode = ThemeMode.Light)
 
     private companion object {

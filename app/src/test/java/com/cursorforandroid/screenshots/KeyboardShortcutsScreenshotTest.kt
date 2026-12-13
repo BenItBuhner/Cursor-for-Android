@@ -54,7 +54,7 @@ import java.io.File
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class KeyboardShortcutsScreenshotTest {
 
     @get:Rule
@@ -196,7 +196,7 @@ class KeyboardShortcutsScreenshotTest {
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-night-320dpi")
+    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-notnight-640dpi")
     fun shortcutsMenuTabletLight() {
         menu(ThemeMode.Light)
         compose.onNodeWithText("Close the viewer").performScrollTo()

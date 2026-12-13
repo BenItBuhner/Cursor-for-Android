@@ -38,7 +38,7 @@ import java.io.File
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class GoalPanelScreenshotTest {
 
     @get:Rule
@@ -110,7 +110,7 @@ class GoalPanelScreenshotTest {
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-night-320dpi")
+    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-notnight-640dpi")
     fun openedOnAWideWindow() {
         // Twice the objective: the column's 640dp holds the once-over in the page.
         show(GoalPanelHarness(open = true), goal = GoalPanelHarness.LongGoal.copy(objective = GoalPanelHarness.LongObjective + " " + GoalPanelHarness.LongObjective))

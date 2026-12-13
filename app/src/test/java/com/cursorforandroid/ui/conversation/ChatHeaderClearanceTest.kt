@@ -72,7 +72,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w1280dp-h1280dp-night-mdpi")
+@Config(sdk = [35], qualifiers = "w1280dp-h1280dp-notnight-mdpi")
 class ChatHeaderClearanceTest {
 
     private val compose = createAndroidComposeRule<ComponentActivity>()
@@ -336,7 +336,7 @@ class ChatHeaderClearanceTest {
     }
 
     @Test
-    @Config(qualifiers = "w411dp-h914dp-night-420dpi")
+    @Config(qualifiers = "w411dp-h914dp-notnight-840dpi")
     fun `a phone keeps the band, the slim header as it was`() {
         pane = DpSize(411.dp, 914.dp)
         open(REVENUE_ID)
@@ -345,7 +345,7 @@ class ChatHeaderClearanceTest {
     }
 
     @Test
-    @Config(qualifiers = "w411dp-h914dp-night-420dpi", fontScale = 2f)
+    @Config(qualifiers = "w411dp-h914dp-notnight-840dpi", fontScale = 2f)
     fun `a phone keeps the band at the largest font`() {
         pane = DpSize(411.dp, 914.dp)
         open(DemoData.PROJECT_ID)
@@ -355,7 +355,7 @@ class ChatHeaderClearanceTest {
 
     /** The rail's toggle in the running shell: open, the rail brings a 1000dp window's column to the header's buttons. */
     @Test
-    @Config(qualifiers = "w1000dp-h720dp-night-mdpi")
+    @Config(qualifiers = "w1000dp-h720dp-notnight-mdpi")
     fun `in the running shell collapsing the rail gives the band back, and expanding it takes it again`() {
         val graph = demo()
         var deepLink by mutableStateOf<String?>(null)

@@ -618,8 +618,8 @@ class NewChatHomeScreenshotTest {
     }
 }
 
-private const val PHONE_DARK = "w411dp-h914dp-night-420dpi"
-private const val PHONE_LIGHT = "w411dp-h914dp-notnight-420dpi"
-private const val NARROW_PHONE_DARK = "w360dp-h780dp-night-420dpi"
-private const val TABLET_DARK = "w1000dp-h720dp-night-320dpi"
-private const val TABLET_LIGHT = "w1000dp-h720dp-notnight-320dpi"
+private const val PHONE_DARK = "w411dp-h914dp-notnight-840dpi"
+private const val PHONE_LIGHT = "w411dp-h914dp-notnight-840dpi"
+private const val NARROW_PHONE_DARK = "w360dp-h780dp-notnight-840dpi"
+private const val TABLET_DARK = "w1000dp-h720dp-notnight-640dpi"
+private const val TABLET_LIGHT = "w1000dp-h720dp-notnight-640dpi"

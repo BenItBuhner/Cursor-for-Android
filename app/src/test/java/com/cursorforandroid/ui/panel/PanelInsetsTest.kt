@@ -175,11 +175,11 @@ class PanelInsetsTest {
     }
 
     private companion object {
-        /** The reference device's bars at 420dpi: a 24dp status bar and a 24dp gesture navigation bar. */
+        /** The reference device's bars at 840dpi: a 24dp status bar and a 24dp gesture navigation bar. */
         const val STATUS_BAR_DP = 24
         const val NAVIGATION_BAR_DP = 24
     }
 }
 
-private const val PHONE = "w411dp-h914dp-night-420dpi"
-private const val TABLET = "w1000dp-h720dp-night-320dpi"
+private const val PHONE = "w411dp-h914dp-notnight-840dpi"
+private const val TABLET = "w1000dp-h720dp-notnight-640dpi"

@@ -49,10 +49,10 @@ import org.robolectric.annotation.GraphicsMode
  * A Pixel Fold's inner screen held open, its cover screen, and the inner screen turned upright; and a small phone, short
  * enough that the Project's notes scroll on it. At mdpi, so that a pixel is a dp.
  */
-private const val INNER = "w841dp-h701dp-land-night-mdpi"
-private const val COVER = "w411dp-h797dp-port-night-mdpi"
-private const val INNER_TURNED = "w701dp-h841dp-port-night-mdpi"
-private const val SMALL_PHONE = "w360dp-h640dp-port-night-mdpi"
+private const val INNER = "w841dp-h701dp-land-notnight-mdpi"
+private const val COVER = "w411dp-h797dp-port-notnight-mdpi"
+private const val INNER_TURNED = "w701dp-h841dp-port-notnight-mdpi"
+private const val SMALL_PHONE = "w360dp-h640dp-port-notnight-mdpi"
 
 /**
  * The conversation panel in the running app as the window changes under it without the activity being made again, as

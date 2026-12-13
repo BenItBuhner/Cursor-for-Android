@@ -38,7 +38,7 @@ import org.robolectric.annotation.GraphicsMode
 /** A queued card through a steer: what it says at each step, and how it leaves the stack. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class SteerInQueueTest {
 
     @get:Rule

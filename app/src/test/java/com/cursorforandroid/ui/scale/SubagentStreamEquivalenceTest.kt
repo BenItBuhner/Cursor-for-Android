@@ -35,7 +35,7 @@ import java.util.concurrent.atomic.AtomicLong
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class SubagentStreamEquivalenceTest {
 
     /** Effects run on the main thread in its frames, as a phone runs them (see [SubagentStreamBudgetBenchmarkTest.compose]). */

@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
  * of words too small to read.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w1280dp-h800dp-night-mdpi")
+@Config(sdk = [35], qualifiers = "w1280dp-h800dp-notnight-mdpi")
 class SettingsAdaptiveWidthTest {
 
     @get:Rule
@@ -60,7 +60,7 @@ class SettingsAdaptiveWidthTest {
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w411dp-h914dp-night-mdpi")
+    @Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-mdpi")
     fun `on a phone the cards run to the 16dp gutters, as they did`() {
         val (left, width) = accountRow(411.dp)
         assertThat(width).isWithin(0.5f).of(379f)

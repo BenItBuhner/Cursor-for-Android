@@ -53,7 +53,7 @@ import org.robolectric.annotation.Config
  * leave the keyboard be, are [com.cursorforandroid.ui.panel.SheetKeyboardTest]'s.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class SheetKeyboardFlowTest {
 
     @get:Rule
@@ -148,7 +148,7 @@ class SheetKeyboardFlowTest {
     }
 
     @Test
-    @Config(qualifiers = "w1024dp-h768dp-night-mdpi")
+    @Config(qualifiers = "w1024dp-h768dp-notnight-mdpi")
     fun `on a wide window the rail and the panel both come back beside the chat and leave the keyboard be`() {
         compose.runOnIdle { wide = true }
         openChat(IDLE_CHAT)
@@ -207,7 +207,7 @@ class SheetKeyboardFlowTest {
     }
 
     @Test
-    @Config(qualifiers = "w1024dp-h768dp-night-mdpi")
+    @Config(qualifiers = "w1024dp-h768dp-notnight-mdpi")
     fun `on a wide window the rail's search button opens the palette and does not show the in-rail field`() {
         compose.runOnIdle { wide = true }
         compose.waitUntil(10_000) { described("Search chats") }

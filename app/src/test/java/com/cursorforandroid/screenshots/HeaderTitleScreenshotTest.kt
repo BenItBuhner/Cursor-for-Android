@@ -60,7 +60,7 @@ import java.util.TimeZone
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class HeaderTitleScreenshotTest {
 
     @get:Rule
@@ -204,7 +204,7 @@ class HeaderTitleScreenshotTest {
     }
 
     @Test
-    @Config(qualifiers = "w1000dp-h720dp-night-320dpi")
+    @Config(qualifiers = "w1000dp-h720dp-notnight-640dpi")
     fun tabletRailNoTitle() {
         val graph = showShell(REVENUE_ID)
         compose.waitUntil(30_000) { compose.onAllNodes(sidebarList).fetchSemanticsNodes().isNotEmpty() }

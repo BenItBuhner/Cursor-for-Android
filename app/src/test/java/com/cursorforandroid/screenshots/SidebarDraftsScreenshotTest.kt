@@ -49,7 +49,7 @@ import java.io.File
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class SidebarDraftsScreenshotTest {
 
     @get:Rule
@@ -168,7 +168,7 @@ class SidebarDraftsScreenshotTest {
     }
 
     @Test
-    @Config(qualifiers = "w411dp-h914dp-notnight-420dpi")
+    @Config(qualifiers = "w411dp-h914dp-notnight-840dpi")
     fun twoDraftsOverTheGroupsLight() {
         show(ThemeMode.Light)
         capture("185_sidebar_drafts_light")

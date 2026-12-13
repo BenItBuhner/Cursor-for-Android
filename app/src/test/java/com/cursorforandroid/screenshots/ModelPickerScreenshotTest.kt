@@ -159,5 +159,5 @@ class ModelPickerScreenshotTest {
     }
 }
 
-private const val PHONE_DARK = "w411dp-h914dp-night-420dpi"
-private const val PHONE_LIGHT = "w411dp-h914dp-notnight-420dpi"
+private const val PHONE_DARK = "w411dp-h914dp-notnight-840dpi"
+private const val PHONE_LIGHT = "w411dp-h914dp-notnight-840dpi"

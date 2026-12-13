@@ -28,7 +28,7 @@ import org.robolectric.annotation.GraphicsMode
 /** The desktop viewer's screen in each of its states: the steps under way, the failing step with retry and diagnostics, the viewer's own chrome. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class DesktopScreenTest {
 
     @get:Rule

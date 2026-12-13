@@ -58,7 +58,7 @@ import org.robolectric.annotation.Config
  * carried in CI: expected 414, was 431, in one run of about seven). [awaitTranscriptSettled] waits the window out.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-notnight-840dpi")
 class ConversationKeyboardTest {
 
     @get:Rule
@@ -305,7 +305,7 @@ class ConversationKeyboardTest {
         const val CHAT_PROMPT = "Explore how the Grok Build CLI resumes cloud agents"
         const val CHAT_PLACEHOLDER = "Add a follow-up"
         const val HOME_PLACEHOLDER = "Ask Grok Build to build, fix bugs, explore"
-        /** 48dp at 420dpi, the gesture navigation bar of the reference device. */
+        /** 48dp at 840dpi, the gesture navigation bar of the reference device. */
         const val NavigationBar = 126
         /** A keyboard of the reference recording's proportions, and how many frames its slow show and hide are sampled at. */
         const val KEYBOARD = 900

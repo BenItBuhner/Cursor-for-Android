@@ -66,7 +66,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w1280dp-h800dp-night-mdpi")
+@Config(sdk = [35], qualifiers = "w1280dp-h800dp-notnight-mdpi")
 class PinnedPanelFlowTest {
 
     @get:Rule
@@ -507,7 +507,7 @@ class PinnedPanelFlowTest {
     }
 
     @Test
-    @Config(qualifiers = "w840dp-h700dp-night-mdpi")
+    @Config(qualifiers = "w840dp-h700dp-notnight-mdpi")
     fun `on a foldable the pinned panel puts the rail away, which comes over the chat on asking and back beside it with room`() {
         showShell()
         openChat(CLI)
@@ -553,7 +553,7 @@ class PinnedPanelFlowTest {
     }
 
     @Test
-    @Config(qualifiers = "w840dp-h700dp-night-mdpi")
+    @Config(qualifiers = "w840dp-h700dp-notnight-mdpi")
     fun `on a foldable the rail the pinned panel puts away slides off as wide as it stood, not narrowed first`() {
         showShell()
         openChat(CLI)
@@ -575,7 +575,7 @@ class PinnedPanelFlowTest {
     }
 
     @Test
-    @Config(qualifiers = "w840dp-h700dp-night-mdpi")
+    @Config(qualifiers = "w840dp-h700dp-notnight-mdpi")
     fun `on a foldable the rail sets off with the pinned panel that takes its room and comes back with it, so the chat between them never turns back`() {
         showShell()
         openChat(CLI)
@@ -607,7 +607,7 @@ class PinnedPanelFlowTest {
     }
 
     @Test
-    @Config(qualifiers = "w840dp-h700dp-night-mdpi")
+    @Config(qualifiers = "w840dp-h700dp-notnight-mdpi")
     fun `on a foldable a key slides the pinned panel, and the rail it moves, in step from the first frame after it`() {
         showShell()
         openChat(CLI)
@@ -679,7 +679,7 @@ class PinnedPanelFlowTest {
     }
 
     @Test
-    @Config(qualifiers = "w800dp-h1280dp-night-mdpi")
+    @Config(qualifiers = "w800dp-h1280dp-notnight-mdpi")
     fun `each window size class keeps its own panel, so one left open on its side waits shut upright`() {
         showShell { prefs.setPanelOpen(PaneWidthClass.Expanded, true) }
         openChat(CLI)
@@ -795,7 +795,7 @@ class PinnedPanelFlowTest {
     }
 
     @Test
-    @Config(qualifiers = "w840dp-h700dp-night-mdpi", shadows = [ShadowHapticLog::class])
+    @Config(qualifiers = "w840dp-h700dp-notnight-mdpi", shadows = [ShadowHapticLog::class])
     fun `on a foldable the pinned panel is felt once as it lands, whatever the rail does beside it, and the rail making way for its edge is not felt`() {
         showShell()
         openChat(CLI)

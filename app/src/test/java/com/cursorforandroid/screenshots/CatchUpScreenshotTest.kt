@@ -63,7 +63,7 @@ import java.io.File
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h520dp-night-420dpi")
+@Config(sdk = [35], qualifiers = "w411dp-h520dp-notnight-840dpi")
 class CatchUpScreenshotTest {
 
     @get:Rule
