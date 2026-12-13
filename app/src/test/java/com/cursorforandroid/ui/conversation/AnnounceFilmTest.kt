@@ -23,6 +23,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.or
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTextInput
@@ -425,6 +426,20 @@ class AnnounceFilmTest {
         tap("panel", hasContentDescription("Open panel"), after = 90)
         tap("pr", hasText("#214", substring = true), after = 100)
         tap("changes", hasText("Changes", substring = true), after = 100)
+    }
+
+    @Test
+    fun pane() = film("pane") {
+        bringUp("Billing Pipeline Research")
+        frames(20)
+        tap("chat", hasText("Billing Pipeline Research"), after = 70)
+        tap("panel", hasContentDescription("Open panel"), after = 80)
+        tap("files", hasText("Files"), after = 80)
+        tap("plus", hasContentDescription("Open a tab"), after = 80)
+        tap("changes", hasTestTag("panel-menu-changes") or hasText("Changes"), after = 90)
+        tap("plus2", hasContentDescription("Open a tab"), after = 70)
+        tap("pr", hasText("Pull request", substring = true), after = 100)
+        tap("tab", hasText("Files"), after = 80)
     }
 
     @Test
