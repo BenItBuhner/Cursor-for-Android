@@ -72,6 +72,9 @@ class AnnounceFilmTest {
     private lateinit var graph: AppGraph
     private val motion = SendMotion(animatorsEnabled = { true })
     private var scene = ""
+    @get:org.junit.Rule
+    val testName = org.junit.rules.TestName()
+    private val dialers = mutableListOf<com.cursorforandroid.ui.voice.ScriptedDialer>()
     private var frame = 0
     private var filmed = 0L
     private val base = System.currentTimeMillis()
@@ -84,7 +87,28 @@ class AnnounceFilmTest {
         Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888).copyPixelsToBuffer(ByteBuffer.allocate(4))
         // The app's "now" follows the film's clock, so elapsed labels tick at the film's speed.
         AppClock.nowMillis = { base + filmed * FRAME_MS }
-        graph = AppGraph(ApplicationProvider.getApplicationContext())
+        val onCall = testName.methodName == "voice"
+        if (onCall) shadowOf(ApplicationProvider.getApplicationContext<android.app.Application>()).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
+        graph = if (!onCall) AppGraph(ApplicationProvider.getApplicationContext()) else AppGraph(
+            ApplicationProvider.getApplicationContext(),
+            voiceInputOverride = true,
+            voiceCallsOverride = com.cursorforandroid.ui.voice.VoiceCalls(
+                newChat = { callScope, agentId, host ->
+                    com.cursorforandroid.ui.voice.VoiceChat(
+                        scope = callScope,
+                        agentId = agentId,
+                        api = com.cursorforandroid.ui.voice.ScriptedVoiceAccount(),
+                        dialer = com.cursorforandroid.ui.voice.ScriptedDialer().also { dialers += it },
+                        newMicrophone = { com.cursorforandroid.ui.voice.ScriptedMicrophone() },
+                        newSpeaker = { com.cursorforandroid.ui.voice.ScriptedSpeaker() },
+                        host = host,
+                        clock = { filmed * FRAME_MS },
+                        errorMessage = { it.message ?: "failed" },
+                    )
+                },
+                clock = { filmed * FRAME_MS },
+            ),
+        )
         runBlocking { graph.prefs.setNewChatHome(NewChatHome.RECENT) }
         runBlocking {
             graph.session.enterDemo()
@@ -408,7 +432,32 @@ class AnnounceFilmTest {
         bringUp("Cli exploration")
         frames(20)
         tap("chat", hasText("Cli exploration"), after = 70)
-        tap("call", hasContentDescription("Start voice chat"), after = 360)
+        tap("call", hasContentDescription("Start voice chat"), after = 50)
+        val line = dialers.last()
+        say { line.open(); line.ready() }
+        frames(70)
+        say { line.push("""{"type":"input_audio_buffer.speech_started"}""") }
+        frames(70)
+        say { line.push("""{"type":"conversation.item.input_audio_transcription.completed","item_id":"u1","transcript":"Which flags are worth mirroring in the app?"}""") }
+        frames(40)
+        say { line.push("""{"type":"response.created","response":{"id":"r1"}}""") }
+        val audio = java.util.Base64.getEncoder().encodeToString(ByteArray(8))
+        for (words in listOf("Three of them: ", "model, plan ", "and auto PR. ", "The notes are ", "on a branch.")) {
+            say {
+                line.push("""{"type":"response.output_audio_transcript.delta","item_id":"i1","delta":"$words"}""")
+                line.push("""{"type":"response.output_audio.delta","item_id":"i1","content_index":0,"delta":"$audio"}""")
+            }
+            frames(22)
+        }
+        frames(60)
+        tap("hangup", hasContentDescription("Hang up"), after = 120)
+    }
+
+    private fun say(block: () -> Unit) {
+        compose.mainClock.autoAdvance = true
+        compose.runOnUiThread(block)
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
     }
 
     private companion object {
