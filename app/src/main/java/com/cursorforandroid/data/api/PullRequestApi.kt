@@ -2,6 +2,7 @@ package com.cursorforandroid.data.api
 
 import com.cursorforandroid.data.auth.SessionTokenProvider
 import com.cursorforandroid.domain.Brand
+import com.cursorforandroid.domain.MergeMethod
 import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.domain.ChangedFile
 import com.cursorforandroid.domain.ChangedFileStatus
@@ -69,10 +70,11 @@ interface PullRequestCreationApi {
 
     /**
      * The pull request's own button: `MergePullRequest {prUrl}`, `EnablePullRequestAutoMerge {prUrl}` or
-     * `ConvertPullRequestFromDraft {bcId, prUrl}`, each answering `{success, error}`. The merge method is left to the
-     * repository's default, as the Agents Window does when none was picked. Returns the host's refusal, or null.
+     * `ConvertPullRequestFromDraft {bcId, prUrl}`, each answering `{success, error}`. [method] is the merge's
+     * `merge_method`; null leaves it to the repository's default (a host other than GitHub). Returns the host's
+     * refusal, or null.
      */
-    suspend fun act(agentId: String, prUrl: String, action: PullRequestAction): String? =
+    suspend fun act(agentId: String, prUrl: String, action: PullRequestAction, method: MergeMethod? = null): String? =
         throw UnsupportedOperationException("Pull request actions are not wired in this build.")
 }
 
@@ -164,11 +166,13 @@ class PullRequestApi(
         )
     }
 
-    override suspend fun act(agentId: String, prUrl: String, action: PullRequestAction): String? {
+    override suspend fun act(agentId: String, prUrl: String, action: PullRequestAction, method: MergeMethod?): String? {
         val response = when (action) {
-            PullRequestAction.Merge -> composer("MergePullRequest", MergeDto(prUrl, useMergeQueue = false), MergeDto.serializer(), ActionResponseDto.serializer())
-            PullRequestAction.MergeWhenReady -> composer("EnablePullRequestAutoMerge", PrUrlDto(prUrl), PrUrlDto.serializer(), ActionResponseDto.serializer())
+            PullRequestAction.Merge -> composer("MergePullRequest", MergeDto(prUrl, method?.wire, useMergeQueue = false), MergeDto.serializer(), ActionResponseDto.serializer())
+            PullRequestAction.MergeWhenReady -> composer("EnablePullRequestAutoMerge", AutoMergeDto(prUrl, method?.wire), AutoMergeDto.serializer(), ActionResponseDto.serializer())
             PullRequestAction.MarkReady -> composer("ConvertPullRequestFromDraft", ReadyDto(agentId, prUrl), ReadyDto.serializer(), ActionResponseDto.serializer())
+            // The agent fixes conflicts: a follow-up, which the panel sends itself; nothing for the host to do.
+            PullRequestAction.FixConflicts -> return null
         }
         return if (response.success == true) null else response.error?.takeIf { it.isNotBlank() } ?: "${Brand.name} couldn't ${action.label.lowercase()} this pull request."
     }
@@ -317,7 +321,11 @@ class PullRequestApi(
 
     /** [useMergeQueue] has no default so `false` is encoded, as the Agents Window sends it. */
     @Serializable
-    private data class MergeDto(val prUrl: String, val useMergeQueue: Boolean)
+    private data class MergeDto(val prUrl: String, val mergeMethod: String? = null, val useMergeQueue: Boolean)
+
+    /** `EnablePullRequestAutoMergeRequest {pr_url, merge_method?}`. */
+    @Serializable
+    private data class AutoMergeDto(val prUrl: String, val mergeMethod: String? = null)
 
     @Serializable
     private data class ReadyDto(val bcId: String, val prUrl: String)

@@ -1,5 +1,6 @@
 package com.cursorforandroid.ui.panel
 
+import com.cursorforandroid.domain.MergeMethod
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.horizontalScroll
@@ -359,14 +360,14 @@ internal fun PullRequestSection(state: PanelState, actions: PanelActions) {
             RemoteLoad.Idle, RemoteLoad.Loading -> LoadingRow("Reading the pull request…")
             is RemoteLoad.Unsupported -> UnsupportedRow(pr.reason, pr.url ?: url, actions::openUrl)
             is RemoteLoad.Failed -> FailedRow(pr.message, onRetry = if (pr.retryable) ({ actions.loadPullRequest(force = true) }) else null, secondaryLabel = "Open in browser", onSecondary = { actions.openUrl(url) })
-            is RemoteLoad.Loaded -> PullRequestBody(pr.value, actions, canAct = state.capabilities.scmPullRequests && !state.isDemo)
+            is RemoteLoad.Loaded -> PullRequestBody(pr.value, actions, canAct = state.capabilities.scmPullRequests && !state.isDemo, mergeMethod = state.mergeMethod)
         }
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false) {
+private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct: Boolean = false, mergeMethod: MergeMethod = MergeMethod.Default) {
     val colors = CursorTheme.colors
     val type = CursorTheme.typography
     val details = view.details
@@ -451,7 +452,7 @@ private fun PullRequestBody(view: PullRequestView, actions: PanelActions, canAct
             // The Agents Window's primary button: merge, merge when ready, or mark a draft ready.
             val action = PullRequestAction.of(details.state, details.mergeableState, checksPending = view.checksSummary.pending > 0).takeIf { canAct }
             if (action != null) {
-                CursorButton(action.label, { actions.pullRequestAction(action) }, primary = true, icon = CursorIcons.GitPullRequest, height = 30.dp, modifier = Modifier.testTag("pull-request-action"))
+                PullRequestPrimaryButton(action, details.host, mergeMethod, actions, height = 30.dp)
             }
             CursorButton("Open in browser", { actions.openUrl(details.url) }, icon = CursorIcons.ExternalLink, height = 30.dp)
             CursorButton("Refresh", { actions.loadPullRequest(force = true) }, icon = CursorIcons.Refresh, height = 30.dp)

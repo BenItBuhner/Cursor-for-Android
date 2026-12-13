@@ -12,6 +12,7 @@ import com.cursorforandroid.data.repo.DesktopOpen
 import com.cursorforandroid.data.repo.FileRead
 import com.cursorforandroid.data.repo.PullRequestLoad
 import com.cursorforandroid.data.repo.VmRead
+import com.cursorforandroid.domain.MergeMethod
 import com.cursorforandroid.domain.Agent
 import com.cursorforandroid.domain.AgentDiff
 import com.cursorforandroid.domain.AgentDiffFile
@@ -220,6 +221,8 @@ data class PanelState(
     val tabAgents: Map<String, Agent> = emptyMap(),
     /** The Context tabs' reads. */
     val context: ContextPanelState = ContextPanelState(),
+    /** How the PR tab merges a GitHub pull request: the last method picked on this device. */
+    val mergeMethod: MergeMethod = MergeMethod.Default,
 ) {
     val prUrl: String? get() = agent?.prUrl
     /**
@@ -334,6 +337,7 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
     }
 
     private val capabilities: StateFlow<Capabilities> = graph.extendedMode.capabilities.stateIn(viewModelScope, SharingStarted.Eagerly, Capabilities.DOCUMENTED)
+    private val mergeMethod: StateFlow<MergeMethod> = graph.prefs.mergeMethod.stateIn(viewModelScope, SharingStarted.Eagerly, MergeMethod.Default)
 
     /** The last items [contentOf] read, and what it read off them. */
     @Volatile
@@ -368,6 +372,7 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
         capabilities,
         combine(pullRequest, artifacts, usage, browser, extendedLoads) { pr, art, use, br, extended -> Loads(pr, art, use, br, extended) },
     ) { a, conversation, transcript, capabilities, loads -> stateOf(a, conversation, transcript, capabilities, loads) }
+        .combine(mergeMethod) { state, method -> state.copy(mergeMethod = method) }
 
     private val _state = MutableStateFlow(PanelState(agentId, agent = graph.agents.agent(agentId), isDemo = graph.session.isDemo))
     private var live = false
@@ -403,7 +408,7 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
             TabLoads(tabsState(open, selectedTabKey.value), files.value, tabAgentsOf(open, list), context.value),
         )
         val loads = Loads(pullRequest.value, artifacts.value, usage.value, browser.value, extended)
-        return stateOf(list.agent(agentId), conversation, contentOf(conversation.items), capabilities.value, loads)
+        return stateOf(list.agent(agentId), conversation, contentOf(conversation.items), capabilities.value, loads).copy(mergeMethod = mergeMethod.value)
     }
 
     private fun stateOf(a: Agent?, conversation: ConversationState, content: Pair<TranscriptContent, List<MessageAttachment>>, capabilities: Capabilities, loads: Loads): PanelState {
@@ -1015,10 +1020,21 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
         }
     }
 
+    fun setMergeMethod(method: MergeMethod) {
+        viewModelScope.launch { graph.prefs.setMergeMethod(method) }
+    }
+
     /** The pull request's primary button; the section reads the pull request again once the host has answered. */
     suspend fun pullRequestAction(action: PullRequestAction): Result<String?> {
         val url = graph.agents.agent(agentId)?.prUrl ?: return Result.failure(IllegalStateException("This chat has no pull request."))
-        return graph.reviews.act(agentId, url, action).map {
+        if (action == PullRequestAction.FixConflicts) {
+            // The desktop hands the conflicts to the chat's agent; the push it makes moves the pull request on.
+            sendToAgent(agentId, PullRequestAction.FIX_CONFLICTS_PROMPT)
+            return Result.success(null)
+        }
+        // A GitHub pull request merges by the method picked; another host by its repository's default.
+        val method = mergeMethod.value.takeIf { action.merges && ScmHost.of(url) == ScmHost.GitHub }
+        return graph.reviews.act(agentId, url, action, method).map {
             graph.agents.loadDetail(agentId)
             readPullRequest(url, force = true)
             null

@@ -16,6 +16,7 @@ import com.cursorforandroid.data.api.ScmPullRequestApi
 import com.cursorforandroid.data.api.userMessage
 import com.cursorforandroid.data.auth.SessionUnavailableException
 import com.cursorforandroid.domain.Brand
+import com.cursorforandroid.domain.MergeMethod
 import com.cursorforandroid.domain.PullRequestAction
 import com.cursorforandroid.data.runCatchingCancellable
 import com.cursorforandroid.domain.AgentUsage
@@ -170,7 +171,7 @@ class ReviewRepository(
     }
 
     /** The pull request's primary button (see [PullRequestAction]); the cached read is dropped so the next one is fresh. */
-    suspend fun act(agentId: String, prUrl: String, action: PullRequestAction): Result<Unit> {
+    suspend fun act(agentId: String, prUrl: String, action: PullRequestAction, method: MergeMethod? = null): Result<Unit> {
         val api = creation?.invoke()
         val unavailable = when {
             isDemo() -> "The demo can't change a pull request."
@@ -182,7 +183,7 @@ class ReviewRepository(
             Result.failure(IllegalStateException(unavailable))
         } else {
             try {
-                val refusal = api.act(agentId, prUrl, action)
+                val refusal = api.act(agentId, prUrl, action, method)
                 synchronized(pullRequests) { pullRequests.clear() }
                 if (refusal == null) Result.success(Unit) else Result.failure(IOException(refusal))
             } catch (e: CancellationException) {

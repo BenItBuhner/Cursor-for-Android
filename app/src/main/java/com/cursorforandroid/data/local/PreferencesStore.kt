@@ -17,6 +17,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.cursorforandroid.data.api.CursorJson
+import com.cursorforandroid.domain.MergeMethod
 import com.cursorforandroid.domain.CredentialInfo
 import com.cursorforandroid.domain.CursorUser
 import com.cursorforandroid.domain.DeviceTarget
@@ -116,6 +117,8 @@ class PreferencesStore(
         val oledBlack = booleanPreferencesKey("oled_black")
         /** Settings › "Cursor naming": the app's copy says Cursor rather than Grok Build. Absent is off. */
         val cursorNaming = booleanPreferencesKey("cursor_naming")
+        /** The pull request merge method last picked, as the desktop keeps its `DIFF_TAB_MERGE_METHOD`. Absent is Squash. */
+        val mergeMethod = stringPreferencesKey("merge_method")
         /** The New Project page's pitch was read and passed ("New Project" tapped); it opens on the form since. */
         val listPrefs = stringPreferencesKey("list_prefs")
         val pinned = stringSetPreferencesKey("pinned_ids")
@@ -572,6 +575,9 @@ class PreferencesStore(
     /** Whether the app's copy names the service Cursor, as before the Grok Build rename (see [com.cursorforandroid.domain.Brand]). Off by default. */
     val cursorNaming: Flow<Boolean> = data.map { it[Keys.cursorNaming] ?: false }.distinctUntilChanged()
 
+    /** How a GitHub pull request is merged from the PR tab; the last pick, for every chat. */
+    val mergeMethod: Flow<MergeMethod> = data.map { MergeMethod.of(it[Keys.mergeMethod]) }.distinctUntilChanged()
+
     val listPreferences: Flow<ListPreferences> = data.changedIn(Keys.listPrefs).map { it.listPreferences() }
 
     private fun Preferences.listPreferences(): ListPreferences =
@@ -695,6 +701,8 @@ class PreferencesStore(
     suspend fun setOledBlack(enabled: Boolean) = edit { it[Keys.oledBlack] = enabled }
 
     suspend fun setCursorNaming(enabled: Boolean) = edit { it[Keys.cursorNaming] = enabled }
+
+    suspend fun setMergeMethod(method: MergeMethod) = edit { it[Keys.mergeMethod] = method.wire }
 
     /**
      * Changes the list preferences in one transaction against what is stored, not against a snapshot a screen holds:
