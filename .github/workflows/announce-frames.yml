@@ -26,13 +26,19 @@ jobs:
 
       - uses: ./.github/actions/android-toolchain
 
-      - name: Record screenshots in the light theme
+      - name: Film the app on the demo
         env:
           ANNOUNCE_LIGHT: "1"
-        run: ./gradlew :app:recordRoborazziDebug --tests '*ScreenshotTest*' --continue || true
+          ANNOUNCE_PACE: "12.5"
+          ANNOUNCE_FILM_DIR: ${{ github.workspace }}/film
+        run: ./gradlew :app:testDebugUnitTest --tests '*AnnounceFilmTest*' --info > film-log.txt 2>&1 || (tail -150 film-log.txt; true)
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
         with:
-          name: light-frames-2x
-          path: screenshots/*.png
+          name: film
+          path: |
+            film/
+            film-log.txt
+            app/build/reports/tests/testDebugUnitTest/
           retention-days: 7
