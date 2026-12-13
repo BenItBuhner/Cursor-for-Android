@@ -6,7 +6,14 @@ import android.os.Handler
 import android.os.Looper
 import android.view.PixelCopy
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTouchInput
+import androidx.test.espresso.Espresso
+import com.cursorforandroid.ui.projects.NewProjectTags
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
@@ -135,33 +142,84 @@ class AnnounceFilmTest {
         }
     }
 
-    private fun mark(what: String, matcher: androidx.compose.ui.test.SemanticsMatcher) {
+    private fun mark(what: String, matcher: SemanticsMatcher) {
         val bounds = compose.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.boundsInWindow
         log.append("$scene,$frame,$what,${bounds?.left},${bounds?.top},${bounds?.right},${bounds?.bottom}\n")
     }
 
-    @Test
-    fun `start an agent`() {
-        scene = "start"
-        val inComposer = hasAnyAncestor(hasTestTag(NewChatHomeTags.COMPOSER))
-        val field = hasSetTextAction() and inComposer
-        val send = hasContentDescription("Send") and inComposer
-        compose.mainClock.autoAdvance = false
-        frames(40)
-        mark("field", field)
-        for (c in PROMPT) {
+    private fun first(matcher: SemanticsMatcher) = compose.onAllNodes(matcher).onFirst()
+
+    private fun note(what: String) { log.append("$scene,$frame,$what,,,,\n") }
+
+    /** A tap the film shows: a lead-in at rest, where the tap lands logged for the cursor, then what it sets off. */
+    private fun tap(what: String, matcher: SemanticsMatcher, lead: Int = 24, after: Int = 60) {
+        frames(lead)
+        mark("tap:$what", matcher)
+        first(matcher).performClick()
+        frames(after)
+    }
+
+    private fun type(matcher: SemanticsMatcher, text: String) {
+        mark("type", matcher)
+        for (c in text) {
             compose.mainClock.autoAdvance = true
-            compose.onNode(field).performTextInput(c.toString())
+            first(matcher).performTextInput(c.toString())
             compose.mainClock.autoAdvance = false
             frames(if (c == ' ') 3 else 2)
         }
+    }
+
+    private fun back(after: Int = 40) {
+        note("back")
+        compose.mainClock.autoAdvance = true
+        Espresso.pressBack()
+        compose.mainClock.autoAdvance = false
+        frames(after)
+    }
+
+    private fun bringUp(text: String) {
+        compose.mainClock.autoAdvance = true
+        compose.waitUntil(30_000) {
+            runCatching { compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(text, substring = true)) }.isSuccess
+        }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+    }
+
+    /** Frames until [text] is on screen, at most [max]. */
+    private fun until(text: String, max: Int = 600) {
+        var n = 0
+        while (n < max && !onScreen(text)) { frames(1); n++ }
+        note("seen:$text")
+    }
+
+    private fun film(name: String, body: () -> Unit) {
+        scene = name
+        compose.mainClock.autoAdvance = false
+        try {
+            body()
+        } catch (t: Throwable) {
+            File(dir, "$name-error.txt").writeText(t.stackTraceToString())
+        }
+        log.append("$scene,$frame,end,,,,\n")
+        File(dir, "$scene.csv").writeText("scene,frame,what,left,top,right,bottom\n$log")
+        File(dir, "$scene-timing.txt").writeText("frames=$frame averageMs=${spent / frame.coerceAtLeast(1)} realMs=$REAL_MS\n")
+    }
+
+    private val homeComposer = hasAnyAncestor(hasTestTag(NewChatHomeTags.COMPOSER))
+    private val chatComposer = hasAnyAncestor(hasTestTag("follow-up-composer"))
+
+    @Test
+    fun `start an agent`() = film("start") {
+        val field = hasSetTextAction() and homeComposer
+        val send = hasContentDescription("Send") and homeComposer
+        frames(40)
+        type(field, PROMPT)
         compose.mainClock.autoAdvance = true
         compose.waitUntil(20_000) { compose.onAllNodes(send and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle()
         compose.mainClock.autoAdvance = false
-        frames(30)
-        mark("send", send)
-        compose.onNode(send).performClick()
+        tap("send", send, lead = 30, after = 1)
         var after = 0
         var steps = 0
         while (steps < MAX_FRAMES && after < 150) {
@@ -169,9 +227,99 @@ class AnnounceFilmTest {
             steps++
             if (after > 0 || onScreen("Tests pass")) after++
         }
-        log.append("$scene,$frame,end,,,,\n")
-        File(dir, "$scene.csv").writeText("scene,frame,what,left,top,right,bottom\n$log")
-        File(dir, "$scene-timing.txt").writeText("frames=$frame averageMs=${spent / frame.coerceAtLeast(1)} realMs=$REAL_MS\n")
+    }
+
+    @Test
+    fun `a live run, then a queue`() = film("live") {
+        bringUp("Meridian Revenue Strategy")
+        frames(20)
+        tap("chat", hasText("Meridian Revenue Strategy"), after = 420)
+        val field = hasSetTextAction() and chatComposer
+        val send = hasContentDescription("Send") and chatComposer
+        type(field, "Add a pricing table to the summary")
+        tap("send", send, lead = 20, after = 80)
+        type(field, "Then draft the launch post")
+        tap("send", send, lead = 20, after = 120)
+    }
+
+    @Test
+    fun `slash commands and the plus menu`() = film("modes") {
+        val field = hasSetTextAction() and homeComposer
+        frames(30)
+        type(field, "/")
+        frames(60)
+        type(field, "go")
+        frames(40)
+        tap("goal", hasText("/goal"), after = 50)
+        type(field, "Ship the release notes")
+        frames(40)
+        tap("plus", hasContentDescription("Add to prompt"), after = 60)
+        tap("skills", hasText("Skills"), after = 90)
+    }
+
+    @Test
+    fun `model and device pickers`() = film("pickers") {
+        frames(30)
+        tap("model", hasText("Claude Fable 5.1", substring = true) and homeComposer, after = 80)
+        tap("pick", hasText("GPT-5.6"), after = 60)
+        tap("device", hasText("Cloud"), after = 60)
+        tap("remote", hasText("Remote"), after = 70)
+        tap("machine", hasText("dana"), after = 70)
+    }
+
+    @Test
+    fun `the sidebar`() = film("sidebar") {
+        frames(30)
+        tap("open", hasContentDescription("Open sidebar"), after = 80)
+        tap("filter", hasContentDescription("Filter and group chats"), after = 80)
+        back(40)
+        tap("chat", hasText("Cli exploration"), after = 90)
+    }
+
+    @Test
+    fun `a pull request in the panel`() = film("pr") {
+        bringUp("Billing Pipeline Research")
+        frames(20)
+        tap("chat", hasText("Billing Pipeline Research"), after = 70)
+        tap("panel", hasContentDescription("Open panel"), after = 80)
+        tap("pr", hasText("Pull request"), after = 90)
+        tap("checks", hasText("Checks", substring = true), after = 80)
+        tap("changes", hasText("Changes", substring = true), after = 80)
+    }
+
+    @Test
+    fun `files in the panel`() = film("files") {
+        bringUp("Cli exploration")
+        frames(20)
+        tap("chat", hasText("Cli exploration"), after = 70)
+        tap("panel", hasContentDescription("Open panel"), after = 80)
+        tap("files", hasText("Files"), after = 90)
+        tap("file", hasText("README.md"), after = 100)
+    }
+
+    @Test
+    fun `a new project`() = film("newproject") {
+        frames(30)
+        tap("open", hasContentDescription("Open sidebar"), after = 70)
+        tap("new", hasContentDescription("New Project"), after = 70)
+        type(hasSetTextAction() and hasAnyAncestor(hasTestTag(NewProjectTags.DIALOG)), "Billing launch")
+        frames(40)
+        tap("icons", hasTestTag(NewProjectTags.ICON_BUTTON), after = 90)
+    }
+
+    @Test
+    fun `delete a chat`() = film("delete") {
+        frames(30)
+        tap("open", hasContentDescription("Open sidebar"), after = 70)
+        val row = hasText("Latest release process")
+        frames(20)
+        mark("hold", row)
+        first(row).performTouchInput { down(center) }
+        frames(45)
+        first(row).performTouchInput { up() }
+        frames(60)
+        tap("delete", hasText("Delete"), after = 60)
+        tap("confirm", hasTestTag("delete-chat-confirm"), after = 150)
     }
 
     private companion object {
