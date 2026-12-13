@@ -210,7 +210,7 @@ class AnnounceFilmTest {
     private val chatComposer = hasAnyAncestor(hasTestTag("follow-up-composer"))
 
     @Test
-    fun `start an agent`() = film("start") {
+    fun start() = film("start") {
         val field = hasSetTextAction() and homeComposer
         val send = hasContentDescription("Send") and homeComposer
         frames(40)
@@ -230,7 +230,7 @@ class AnnounceFilmTest {
     }
 
     @Test
-    fun `a live run, then a queue`() = film("live") {
+    fun live() = film("live") {
         bringUp("Meridian Revenue Strategy")
         frames(20)
         tap("chat", hasText("Meridian Revenue Strategy"), after = 420)
@@ -243,7 +243,7 @@ class AnnounceFilmTest {
     }
 
     @Test
-    fun `slash commands and the plus menu`() = film("modes") {
+    fun modes() = film("modes") {
         val field = hasSetTextAction() and homeComposer
         frames(30)
         type(field, "/")
@@ -258,7 +258,7 @@ class AnnounceFilmTest {
     }
 
     @Test
-    fun `model and device pickers`() = film("pickers") {
+    fun pickers() = film("pickers") {
         frames(30)
         tap("model", hasText("Claude Fable 5.1", substring = true) and homeComposer, after = 80)
         tap("pick", hasText("GPT-5.6"), after = 60)
@@ -268,7 +268,7 @@ class AnnounceFilmTest {
     }
 
     @Test
-    fun `the sidebar`() = film("sidebar") {
+    fun sidebar() = film("sidebar") {
         frames(30)
         tap("open", hasContentDescription("Open sidebar"), after = 80)
         tap("filter", hasContentDescription("Filter and group chats"), after = 80)
@@ -277,7 +277,7 @@ class AnnounceFilmTest {
     }
 
     @Test
-    fun `a pull request in the panel`() = film("pr") {
+    fun pr() = film("pr") {
         bringUp("Billing Pipeline Research")
         frames(20)
         tap("chat", hasText("Billing Pipeline Research"), after = 70)
@@ -288,7 +288,7 @@ class AnnounceFilmTest {
     }
 
     @Test
-    fun `files in the panel`() = film("files") {
+    fun files() = film("files") {
         bringUp("Cli exploration")
         frames(20)
         tap("chat", hasText("Cli exploration"), after = 70)
@@ -298,7 +298,7 @@ class AnnounceFilmTest {
     }
 
     @Test
-    fun `a new project`() = film("newproject") {
+    fun newproject() = film("newproject") {
         frames(30)
         tap("open", hasContentDescription("Open sidebar"), after = 70)
         tap("new", hasContentDescription("New Project"), after = 70)
@@ -308,7 +308,7 @@ class AnnounceFilmTest {
     }
 
     @Test
-    fun `delete a chat`() = film("delete") {
+    fun delete() = film("delete") {
         frames(30)
         tap("open", hasContentDescription("Open sidebar"), after = 70)
         val row = hasText("Latest release process")
