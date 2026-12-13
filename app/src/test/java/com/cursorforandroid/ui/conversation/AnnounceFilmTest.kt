@@ -419,7 +419,7 @@ class AnnounceFilmTest {
     }
 
     @Test
-    @Config(sdk = [35], qualifiers = "w1000dp-h720dp-notnight-320dpi")
+    @Config(sdk = [35], qualifiers = "w840dp-h600dp-notnight-320dpi")
     fun tablet() = film("tablet") {
         frames(40)
         tapLeft("chat", hasText("Billing Pipeline Research"), after = 90)
