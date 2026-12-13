@@ -24,7 +24,8 @@ class PullRequestActionTest {
 
     @Test
     fun `conflicts ask the agent to fix them`() {
-        assertThat(PullRequestAction.of(PullRequestState.Open, "dirty", checksPending = false)).isEqualTo(PullRequestAction.FixConflicts)
+        assertThat(PullRequestAction.of(PullRequestState.Open, "dirty", checksPending = false))
+            .isEqualTo(PullRequestAction.FixConflicts)
         assertThat(PullRequestAction.FixConflicts.merges).isFalse()
     }
 

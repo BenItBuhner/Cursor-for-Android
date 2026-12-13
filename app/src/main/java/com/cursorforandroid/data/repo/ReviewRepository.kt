@@ -171,7 +171,12 @@ class ReviewRepository(
     }
 
     /** The pull request's primary button (see [PullRequestAction]); the cached read is dropped so the next one is fresh. */
-    suspend fun act(agentId: String, prUrl: String, action: PullRequestAction, method: MergeMethod? = null): Result<Unit> {
+    suspend fun act(
+        agentId: String,
+        prUrl: String,
+        action: PullRequestAction,
+        method: MergeMethod? = null,
+    ): Result<Unit> {
         val api = creation?.invoke()
         val unavailable = when {
             isDemo() -> "The demo can't change a pull request."

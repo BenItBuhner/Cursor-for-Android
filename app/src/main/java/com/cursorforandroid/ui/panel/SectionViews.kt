@@ -360,7 +360,12 @@ internal fun PullRequestSection(state: PanelState, actions: PanelActions) {
             RemoteLoad.Idle, RemoteLoad.Loading -> LoadingRow("Reading the pull request…")
             is RemoteLoad.Unsupported -> UnsupportedRow(pr.reason, pr.url ?: url, actions::openUrl)
             is RemoteLoad.Failed -> FailedRow(pr.message, onRetry = if (pr.retryable) ({ actions.loadPullRequest(force = true) }) else null, secondaryLabel = "Open in browser", onSecondary = { actions.openUrl(url) })
-            is RemoteLoad.Loaded -> PullRequestBody(pr.value, actions, canAct = state.capabilities.scmPullRequests && !state.isDemo, mergeMethod = state.mergeMethod)
+            is RemoteLoad.Loaded -> PullRequestBody(
+                pr.value,
+                actions,
+                canAct = state.capabilities.scmPullRequests && !state.isDemo,
+                mergeMethod = state.mergeMethod,
+            )
         }
     }
 }

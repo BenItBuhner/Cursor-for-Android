@@ -176,7 +176,8 @@ const val SOMETHING_WENT_WRONG = "Something went wrong."
 fun Throwable.plainMessage(): String? = message?.trim()?.takeIf { it.isNotEmpty() && !it.looksTechnical() }
 
 private val TECHNICAL = Regex(
-    """(Exception|Error:|kotlinx\.|java\.|javax\.|okhttp3\.|com\.cursorforandroid|\bat path\b|JSON|offset \d|\$\.|[{}<>]|\bnull\b)""",
+    """(Exception|Error:|kotlinx\.|java\.|javax\.|okhttp3\.|com\.cursorforandroid""" +
+        """|\bat path\b|JSON|offset \d|\$\.|[{}<>]|\bnull\b)""",
 )
 
 private fun String.looksTechnical(): Boolean = TECHNICAL.containsMatchIn(this)

@@ -462,7 +462,12 @@ internal fun PullRequestTab(state: PanelState, actions: PanelActions, modifier: 
         }
         val pr = state.pullRequest
         if (pr is RemoteLoad.Loaded) {
-            PullRequestPaneView(pr.value, actions, canAct = state.capabilities.scmPullRequests && !state.isDemo, mergeMethod = state.mergeMethod)
+            PullRequestPaneView(
+                pr.value,
+                actions,
+                canAct = state.capabilities.scmPullRequests && !state.isDemo,
+                mergeMethod = state.mergeMethod,
+            )
             return@Column
         }
         Column(Modifier.fillMaxSize().fadingVerticalScroll().padding(top = 10.dp).testTag(PanelBodyTag)) {
@@ -700,7 +705,15 @@ private fun PullRequestFooter(view: PullRequestView, actions: PanelActions, canA
         HairlineDivider()
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             if (action != null) {
-                PullRequestPrimaryButton(action, details.host, mergeMethod, actions, height = 36.dp, modifier = Modifier.weight(1f), fill = true)
+                PullRequestPrimaryButton(
+                    action,
+                    details.host,
+                    mergeMethod,
+                    actions,
+                    height = 36.dp,
+                    modifier = Modifier.weight(1f),
+                    fill = true,
+                )
                 Spacer(Modifier.width(6.dp))
                 FlatIconButton(CursorIcons.ExternalLink, "Open in browser", onClick = { actions.openUrl(details.url) }, size = 36.dp, iconSize = 15.dp, tint = colors.iconSecondary)
             } else {
@@ -714,7 +727,8 @@ private fun PullRequestFooter(view: PullRequestView, actions: PanelActions, canA
 /**
  * The pull request's primary button. On GitHub a merge says its method ("Squash & merge"), and the chevron beside it
  * opens the methods, as the desktop's split button does; the pick is kept for every chat. Merge when ready keeps its
- * own words and merges by the method picked once the checks pass.
+ * own words and merges by the method picked once the checks pass. With [fill] the button takes the row's width (the
+ * PR tab's foot) rather than its own.
  */
 @Composable
 internal fun PullRequestPrimaryButton(
@@ -724,7 +738,6 @@ internal fun PullRequestPrimaryButton(
     actions: PanelActions,
     height: Dp,
     modifier: Modifier = Modifier,
-    /** The button takes the row's width (the PR tab's foot) rather than its own. */
     fill: Boolean = false,
 ) {
     val picksMethod = action.merges && host == ScmHost.GitHub
@@ -741,13 +754,31 @@ internal fun PullRequestPrimaryButton(
         if (picksMethod) {
             var open by remember { mutableStateOf(false) }
             Box {
-                FlatIconButton(CursorIcons.ChevronDown, "Merge method", onClick = { open = true }, size = height, iconSize = 15.dp, modifier = Modifier.testTag("pull-request-merge-method"))
+                FlatIconButton(
+                    CursorIcons.ChevronDown,
+                    "Merge method",
+                    onClick = { open = true },
+                    size = height,
+                    iconSize = 15.dp,
+                    modifier = Modifier.testTag("pull-request-merge-method"),
+                )
                 CursorMenu(expanded = open, onDismissRequest = { open = false }) {
                     MergeMethod.entries.forEach { option ->
                         CursorMenuItem(
                             if (action == PullRequestAction.MergeWhenReady) option.autoLabel else option.label,
                             icon = null,
-                            trailing = if (option == method) ({ Icon(CursorIcons.Check, null, tint = CursorTheme.colors.iconSecondary, modifier = Modifier.size(14.dp)) }) else null,
+                            trailing = if (option == method) {
+                                {
+                                    Icon(
+                                        CursorIcons.Check,
+                                        null,
+                                        tint = CursorTheme.colors.iconSecondary,
+                                        modifier = Modifier.size(14.dp),
+                                    )
+                                }
+                            } else {
+                                null
+                            },
                             modifier = Modifier.testTag("merge-method-${option.wire}"),
                         ) {
                             open = false

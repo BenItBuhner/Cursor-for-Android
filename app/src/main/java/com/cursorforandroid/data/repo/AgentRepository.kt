@@ -1369,7 +1369,11 @@ class AgentRepository(
         try {
             coroutineScope {
                 // The legacy list enriches the rows and never gates them: its page is read alongside, best effort.
-                val legacyPage = async { legacy?.let { runCatchingCancellable { api.listAgentsV0(limit = PAGE_SIZE, cursor = it) }.getOrNull() } }
+                val legacyPage = async {
+                    legacy?.let { cursor ->
+                        runCatchingCancellable { api.listAgentsV0(limit = PAGE_SIZE, cursor = cursor) }.getOrNull()
+                    }
+                }
                 val page = pending.track("list page (older)") { api.listAgents(limit = PAGE_SIZE, cursor = cursor, includeArchived = true) }
                 val enrichment = legacyPage.await()
                 val more = page.nextCursor?.isNotBlank() == true
@@ -2626,7 +2630,9 @@ class AgentRepository(
     /** The agent an earlier attempt created under the client-minted [id], with its latest run when that can be read. */
     private suspend fun adopt(api: CursorApi, id: String): Pair<AgentDto, RunDto?> {
         val existing = api.getAgent(id)
-        return existing to existing.latestRunId?.let { runId -> runCatchingCancellable { api.getRun(existing.id, runId) }.getOrNull() }
+        return existing to existing.latestRunId?.let { runId ->
+            runCatchingCancellable { api.getRun(existing.id, runId) }.getOrNull()
+        }
     }
 
     /**
@@ -2647,7 +2653,11 @@ class AgentRepository(
             } catch (t: Throwable) {
                 if (t.toCursorError()?.httpCode == 404) null else return null
             }
-            if (found != null) return found to found.latestRunId?.let { runId -> runCatchingCancellable { api.getRun(found.id, runId) }.getOrNull() }
+            if (found != null) {
+                return found to found.latestRunId?.let { runId ->
+                    runCatchingCancellable { api.getRun(found.id, runId) }.getOrNull()
+                }
+            }
         }
         return null
     }
@@ -3226,17 +3236,18 @@ class AgentRepository(
         // refused or never went out puts it back.
         val removed = _state.value.agent(agentId)
         publish(null, startedIn) { s -> s.copy(agents = s.agents.filterNot { it.id == agentId }) }
-        return try {
-            session.current.api.delete(agentId)
-            attachments.delete(agentId)
-            Result.success(Unit)
+        val result = try {
+            runCatchingCancellable {
+                session.current.api.delete(agentId)
+                attachments.delete(agentId)
+                Unit
+            }
         } catch (e: CancellationException) {
             removed?.let { upsert(it, startedIn) }
             throw e
-        } catch (e: Exception) {
-            removed?.let { upsert(it, startedIn) }
-            Result.failure(e)
         }
+        result.onFailure { removed?.let { upsert(it, startedIn) } }
+        return result
     }
 
     /** [startedIn] is the account the caller's operation started under; a reset since then drops the row. */

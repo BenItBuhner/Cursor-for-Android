@@ -168,8 +168,18 @@ class PullRequestApi(
 
     override suspend fun act(agentId: String, prUrl: String, action: PullRequestAction, method: MergeMethod?): String? {
         val response = when (action) {
-            PullRequestAction.Merge -> composer("MergePullRequest", MergeDto(prUrl, method?.wire, useMergeQueue = false), MergeDto.serializer(), ActionResponseDto.serializer())
-            PullRequestAction.MergeWhenReady -> composer("EnablePullRequestAutoMerge", AutoMergeDto(prUrl, method?.wire), AutoMergeDto.serializer(), ActionResponseDto.serializer())
+            PullRequestAction.Merge -> composer(
+                "MergePullRequest",
+                MergeDto(prUrl, method?.wire, useMergeQueue = false),
+                MergeDto.serializer(),
+                ActionResponseDto.serializer(),
+            )
+            PullRequestAction.MergeWhenReady -> composer(
+                "EnablePullRequestAutoMerge",
+                AutoMergeDto(prUrl, method?.wire),
+                AutoMergeDto.serializer(),
+                ActionResponseDto.serializer(),
+            )
             PullRequestAction.MarkReady -> composer("ConvertPullRequestFromDraft", ReadyDto(agentId, prUrl), ReadyDto.serializer(), ActionResponseDto.serializer())
             // The agent fixes conflicts: a follow-up, which the panel sends itself; nothing for the host to do.
             PullRequestAction.FixConflicts -> return null

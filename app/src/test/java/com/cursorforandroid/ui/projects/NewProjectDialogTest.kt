@@ -57,7 +57,9 @@ class NewProjectDialogTest {
                 )
             }
         }
-        compose.waitUntil(10_000) { compose.onAllNodesWithTag(NewProjectTags.DIALOG).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithTag(NewProjectTags.DIALOG).fetchSemanticsNodes().isNotEmpty()
+        }
     }
 
     private fun tapOffCard() = compose.onNodeWithTag(NewProjectTags.SCRIM).performTouchInput { click(Offset(8f, 8f)) }

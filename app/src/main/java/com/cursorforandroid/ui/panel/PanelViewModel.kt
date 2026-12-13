@@ -337,7 +337,8 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
     }
 
     private val capabilities: StateFlow<Capabilities> = graph.extendedMode.capabilities.stateIn(viewModelScope, SharingStarted.Eagerly, Capabilities.DOCUMENTED)
-    private val mergeMethod: StateFlow<MergeMethod> = graph.prefs.mergeMethod.stateIn(viewModelScope, SharingStarted.Eagerly, MergeMethod.Default)
+    private val mergeMethod: StateFlow<MergeMethod> =
+        graph.prefs.mergeMethod.stateIn(viewModelScope, SharingStarted.Eagerly, MergeMethod.Default)
 
     /** The last items [contentOf] read, and what it read off them. */
     @Volatile
@@ -408,7 +409,8 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
             TabLoads(tabsState(open, selectedTabKey.value), files.value, tabAgentsOf(open, list), context.value),
         )
         val loads = Loads(pullRequest.value, artifacts.value, usage.value, browser.value, extended)
-        return stateOf(list.agent(agentId), conversation, contentOf(conversation.items), capabilities.value, loads).copy(mergeMethod = mergeMethod.value)
+        return stateOf(list.agent(agentId), conversation, contentOf(conversation.items), capabilities.value, loads)
+            .copy(mergeMethod = mergeMethod.value)
     }
 
     private fun stateOf(a: Agent?, conversation: ConversationState, content: Pair<TranscriptContent, List<MessageAttachment>>, capabilities: Capabilities, loads: Loads): PanelState {
@@ -1026,18 +1028,23 @@ class PanelViewModel(private val graph: AppGraph, val agentId: String) : ViewMod
 
     /** The pull request's primary button; the section reads the pull request again once the host has answered. */
     suspend fun pullRequestAction(action: PullRequestAction): Result<String?> {
-        val url = graph.agents.agent(agentId)?.prUrl ?: return Result.failure(IllegalStateException("This chat has no pull request."))
-        if (action == PullRequestAction.FixConflicts) {
-            // The desktop hands the conflicts to the chat's agent; the push it makes moves the pull request on.
-            sendToAgent(agentId, PullRequestAction.FIX_CONFLICTS_PROMPT)
-            return Result.success(null)
-        }
-        // A GitHub pull request merges by the method picked; another host by its repository's default.
-        val method = mergeMethod.value.takeIf { action.merges && ScmHost.of(url) == ScmHost.GitHub }
-        return graph.reviews.act(agentId, url, action, method).map {
-            graph.agents.loadDetail(agentId)
-            readPullRequest(url, force = true)
-            null
+        val url = graph.agents.agent(agentId)?.prUrl
+        return when {
+            url == null -> Result.failure(IllegalStateException("This chat has no pull request."))
+            action == PullRequestAction.FixConflicts -> {
+                // The desktop hands the conflicts to the chat's agent; the push it makes moves the pull request on.
+                sendToAgent(agentId, PullRequestAction.FIX_CONFLICTS_PROMPT)
+                Result.success(null)
+            }
+            else -> {
+                // A GitHub pull request merges by the method picked; another host by its repository's default.
+                val method = mergeMethod.value.takeIf { action.merges && ScmHost.of(url) == ScmHost.GitHub }
+                graph.reviews.act(agentId, url, action, method).map {
+                    graph.agents.loadDetail(agentId)
+                    readPullRequest(url, force = true)
+                    null
+                }
+            }
         }
     }
 

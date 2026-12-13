@@ -117,7 +117,7 @@ class PreferencesStore(
         val oledBlack = booleanPreferencesKey("oled_black")
         /** Settings › "Cursor naming": the app's copy says Cursor rather than Grok Build. Absent is off. */
         val cursorNaming = booleanPreferencesKey("cursor_naming")
-        /** The pull request merge method last picked, as the desktop keeps its `DIFF_TAB_MERGE_METHOD`. Absent is Squash. */
+        /** The pull request merge method last picked, as the desktop keeps `DIFF_TAB_MERGE_METHOD`. Absent: Squash. */
         val mergeMethod = stringPreferencesKey("merge_method")
         /** The New Project page's pitch was read and passed ("New Project" tapped); it opens on the form since. */
         val listPrefs = stringPreferencesKey("list_prefs")

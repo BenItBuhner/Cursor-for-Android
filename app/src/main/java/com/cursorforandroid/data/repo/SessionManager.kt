@@ -204,7 +204,9 @@ class SessionManager(
         // `/v1/me` knows nothing of the picture; the one shown last time stays until the account service answers —
         // unless the account service is not to be asked, in which case a picture it gave earlier goes with it.
         val keepPicture = capabilities().accountProfile
-        runCatchingCancellable { realBackend.api.me().toUser().copy(profilePictureUrl = cached?.profilePictureUrl?.takeIf { keepPicture }) }
+        runCatchingCancellable {
+            realBackend.api.me().toUser().copy(profilePictureUrl = cached?.profilePictureUrl?.takeIf { keepPicture })
+        }
             .onSuccess { user ->
                 prefs.setCachedUser(user)
                 if (_backend.value === realBackend) _state.value = SessionState.SignedIn(user, isDemo = false, credential = credential)

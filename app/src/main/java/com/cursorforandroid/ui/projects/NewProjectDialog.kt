@@ -233,8 +233,17 @@ internal fun NewProjectDialog(
                 }
                 if (modelsUnavailable && model == null) {
                     Row(Modifier.fillMaxWidth().padding(start = Gutter, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(NewProjectCopy.MODELS_FAILED, style = type.small, color = colors.red, modifier = Modifier.weight(1f))
-                        CursorButton(NewProjectCopy.RETRY, onClick = onRetryModels, modifier = Modifier.testTag(NewProjectTags.RETRY_MODELS))
+                        Text(
+                            NewProjectCopy.MODELS_FAILED,
+                            style = type.small,
+                            color = colors.red,
+                            modifier = Modifier.weight(1f),
+                        )
+                        CursorButton(
+                            NewProjectCopy.RETRY,
+                            onClick = onRetryModels,
+                            modifier = Modifier.testTag(NewProjectTags.RETRY_MODELS),
+                        )
                     }
                 }
                 error?.let {

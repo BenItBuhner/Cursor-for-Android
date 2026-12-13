@@ -92,7 +92,8 @@ class PromptUploader(
                 progress(total, total)
                 return UploadedFile(file.name, mimeType, uploadId = null, data = file.bytes)
             }
-            throw PromptUploadException(file.name, "Couldn't upload ${file.name}: ${e.plainMessage()?.trimEnd('.') ?: "the server refused it"}.", e)
+            val reason = e.plainMessage()?.trimEnd('.') ?: "the server refused it"
+            throw PromptUploadException(file.name, "Couldn't upload ${file.name}: $reason.", e)
         } catch (e: IOException) {
             throw PromptUploadException(file.name, "Couldn't upload ${file.name}: ${e.userMessage().trimEnd('.')}.", e)
         }

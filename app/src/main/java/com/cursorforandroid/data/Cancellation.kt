@@ -14,6 +14,7 @@ import kotlinx.coroutines.ensureActive
  * `withTimeout` that ran out, a child that was cancelled, a channel that closed — is a failure of the block like any
  * other and comes back as a [Result], as it always did.
  */
+@Suppress("TooGenericExceptionCaught") // the point: every failure of the block becomes a Result
 suspend inline fun <T> runCatchingCancellable(block: () -> T): Result<T> =
     try {
         Result.success(block())

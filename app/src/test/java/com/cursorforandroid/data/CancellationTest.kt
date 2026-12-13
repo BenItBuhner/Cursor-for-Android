@@ -64,6 +64,7 @@ class CancellationTest {
         assertThat(result.isFailure).isTrue()
     }
 
+    @Suppress("ThrowingExceptionFromFinally") // the throw is caught inside runCatchingCancellable
     @Test
     fun `cleanup that must not be cancelled still gets its result`() = runTest {
         var cleaned: Result<Unit>? = null
