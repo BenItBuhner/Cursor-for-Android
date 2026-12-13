@@ -61,7 +61,9 @@ fun CursorTheme(
     // Recomposed by every configuration change (isSystemInDarkTheme reads the configuration), a window resize among
     // them. M3's ColorScheme has no equals and its local is static: a new one, even of the same colours, would turn
     // off skipping for the whole app under it. So everything handed down is kept while its inputs are.
-    val colors = cursorColorsFor(mode, oledBlack, isSystemInDarkTheme())
+    // TEMPORARY, announcement frames only (never merge): every screen in the light theme.
+    val announce = System.getenv("ANNOUNCE_LIGHT") == "1"
+    val colors = cursorColorsFor(if (announce) ThemeMode.Light else mode, oledBlack && !announce, isSystemInDarkTheme())
     val dark = colors.isDark
     val typography = remember { CursorTypography() }
     val shapes = remember { CursorShapes() }
