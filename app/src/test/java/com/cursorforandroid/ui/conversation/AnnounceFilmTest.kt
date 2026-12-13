@@ -384,7 +384,7 @@ class AnnounceFilmTest {
         tap("queue1", send, lead = 20, after = 50)
         type(field, "Then update the changelog")
         tap("queue2", send, lead = 20, after = 60)
-        tap("now", hasContentDescription("Steer: send now into this turn"), lead = 20, after = 200)
+        frames(330)
     }
 
     @Test
