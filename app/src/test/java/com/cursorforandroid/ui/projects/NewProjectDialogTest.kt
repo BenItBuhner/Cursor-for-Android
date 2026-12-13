@@ -68,12 +68,10 @@ class NewProjectDialogTest {
     @Test
     fun `Create Project stays off until the Project has a name and a repository`() {
         show()
-        val create = compose.onAllNodes(hasText(NewProjectCopy.CREATE)).fetchSemanticsNodes()
-        assertThat(create).isNotEmpty()
-        compose.onAllNodes(hasText(NewProjectCopy.CREATE)).onFirst().assertIsNotEnabled()
+        compose.onNodeWithTag(NewProjectTags.CREATE).assertIsNotEnabled()
 
         compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Billing launch")
-        compose.onAllNodes(hasText(NewProjectCopy.CREATE)).onFirst().assertIsNotEnabled()
+        compose.onNodeWithTag(NewProjectTags.CREATE).assertIsNotEnabled()
     }
 
     @Test

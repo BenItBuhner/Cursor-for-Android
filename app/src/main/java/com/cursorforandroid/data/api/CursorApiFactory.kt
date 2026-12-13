@@ -171,12 +171,23 @@ const val SOMETHING_WENT_WRONG = "Something went wrong."
 /**
  * The failure's own message when it reads as a sentence for people — the app's own exceptions carry those — or null
  * when it is a library's diagnostic (a JSON decoder's "Unexpected JSON token at offset 12", a class name, a stack
- * frame), which says nothing to the reader and reads as a crash.
+ * frame), which says nothing to the reader and reads as a crash. An app sentence with a diagnostic after its colon
+ * ("Grok Build's answer to ListEnvironments could not be read: Unexpected JSON token…") keeps the sentence.
  */
-fun Throwable.plainMessage(): String? = message?.trim()?.takeIf { it.isNotEmpty() && !it.looksTechnical() }
+fun Throwable.plainMessage(): String? = message?.trim()?.takeIf { it.isNotEmpty() }?.let { text ->
+    if (!text.looksTechnical()) {
+        text
+    } else {
+        text.substringBefore(": ", missingDelimiterValue = "").trim()
+            .takeIf { it.split(' ').size >= MIN_LEAD_WORDS && !it.looksTechnical() }
+            ?.let { "$it." }
+    }
+}
+
+private const val MIN_LEAD_WORDS = 3
 
 private val TECHNICAL = Regex(
-    """(Exception|Error:|kotlinx\.|java\.|javax\.|okhttp3\.|com\.cursorforandroid""" +
+    """(Exception|Error:|kotlinx\.|java\.|javax\.|okhttp3\.""" +
         """|\bat path\b|JSON|offset \d|\$\.|[{}<>]|\bnull\b)""",
 )
 

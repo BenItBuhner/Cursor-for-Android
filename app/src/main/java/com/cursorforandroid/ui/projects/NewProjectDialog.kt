@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -61,6 +60,7 @@ import com.cursorforandroid.domain.Brand
 import com.cursorforandroid.domain.ModelChoice
 import com.cursorforandroid.domain.ProjectAppearance
 import com.cursorforandroid.domain.Repository
+import com.cursorforandroid.ui.components.fadingVerticalScroll
 import com.cursorforandroid.ui.components.CursorButton
 import com.cursorforandroid.ui.components.CursorIcons
 import com.cursorforandroid.ui.components.FlatIconButton
@@ -100,6 +100,7 @@ object NewProjectTags {
     const val DIALOG = "new-project-dialog"
     const val ICON_BUTTON = "new-project-icon"
     const val RETRY_MODELS = "new-project-retry-models"
+    const val CREATE = "new-project-create"
     /** The screen around the card, where a tap off it lands. */
     const val SCRIM = "new-project-scrim"
 }
@@ -184,7 +185,7 @@ internal fun NewProjectDialog(
                     .fillMaxWidth()
                     .onGloballyPositioned { card = it.boundsInRoot() }
                     .cursorSurface(colors.elevated, colors.strokeSubtle, DialogShape)
-                    .verticalScroll(rememberScrollState())
+                    .fadingVerticalScroll(rememberScrollState())
                     .testTag(NewProjectTags.DIALOG),
             ) {
                 Row(Modifier.fillMaxWidth().padding(start = Gutter, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -269,6 +270,7 @@ internal fun NewProjectDialog(
                             onClick = { onConfirm(ProjectEditorResult(name, look, repos, model)) },
                             enabled = ready,
                             primary = true,
+                            modifier = Modifier.testTag(NewProjectTags.CREATE),
                         )
                     }
                 }
