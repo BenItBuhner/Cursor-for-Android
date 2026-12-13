@@ -110,6 +110,9 @@ class AnnounceFilmTest {
             )
             val folder = java.io.File(context.cacheDir, "film-notes").apply { mkdirs() }
             AppGraph(context, appVersion = "0.5.0", releaseNotes = com.cursorforandroid.data.update.WhatsNewFixtures.repository(com.cursorforandroid.data.local.PreferencesStore(context), folder, versionName = "0.5.0", notes = notes))
+        } else if (scene == "signin") {
+            val context = ApplicationProvider.getApplicationContext<android.app.Application>()
+            AppGraph(context, com.cursorforandroid.data.local.SecureKeyStore(context) { context.getSharedPreferences("stand-in-secure", android.content.Context.MODE_PRIVATE) })
         } else if (!onCall) AppGraph(ApplicationProvider.getApplicationContext()) else AppGraph(
             ApplicationProvider.getApplicationContext(),
             voiceInputOverride = true,
