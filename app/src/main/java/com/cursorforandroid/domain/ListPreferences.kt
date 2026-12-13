@@ -120,9 +120,9 @@ object EnvironmentFilterSerializer : LenientEnumSetSerializer<EnvironmentFilter>
 @Serializable
 enum class SourceFilter(private val words: String) {
     ThisDevice("This device"),
-    Desktop("Grok Build desktop"),
-    Web("Grok Build web"),
-    Mobile("Mobile app"),
+    Desktop("Desktop"),
+    Web("Web"),
+    Mobile("Mobile"),
     Cli("CLI"),
     Slack("Slack"),
     Teams("Microsoft Teams"),

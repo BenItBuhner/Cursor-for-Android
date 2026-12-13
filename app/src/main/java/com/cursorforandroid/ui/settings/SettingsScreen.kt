@@ -539,9 +539,9 @@ object UpdateCopy {
     fun alphaDescription(channel: UpdateChannel, installedVersion: String): String {
         val onAlphaBuild = AppVersion.parse(installedVersion)?.let { it.isPreRelease && !it.isDevBuild } == true
         return when {
-            channel == UpdateChannel.Alpha -> "You get pre-release builds as soon as they're published. They may be unfinished or unstable."
-            onAlphaBuild -> "Off. This alpha stays installed until the next stable release, since Android can't go back a version."
-            else -> "Get pre-release builds early, before they reach stable. They may be unfinished or unstable."
+            channel == UpdateChannel.Alpha -> "You get pre-release builds as soon as they're published."
+            onAlphaBuild -> "Off. This alpha stays installed until the next stable release."
+            else -> "Get pre-release builds before they reach stable."
         }
     }
 
