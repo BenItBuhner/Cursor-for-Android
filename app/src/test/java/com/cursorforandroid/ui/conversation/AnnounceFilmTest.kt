@@ -2,15 +2,15 @@ package com.cursorforandroid.ui.conversation
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.os.Handler
-import android.os.Looper
-import android.view.PixelCopy
+import android.view.WindowManager
+import android.view.inspector.WindowInspector
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.espresso.Espresso
 import com.cursorforandroid.ui.projects.NewProjectTags
@@ -43,7 +43,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
-import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -113,16 +112,22 @@ class AnnounceFilmTest {
     private fun capture() {
         val out = File(File(checkNotNull(dir), scene).apply { mkdirs() }, "f_%05d.jpg".format(frame++))
         val root = compose.activity.window.decorView
-        val bitmap = try {
-            Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888).also { compose.runOnUiThread { root.draw(Canvas(it)) } }
-        } catch (_: IllegalArgumentException) {
-            System.setProperty("robolectric.pixelCopyRenderMode", "hardware")
-            val copy = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
-            var result = -1
-            compose.runOnUiThread { PixelCopy.request(compose.activity.window, copy, { result = it }, Handler(Looper.getMainLooper())) }
-            shadowOf(Looper.getMainLooper()).idle()
-            check(result == PixelCopy.SUCCESS) { "PixelCopy failed: $result" }
-            copy
+        // Every window, in the order they were opened: menus, pickers and dialogs are windows of their own.
+        val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+        compose.runOnUiThread {
+            val canvas = Canvas(bitmap)
+            for (view in WindowInspector.getGlobalWindowViews()) {
+                val params = view.layoutParams as? WindowManager.LayoutParams
+                if (params != null && params.flags and WindowManager.LayoutParams.FLAG_DIM_BEHIND != 0) {
+                    canvas.drawColor(android.graphics.Color.argb((params.dimAmount * 255).toInt(), 0, 0, 0))
+                }
+                val at = IntArray(2)
+                view.getLocationOnScreen(at)
+                canvas.save()
+                canvas.translate(at[0].toFloat(), at[1].toFloat())
+                view.draw(canvas)
+                canvas.restore()
+            }
         }
         out.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it) }
         bitmap.recycle()
@@ -282,7 +287,7 @@ class AnnounceFilmTest {
         frames(20)
         tap("chat", hasText("Billing Pipeline Research"), after = 70)
         tap("panel", hasContentDescription("Open panel"), after = 80)
-        tap("pr", hasText("Pull request"), after = 90)
+        tap("pr", hasText("#214", substring = true), after = 90)
         tap("checks", hasText("Checks", substring = true), after = 80)
         tap("changes", hasText("Changes", substring = true), after = 80)
     }
@@ -294,7 +299,7 @@ class AnnounceFilmTest {
         tap("chat", hasText("Cli exploration"), after = 70)
         tap("panel", hasContentDescription("Open panel"), after = 80)
         tap("files", hasText("Files"), after = 90)
-        tap("file", hasText("README.md"), after = 100)
+        tap("file", hasText("cli-notes.md"), after = 100)
     }
 
     @Test
@@ -305,6 +310,8 @@ class AnnounceFilmTest {
         type(hasSetTextAction() and hasAnyAncestor(hasTestTag(NewProjectTags.DIALOG)), "Billing launch")
         frames(40)
         tap("icons", hasTestTag(NewProjectTags.ICON_BUTTON), after = 90)
+        back(40)
+        tap("create", hasTestTag(NewProjectTags.CREATE), after = 200)
     }
 
     @Test
@@ -314,12 +321,44 @@ class AnnounceFilmTest {
         val row = hasText("Latest release process")
         frames(20)
         mark("hold", row)
-        first(row).performTouchInput { down(center) }
-        frames(45)
-        first(row).performTouchInput { up() }
-        frames(60)
+        compose.mainClock.autoAdvance = true
+        first(row).performTouchInput { longClick() }
+        compose.mainClock.autoAdvance = false
+        frames(70)
         tap("delete", hasText("Delete"), after = 60)
         tap("confirm", hasTestTag("delete-chat-confirm"), after = 150)
+    }
+
+    @Test
+    fun settings() = film("settings") {
+        frames(30)
+        tap("open", hasContentDescription("Open sidebar"), after = 70)
+        tap("account", hasText("Demo User"), after = 110)
+        bringUp("Alpha updates")
+        frames(30)
+        tap("alpha", hasText("Alpha updates"), after = 120)
+    }
+
+    @Test
+    fun projects() = film("projects") {
+        frames(30)
+        tap("open", hasContentDescription("Open sidebar"), after = 70)
+        tap("project", hasText("Meridian billing launch"), after = 240)
+    }
+
+    @Test
+    fun goal() = film("goal") {
+        bringUp("Hyper-realistic human limbs")
+        frames(20)
+        tap("chat", hasText("Hyper-realistic human limbs"), after = 420)
+    }
+
+    @Test
+    fun voice() = film("voice") {
+        bringUp("Cli exploration")
+        frames(20)
+        tap("chat", hasText("Cli exploration"), after = 70)
+        tap("call", hasContentDescription("Start voice chat"), after = 360)
     }
 
     private companion object {

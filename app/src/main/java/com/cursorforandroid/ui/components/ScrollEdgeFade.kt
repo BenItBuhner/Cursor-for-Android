@@ -135,8 +135,13 @@ fun Modifier.scrollEdgeFade(
     val painted = surface.isSpecified
     val blend = if (painted) BlendMode.SrcOver else BlendMode.DstIn
     return this
-        .then(if (painted) Modifier else Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen })
+        .then(if (painted || ANNOUNCE_FILM) Modifier else Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen })
         .drawWithContent {
+            // TEMPORARY, announcement films only (never merge): the offscreen layer as a saved layer, which the
+            // film's software canvas honours.
+            val layered = ANNOUNCE_FILM && !painted
+            if (layered) drawContext.canvas.saveLayer(androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height), androidx.compose.ui.graphics.Paint())
+            try {
             drawContent()
             // Both fades must fit without overlapping, or a short viewport would dim its middle.
             val depth = fadeHeight.toPx().coerceAtMost(size.height / 2f)
@@ -155,6 +160,9 @@ fun Modifier.scrollEdgeFade(
                     size = Size(size.width, depth),
                     blendMode = blend,
                 )
+            }
+            } finally {
+                if (layered) drawContext.canvas.restore()
             }
         }
 }
@@ -180,8 +188,13 @@ fun Modifier.horizontalScrollEdgeFade(clippedAtStart: Boolean, clippedAtEnd: Boo
     val painted = surface.isSpecified
     val blend = if (painted) BlendMode.SrcOver else BlendMode.DstIn
     return this
-        .then(if (painted) Modifier else Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen })
+        .then(if (painted || ANNOUNCE_FILM) Modifier else Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen })
         .drawWithContent {
+            // TEMPORARY, announcement films only (never merge): the offscreen layer as a saved layer, which the
+            // film's software canvas honours.
+            val layered = ANNOUNCE_FILM && !painted
+            if (layered) drawContext.canvas.saveLayer(androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height), androidx.compose.ui.graphics.Paint())
+            try {
             drawContent()
             val depth = fadeWidth.toPx().coerceAtMost(size.width / 2f)
             if (depth <= 0f) return@drawWithContent
@@ -202,6 +215,9 @@ fun Modifier.horizontalScrollEdgeFade(clippedAtStart: Boolean, clippedAtEnd: Boo
                     size = Size(depth, size.height),
                     blendMode = blend,
                 )
+            }
+            } finally {
+                if (layered) drawContext.canvas.restore()
             }
         }
 }
@@ -225,3 +241,5 @@ private fun edgeStops(strength: Float, outerFirst: Boolean, surface: Color = Col
 }
 
 private const val FADE_DURATION_MS = 180
+
+private val ANNOUNCE_FILM = System.getenv("ANNOUNCE_FILM_DIR") != null
