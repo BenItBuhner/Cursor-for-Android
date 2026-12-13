@@ -496,4 +496,22 @@ class AgentsViewModelTest {
         }
         assertThat(vm.uiState.value.error).isNull()
     }
+
+    @Test
+    fun `Archive prior chats archives every listed chat older than the row, pinned ones aside`() = runBlocking<Unit> {
+        mainDispatcher.set(Dispatchers.Unconfined)
+        val vm = AgentsViewModel(graph)
+        val state = vm.loaded()
+        val rows = state.sections.flatMap { it.rows }.filter { !it.agent.isArchived && !it.agent.isProjectRoot }
+        val anchor = rows.sortedByDescending { it.agent.listedAtMillis }[1]
+        val older = rows.filter { !it.isPinned && it.agent.listedAtMillis < anchor.agent.listedAtMillis }.map { it.agent.id }.toSet()
+        val kept = rows.filter { it.isPinned || it.agent.listedAtMillis >= anchor.agent.listedAtMillis }.map { it.agent.id }.toSet()
+        assertThat(older).isNotEmpty()
+
+        vm.archivePrior(anchor).join()
+
+        val archived = graph.agents.state.value.agents.filter { it.isArchived }.map { it.id }.toSet()
+        assertThat(archived).containsAtLeastElementsIn(older)
+        assertThat(archived.intersect(kept)).isEmpty()
+    }
 }

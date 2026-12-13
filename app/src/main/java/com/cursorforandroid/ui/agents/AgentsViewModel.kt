@@ -647,6 +647,29 @@ class AgentsViewModel(
         }
     }
 
+    /** Chats forked here, for the shell to open once the new chat's row is in. */
+    private val _forked = MutableSharedFlow<String>(extraBufferCapacity = 4)
+    val forked: SharedFlow<String> = _forked.asSharedFlow()
+
+    /** A new chat with [agentId]'s conversation (Extended mode); opened once it is listed. */
+    fun fork(agentId: String) = viewModelScope.launch {
+        val result = graph.agents.fork(agentId)
+        report(result.map { })
+        result.getOrNull()?.let { _forked.tryEmit(it) }
+    }
+
+    /**
+     * The Agents Window's "Archive Prior Chats": every chat the list shows that is older than [row], pinned chats and
+     * Projects aside, archived one after another. A refusal is reported and the rest still go.
+     */
+    fun archivePrior(row: AgentRow) = viewModelScope.launch {
+        val before = row.agent.listedAtMillis
+        val older = uiState.value.sections.asSequence().flatMap { it.rows.asSequence() }
+            .filter { !it.isPinned && !it.agent.isArchived && !it.agent.isProjectRoot && it.agent.listedAtMillis < before }
+            .map { it.agent.id }.distinct().toList()
+        older.forEach { report(graph.agents.archive(it)) }
+    }
+
     /** Silences notifications for the chat until [untilMillis]; `Long.MAX_VALUE` until they unsnooze. */
     fun snooze(agentId: String, untilMillis: Long) = viewModelScope.launch { graph.prefs.snooze(agentId, untilMillis) }
     fun unsnooze(agentId: String) = viewModelScope.launch { graph.prefs.unsnooze(agentId) }

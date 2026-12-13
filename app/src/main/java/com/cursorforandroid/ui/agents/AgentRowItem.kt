@@ -98,6 +98,10 @@ data class AgentRowActions(
     val onToggleRead: ((AgentRow) -> Unit)? = null,
     /** Deletes the chat on the server, after the menu's confirmation; null hides "Delete". */
     val onDelete: ((AgentRow) -> Unit)? = null,
+    /** A new chat with this one's conversation, as the Agents Window's Fork; null hides it (the public API has none). */
+    val onFork: ((AgentRow) -> Unit)? = null,
+    /** Archives every listed chat older than this one, pinned ones aside, as the Agents Window's "Archive Prior Chats". */
+    val onArchivePrior: ((AgentRow) -> Unit)? = null,
 )
 
 /**
@@ -360,6 +364,9 @@ fun ChatOverflowMenu(
         actions.onToggleRead?.takeIf { !agent.isArchived && !agent.isRunning }?.let { toggle ->
             CursorMenuItem(if (row.isUnread) "Mark as read" else "Mark as unread", CursorIcons.Eye) { onDismiss(); toggle(row) }
         }
+        actions.onFork?.takeIf { !agent.isProjectRoot }?.let { fork ->
+            CursorMenuItem("Fork", CursorIcons.GitFork) { onDismiss(); fork(row) }
+        }
         if (!agent.isArchived) {
             if (row.isSnoozed) {
                 CursorMenuItem("Unsnooze", CursorIcons.Clock) { onDismiss(); actions.onUnsnooze(row) }
@@ -371,6 +378,9 @@ fun ChatOverflowMenu(
             CursorMenuItem("Unarchive", CursorIcons.Archive) { onDismiss(); actions.onUnarchive(row) }
         } else {
             CursorMenuItem("Archive", CursorIcons.Archive) { onDismiss(); actions.onArchive(row) }
+            actions.onArchivePrior?.takeIf { !row.isPinned }?.let { archivePrior ->
+                CursorMenuItem("Archive prior chats", CursorIcons.Archive) { onDismiss(); archivePrior(row) }
+            }
         }
         // A Project's coordinator is deleted with its Project, from the Project's own editor.
         if (actions.onDelete != null && !agent.isProjectRoot) CursorMenuItem("Delete", CursorIcons.Trash, tint = CursorTheme.colors.red, iconTint = CursorTheme.colors.red) { onDelete() }

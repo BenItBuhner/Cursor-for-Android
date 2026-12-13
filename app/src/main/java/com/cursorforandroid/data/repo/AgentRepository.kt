@@ -2907,6 +2907,19 @@ class AgentRepository(
     }
 
     /**
+     * Forks the chat the way the Agents Window does (`ForkBackgroundComposer`, conversation mode): a new chat that
+     * carries this one's conversation. Extended mode only; the public API has no fork. The new chat's row is read
+     * before this returns, so it can be opened at once. Returns the new chat's id.
+     */
+    suspend fun fork(agentId: String): Result<String> = runCatching {
+        if (session.isDemo || !capabilities().accountLifecycle) throw IllegalStateException(FORK_NEEDS_EXTENDED_MODE)
+        val api = account ?: throw IllegalStateException("Can't fork this chat from here.")
+        val forked = api.fork(agentId)
+        loadDetail(forked)
+        forked
+    }
+
+    /**
      * Renames the chat the way the official apps do (`RenameBackgroundComposer`). The public Cloud Agents API has
      * no rename, so with Extended mode off there is none here either; demo mode only updates the in-memory row.
      */
@@ -3349,5 +3362,6 @@ class AgentRepository(
         private const val MAX_NAME_LENGTH = 100
         /** Why [rename] refuses with Extended mode off; the screens hide the action, this is for whatever still asks. */
         const val RENAME_NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to rename chats."
+        const val FORK_NEEDS_EXTENDED_MODE = "Turn on Extended mode in Settings to fork chats."
     }
 }
