@@ -2,6 +2,9 @@ package com.cursorforandroid.ui.conversation
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.os.Handler
+import android.os.Looper
+import android.view.PixelCopy
 import android.view.WindowManager
 import android.view.inspector.WindowInspector
 import androidx.activity.ComponentActivity
@@ -43,6 +46,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -112,21 +116,38 @@ class AnnounceFilmTest {
     private fun capture() {
         val out = File(File(checkNotNull(dir), scene).apply { mkdirs() }, "f_%05d.jpg".format(frame++))
         val root = compose.activity.window.decorView
-        // Every window, in the order they were opened: menus, pickers and dialogs are windows of their own.
+        // Every window, in the order they were opened: menus, pickers and dialogs are windows of their own. The
+        // activity's window goes through PixelCopy when a software canvas cannot draw it (a graphics layer's render
+        // node, as while a row animates away).
         val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+        var copy = false
+        compose.runOnUiThread {
+            val canvas = Canvas(bitmap)
+            val count = canvas.save()
+            try { root.draw(canvas) } catch (_: IllegalArgumentException) { copy = true }
+            canvas.restoreToCount(count)
+        }
+        if (copy) {
+            System.setProperty("robolectric.pixelCopyRenderMode", "hardware")
+            var result = -1
+            compose.runOnUiThread { PixelCopy.request(compose.activity.window, bitmap, { result = it }, Handler(Looper.getMainLooper())) }
+            shadowOf(Looper.getMainLooper()).idle()
+            check(result == PixelCopy.SUCCESS) { "PixelCopy failed: $result" }
+        }
         compose.runOnUiThread {
             val canvas = Canvas(bitmap)
             for (view in WindowInspector.getGlobalWindowViews()) {
+                if (view === root) continue
                 val params = view.layoutParams as? WindowManager.LayoutParams
                 if (params != null && params.flags and WindowManager.LayoutParams.FLAG_DIM_BEHIND != 0) {
                     canvas.drawColor(android.graphics.Color.argb((params.dimAmount * 255).toInt(), 0, 0, 0))
                 }
                 val at = IntArray(2)
                 view.getLocationOnScreen(at)
-                canvas.save()
+                val count = canvas.save()
                 canvas.translate(at[0].toFloat(), at[1].toFloat())
-                view.draw(canvas)
-                canvas.restore()
+                try { view.draw(canvas) } catch (_: IllegalArgumentException) { }
+                canvas.restoreToCount(count)
             }
         }
         out.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it) }
@@ -334,9 +355,7 @@ class AnnounceFilmTest {
         frames(30)
         tap("open", hasContentDescription("Open sidebar"), after = 70)
         tap("account", hasText("Demo User"), after = 110)
-        bringUp("Alpha updates")
-        frames(30)
-        tap("alpha", hasText("Alpha updates"), after = 120)
+        frames(60)
     }
 
     @Test

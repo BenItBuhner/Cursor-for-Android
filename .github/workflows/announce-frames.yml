@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scene: [start, live, modes, pickers, sidebar, pr, files, newproject, delete, settings, projects, goal, voice]
+        scene: [start, live, sidebar, delete, settings]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
