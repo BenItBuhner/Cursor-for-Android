@@ -361,7 +361,7 @@ class AppGraph(
             scaleFleet = scaleFleet,
             // TEMPORARY, announcement films only (never merge): the demo slowed to the film's real time per frame.
             pace = System.getenv("ANNOUNCE_PACE")?.toDoubleOrNull()?.let { k ->
-                DemoPace(typeChunk = 6, typeDelayMs = (34 * k).toLong(), thinkWords = 3, thinkDelayMs = (90 * k).toLong(), stepScale = 4.0 * k)
+                DemoPace(typeChunk = 6, typeDelayMs = (34 * k).toLong(), thinkWords = 3, thinkDelayMs = (90 * k).toLong(), stepScale = 1.6 * k)
             } ?: realistic ?: DemoPace.Brisk,
         )
     }

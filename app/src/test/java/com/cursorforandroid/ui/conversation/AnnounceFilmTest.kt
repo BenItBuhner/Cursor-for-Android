@@ -1,7 +1,6 @@
 package com.cursorforandroid.ui.conversation
 
 import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.os.Handler
 import android.os.Looper
 import android.view.PixelCopy
@@ -106,17 +105,13 @@ class AnnounceFilmTest {
     private fun capture() {
         val out = File(File(checkNotNull(dir), scene).apply { mkdirs() }, "f_%05d.jpg".format(frame++))
         val root = compose.activity.window.decorView
-        val bitmap = try {
-            Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888).also { compose.runOnUiThread { root.draw(Canvas(it)) } }
-        } catch (_: IllegalArgumentException) {
-            System.setProperty("robolectric.pixelCopyRenderMode", "hardware")
-            val copy = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
-            var result = -1
-            compose.runOnUiThread { PixelCopy.request(compose.activity.window, copy, { result = it }, Handler(Looper.getMainLooper())) }
-            shadowOf(Looper.getMainLooper()).idle()
-            check(result == PixelCopy.SUCCESS) { "PixelCopy failed: $result" }
-            copy
-        }
+        // Through the hardware path always: a software canvas draws the shimmer's offscreen layer as a grey block.
+        System.setProperty("robolectric.pixelCopyRenderMode", "hardware")
+        val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+        var result = -1
+        compose.runOnUiThread { PixelCopy.request(compose.activity.window, bitmap, { result = it }, Handler(Looper.getMainLooper())) }
+        shadowOf(Looper.getMainLooper()).idle()
+        check(result == PixelCopy.SUCCESS) { "PixelCopy failed: $result" }
         out.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it) }
         bitmap.recycle()
     }
@@ -167,7 +162,7 @@ class AnnounceFilmTest {
         while (steps < MAX_FRAMES && after < 150) {
             frames(1)
             steps++
-            if (after > 0 || onScreen("Done. I handled")) after++
+            if (after > 0 || onScreen("Tests pass")) after++
         }
         log.append("$scene,$frame,end,,,,\n")
         File(dir, "$scene.csv").writeText("scene,frame,what,left,top,right,bottom\n$log")

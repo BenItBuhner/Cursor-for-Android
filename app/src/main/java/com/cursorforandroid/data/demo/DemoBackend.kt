@@ -793,16 +793,23 @@ internal class DemoRunStreamer(private val store: DemoStore, private val pace: D
         }
     }
 
+    // TEMPORARY, announcement films only (never merge): a fuller run for the film.
     private suspend fun kotlinx.coroutines.flow.FlowCollector<RunStreamEvent>.generic(prompt: String, mcpServers: List<String>): Outcome {
-        think("Let me look at the relevant files before changing anything.")
-        emit(tool("g1", "list_dir", "running", "path" to ".")); delay(pace.step(400))
-        emit(tool("g1", "list_dir", "completed", "path" to "."))
-        emit(tool("g2", "grep", "running", "pattern" to prompt.split(" ").firstOrNull { it.length > 4 }.orEmpty().ifBlank { "TODO" })); delay(pace.step(500))
-        emit(tool("g2", "grep", "completed", "pattern" to "TODO"))
+        think("The settings page already has a theme row. I'll add the toggle beside it and keep following the system until it is changed.")
+        emit(tool("g1", "read_file", "running", "path" to "app/src/main/java/com/acme/settings/SettingsScreen.kt")); delay(pace.step(500))
+        emit(tool("g1", "read_file", "completed", "path" to "app/src/main/java/com/acme/settings/SettingsScreen.kt"))
+        emit(tool("g2", "grep", "running", "pattern" to "ThemeMode")); delay(pace.step(400))
+        emit(tool("g2", "grep", "completed", "pattern" to "ThemeMode"))
         mcpTool(mcpServers)
-        val text = "Done. I handled \"${prompt.lines().first().take(80)}\" and pushed the change to a branch — this is the demo backend, so nothing left your device."
+        emit(tool("g3", "edit_file", "running", "path" to "app/src/main/java/com/acme/settings/SettingsScreen.kt")); delay(pace.step(1200))
+        emit(tool("g3", "edit_file", "completed", "path" to "app/src/main/java/com/acme/settings/SettingsScreen.kt"))
+        emit(tool("g4", "edit_file", "running", "path" to "app/src/main/java/com/acme/settings/ThemeToggle.kt")); delay(pace.step(900))
+        emit(tool("g4", "edit_file", "completed", "path" to "app/src/main/java/com/acme/settings/ThemeToggle.kt"))
+        emit(tool("g5", "run_terminal_cmd", "running", "command" to "./gradlew testDebugUnitTest")); delay(pace.step(1500))
+        emit(tool("g5", "run_terminal_cmd", "completed", "command" to "./gradlew testDebugUnitTest"))
+        val text = "Added a dark mode toggle to Settings. It sits beside the theme row, remembers the choice, and follows the system until you change it.\n\nTests pass, and the change is on `cursor/dark-mode-toggle`."
         type(text)
-        return Outcome(finalText = text, branch = "cursor/demo-follow-up")
+        return Outcome(finalText = text, branch = "cursor/dark-mode-toggle")
     }
 
     /** `/multitask`: the task is split and three subagents work at once, the way the web describes the mode. */
