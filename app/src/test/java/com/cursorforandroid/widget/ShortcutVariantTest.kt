@@ -40,6 +40,8 @@ class ShortcutVariantTest {
 
     @Test
     fun `every shape's preview size is that shape`() {
-        ShortcutVariant.entries.forEach { assertThat(ShortcutVariant.forSize(ShortcutVariant.previewSize(it))).isEqualTo(it) }
+        ShortcutVariant.entries.forEach {
+            assertThat(ShortcutVariant.forSize(ShortcutVariant.previewSize(it))).isEqualTo(it)
+        }
     }
 }

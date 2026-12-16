@@ -95,7 +95,7 @@ class VoiceChatResilienceTest {
     }
 
     @Test
-    fun `a dropped line dials again and resumes the conversation, keeping the transcript and not greeting again`() = scope.runTest {
+    fun `a dropped line dials again and resumes the conversation, without greeting again`() = scope.runTest {
         val chat = connected()
         dialer.push("""{"type":"conversation.created","conversation":{"id":"conv-7"}}""")
         dialer.push(
@@ -127,7 +127,7 @@ class VoiceChatResilienceTest {
     }
 
     @Test
-    fun `a line that keeps dropping says so, lets go of the audio, keeps the transcript, and a tap calls again`() = scope.runTest {
+    fun `a line that keeps dropping says so, keeps the transcript, and a tap calls again`() = scope.runTest {
         val chat = connected()
         dialer.push(
             """{"type":"conversation.item.input_audio_transcription.completed",""" +
@@ -162,17 +162,18 @@ class VoiceChatResilienceTest {
     @Test
     fun `a drop's reason is said, and a late word from the dropped line changes nothing`() = scope.runTest {
         val chat = connected()
+        val couldNotConnect = VoiceChatPhase.Failed("Couldn't connect to Grok Voice: server_error")
         // A redial that never comes up is a failed connection, not another redial.
         dialer.listener.onClosed(1011, "server_error")
         runCurrent()
         val dropped = dialer
         dropped.listener.onClosed(1011, "server_error")
         runCurrent()
-        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Failed("Couldn't connect to Grok Voice: server_error"))
+        assertThat(chat.state.value.phase).isEqualTo(couldNotConnect)
 
         dropped.push("""{"type":"input_audio_buffer.speech_started"}""")
         runCurrent()
-        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Failed("Couldn't connect to Grok Voice: server_error"))
+        assertThat(chat.state.value.phase).isEqualTo(couldNotConnect)
     }
 
     @Test

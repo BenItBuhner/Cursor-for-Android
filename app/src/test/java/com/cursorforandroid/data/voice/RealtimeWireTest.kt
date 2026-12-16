@@ -17,7 +17,8 @@ class RealtimeWireTest {
     fun `the line is dialled with the model named and the credential as the subprotocol`() {
         assertThat(RealtimeWire.address("wss://api.x.ai/v1/realtime", "grok-voice")).isEqualTo("wss://api.x.ai/v1/realtime?model=grok-voice")
         assertThat(RealtimeWire.address("wss://api.x.ai/v1/realtime?x=1", "a b")).isEqualTo("wss://api.x.ai/v1/realtime?x=1&model=a+b")
-        assertThat(RealtimeWire.address("wss://api.x.ai/v1/realtime", "grok-voice", "conv 7")).isEqualTo("wss://api.x.ai/v1/realtime?model=grok-voice&conversation_id=conv+7")
+        assertThat(RealtimeWire.address("wss://api.x.ai/v1/realtime", "grok-voice", "conv 7"))
+            .isEqualTo("wss://api.x.ai/v1/realtime?model=grok-voice&conversation_id=conv+7")
         assertThat(RealtimeWire.subprotocol("s3cret")).isEqualTo("xai-client-secret.s3cret")
     }
 

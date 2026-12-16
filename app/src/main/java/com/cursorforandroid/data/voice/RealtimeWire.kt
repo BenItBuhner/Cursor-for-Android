@@ -35,7 +35,8 @@ object RealtimeWire {
     fun address(url: String, model: String, conversationId: String? = null): String {
         val separator = if ('?' in url) '&' else '?'
         val base = "$url${separator}model=${java.net.URLEncoder.encode(model, "UTF-8")}"
-        return if (conversationId.isNullOrBlank()) base else "$base&conversation_id=${java.net.URLEncoder.encode(conversationId, "UTF-8")}"
+        if (conversationId.isNullOrBlank()) return base
+        return "$base&conversation_id=${java.net.URLEncoder.encode(conversationId, "UTF-8")}"
     }
 
     /** The WebSocket subprotocol the credential travels in. */

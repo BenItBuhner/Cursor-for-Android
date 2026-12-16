@@ -657,18 +657,16 @@ class VoiceChat(
         val wasReady = lineReady
         line = null
         lineReady = false
-        if (code == 1000 && hangingUp != null) return end()
-        // A drop mid-call (not the server's own goodbye) is dialled again, a couple of times a call at most.
-        if (wasReady && code != 1000 && redials < MaxRedials) return redial()
         val said = message?.takeIf { it.isNotBlank() && it != "hang_up" }
-        fail(
-            when {
-                !wasReady && said != null -> "Couldn't connect to Grok Voice: $said"
-                !wasReady -> "Couldn't connect to Grok Voice. Your network may block api.x.ai."
-                said != null -> "The call dropped: $said"
-                else -> "The call dropped."
-            },
-        )
+        when {
+            code == 1000 && hangingUp != null -> end()
+            // A drop mid-call (not the server's own goodbye) is dialled again, a couple of times a call at most.
+            wasReady && code != 1000 && redials < MaxRedials -> redial()
+            !wasReady && said != null -> fail("Couldn't connect to Grok Voice: $said")
+            !wasReady -> fail("Couldn't connect to Grok Voice. Your network may block api.x.ai.")
+            said != null -> fail("The call dropped: $said")
+            else -> fail("The call dropped.")
+        }
     }
 
     private fun fail(message: String) {
