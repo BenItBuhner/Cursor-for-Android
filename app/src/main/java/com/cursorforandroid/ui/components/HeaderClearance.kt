@@ -81,7 +81,7 @@ class HeaderClearance {
 
     companion object {
         /** How far a header control takes touches past its button on each side: its target is wider than the glyph's box. */
-        val ControlReach: Dp = (CursorDimens.touchTarget - CursorDimens.iconButton) / 2
+        val ControlReach: Dp = (CursorDimens.minTouchTarget - CursorDimens.iconButton) / 2
 
         /** Whether any control (an empty group has none) overlaps any part of the column horizontally. */
         internal fun overlaps(controls: List<Span>, column: List<Span>): Boolean =

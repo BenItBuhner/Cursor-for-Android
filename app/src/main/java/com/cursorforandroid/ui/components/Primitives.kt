@@ -137,8 +137,8 @@ fun Modifier.pressable(
 
 /**
  * Cursor's icon button: no fill, no border, a ~14px glyph at 66 % (`--cursor-icon-secondary`). Nothing is painted
- * until pressed, when the 32dp box shows a soft rounded highlight; touches are accepted over 44dp, or over
- * [touchHeight] vertically in a row shorter than the target (see [ChatHeader]).
+ * until pressed, when the 32dp box shows a soft rounded highlight; touches are accepted over Android's 48dp
+ * minimum, or over [touchHeight] vertically in a row shorter than that (see [ChatHeader]).
  */
 @Composable
 fun FlatIconButton(
@@ -150,11 +150,11 @@ fun FlatIconButton(
     iconSize: Dp = CursorDimens.headerIcon,
     tint: Color = CursorTheme.colors.iconSecondary,
     enabled: Boolean = true,
-    touchHeight: Dp = CursorDimens.touchTarget,
+    touchHeight: Dp = CursorDimens.minTouchTarget,
 ) {
     // The label sits on the control that takes the tap, not on the glyph: inside a tappable row the glyph's own node
     // would merge into the row's, and the button would read as part of the row rather than as one of its own.
-    TouchTarget(size = size, touchSize = CursorDimens.touchTarget, touchHeight = touchHeight, shape = CursorTheme.shapes.lg, onClick = onClick, enabled = enabled, modifier = modifier, contentDescription = contentDescription) {
+    TouchTarget(size = size, touchSize = CursorDimens.minTouchTarget, touchHeight = touchHeight, shape = CursorTheme.shapes.lg, onClick = onClick, enabled = enabled, modifier = modifier, contentDescription = contentDescription) {
         Icon(icon, null, tint = if (enabled) tint else tint.copy(alpha = tint.alpha * 0.4f), modifier = Modifier.size(iconSize))
     }
 }
