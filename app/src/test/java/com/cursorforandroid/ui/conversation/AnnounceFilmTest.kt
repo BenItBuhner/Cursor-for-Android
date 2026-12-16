@@ -1014,6 +1014,23 @@ class AnnounceFilmTest {
         }
     }
 
+    @Test
+    fun tabs() = film("tabs") {
+        bringUp("Billing Pipeline Research")
+        frames(20)
+        tap("chat", hasText("Billing Pipeline Research"), after = 70)
+        tap("panel", hasContentDescription("Open panel"), after = 80)
+        tap("files", hasText("Files"), after = 80)
+        tap("plus", hasContentDescription("Open a tab"), after = 70)
+        tap("changes", hasTestTag("panel-menu-changes"), after = 90)
+        tap("plus2", hasContentDescription("Open a tab"), after = 70)
+        tap("pr", hasTestTag("panel-menu-pull-request"), after = 100)
+        dump("three")
+        tap("checks", hasText("Checks", substring = true), after = 80)
+        tap("tab", hasText("Files"), after = 80)
+        tryTap("close", hasContentDescription("Close Files"), after = 80)
+    }
+
     private fun say(block: () -> Unit) {
         compose.mainClock.autoAdvance = true
         compose.runOnUiThread(block)
