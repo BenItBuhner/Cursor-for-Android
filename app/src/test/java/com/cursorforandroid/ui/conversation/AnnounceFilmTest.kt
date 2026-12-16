@@ -81,6 +81,7 @@ class AnnounceFilmTest {
     @get:org.junit.Rule
     val testName = org.junit.rules.TestName()
     private var talking = false
+    private var forceCopy = false
 
     /** A voice's loudness as the film's clock has it: quiet between words, uneven while someone speaks. */
     private fun loudness(): Float =
@@ -238,7 +239,7 @@ class AnnounceFilmTest {
             try { root.draw(canvas) } catch (_: IllegalArgumentException) { copy = true }
             canvas.restoreToCount(count)
         }
-        if (copy) {
+        if (copy || forceCopy) {
             System.setProperty("robolectric.pixelCopyRenderMode", "hardware")
             var result = -1
             compose.runOnUiThread { PixelCopy.request(compose.activity.window, bitmap, { result = it }, Handler(Looper.getMainLooper())) }
@@ -884,12 +885,31 @@ class AnnounceFilmTest {
         val snapshot = runBlocking { com.cursorforandroid.widget.WidgetData.snapshot(graph) }.copy(theme = ThemeMode.Light)
         val activity = compose.activity
         val density = activity.resources.displayMetrics.density
+        forceCopy = true
         val root = android.widget.FrameLayout(activity)
-        root.setBackgroundColor(android.graphics.Color.rgb(228, 230, 235))
+        root.background = android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+            intArrayOf(android.graphics.Color.rgb(206, 218, 236), android.graphics.Color.rgb(232, 214, 226)),
+        )
+        val names = mapOf(
+            "Grok Build for Android" to "Mobile app",
+            com.cursorforandroid.widget.ProjectsWidgetFixture.LONG_NAME to "Billing launch",
+            "Visual engine" to "Design system",
+            "Market replay" to "Order service",
+            "Codex Poly Bot" to "Checkout bot",
+            "Notes" to "Docs site",
+        )
+        val fixture = com.cursorforandroid.widget.ProjectsWidgetFixture.snapshot(ThemeMode.Light, AppClock.now())
+        val projectsSnapshot = fixture.copy(agents = fixture.agents.map { it.copy(name = names[it.name] ?: it.name) })
         compose.runOnUiThread { activity.setContentView(root) }
         fun chats(settings: com.cursorforandroid.domain.ChatsWidgetSettings, w: Int, h: Int): android.widget.RemoteViews = runBlocking {
             androidx.glance.appwidget.GlanceRemoteViews().compose(context, androidx.compose.ui.unit.DpSize(w.dp, h.dp)) {
                 com.cursorforandroid.widget.ChatsWidgetContent(snapshot, settings, android.appwidget.AppWidgetManager.INVALID_APPWIDGET_ID)
+            }.remoteViews
+        }
+        fun projectList(settings: com.cursorforandroid.domain.ChatsWidgetSettings, w: Int, h: Int): android.widget.RemoteViews = runBlocking {
+            androidx.glance.appwidget.GlanceRemoteViews().compose(context, androidx.compose.ui.unit.DpSize(w.dp, h.dp)) {
+                com.cursorforandroid.widget.ChatsWidgetContent(projectsSnapshot, settings.copy(mode = com.cursorforandroid.domain.WidgetMode.Projects), android.appwidget.AppWidgetManager.INVALID_APPWIDGET_ID)
             }.remoteViews
         }
         fun shortcut(settings: com.cursorforandroid.domain.ShortcutWidgetSettings, variant: com.cursorforandroid.widget.ShortcutVariant, w: Int, h: Int): android.widget.RemoteViews = runBlocking {
@@ -921,7 +941,7 @@ class AnnounceFilmTest {
         show(list, chats(recent, 320, 268))
         stills(20)
         val projects = place(372, 68, 320, 172)
-        show(projects, chats(recent.copy(mode = com.cursorforandroid.domain.WidgetMode.Projects), 320, 172))
+        show(projects, projectList(recent, 320, 172))
         stills(20)
         val bar = place(372, 264, 320, 72)
         show(bar, shortcut(solid, com.cursorforandroid.widget.ShortcutVariant.Bar, 320, 72))
@@ -938,7 +958,7 @@ class AnnounceFilmTest {
         note("dark")
         val dark = com.cursorforandroid.domain.WidgetAppearance(theme = com.cursorforandroid.domain.WidgetTheme.Dark)
         show(list, chats(recent.copy(appearance = dark), 320, 268))
-        show(projects, chats(recent.copy(mode = com.cursorforandroid.domain.WidgetMode.Projects, appearance = dark), 320, 172))
+        show(projects, projectList(recent.copy(appearance = dark), 320, 172))
         show(bar, shortcut(solid.copy(appearance = dark), com.cursorforandroid.widget.ShortcutVariant.Bar, 320, 72))
         stills(20)
         note("buttons")
@@ -949,6 +969,49 @@ class AnnounceFilmTest {
         }
         show(place(200, 180, 320, 140), shortcut(solid, com.cursorforandroid.widget.ShortcutVariant.TallBar, 320, 140))
         stills(30)
+        note("tall")
+        compose.runOnUiThread { root.removeAllViews() }
+        show(place(28, 28, 320, 349), chats(recent, 320, 349))
+        show(place(372, 28, 320, 349), projectList(recent, 320, 349))
+        stills(60)
+    }
+
+    @Test
+    fun project2() = film("project2") {
+        frames(30)
+        tap("open", hasContentDescription("Open sidebar"), after = 70)
+        tap("under", hasContentDescription("Show chats under Meridian billing launch"), after = 90)
+        dump("under")
+        tapLeft("project", hasText("Meridian billing launch"), after = 150)
+        if (tryTap("stretch", hasText("2 agents", substring = true), after = 120)) dump("stretch")
+        if (tryTap("header", hasContentDescription("Project") and hasAnyAncestor(hasTestTag("chat-header")), after = 100)) {
+            dump("popup")
+            back(50)
+        }
+        tap("panel", hasContentDescription("Open panel"), after = 100)
+        tap("plus", hasContentDescription("Open a tab"), after = 80)
+        dump("menu")
+        if (tryTap("allfiles", hasTestTag("panel-menu-all-files"), after = 120)) dump("allfiles")
+        back(60)
+        back(60)
+        dump("backed")
+        if (tryTap("worker", hasText("Stripe webhook handler", substring = true), after = 180)) dump("worker")
+    }
+
+    @Test
+    fun media() = film("media") {
+        bringUp("Android mobile experience")
+        frames(20)
+        tap("chat", hasText("Android mobile experience"), after = 120)
+        dump("chat")
+        tap("panel", hasContentDescription("Open panel"), after = 100)
+        dump("apps")
+        tap("plus", hasContentDescription("Open a tab"), after = 80)
+        dump("menu")
+        back(40)
+        for (name in listOf("Media", "Artifacts", "Recordings", "Files")) {
+            if (tryTap("row:$name", hasText(name, substring = true) and hasAnyAncestor(hasTestTag("follow-up-composer")).not(), after = 120)) { dump("tab-$name"); break }
+        }
     }
 
     private fun say(block: () -> Unit) {

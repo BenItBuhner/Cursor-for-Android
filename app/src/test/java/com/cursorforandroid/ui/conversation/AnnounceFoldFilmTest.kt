@@ -151,13 +151,13 @@ class AnnounceFoldFilmTest {
 
     private fun leftmost(matcher: SemanticsMatcher): androidx.compose.ui.test.SemanticsNodeInteraction {
         val nodes = compose.onAllNodes(matcher).fetchSemanticsNodes()
-        val index = nodes.indices.minByOrNull { nodes[it].boundsInWindow.left } ?: 0
+        val index = nodes.indices.filter { nodes[it].boundsInWindow.width > 4f }.minByOrNull { nodes[it].boundsInWindow.left } ?: 0
         return compose.onAllNodes(matcher)[index]
     }
 
     private fun tap(what: String, matcher: SemanticsMatcher, lead: Int = 24, after: Int = 60): Boolean {
         frames(lead)
-        if (!has(matcher)) { note("miss:$what"); return false }
+        if (compose.onAllNodes(matcher).fetchSemanticsNodes().none { it.boundsInWindow.width > 4f }) { note("miss:$what"); return false }
         val b = leftmost(matcher).fetchSemanticsNode().boundsInWindow
         log.append("$scene,$frame,tap:$what,${b.left},${b.top},${b.right},${b.bottom}\n")
         leftmost(matcher).performClick()
@@ -223,28 +223,29 @@ class AnnounceFoldFilmTest {
     private val chatComposer = hasAnyAncestor(hasTestTag("follow-up-composer"))
     private val search = hasSetTextAction() and chatComposer.not() and hasAnyAncestor(hasTestTag("new_chat_composer")).not()
 
-    /** Folded in a chat, opened out, the pane and the pull request beside it, search over it all, then shut and open again. */
+    private val rail = hasContentDescription("Toggle sidebar") or hasContentDescription("Open sidebar")
+
+    /** Folded in a chat, opened out, the rail, the pane and the pull request beside it, search over it all, then shut and open again. */
     @Test
     fun fold() = film("fold") {
         bringUp("Billing Pipeline Research")
         frames(20)
         tap("chat", hasText("Billing Pipeline Research"), after = 90)
-        dump("folded")
         window(INNER)
         frames(90)
-        dump("open")
         tap("panel", hasContentDescription("Open panel"), after = 100)
-        dump("panel")
         tap("pr", hasText("#214", substring = true), after = 100)
         tap("changes", hasText("Changes", substring = true), after = 90)
+        tap("rail", rail, after = 100)
+        dump("rail")
         tap("search", hasContentDescription("Search chats"), after = 70)
         dump("search")
         type(search, "bill")
         frames(60)
         back(50)
+        dump("closed")
         window(COVER)
         frames(70)
-        dump("shut")
         window(INNER)
         frames(90)
     }
@@ -253,32 +254,52 @@ class AnnounceFoldFilmTest {
     @Test
     fun foldhome() = film("foldhome") {
         frames(50)
-        dump("folded")
         window(INNER)
         frames(90)
-        dump("open")
+        tap("rail", rail, after = 100)
         tap("search", hasContentDescription("Search chats"), after = 70)
         type(search, "release")
         frames(60)
-        dump("search")
         back(50)
         if (tap("new", hasTestTag("new-project"), after = 100)) {
             dump("newproject")
             back(50)
         }
-        if (tap("model", hasText("Claude Fable 5.1", substring = true), after = 90)) {
-            dump("model")
-            back(50)
-        }
-        if (tap("device", hasText("Cloud"), after = 80)) {
-            dump("device")
-            back(50)
-        }
+        if (tap("model", hasText("Claude Fable 5.1", substring = true), after = 90)) back(50)
+        if (tap("device", hasText("Cloud"), after = 80)) back(50)
         tap("chat", hasText("Meridian billing launch"), after = 140)
         tap("panel", hasContentDescription("Open panel"), after = 110)
         dump("project")
         tap("chat2", hasText("Cli exploration"), after = 120)
-        dump("chat2")
+    }
+
+    /** A tablet's width: the rail, the chat and the pane side by side, and the dialogs over them. */
+    @Test
+    @Config(sdk = [35], qualifiers = "w1024dp-h640dp-land-notnight-300dpi")
+    fun wide() = film("wide") {
+        frames(40)
+        dump("home")
+        tap("rail", rail, after = 100)
+        tap("chat", hasText("Billing Pipeline Research"), after = 110)
+        tap("panel", hasContentDescription("Open panel"), after = 100)
+        dump("three")
+        tap("pr", hasText("#214", substring = true), after = 100)
+        tap("changes", hasText("Changes", substring = true), after = 100)
+        tap("chat2", hasText("Meridian billing launch"), after = 140)
+        dump("project")
+        tap("chat3", hasText("Cli exploration"), after = 120)
+        tap("search", hasContentDescription("Search chats"), after = 70)
+        type(search, "bill")
+        frames(60)
+        back(50)
+        if (tap("new", hasTestTag("new-project"), after = 100)) {
+            type(hasSetTextAction() and hasAnyAncestor(hasTestTag(com.cursorforandroid.ui.projects.NewProjectTags.DIALOG)), "Billing launch")
+            frames(50)
+            back(50)
+        }
+        tap("newchat", hasContentDescription("New chat"), after = 100)
+        if (tap("model", hasText("Claude Fable 5.1", substring = true), after = 90)) back(50)
+        if (tap("device", hasText("Cloud"), after = 80)) back(50)
     }
 
     private companion object {
