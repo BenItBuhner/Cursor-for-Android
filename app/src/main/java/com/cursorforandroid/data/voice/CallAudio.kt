@@ -109,7 +109,12 @@ class AndroidCallMicrophone : CallMicrophone {
             val buffer = ByteArray(CHUNK_BYTES)
             while (running) {
                 val n = next.read(buffer, 0, buffer.size)
-                if (n <= 0) continue
+                if (n <= 0) {
+                    // An error (the device took the microphone back, a dead audio server) returns at once: wait a
+                    // moment rather than spin a core flat out until the call ends.
+                    if (n < 0) runCatching { Thread.sleep(MIC_RETRY_MILLIS) }
+                    continue
+                }
                 lastLevel = pcmLevel(buffer, n)
                 onChunk(buffer.copyOf(n))
             }
@@ -132,6 +137,9 @@ class AndroidCallMicrophone : CallMicrophone {
     companion object {
         /** 40 ms of audio a chunk, near the desktop's capture worklet's frames. */
         const val CHUNK_BYTES = RealtimeWire.SAMPLE_RATE / 25 * 2
+
+        /** How long the reader waits after a failed read before trying again. */
+        private const val MIC_RETRY_MILLIS = 20L
     }
 }
 

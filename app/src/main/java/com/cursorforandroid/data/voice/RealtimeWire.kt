@@ -28,10 +28,14 @@ object RealtimeWire {
     const val LANDED_CHAR_LIMIT = 2_000
     const val AUTO_LANGUAGE = "auto"
 
-    /** The line's address: [url] with the model named, as `pGv` builds it. */
-    fun address(url: String, model: String): String {
+    /**
+     * The line's address: [url] with the model named, as `pGv` builds it, and on a redial the [conversationId] the
+     * call resumes.
+     */
+    fun address(url: String, model: String, conversationId: String? = null): String {
         val separator = if ('?' in url) '&' else '?'
-        return "$url${separator}model=${java.net.URLEncoder.encode(model, "UTF-8")}"
+        val base = "$url${separator}model=${java.net.URLEncoder.encode(model, "UTF-8")}"
+        return if (conversationId.isNullOrBlank()) base else "$base&conversation_id=${java.net.URLEncoder.encode(conversationId, "UTF-8")}"
     }
 
     /** The WebSocket subprotocol the credential travels in. */
