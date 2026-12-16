@@ -5,7 +5,7 @@ name: Announcement frames
 
 on:
   push:
-    branches: [claude/project-thread-ailuot]
+    branches: [claude/project-thread-wcvtxv]
 
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scene: [signin]
+        scene: [start, modes, models, pickers, queue, transcript, whatsnew, tablet, pane, sidebar, pr, files, newproject, settings, projects, goal, voice, dictate, update, project, delegate, machines, running, panemore, subagents, widgetsetup, shortcutsetup, widgets, fold, foldhome]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,7 +36,7 @@ jobs:
           ANNOUNCE_LIGHT: "1"
           ANNOUNCE_PACE: "12.5"
           ANNOUNCE_FILM_DIR: ${{ github.workspace }}/film
-        run: ./gradlew :app:testDebugUnitTest --tests "*AnnounceFilmTest.${{ matrix.scene }}" -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8 -XX:+UseParallelGC" --info > film-log.txt 2>&1 || (tail -150 film-log.txt; true)
+        run: ./gradlew :app:testDebugUnitTest --tests "*Announce*FilmTest.${{ matrix.scene }}" -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8 -XX:+UseParallelGC" --info > film-log.txt 2>&1 || (tail -150 film-log.txt; true)
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

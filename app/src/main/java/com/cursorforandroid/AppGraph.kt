@@ -1105,7 +1105,7 @@ class AppGraph(
      * cache and downloads sit next to (not inside) [caches], so signing out leaves them alone.
      */
     private val lazyUpdates = lazy {
-        UpdateManager(
+        FilmSeams.updates?.also { builtUpdates.value = it } ?: UpdateManager(
             client = lazyReleases.value,
             prefs = prefs,
             cache = UpdateCache(JsonDiskCache(File(app.cacheDir, "update-check"))),

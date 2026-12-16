@@ -322,7 +322,11 @@ fun rememberVoiceInput(transcription: TranscriptionApi?): VoiceInput? {
     if (transcription == null) return null
     val context = LocalContext.current.applicationContext
     val scope = rememberCoroutineScope()
-    val voice = remember(transcription) { VoiceInput(scope, transcription, { MediaRecorderCapture(context) }) }
+    val voice = remember(transcription) {
+        val film = com.cursorforandroid.FilmSeams.capture
+        val clock = com.cursorforandroid.FilmSeams.clock
+        if (film != null && clock != null) VoiceInput(scope, transcription, film, clock) else VoiceInput(scope, transcription, { MediaRecorderCapture(context) })
+    }
     DisposableEffect(voice) { onDispose { voice.cancel() } }
     return voice
 }

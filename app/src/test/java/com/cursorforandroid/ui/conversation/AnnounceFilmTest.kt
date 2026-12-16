@@ -4,6 +4,10 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Handler
 import android.os.Looper
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.getOrNull
 import android.view.PixelCopy
 import android.view.WindowManager
 import android.view.inspector.WindowInspector
@@ -110,6 +114,30 @@ class AnnounceFilmTest {
             )
             val folder = java.io.File(context.cacheDir, "film-notes").apply { mkdirs() }
             AppGraph(context, appVersion = "0.5.0", releaseNotes = com.cursorforandroid.data.update.WhatsNewFixtures.repository(com.cursorforandroid.data.local.PreferencesStore(context), folder, versionName = "0.5.0", notes = notes))
+        } else if (scene == "dictate") {
+            val context = ApplicationProvider.getApplicationContext<android.app.Application>()
+            shadowOf(context).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
+            com.cursorforandroid.FilmSeams.clock = { filmed * FRAME_MS }
+            com.cursorforandroid.FilmSeams.capture = {
+                object : com.cursorforandroid.data.media.AudioCapture {
+                    override fun start() = Unit
+                    override fun level(): Float = loudness()
+                    override fun stop(): com.cursorforandroid.data.media.RecordedClip? = com.cursorforandroid.data.media.RecordedClip(ByteArray(64), "audio/webm", 3000L)
+                    override fun cancel() = Unit
+                }
+            }
+            AppGraph(
+                context,
+                transcriptionApi = com.cursorforandroid.data.api.TranscriptionApi { _, _, _ ->
+                    kotlinx.coroutines.delay(700)
+                    com.cursorforandroid.data.api.Transcription(PROMPT, null)
+                },
+                voiceInputOverride = true,
+            )
+        } else if (scene == "update") {
+            val context = ApplicationProvider.getApplicationContext<android.app.Application>()
+            shadowOf(context.packageManager).setCanRequestPackageInstalls(true)
+            AppGraph(context, appVersion = "0.4.37").also { scriptUpdates(context, it) }
         } else if (scene == "signin") {
             val context = ApplicationProvider.getApplicationContext<android.app.Application>()
             AppGraph(context, com.cursorforandroid.data.local.SecureKeyStore(context) { context.getSharedPreferences("stand-in-secure", android.content.Context.MODE_PRIVATE) })
@@ -137,6 +165,37 @@ class AnnounceFilmTest {
             graph.session.enterDemo()
             graph.drafts.clear()
         }
+        if (scene == "widgets") { compose.waitForIdle(); return }
+        if (scene == "widgetsetup" || scene == "shortcutsetup") {
+            runBlocking { graph.agents.refresh() }
+            val snapshot = runBlocking { com.cursorforandroid.widget.WidgetData.snapshot(graph) }.copy(theme = ThemeMode.Light)
+            compose.setContent {
+                CursorTheme(mode = ThemeMode.Light) {
+                    if (scene == "widgetsetup") {
+                        var settings by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(com.cursorforandroid.domain.ChatsWidgetSettings()) }
+                        com.cursorforandroid.widget.WidgetConfigureScreen(title = "Chats widget", onDone = {}, onClose = {}) {
+                            com.cursorforandroid.widget.ChatsWidgetOptions(settings = settings, snapshot = snapshot, onChange = { settings = it })
+                        }
+                    } else {
+                        var settings by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(com.cursorforandroid.domain.ShortcutWidgetSettings(com.cursorforandroid.domain.ShortcutStyle.Solid)) }
+                        com.cursorforandroid.widget.WidgetConfigureScreen(title = "New chat button", onDone = {}, onClose = {}) {
+                            com.cursorforandroid.widget.ShortcutWidgetOptions(
+                                settings = settings,
+                                variant = com.cursorforandroid.widget.ShortcutVariant.Button,
+                                targets = com.cursorforandroid.widget.ShortcutTargets.from(snapshot),
+                                appMode = ThemeMode.Light,
+                                appOledBlack = false,
+                                onChange = { settings = it },
+                            )
+                        }
+                    }
+                }
+            }
+            compose.waitForIdle()
+            compose.mainClock.advanceTimeBy(500)
+            compose.waitForIdle()
+            return
+        }
         compose.setContent {
             CursorTheme(mode = ThemeMode.Light) {
                 SendMotionHost(motion) {
@@ -154,6 +213,10 @@ class AnnounceFilmTest {
     fun tearDown() {
         compose.mainClock.autoAdvance = true
         AppClock.nowMillis = System::currentTimeMillis
+        com.cursorforandroid.FilmSeams.capture = null
+        com.cursorforandroid.FilmSeams.clock = null
+        com.cursorforandroid.FilmSeams.updates = null
+        runCatching { server.shutdown() }
         if (dir != null) runBlocking { graph.drafts.clear() }
     }
 
@@ -285,6 +348,95 @@ class AnnounceFilmTest {
         var n = 0
         while (n < max && !onScreen(text)) { frames(1); n++ }
         note("seen:$text")
+    }
+
+    private fun has(matcher: SemanticsMatcher) = compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()
+
+    /** A tap only where its target is on screen; a miss is noted and the film goes on. */
+    private fun tryTap(what: String, matcher: SemanticsMatcher, lead: Int = 24, after: Int = 60): Boolean {
+        if (!has(matcher)) { frames(lead); note("miss:$what"); return false }
+        tap(what, matcher, lead, after)
+        return true
+    }
+
+    private fun untilNode(matcher: SemanticsMatcher, max: Int = 600) {
+        var n = 0
+        while (n < max && !has(matcher)) { frames(1); n++ }
+        note("seen-node")
+    }
+
+    /** Everything on screen that says something, with where it stands: for writing the next scene. */
+    private fun dump(what: String) {
+        val sb = StringBuilder()
+        for (n in compose.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes()) {
+            val c = n.config
+            val text = c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.joinToString("|") { it.text }
+            val desc = c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription)?.joinToString("|")
+            val tag = c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag)
+            if (text == null && desc == null && tag == null) continue
+            val b = n.boundsInWindow
+            sb.append("${b.left.toInt()},${b.top.toInt()},${b.right.toInt()},${b.bottom.toInt()} text=$text desc=$desc tag=$tag\n")
+        }
+        File(dir, "$scene-dump-$frame-$what.txt").writeText(sb.toString())
+    }
+
+    private val server = okhttp3.mockwebserver.MockWebServer()
+    private var updater: com.cursorforandroid.data.update.UpdateManager? = null
+    private var device: com.cursorforandroid.data.update.FakeUpdatePlatform? = null
+
+    /** The updater over a release list with one alpha above the installed stable build, its APK served slowly enough to watch. */
+    private fun scriptUpdates(context: android.content.Context, graph: AppGraph) {
+        val apk = ByteArray(6_000_000) { (it % 251).toByte() }
+        val sha = java.security.MessageDigest.getInstance("SHA-256").digest(apk).joinToString("") { "%02x".format(it) }
+        val base = server.url("/download").toString().trimEnd('/')
+        val published = java.time.Instant.now().minusSeconds(7200).toString()
+        val list = """
+            [
+              {"tag_name":"v0.5.0-alpha.4","name":"v0.5.0-alpha.4","draft":false,"prerelease":true,"published_at":"$published",
+               "html_url":"https://github.com/acme/mobile-app/releases/tag/v0.5.0-alpha.4","body":"Voice chat, right pane tabs and a simpler New Project.",
+               "assets":[{"name":"cursor-for-android-0.5.0-alpha.4.apk","size":${apk.size},"content_type":"application/vnd.android.package-archive","browser_download_url":"$base/v0.5.0-alpha.4/cursor-for-android-0.5.0-alpha.4.apk","digest":"sha256:$sha"}]},
+              {"tag_name":"v0.4.37","name":"v0.4.37","draft":false,"prerelease":false,"published_at":"2026-11-20T10:00:00Z",
+               "html_url":"https://github.com/acme/mobile-app/releases/tag/v0.4.37","body":"Fixes.",
+               "assets":[{"name":"cursor-for-android-0.4.37.apk","size":${apk.size},"content_type":"application/vnd.android.package-archive","browser_download_url":"$base/v0.4.37/cursor-for-android-0.4.37.apk"}]}
+            ]
+        """.trimIndent()
+        server.dispatcher = object : okhttp3.mockwebserver.Dispatcher() {
+            override fun dispatch(request: okhttp3.mockwebserver.RecordedRequest): okhttp3.mockwebserver.MockResponse {
+                val path = request.path ?: ""
+                return when {
+                    path.endsWith(".apk") -> okhttp3.mockwebserver.MockResponse().setBody(okio.Buffer().write(apk)).throttleBody(33_000, 100, java.util.concurrent.TimeUnit.MILLISECONDS)
+                    path.contains("/releases") -> okhttp3.mockwebserver.MockResponse().setBody(list)
+                    else -> okhttp3.mockwebserver.MockResponse().setResponseCode(404)
+                }
+            }
+        }
+        val platform = com.cursorforandroid.data.update.FakeUpdatePlatform(installedVersionCode = 43799, installedVersionName = "0.4.37")
+        platform.visible = true
+        platform.inspection = { com.cursorforandroid.data.update.ApkInfo(platform.applicationId, 50004L, platform.signatures, "0.5.0-alpha.4") }
+        device = platform
+        val manager = com.cursorforandroid.data.update.UpdateManager(
+            client = com.cursorforandroid.data.update.GitHubReleasesClient(
+                okhttp3.OkHttpClient.Builder().readTimeout(60, java.util.concurrent.TimeUnit.SECONDS).build(),
+                "acme/mobile-app",
+                apiBaseUrl = server.url("/").toString(),
+                freeSpace = { Long.MAX_VALUE / 2 },
+            ),
+            prefs = graph.prefs,
+            cache = com.cursorforandroid.data.update.UpdateCache(com.cursorforandroid.data.local.JsonDiskCache(File(context.cacheDir, "film-update-check"))),
+            platform = platform,
+            downloadDir = File(context.cacheDir, "film-updates").apply { mkdirs() },
+        )
+        updater = manager
+        com.cursorforandroid.FilmSeams.updates = manager
+    }
+
+    /** Frames of a view tree that is not Compose's: the looper moved on a frame, then the picture. */
+    private fun stills(count: Int) {
+        repeat(count) {
+            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(FRAME_MS))
+            filmed++
+            capture()
+        }
     }
 
     private fun film(name: String, body: () -> Unit) {
@@ -562,6 +714,241 @@ class AnnounceFilmTest {
         tap("transcript", hasContentDescription("View transcript"), after = 90)
         back(40)
         tap("hangup", hasContentDescription("Hang up"), after = 120)
+    }
+
+    @Test
+    fun dictate() = film("dictate") {
+        val send = hasContentDescription("Send") and homeComposer
+        frames(30)
+        dump("home")
+        tap("mic", hasContentDescription("Voice input") and homeComposer, after = 10)
+        talking = true
+        frames(150)
+        dump("recording")
+        talking = false
+        tap("stop", hasContentDescription("Stop recording"), lead = 10, after = 1)
+        untilNode(send and isEnabled(), 300)
+        frames(50)
+        dump("typed")
+        tap("send", send, lead = 20, after = 1)
+        var after = 0
+        var steps = 0
+        while (steps < 700 && after < 60) {
+            frames(1)
+            steps++
+            if (after > 0 || onScreen("Tests pass")) after++
+        }
+    }
+
+    @Test
+    fun update() = film("update") {
+        frames(30)
+        tap("open", hasContentDescription("Open sidebar"), after = 70)
+        tap("account", hasText("Demo User"), after = 100)
+        compose.mainClock.autoAdvance = true
+        compose.onNodeWithTag("settings_alpha_channel").performScrollTo()
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        note("scrolled")
+        frames(40)
+        dump("settings")
+        tap("alpha", hasTestTag("settings_alpha_channel"), after = 90)
+        if (!has(hasText("Download"))) tryTap("check", hasText("Check for updates"), after = 10)
+        untilNode(hasText("Download"), 400)
+        frames(50)
+        dump("available")
+        tap("download", hasText("Download"), lead = 20, after = 1)
+        untilNode(hasText("Install"), 900)
+        frames(50)
+        dump("downloaded")
+        tap("install", hasText("Install"), lead = 20, after = 70)
+        dump("installing")
+        val manager = checkNotNull(updater)
+        val session = checkNotNull(device).sessions.last()
+        compose.mainClock.autoAdvance = true
+        runBlocking { manager.onInstallStatus(50004, session, android.content.pm.PackageInstaller.STATUS_SUCCESS, null, null) }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        frames(90)
+        dump("installed")
+    }
+
+    @Test
+    fun project() = film("project") {
+        frames(30)
+        tap("open", hasContentDescription("Open sidebar"), after = 70)
+        dump("sidebar")
+        tapLeft("project", hasText("Meridian billing launch"), after = 200)
+        dump("project")
+        tap("panel", hasContentDescription("Open panel"), after = 100)
+        dump("panel")
+        if (tryTap("worker", hasText("Stripe webhook handler"), after = 160)) dump("worker")
+    }
+
+    @Test
+    fun delegate() = film("delegate") {
+        frames(30)
+        tap("open", hasContentDescription("Open sidebar"), after = 70)
+        tapLeft("project", hasText("Meridian billing launch"), after = 120)
+        val field = hasSetTextAction() and chatComposer
+        val send = hasContentDescription("Send") and chatComposer
+        type(field, "Split the rollout plan across two workers")
+        frames(20)
+        tap("send", send, lead = 20, after = 500)
+        dump("after")
+    }
+
+    @Test
+    fun machines() = film("machines") {
+        val field = hasSetTextAction() and homeComposer
+        val send = hasContentDescription("Send") and homeComposer
+        frames(30)
+        tap("device", hasText("Cloud") and homeComposer, after = 60)
+        dump("device")
+        tap("remote", hasText("Remote"), after = 70)
+        dump("remote")
+        tap("machine", hasText("dana"), after = 70)
+        dump("picked")
+        type(field, "Profile the checkout bot under load")
+        compose.mainClock.autoAdvance = true
+        compose.waitUntil(20_000) { compose.onAllNodes(send and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        tap("send", send, lead = 30, after = 420)
+        dump("sent")
+    }
+
+    @Test
+    fun running() = film("running") {
+        frames(30)
+        tap("open", hasContentDescription("Open sidebar"), after = 80)
+        dump("sidebar")
+        tap("filter", hasContentDescription("Filter and group chats"), after = 80)
+        dump("filter")
+        if (tryTap("status", hasText("Status"), after = 90)) dump("status")
+    }
+
+    @Test
+    fun panemore() = film("panemore") {
+        bringUp("Billing Pipeline Research")
+        frames(20)
+        tap("chat", hasText("Billing Pipeline Research"), after = 70)
+        tap("panel", hasContentDescription("Open panel"), after = 80)
+        dump("apps")
+        tap("plus", hasContentDescription("Open a tab"), after = 80)
+        dump("menu")
+        back(40)
+        for (name in listOf("Media", "Files", "Changes", "Project", "Side chat", "Agents", "All files")) {
+            if (tryTap("row:$name", hasText(name), after = 90)) { dump("tab-$name"); tryTap("plus:$name", hasContentDescription("Open a tab"), after = 70); dump("menu-$name"); back(30) }
+        }
+    }
+
+    @Test
+    fun subagents() = film("subagents") {
+        frames(30)
+        tap("open", hasContentDescription("Open sidebar"), after = 70)
+        tapLeft("project", hasText("Meridian billing launch"), after = 120)
+        dump("chat")
+        if (tryTap("agent", hasText("Usage events aggregation"), after = 160)) dump("agent")
+        tryTap("panel", hasContentDescription("Open panel"), after = 100)
+        dump("panel")
+    }
+
+    @Test
+    fun widgetsetup() = film("widgetsetup") {
+        frames(40)
+        dump("start")
+        for (name in listOf("Running", "Pinned", "Projects", "Recent", "Large", "Small", "Medium", "Dark", "OLED", "App")) {
+            tryTap(name, hasText(name), lead = 20, after = 50)
+        }
+        dump("end")
+    }
+
+    @Test
+    fun shortcutsetup() = film("shortcutsetup") {
+        frames(40)
+        dump("start")
+        for (name in listOf("App tint", "Glass", "Icon only", "Solid", "Search", "Project", "New chat")) {
+            tryTap(name, hasText(name), lead = 20, after = 50)
+        }
+        dump("end")
+    }
+
+    /** The widgets as a launcher's host draws them from the app's own RemoteViews, side by side on a plain ground. */
+    @OptIn(androidx.glance.appwidget.ExperimentalGlanceRemoteViewsApi::class)
+    @Test
+    @Config(sdk = [35], qualifiers = "w720dp-h405dp-land-notnight-420dpi")
+    fun widgets() = film("widgets") {
+        val context = ApplicationProvider.getApplicationContext<android.app.Application>()
+        runBlocking { graph.agents.refresh() }
+        val snapshot = runBlocking { com.cursorforandroid.widget.WidgetData.snapshot(graph) }.copy(theme = ThemeMode.Light)
+        val activity = compose.activity
+        val density = activity.resources.displayMetrics.density
+        val root = android.widget.FrameLayout(activity)
+        root.setBackgroundColor(android.graphics.Color.rgb(228, 230, 235))
+        compose.runOnUiThread { activity.setContentView(root) }
+        fun chats(settings: com.cursorforandroid.domain.ChatsWidgetSettings, w: Int, h: Int): android.widget.RemoteViews = runBlocking {
+            androidx.glance.appwidget.GlanceRemoteViews().compose(context, androidx.compose.ui.unit.DpSize(w.dp, h.dp)) {
+                com.cursorforandroid.widget.ChatsWidgetContent(snapshot, settings, android.appwidget.AppWidgetManager.INVALID_APPWIDGET_ID)
+            }.remoteViews
+        }
+        fun shortcut(settings: com.cursorforandroid.domain.ShortcutWidgetSettings, variant: com.cursorforandroid.widget.ShortcutVariant, w: Int, h: Int): android.widget.RemoteViews = runBlocking {
+            androidx.glance.appwidget.GlanceRemoteViews().compose(context, androidx.compose.ui.unit.DpSize(w.dp, h.dp)) {
+                com.cursorforandroid.widget.ShortcutWidgetContent(settings, variant, appMode = ThemeMode.Light, appOledBlack = false)
+            }.remoteViews
+        }
+        fun quiet(view: android.view.View) {
+            if (view is android.widget.AbsListView) view.isVerticalScrollBarEnabled = false
+            if (view is android.view.ViewGroup) for (i in 0 until view.childCount) quiet(view.getChildAt(i))
+        }
+        fun show(host: android.appwidget.AppWidgetHostView, views: android.widget.RemoteViews) = compose.runOnUiThread {
+            host.removeAllViews()
+            host.addView(views.apply(activity, host))
+            quiet(host)
+        }
+        fun place(x: Int, y: Int, w: Int, h: Int): android.appwidget.AppWidgetHostView {
+            val host = android.appwidget.AppWidgetHostView(activity)
+            val params = android.widget.FrameLayout.LayoutParams((w * density).toInt(), (h * density).toInt())
+            params.leftMargin = (x * density).toInt()
+            params.topMargin = (y * density).toInt()
+            compose.runOnUiThread { root.addView(host, params) }
+            return host
+        }
+        val recent = com.cursorforandroid.domain.ChatsWidgetSettings()
+        val solid = com.cursorforandroid.domain.ShortcutWidgetSettings(com.cursorforandroid.domain.ShortcutStyle.Solid)
+        stills(6)
+        val list = place(28, 68, 320, 268)
+        show(list, chats(recent, 320, 268))
+        stills(20)
+        val projects = place(372, 68, 320, 172)
+        show(projects, chats(recent.copy(mode = com.cursorforandroid.domain.WidgetMode.Projects), 320, 172))
+        stills(20)
+        val bar = place(372, 264, 320, 72)
+        show(bar, shortcut(solid, com.cursorforandroid.widget.ShortcutVariant.Bar, 320, 72))
+        stills(60)
+        note("running")
+        show(list, chats(recent.copy(mode = com.cursorforandroid.domain.WidgetMode.Running), 320, 268))
+        stills(20)
+        note("pinned")
+        show(list, chats(recent.copy(mode = com.cursorforandroid.domain.WidgetMode.Pinned), 320, 268))
+        stills(20)
+        note("recent")
+        show(list, chats(recent, 320, 268))
+        stills(10)
+        note("dark")
+        val dark = com.cursorforandroid.domain.WidgetAppearance(theme = com.cursorforandroid.domain.WidgetTheme.Dark)
+        show(list, chats(recent.copy(appearance = dark), 320, 268))
+        show(projects, chats(recent.copy(mode = com.cursorforandroid.domain.WidgetMode.Projects, appearance = dark), 320, 172))
+        show(bar, shortcut(solid.copy(appearance = dark), com.cursorforandroid.widget.ShortcutVariant.Bar, 320, 72))
+        stills(20)
+        note("buttons")
+        compose.runOnUiThread { root.removeAllViews() }
+        val styles = com.cursorforandroid.domain.ShortcutStyle.entries
+        styles.forEachIndexed { i, style ->
+            show(place(120 + i * 136, 60, 72, 72), shortcut(com.cursorforandroid.domain.ShortcutWidgetSettings(style), com.cursorforandroid.widget.ShortcutVariant.Button, 72, 72))
+        }
+        show(place(200, 180, 320, 140), shortcut(solid, com.cursorforandroid.widget.ShortcutVariant.TallBar, 320, 140))
+        stills(30)
     }
 
     private fun say(block: () -> Unit) {
