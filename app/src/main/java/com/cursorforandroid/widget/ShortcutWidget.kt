@@ -40,12 +40,23 @@ enum class ShortcutVariant {
     companion object {
         /** Below this the launcher has given one cell; a two-cell widget is at least 110dp on every grid Android ships. */
         private val BAR_MIN_WIDTH = 110.dp
-        /** A bar this tall has room for the composer's text line above its footer. */
-        private val TALL_MIN_HEIGHT = 96.dp
+
+        /**
+         * Two rows on every grid and display size: a row is about 80dp at the default display size, 100dp or more
+         * at the smallest, so a one-row bar never reaches this, and two rows at the largest display size still do.
+         */
+        private val TALL_MIN_HEIGHT = 118.dp
+
+        /** Below [TALL_MIN_HEIGHT] a bar is two rows only when it is also not much wider than tall. */
+        private val TALL_MIN_HEIGHT_SQUAT = 96.dp
+        private const val TALL_MAX_ASPECT = 2.6f
 
         fun forSize(size: DpSize): ShortcutVariant = when {
             size.width < BAR_MIN_WIDTH -> Button
             size.height >= TALL_MIN_HEIGHT -> TallBar
+            // A one-row bar at a small display size is as tall as two rows at the default one, but still a long
+            // strip: four cells across one row is three or more times as wide as tall, two rows under two and a half.
+            size.height >= TALL_MIN_HEIGHT_SQUAT && size.width.value < size.height.value * TALL_MAX_ASPECT -> TallBar
             else -> Bar
         }
 
