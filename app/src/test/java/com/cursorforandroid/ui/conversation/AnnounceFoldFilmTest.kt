@@ -275,7 +275,7 @@ class AnnounceFoldFilmTest {
 
     /** A tablet's width: the rail, the chat and the pane side by side, and the dialogs over them. */
     @Test
-    @Config(sdk = [35], qualifiers = "w1024dp-h640dp-land-notnight-300dpi")
+    @Config(sdk = [35], qualifiers = "w1100dp-h688dp-land-notnight-280dpi")
     fun wide() = film("wide") {
         frames(40)
         dump("home")
@@ -286,23 +286,12 @@ class AnnounceFoldFilmTest {
         tap("pr", hasText("#214", substring = true), after = 100)
         tap("changes", hasText("Changes", substring = true), after = 100)
         dump("changes")
-        if (!has(hasText("Meridian Revenue Strategy"))) tap("rail2", rail, after = 100)
         tap("chat2", hasText("Meridian billing launch"), after = 140)
         dump("project")
         tap("chat3", hasText("Cli exploration"), after = 120)
-        tap("chat4", hasText("Checkout-Bot Scaling"), after = 120)
         tap("search", hasContentDescription("Search chats"), after = 70)
         type(search, "bill")
         frames(60)
-        back(50)
-        if (tap("new", hasTestTag("new-project"), after = 100)) {
-            type(hasSetTextAction() and hasAnyAncestor(hasTestTag(com.cursorforandroid.ui.projects.NewProjectTags.DIALOG)), "Billing launch")
-            frames(50)
-            back(50)
-        }
-        tap("newchat", hasContentDescription("New chat"), after = 100)
-        if (tap("model", hasText("Claude Fable 5.1", substring = true), after = 90)) back(50)
-        if (tap("device", hasText("Cloud"), after = 80)) back(50)
     }
 
     private companion object {
