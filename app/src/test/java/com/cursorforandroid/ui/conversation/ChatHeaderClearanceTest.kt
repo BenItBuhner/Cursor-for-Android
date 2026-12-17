@@ -211,7 +211,7 @@ class ChatHeaderClearanceTest {
     fun `the reach a control takes past its button is its touch target's, and a control only counts where it has a button`() {
         val column = listOf(HeaderClearance.Span(180f, 820f), HeaderClearance.Span(180f, 820f))
         fun overlaps(vararg controls: HeaderClearance.Span) = HeaderClearance.overlaps(controls.toList(), column)
-        assertThat(HeaderClearance.ControlReach).isEqualTo(6.dp)
+        assertThat(HeaderClearance.ControlReach).isEqualTo(8.dp)
         assertThat(overlaps(HeaderClearance.Span(0f, 44f), HeaderClearance.Span(892f, 1001f))).isFalse()
         assertThat(overlaps(HeaderClearance.Span(0f, 44f), HeaderClearance.Span(819f, 1001f))).isTrue()
         assertThat(overlaps(HeaderClearance.Span(820f, 900f))).isFalse()
