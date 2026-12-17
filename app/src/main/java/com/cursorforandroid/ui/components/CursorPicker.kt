@@ -10,6 +10,8 @@ import androidx.compose.animation.core.SeekableTransitionState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.offset
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -1258,48 +1260,67 @@ private fun LabelAndDetail(label: String, detail: String?, style: TextStyle, col
 private const val DetailShare = 0.35f
 
 /**
- * [PickerSegments] drawn: a 22dp pill on the faint fill with a raised thumb under the picked glyph. Each segment
- * takes touches over the row's full height, so the small switch is not a small target.
+ * [PickerSegments] drawn as Settings draws its theme switch ([com.cursorforandroid.ui.settings.SegmentedSwitch]),
+ * at a picker row's size: a squared track on the plain fill, and a thumb with the track's corner less the inset
+ * that slides to the picked glyph with the same small bounce. Each segment takes touches over the row's full height,
+ * so the small switch is not a small target.
  */
 @Composable
 private fun PickerSegmentsSwitch(segments: PickerSegments, rowHeight: Dp) {
     val colors = CursorTheme.colors
-    val pill = CursorTheme.shapes.full
     val haptics = rememberHaptics()
+    val thumbOffset by animateDpAsState(SegmentWidth * segments.selected, Motion.bouncy(), label = "segment-thumb")
+    val thumb = if (colors.isDark) colors.fillMedium else colors.elevated
+    val thumbBorder = if (colors.isDark) colors.strokeSubtle else colors.stroke
     Box(contentAlignment = Alignment.Center, modifier = segments.testTag?.let { Modifier.testTag(it) } ?: Modifier) {
         Box(
             Modifier
                 .size(width = SegmentWidth * segments.options.size + SegmentInset * 2, height = SegmentTrack)
-                .background(colors.fill, pill),
-        )
-        Row(Modifier.padding(horizontal = SegmentInset).selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
+                .background(colors.fill, CursorTheme.shapes.base)
+                .padding(SegmentInset),
+        ) {
+            Box(
+                Modifier
+                    .offset { IntOffset(thumbOffset.roundToPx(), 0) }
+                    .size(width = SegmentWidth, height = SegmentTrack - SegmentInset * 2)
+                    .background(thumb, CursorTheme.shapes.sm)
+                    .border(CursorDimens.hairline, thumbBorder, CursorTheme.shapes.sm),
+            )
+        }
+        Row(Modifier.selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
             segments.options.forEachIndexed { index, option ->
                 val on = index == segments.selected
+                // The end segments also take the track's inset, so each glyph sits over its thumb position.
+                val edge = index == 0 || index == segments.options.lastIndex
                 Box(
                     Modifier
-                        .size(width = SegmentWidth, height = rowHeight)
+                        .size(width = if (edge) SegmentWidth + SegmentInset else SegmentWidth, height = rowHeight)
                         .selectable(
                             selected = on,
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                             role = Role.RadioButton,
                         ) {
-                            if (!on) haptics.toggle(true)
-                            segments.onSelect(index)
+                            if (!on) {
+                                haptics.perform(Haptic.Select)
+                                segments.onSelect(index)
+                            }
                         }
                         .semantics { contentDescription = option.contentDescription },
-                    contentAlignment = Alignment.Center,
+                    contentAlignment = when (index) {
+                        0 -> Alignment.CenterEnd
+                        segments.options.lastIndex -> Alignment.CenterStart
+                        else -> Alignment.Center
+                    },
                 ) {
                     Box(
-                        Modifier
-                            .size(width = SegmentWidth, height = SegmentTrack - SegmentInset * 2)
-                            .then(if (on) Modifier.background(colors.elevated, pill).border(1.dp, colors.stroke, pill) else Modifier),
+                        Modifier.size(width = SegmentWidth, height = SegmentTrack),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             option.icon,
                             null,
-                            tint = if (on) colors.iconPrimary else colors.iconQuaternary,
+                            tint = if (on) colors.iconPrimary else colors.iconTertiary,
                             modifier = Modifier.size(SegmentGlyph),
                         )
                     }
@@ -1309,10 +1330,10 @@ private fun PickerSegmentsSwitch(segments: PickerSegments, rowHeight: Dp) {
     }
 }
 
-private val SegmentWidth = 26.dp
-private val SegmentTrack = 22.dp
+private val SegmentWidth = 30.dp
+private val SegmentTrack = 24.dp
 private val SegmentInset = 2.dp
-private val SegmentGlyph = 12.dp
+private val SegmentGlyph = 13.dp
 
 @Composable
 private fun PickerBadge(text: String) {
