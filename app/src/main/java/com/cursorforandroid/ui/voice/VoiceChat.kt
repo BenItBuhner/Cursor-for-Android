@@ -64,6 +64,8 @@ sealed interface VoiceChatPhase {
         val opensSettings: Boolean = false,
         /** The account session calls need is not kept: the tap connects the Cursor account in the browser. */
         val connectsAccount: Boolean = false,
+        /** The microphone permission was refused: calling again asks for it first, never dials without it. */
+        val needsMicrophone: Boolean = false,
     ) : VoiceChatPhase
 }
 
@@ -175,6 +177,8 @@ class VoiceChat(
     /** When the newest open job went, and whether its message has been seen in the chat since. */
     private var jobSentAt = 0L
     private var jobSeen = false
+    /** The written lines there were when the open jobs went: an older message with a job's words is not its message. */
+    private var jobBaseline: Set<String> = emptySet()
 
     /** The device took the audio away (a phone call, another app's call): nothing is played or sent till it is back. */
     @Volatile private var onHold = false
@@ -232,13 +236,8 @@ class VoiceChat(
     private fun redial() {
         redials++
         val jobs = openJobs.toList()
-        val heldMute = mutedForHold
         leave()
         openJobs += jobs
-        if (heldMute && muted) {
-            muted = false
-            _state.update { it.copy(muted = false) }
-        }
         resuming = true
         mintAndOpen()
     }
@@ -428,10 +427,13 @@ class VoiceChat(
             request.isEmpty() -> return answer(call.callId, error(plan.lines.sendTaskMissingRequestError.ifBlank { "send_task needs a request." }), respond = true)
             request.length > RealtimeWire.LANDED_CHAR_LIMIT -> return answer(call.callId, error(plan.lines.sendTaskRequestTooLongError.ifBlank { "The request is too long." }), respond = true)
         }
-        if (openJobs.isEmpty()) sawRunningSinceSend = false
-        when (host.sendTask(request)) {
+        if (openJobs.isEmpty()) {
+            sawRunningSinceSend = false
+            jobBaseline = latestLines.mapTo(HashSet()) { it.id }
+        }
+        when (val sent = host.sendTask(request)) {
             TaskSent.UnderWay, TaskSent.Queued -> {
-                val receipt = if (agentRunning) plan.queued else plan.underWay
+                val receipt = if (sent == TaskSent.Queued || agentRunning) plan.queued else plan.underWay
                 openJobs += request
                 jobSentAt = clock()
                 jobSeen = false
@@ -507,7 +509,7 @@ class VoiceChat(
         latestLines = lines
         val job = openJobs.lastOrNull() ?: return
         // The job's own message in the chat is where its answer starts; until it is there, the turn is not its turn.
-        val at = lines.indexOfLast { it.fromUser && it.text.trim() == job }
+        val at = lines.indexOfLast { it.fromUser && it.id !in jobBaseline && it.text.trim() == job }
         if (at < 0) return
         jobSeen = true
         if (running) {
@@ -554,7 +556,7 @@ class VoiceChat(
     /** The shortcut of the moment: after a failure, calls again; while the agent speaks, lets the caller in. */
     fun tap() {
         when (val now = phase) {
-            is VoiceChatPhase.Failed -> if (!now.opensSettings && !now.connectsAccount) start()
+            is VoiceChatPhase.Failed -> if (!now.opensSettings && !now.connectsAccount && !now.needsMicrophone) start()
             is VoiceChatPhase.Speaking -> speaker?.interrupt()?.let { heard -> send(RealtimeWire.truncate(heard.itemId, heard.contentIndex, heard.audioEndMs)) }
             VoiceChatPhase.Muted -> toggleMute()
             else -> Unit
@@ -601,6 +603,7 @@ class VoiceChat(
             VoiceChatPhase.Failed(
                 if (permanently) "Microphone access is off. Tap to open Settings." else "Voice chat needs microphone access.",
                 opensSettings = permanently,
+                needsMicrophone = true,
             ),
         )
     }
@@ -699,6 +702,11 @@ class VoiceChat(
         callerSpoke = false
         openJobs.clear()
         onHold = false
+        // A mute the hold put on is the hold's, not the caller's: the next line, a redial or a retry, starts unmuted.
+        if (mutedForHold && muted) {
+            muted = false
+            _state.update { it.copy(muted = false) }
+        }
         mutedForHold = false
     }
 

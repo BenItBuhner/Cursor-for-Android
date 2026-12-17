@@ -347,15 +347,20 @@ private val HunkHeader = Regex("""^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@ ?(.*)$
 internal fun parsePatch(patch: String): List<PatchLine> {
     var old = 0
     var new = 0
+    // Until a file's first hunk its header lines (diff, index, ---, +++) are skipped; inside a hunk a line that starts
+    // "---" is a removed line that started "--" (front matter, a SQL comment), not a header.
+    var inHunk = false
     return patch.replace("\r\n", "\n").lines().filterNot { it.startsWith("\\ No newline") }.mapNotNull { line ->
         val hunk = HunkHeader.find(line)
+        if (line.startsWith("diff ")) inHunk = false
         when {
             hunk != null -> {
+                inHunk = true
                 old = hunk.groupValues[1].toInt()
                 new = hunk.groupValues[2].toInt()
                 PatchLine(PatchLine.Kind.Hunk, hunk.groupValues[3].trim(), null, null)
             }
-            line.startsWith("+++") || line.startsWith("---") || line.startsWith("diff ") || line.startsWith("index ") -> null
+            !inHunk && (line.startsWith("+++") || line.startsWith("---") || line.startsWith("diff ") || line.startsWith("index ")) -> null
             line.startsWith("+") -> PatchLine(PatchLine.Kind.Added, line.drop(1), null, new++)
             line.startsWith("-") -> PatchLine(PatchLine.Kind.Removed, line.drop(1), old++, null)
             line.isEmpty() && old == 0 && new == 0 -> null

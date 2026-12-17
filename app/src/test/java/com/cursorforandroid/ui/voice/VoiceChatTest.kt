@@ -212,6 +212,56 @@ class VoiceChatTest {
     }
 
     @Test
+    fun `a job the chat queued is said to be queued, even while the agent is free`() = scope.runTest {
+        taskAnswer = VoiceChat.TaskSent.Queued
+        val chat = connected()
+        chat.agent(running = false, lines = lines)
+        toolCall("send_task", """{"request":"Bump the version"}""")
+        runCurrent()
+        val output = dialer.frames("conversation.item.create").single()["item"]!!.jsonObject["output"]!!.jsonPrimitive.content
+        assertThat(output).contains("queued")
+        chat.end()
+    }
+
+    @Test
+    fun `an older message with the same words as a job is not taken for the job's own`() = scope.runTest {
+        lines = lines + WrittenLine("u0", true, "Run the tests") + WrittenLine("a0", false, "Yesterday's run passed.")
+        val chat = connected()
+        chat.agent(running = false, lines = lines)
+        toolCall("send_task", """{"request":"Run the tests"}""")
+        runCurrent()
+
+        // Before the new message shows up, the agent's turn on the old one says nothing about this job.
+        chat.agent(running = false, lines = lines)
+        runCurrent()
+        assertThat(dialer.frames("async_update.add")).isEmpty()
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Working("Run the tests"))
+
+        lines = lines + WrittenLine("u9", true, "Run the tests")
+        chat.agent(running = true, lines = lines)
+        lines = lines + WrittenLine("a9", false, "Today's run passed too.")
+        chat.agent(running = false, lines = lines)
+        runCurrent()
+        val text = dialer.frames("async_update.add").single()["async_update"]!!.jsonObject["payload"]!!.jsonArray.single()
+            .jsonObject["message"]!!.jsonObject["content"]!!.jsonPrimitive.content
+        assertThat(text).isEqualTo("Today's run passed too.")
+        chat.end()
+    }
+
+    @Test
+    fun `after a refused microphone the tray's tap does not dial without it`() = scope.runTest {
+        val chat = chat()
+        chat.permissionDenied(permanently = false)
+        runCurrent()
+        val failed = chat.state.value.phase as VoiceChatPhase.Failed
+        assertThat(failed.needsMicrophone).isTrue()
+        chat.tap()
+        runCurrent()
+        assertThat(account.mints).isEmpty()
+        assertThat(dialer.dialled).isEmpty()
+    }
+
+    @Test
     fun `a job that could not be sent is said to be unreachable, and none lands`() = scope.runTest {
         taskAnswer = VoiceChat.TaskSent.Refused
         val chat = connected()
