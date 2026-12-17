@@ -343,19 +343,29 @@ internal data class PatchLine(val kind: Kind, val text: String, val old: Int?, v
 
 private val HunkHeader = Regex("""^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@ ?(.*)$""")
 
+private val FileHeaderPrefixes = listOf("+++", "---", "diff ", "index ")
+
+/** A line of a file's header in a diff, before its first hunk: `diff`, `index`, `---` or `+++`. */
+private fun isFileHeader(line: String): Boolean = FileHeaderPrefixes.any(line::startsWith)
+
 /** Reads a unified diff into lines that know their numbers: each hunk header restarts the count. */
 internal fun parsePatch(patch: String): List<PatchLine> {
     var old = 0
     var new = 0
+    // Until a file's first hunk its header lines (diff, index, ---, +++) are skipped; inside a hunk a line that starts
+    // "---" is a removed line that started "--" (front matter, a SQL comment), not a header.
+    var inHunk = false
     return patch.replace("\r\n", "\n").lines().filterNot { it.startsWith("\\ No newline") }.mapNotNull { line ->
         val hunk = HunkHeader.find(line)
+        if (line.startsWith("diff ")) inHunk = false
         when {
             hunk != null -> {
+                inHunk = true
                 old = hunk.groupValues[1].toInt()
                 new = hunk.groupValues[2].toInt()
                 PatchLine(PatchLine.Kind.Hunk, hunk.groupValues[3].trim(), null, null)
             }
-            line.startsWith("+++") || line.startsWith("---") || line.startsWith("diff ") || line.startsWith("index ") -> null
+            !inHunk && isFileHeader(line) -> null
             line.startsWith("+") -> PatchLine(PatchLine.Kind.Added, line.drop(1), null, new++)
             line.startsWith("-") -> PatchLine(PatchLine.Kind.Removed, line.drop(1), old++, null)
             line.isEmpty() && old == 0 && new == 0 -> null

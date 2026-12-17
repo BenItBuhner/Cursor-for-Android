@@ -1,6 +1,7 @@
 package com.cursorforandroid.ui.voice
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
 import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -216,6 +217,10 @@ fun VoiceCallChip(startedAtMs: Long, modifier: Modifier = Modifier, elapsed: Str
  * Starting a call from a chat's Send slot: the microphone permission first when it has not been granted, then
  * [start]. A refusal is told to [denied] (permanently when Android will no longer ask), which shows on the tray.
  */
+/** Whether the app may record from the microphone now. */
+private fun hasMicrophone(context: Context): Boolean =
+    ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+
 @Composable
 fun rememberVoiceCallStarter(start: () -> Unit, denied: (permanently: Boolean) -> Unit): () -> Unit {
     val context = LocalContext.current
@@ -230,7 +235,7 @@ fun rememberVoiceCallStarter(start: () -> Unit, denied: (permanently: Boolean) -
     }
     return remember(permission, start) {
         {
-            if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) start()
+            if (hasMicrophone(context)) start()
             else permission.launch(Manifest.permission.RECORD_AUDIO)
         }
     }
@@ -266,6 +271,11 @@ fun VoiceCallTray(calls: VoiceCalls, modifier: Modifier = Modifier) {
     val line = calls.line.collectAsStateWithLifecycle().value ?: return
     var transcript by rememberSaveable { mutableStateOf(false) }
     val elapsed = rememberElapsed(line.startedAtMs)
+    // After a refused permission, calling again asks for it first, as the Send slot's button does.
+    val callAgain = rememberVoiceCallStarter(
+        start = calls::retry,
+        denied = { permanently -> calls.permissionDenied(line.agentId, line.title, permanently) },
+    )
     VoiceCallTray(
         state = state,
         elapsed = elapsed,
@@ -275,7 +285,8 @@ fun VoiceCallTray(calls: VoiceCalls, modifier: Modifier = Modifier) {
         onRetry = {
             val failed = state.phase as? VoiceChatPhase.Failed
             when {
-                failed?.opensSettings == true -> openAppSettings(context)
+                failed?.opensSettings == true && !hasMicrophone(context) -> openAppSettings(context)
+                failed?.needsMicrophone == true -> callAgain()
                 failed?.connectsAccount == true -> calls.connectAccount { url ->
                     check(openLoginPage(context, url, canvas)) { "No browser is set up to open ${Brand.name}'s sign-in." }
                 }

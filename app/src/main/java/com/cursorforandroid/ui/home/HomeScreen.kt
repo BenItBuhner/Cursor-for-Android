@@ -569,7 +569,7 @@ internal fun ComposerErrorLine(error: String, asked: String?, onDismiss: () -> U
 
 internal object ComposerErrorCopy {
     /** Where Grok Build's GitHub integration is connected or given access to more repositories (its docs' link). */
-    const val INTEGRATIONS_URL = "https://grok.com/dashboard/integrations"
+    const val INTEGRATIONS_URL = "https://cursor.com/dashboard/integrations"
 
     fun needsGitHub(error: String): Boolean {
         val lower = error.lowercase()

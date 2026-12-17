@@ -140,6 +140,16 @@ class VoiceCalls(
      */
     fun start(agentId: String, title: String, host: Host = chats.host(agentId)) {
         if (isOn(agentId) && _state.value.phase !is VoiceChatPhase.Failed) return
+        val next = bind(agentId, title, host)
+        onLive(true)
+        next.start()
+    }
+
+    /**
+     * Ends any call and binds a new one to [agentId], with its line, record and the chat's feed, but dials nothing:
+     * [start] dials it, and a refused microphone permission only shows its failure on it.
+     */
+    private fun bind(agentId: String, title: String, host: Host): VoiceChat {
         end()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         val chatHost = object : VoiceChat.Host {
@@ -172,8 +182,13 @@ class VoiceCalls(
         held = agentId
         // Where the agent stands reaches the call from the chat itself, whether its screen is open or not.
         scope.launch { chats.agent(agentId).collect { next.agent(it.running, it.lines) } }
-        onLive(true)
-        next.start()
+        return next
+    }
+
+    /** Calls the chat of the call on the tray again, after a failure; the microphone permission is the caller's. */
+    fun retry() {
+        val current = _line.value ?: return
+        start(current.agentId, current.title, host ?: chats.host(current.agentId))
     }
 
     /** Where [agentId]'s agent stands; ignored unless the call is that chat's. The chat's own feed is [Chats.agent]. */
@@ -208,9 +223,13 @@ class VoiceCalls(
     /** The voices the account offers this call; empty until it is minted. */
     fun voices(): List<VoiceOption> = chat?.voices.orEmpty().map { VoiceOption(it.id, it.label) }
 
+    /**
+     * The microphone permission was refused for a call with [agentId]: the tray shows why, with no call dialled and no
+     * call service started, since neither may run without the microphone.
+     */
     fun permissionDenied(agentId: String, title: String, permanently: Boolean, host: Host = chats.host(agentId)) {
-        start(agentId, title, host)
-        chat?.permissionDenied(permanently)
+        val current = chat?.takeIf { _line.value?.agentId == agentId && _state.value.phase is VoiceChatPhase.Failed }
+        (current ?: bind(agentId, title, host)).permissionDenied(permanently)
     }
 
     /** Hangs up, from wherever: the call's tray, another chat's strip, the notification. */

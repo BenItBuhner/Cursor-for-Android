@@ -266,4 +266,18 @@ class VoiceChatResilienceTest {
         assertThat(chat.state.value.muted).isTrue()
         chat.end()
     }
+
+    @Test
+    fun `a call left while a phone call held it starts again unmuted`() = scope.runTest {
+        val chat = connected()
+        speaker.hold(true)
+        runCurrent()
+        assertThat(chat.state.value.muted).isTrue()
+        chat.end()
+        runCurrent()
+        chat.start()
+        runCurrent()
+        assertThat(chat.state.value.muted).isFalse()
+        chat.end()
+    }
 }

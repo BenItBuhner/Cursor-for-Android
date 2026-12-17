@@ -3267,17 +3267,16 @@ class AgentRepository(
         val removed = _state.value.agent(agentId)
         publish(null, startedIn) { s -> s.copy(agents = s.agents.filterNot { it.id == agentId }) }
         val result = try {
-            runCatchingCancellable {
-                session.current.api.delete(agentId)
-                attachments.delete(agentId)
-                Unit
-            }
+            runCatchingCancellable { session.current.api.delete(agentId) }
         } catch (e: CancellationException) {
             removed?.let { upsert(it, startedIn) }
             throw e
         }
         result.onFailure { removed?.let { upsert(it, startedIn) } }
-        return result
+        // Gone on the server, the chat stays gone: its local pictures are tidied up as best they can be, and a file
+        // that will not go does not bring the row back.
+        if (result.isSuccess) runCatchingCancellable { attachments.delete(agentId) }
+        return result.map { }
     }
 
     /** [startedIn] is the account the caller's operation started under; a reset since then drops the row. */
