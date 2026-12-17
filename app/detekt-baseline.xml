@@ -594,6 +594,7 @@
     <ID>FunctionNaming:CursorPicker.kt:@Composable private fun PickerSectionHeader(title: String, modifier: Modifier, sheet: Boolean)</ID>
     <ID>FunctionNaming:CursorPicker.kt:@Composable private fun PickerSegmentsSwitch(segments: PickerSegments, rowHeight: Dp)</ID>
     <ID>FunctionNaming:CursorPicker.kt:@Composable private fun PickerToggleRow( toggle: PickerToggle, highlighted: Boolean, metrics: PickerMetrics, modifier: Modifier, sheet: Boolean, onHover: () -&gt; Unit, onClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CursorPicker.kt:@Composable private fun SegmentGlyphBox(icon: ImageVector, on: Boolean)</ID>
     <ID>FunctionNaming:CursorPicker.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun SheetPicker(state: PickerState, modifier: Modifier, testTag: String)</ID>
     <ID>FunctionNaming:CursorRoot.kt:@Composable fun CursorRoot( graph: AppGraph, deepLinkAgentId: String?, onDeepLinkConsumed: () -&gt; Unit, newChatRequested: Boolean = false, onNewChatConsumed: () -&gt; Unit = {}, searchRequested: Boolean = false, onSearchConsumed: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:CursorSheet.kt:@Composable fun RefreshableSheetHeader( title: String, loading: Boolean, refreshLabel: String, onRefresh: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
@@ -4131,7 +4132,6 @@
     <ID>MaxLineLength:BranchSheet.kt:add(PickerItem("default", "Current branch", icon = CursorIcons.GitBranch, selected = current.isEmpty(), onPick = { onSelect("") }))</ID>
     <ID>MaxLineLength:BranchSheet.kt:add(PickerItem("default", "Default branch", icon = CursorIcons.GitBranch, selected = current.isEmpty(), onPick = { onSelect("") }))</ID>
     <ID>MaxLineLength:BranchSheet.kt:if (currentUnlisted) add(PickerItem("current", current, icon = CursorIcons.GitBranch, selected = true, onPick = { onSelect(current) }))</ID>
-    <ID>MaxLineLength:CallAudio.kt:AndroidCallMicrophone$if (AcousticEchoCanceler.isAvailable()) echo = AcousticEchoCanceler.create(next.audioSessionId)?.apply { enabled = true }</ID>
     <ID>MaxLineLength:CallAudio.kt:AndroidCallMicrophone$val next = AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, CHUNK_BYTES * 4))</ID>
     <ID>MaxLineLength:CallAudio.kt:AndroidCallSpeaker$.</ID>
     <ID>MaxLineLength:CallAudio.kt:AndroidCallSpeaker$if (item == null || item.itemId != chunk.itemId || item.contentIndex != chunk.contentIndex) current = Item(chunk.itemId, chunk.contentIndex, framesWritten)</ID>
@@ -6395,7 +6395,6 @@
     <ID>MaxLineLength:CursorPicker.kt:PickerPresentation.Anchored -&gt; AnchoredPicker(state, anchorBounds ?: IntRect(area.center, area.center), area, width, modifier, testTag)</ID>
     <ID>MaxLineLength:CursorPicker.kt:PickerState$/** The side of the anchor the picker opened on, kept while it is up so a search that shortens the list does not flip it. */</ID>
     <ID>MaxLineLength:CursorPicker.kt:PickerState(title, searchPlaceholder, PickerPage(null, TextFieldValue(savedQuery, TextRange(savedQuery.length))))</ID>
-    <ID>MaxLineLength:CursorPicker.kt:Row</ID>
     <ID>MaxLineLength:CursorPicker.kt:Text(detail, style = style, color = CursorTheme.colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:CursorPicker.kt:Text(item.subtitle, style = type.small, color = if (faded) colors.textQuaternary else colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:CursorPicker.kt:Text(title, style = metrics.label.copy(fontWeight = CursorTheme.typography.baseMedium.fontWeight), color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
@@ -13509,7 +13508,6 @@
     <ID>MaxLineLength:ReviewTabs.kt:if (view.threads.isNotEmpty()) item(key = "threads-caption") { PanelCaption("Review threads · ${view.threads.size}") }</ID>
     <ID>MaxLineLength:ReviewTabs.kt:if (where.isNotEmpty()) Text(where, style = type.code, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:ReviewTabs.kt:items(view.checks, key = { "check:${it.name}:${it.source}" }) { check -&gt; CheckRow(check, onOpen = check.detailsUrl?.let { url -&gt; { actions.openUrl(url) } }) }</ID>
-    <ID>MaxLineLength:ReviewTabs.kt:line.startsWith("+++") || line.startsWith("---") || line.startsWith("diff ") || line.startsWith("index ") -&gt; null</ID>
     <ID>MaxLineLength:ReviewTabs.kt:listOf(summary.passed to colors.green, summary.pending to colors.orange, summary.failed to colors.red)</ID>
     <ID>MaxLineLength:ReviewTabs.kt:onOpen = if (diff != null || change.contentAfter != null) ({ actions.openChange(change) }) else null</ID>
     <ID>MaxLineLength:ReviewTabs.kt:onOpen = state.branchDiffFiles.takeIf { fileTag == "branch-diff-file" }?.firstOrNull { it.path == file.path }?.let { branch -&gt; { actions.openBranchDiffFile(branch) } }</ID>
@@ -17597,7 +17595,6 @@
     <ID>MaxLineLength:VoiceCallViews.kt:VoiceChatCopy$return if (h &gt; 0) String.format(Locale.US, "%d:%02d:%02d", h, m, s) else String.format(Locale.US, "%d:%02d", m, s)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:VoiceLine(phase = phase, level = state.level, muted = state.muted, modifier = Modifier.fillMaxWidth().testTag(VoiceChatTags.Line))</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:check(openLoginPage(context, url, canvas)) { "No browser is set up to open ${Brand.name}'s sign-in." }</ID>
-    <ID>MaxLineLength:VoiceCallViews.kt:if</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:if (phase != VoiceChatPhase.Connecting) Text(" · $elapsed", style = type.small, color = colors.textQuaternary, maxLines = 1)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:if (selected) Icon(CursorIcons.Check, "Selected", tint = CursorTheme.colors.iconSecondary, modifier = Modifier.size(CursorDimens.menuIcon))</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:modifier = modifier.then(if (pressed != null) Modifier.semantics { stateDescription = if (pressed) "On" else "Off" } else Modifier)</ID>

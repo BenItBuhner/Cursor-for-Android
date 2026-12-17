@@ -1313,20 +1313,19 @@ private fun PickerSegmentsSwitch(segments: PickerSegments, rowHeight: Dp) {
                         else -> Alignment.Center
                     },
                 ) {
-                    Box(
-                        Modifier.size(width = SegmentWidth, height = SegmentTrack),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            option.icon,
-                            null,
-                            tint = if (on) colors.iconPrimary else colors.iconTertiary,
-                            modifier = Modifier.size(SegmentGlyph),
-                        )
-                    }
+                    SegmentGlyphBox(option.icon, on)
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SegmentGlyphBox(icon: ImageVector, on: Boolean) {
+    val colors = CursorTheme.colors
+    Box(Modifier.size(width = SegmentWidth, height = SegmentTrack), contentAlignment = Alignment.Center) {
+        val tint = if (on) colors.iconPrimary else colors.iconTertiary
+        Icon(icon, null, tint = tint, modifier = Modifier.size(SegmentGlyph))
     }
 }
 
