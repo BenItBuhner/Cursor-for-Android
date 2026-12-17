@@ -242,8 +242,8 @@ class VoiceChatTest {
         lines = lines + WrittenLine("a9", false, "Today's run passed too.")
         chat.agent(running = false, lines = lines)
         runCurrent()
-        val text = dialer.frames("async_update.add").single()["async_update"]!!.jsonObject["payload"]!!.jsonArray.single()
-            .jsonObject["message"]!!.jsonObject["content"]!!.jsonPrimitive.content
+        val landed = dialer.frames("async_update.add").single()["async_update"]!!.jsonObject
+        val text = landed["payload"]!!.jsonArray.single().jsonObject["message"]!!.jsonObject["content"]!!.jsonPrimitive.content
         assertThat(text).isEqualTo("Today's run passed too.")
         chat.end()
     }

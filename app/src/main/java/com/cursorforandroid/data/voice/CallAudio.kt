@@ -87,6 +87,7 @@ class AndroidCallMicrophone : CallMicrophone {
     private var noise: NoiseSuppressor? = null
 
     @SuppressLint("MissingPermission") // The call asks for RECORD_AUDIO before it starts.
+    @Suppress("TooGenericExceptionCaught") // Whatever stops the recorder, it is undone and passed on as it came.
     override fun start(onChunk: (ByteArray) -> Unit) {
         val rate = RealtimeWire.SAMPLE_RATE
         val min = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
@@ -97,10 +98,14 @@ class AndroidCallMicrophone : CallMicrophone {
             error("The microphone could not be opened.")
         }
         try {
-            if (AcousticEchoCanceler.isAvailable()) echo = AcousticEchoCanceler.create(next.audioSessionId)?.apply { enabled = true }
-            if (NoiseSuppressor.isAvailable()) noise = NoiseSuppressor.create(next.audioSessionId)?.apply { enabled = true }
+            val session = next.audioSessionId
+            if (AcousticEchoCanceler.isAvailable()) {
+                echo = AcousticEchoCanceler.create(session)?.apply { enabled = true }
+            }
+            if (NoiseSuppressor.isAvailable()) noise = NoiseSuppressor.create(session)?.apply { enabled = true }
             next.startRecording()
-            check(next.recordingState == AudioRecord.RECORDSTATE_RECORDING) { "The microphone is in use by another app." }
+            val recording = next.recordingState == AudioRecord.RECORDSTATE_RECORDING
+            check(recording) { "The microphone is in use by another app." }
         } catch (e: Exception) {
             // A recorder that never started leaves nothing open: the effects on its session go with it.
             echo?.let { runCatching { it.release() } }; echo = null
@@ -157,6 +162,9 @@ class AndroidCallMicrophone : CallMicrophone {
  * away for a while (a phone call ringing or answered, another app's call) and when it is back. A headset or Bluetooth
  * device that comes or goes mid-call moves the call's audio to it, or back to the loudspeaker.
  */
+// Opening and closing the call's audio are split out so a failed open can undo exactly what it took; whatever stops
+// the track is undone and passed on as it came.
+@Suppress("TooManyFunctions", "TooGenericExceptionCaught")
 class AndroidCallSpeaker(context: Context) : CallSpeaker {
     private val audio = context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val previousMode = audio.mode
