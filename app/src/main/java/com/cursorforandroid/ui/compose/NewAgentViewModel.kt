@@ -16,6 +16,7 @@ import com.cursorforandroid.data.repo.LaunchRequest
 import com.cursorforandroid.data.repo.MachineStartRefusedException
 import com.cursorforandroid.data.repo.NewChatDrafts
 import com.cursorforandroid.data.repo.SlashScope
+import com.cursorforandroid.domain.CloudPlatform
 import com.cursorforandroid.domain.AccountModel
 import com.cursorforandroid.domain.Agent
 import com.cursorforandroid.domain.AgentMode
@@ -123,6 +124,8 @@ data class NewAgentUiState(
     val extendedModes: Boolean = false,
     /** Where the next chat runs; Cloud until the user picks a machine or team pool. */
     val selectedDevice: DeviceTarget = DeviceTarget.Cloud,
+    /** The Cloud row's Linux / Windows toggle: what a chat on the ordinary cloud runs on. Shared by every composer. */
+    val cloudPlatform: CloudPlatform = CloudPlatform.Linux,
     /** Cloud, then live / harvested machines and pools. Always contains Cloud. */
     val devices: List<DeviceOption> = listOf(KnownDevices.cloud),
     val isLoadingDevices: Boolean = false,
@@ -365,6 +368,9 @@ class NewAgentViewModel(
         }
         viewModelScope.launch {
             graph.prefs.pinnedModelIds.collect { ids -> _state.update { it.copy(pinnedModelIds = ids) } }
+        }
+        viewModelScope.launch {
+            graph.prefs.cloudPlatform.collect { platform -> _state.update { it.copy(cloudPlatform = platform) } }
         }
         viewModelScope.launch {
             // Extended mode: the branch picker lists the repository's real refs as the account has them, beside the agents' own.
@@ -890,6 +896,16 @@ class NewAgentViewModel(
         _state.update { it.copy(selectedModel = chosen, selectedVariant = picked) }
         rememberModel(chosen?.id, picked)
     }
+    /**
+     * The Cloud row's toggle: [platform] for every chat on the ordinary cloud from here on, and Cloud picked with it —
+     * a toggle on that row is a choice of that row.
+     */
+    fun selectCloudPlatform(platform: CloudPlatform) {
+        _state.update { it.copy(cloudPlatform = platform) }
+        selectDevice(DeviceTarget.Cloud)
+        viewModelScope.launch { graph.prefs.setCloudPlatform(platform) }
+    }
+
     fun togglePinnedModel(modelId: String) = viewModelScope.launch { graph.prefs.togglePinnedModel(modelId) }
 
     /** Writes the pick so the next composer — a new process, a new view model — opens on it. */
@@ -1014,6 +1030,7 @@ class NewAgentViewModel(
                 accountMode = accountMode,
                 mcpServers = graph.inlineMcpServers(),
                 env = s.selectedDevice,
+                platform = s.cloudPlatform,
                 // A machine that has dropped off the listing is still asked for by the worker it was last listed as.
                 worker = s.selectedDevice.takeIf { it.type == EnvType.MACHINE }?.let { device ->
                     s.devices.firstOrNull { it.key == DeviceOption.keyOf(device) }?.worker ?: graph.catalog.lastSeenWorker(device)

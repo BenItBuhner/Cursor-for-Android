@@ -385,6 +385,8 @@ fun HomeScreen(
             onRefresh = viewModel::refreshDevices,
             onDismiss = { deviceSheet = false },
             anchor = pickerAnchors.device,
+            platform = state.cloudPlatform,
+            onPlatform = viewModel::selectCloudPlatform,
         )
     }
     if (modelSheet) {

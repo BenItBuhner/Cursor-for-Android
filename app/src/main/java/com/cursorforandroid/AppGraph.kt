@@ -10,6 +10,7 @@ import com.cursorforandroid.ui.voice.ChatVoiceLink
 import com.cursorforandroid.crash.Breadcrumbs
 import com.cursorforandroid.crash.CrashContext
 import com.cursorforandroid.crash.CrashLog
+import com.cursorforandroid.data.api.WindowsEnvironments
 import com.cursorforandroid.data.api.AccountApi
 import com.cursorforandroid.data.api.AccountTranscriptionApi
 import com.cursorforandroid.data.api.AccountRealtimeVoiceApi
@@ -346,8 +347,9 @@ class AppGraph(
     private val httpRoot = lazy { CursorApiFactory.newRoot() }
 
     /** The account's API: one client, with the SSE stream sharing its dispatcher and connection pool. */
+    private val realClient = lazy { CursorApiFactory.okHttp(httpRoot.value, hostPauses) { keyStore.apiKey() } }
     private val realParts = lazy {
-        val client = CursorApiFactory.okHttp(httpRoot.value, hostPauses) { keyStore.apiKey() }
+        val client = realClient.value
         CursorApiFactory.retrofit(client) to SseRunStreamer(CursorApiFactory.sseClient(client), { keyStore.apiKey() }, pauses = hostPauses)
     }
     private val realBackend = real ?: CursorBackend(isDemo = false, parts = realParts)
@@ -752,6 +754,10 @@ class AppGraph(
             // The demo has no account. Everywhere else, a usage-limit refusal from the documented create is started
             // again here — Extended mode or not — because that refusal does not mean included usage is spent.
             includedUsageStart = { if (session.isDemo) null else lazyIncludedUsageStart.value },
+            // The demo has no saved environments: its Windows chats run in one named as a real one would be.
+            windowsEnvironment = { repo ->
+                if (session.isDemo) WindowsEnvironments.baseName(repo) else windowsEnvironments.value.nameFor(repo)
+            },
         ).also { repo ->
             // The account layer — the pin repository's round: the account's list with its names, looks, sources,
             // lineage fields and running statuses, the pins, the pull request states, and off it the root discovery
@@ -820,6 +826,8 @@ class AppGraph(
     val projects: ProjectRepository get() = lazyProjects.value
 
     /** Creating a Project and editing its name and look, from the sidebar, the panel and the Project's own view (Extended mode). */
+    /** The Windows environment of each repository a Windows chat starts on, found or created on the account. */
+    private val windowsEnvironments = lazy { WindowsEnvironments { CursorApiFactory.environments(realClient.value) } }
     private val lazyProjectCreation = lazy { ConnectProjectCreationApi(lazyAccountRpc.value, lazySessionTokens.value) }
     private val lazyProjectEditor = lazy { ProjectEditor(session, agents, projects, creation = { lazyProjectCreation.value }, capabilities = capabilities) }
     val projectEditor: ProjectEditor get() = lazyProjectEditor.value

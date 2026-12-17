@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cursorforandroid.AppGraph
+import com.cursorforandroid.domain.CloudPlatform
 import com.cursorforandroid.domain.AccountModel
 import com.cursorforandroid.domain.AgentIndicator
 import com.cursorforandroid.domain.AgentRow
@@ -322,6 +323,7 @@ internal fun NewChatSelectors(
     onBranch: () -> Unit,
     onDevice: () -> Unit,
     anchors: ComposerPickerAnchors? = null,
+    platform: CloudPlatform = CloudPlatform.Linux,
 ) {
     SelectorRow {
         // The source: a repository, or "Start from scratch" as the web composer names a chat without one.
@@ -329,7 +331,7 @@ internal fun NewChatSelectors(
         if (!noRepo) {
             SelectorChip(branchLabel, onClick = onBranch, icon = CursorIcons.GitBranch, anchor = anchors?.branch)
         }
-        SelectorChip(device.label, onClick = onDevice, icon = deviceIcon(device), anchor = anchors?.device)
+        SelectorChip(device.label, onClick = onDevice, icon = deviceIcon(device, platform), anchor = anchors?.device)
     }
 }
 
@@ -516,4 +518,4 @@ private object TouchOnly : InputModeManager {
 /** [NewAgentUiState]'s chips as [NewChatSelectors] draws them. */
 @Composable
 internal fun NewChatSelectors(state: NewAgentUiState, onRepo: () -> Unit, onBranch: () -> Unit, onDevice: () -> Unit, anchors: ComposerPickerAnchors? = null) =
-    NewChatSelectors(state.repoLabel, state.noRepo, state.branchLabel, state.selectedDevice, onRepo, onBranch, onDevice, anchors)
+    NewChatSelectors(state.repoLabel, state.noRepo, state.branchLabel, state.selectedDevice, onRepo, onBranch, onDevice, anchors, state.cloudPlatform)
