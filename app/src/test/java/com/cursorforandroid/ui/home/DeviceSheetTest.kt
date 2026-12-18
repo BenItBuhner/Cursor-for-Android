@@ -112,13 +112,17 @@ class DeviceSheetTest {
     }
 
     @Test
-    fun `cloud's switch picks Windows and keeps the picker open`() {
+    fun `cloud's switch picks Windows or macOS and keeps the picker open`() {
         show(selected = dana.target)
         compose.onNodeWithContentDescription("Linux").assertIsSelected()
         compose.onNodeWithContentDescription("Windows").assertIsNotSelected().performClick()
         assertThat(platform).isEqualTo(CloudPlatform.Windows)
         compose.onNodeWithContentDescription("Windows").assertIsSelected()
         compose.onNodeWithContentDescription("Linux").assertIsNotSelected()
+        compose.onNodeWithContentDescription("macOS").assertIsNotSelected().performClick()
+        assertThat(platform).isEqualTo(CloudPlatform.MacOS)
+        compose.onNodeWithContentDescription("macOS").assertIsSelected()
+        compose.onNodeWithContentDescription("Windows").assertIsNotSelected()
         compose.waitForIdle()
         assertThat(dismissed).isFalse()
     }

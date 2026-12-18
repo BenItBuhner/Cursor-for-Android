@@ -204,7 +204,7 @@ data class PickerItem(
     val dimmed: Boolean = false,
     val badge: String? = null,
     val trailingAction: PickerTrailingAction? = null,
-    /** A small switch of the row's own, before its check (Cloud's Linux / Windows): a tap on it keeps the picker open. */
+    /** A small switch of the row's own, before its check (Cloud's Linux / Windows / macOS): a tap on it keeps the picker open. */
     val segments: PickerSegments? = null,
     val submenu: PickerSubmenu? = null,
     val dismiss: PickerDismiss = PickerDismiss.All,

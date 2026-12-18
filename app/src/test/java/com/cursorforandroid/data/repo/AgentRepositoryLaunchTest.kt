@@ -9,6 +9,7 @@ import com.cursorforandroid.data.api.ComposerSnapshot
 import com.cursorforandroid.data.api.ConnectRpcException
 import com.cursorforandroid.data.api.CursorApiException
 import com.cursorforandroid.data.api.ON_DEMAND_BILLING_MISMATCH
+import com.cursorforandroid.data.api.PlatformEnvironments
 import com.cursorforandroid.data.api.PresignedPromptUpload
 import com.cursorforandroid.data.api.PromptUploadApi
 import com.cursorforandroid.data.api.PromptUploadCompletion
@@ -106,24 +107,27 @@ class AgentRepositoryLaunchTest {
     }
 
     @Test
-    fun `a Windows launch on the cloud names the repository's Windows environment and no repos`() = runBlocking<Unit> {
+    fun `a Windows or macOS launch on the cloud names the repository's environment on it and no repos`() = runBlocking<Unit> {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        val asked = mutableListOf<String?>()
-        val windows = AgentRepository(
+        val asked = mutableListOf<Pair<CloudPlatform, String?>>()
+        val remote = AgentRepository(
             session,
             prefs,
             AttachmentStore(context),
             lostReplyProbeDelayMs = 10,
-            windowsEnvironment = { repo -> asked += repo; "acme/cursor-for-android (Windows)" },
+            platformEnvironment = { platform, repo -> asked += platform to repo; PlatformEnvironments.baseName(platform, repo) },
         )
-        val launch = request.copy(platform = CloudPlatform.Windows)
-        windows.launch(launch.copy(agentId = LaunchIdempotency.agentId(launch, "nonce")), "Auto").getOrThrow()
-        assertThat(asked).containsExactly("https://github.com/acme/cursor-for-android")
-        val body = api.createRequests.last()
-        assertThat(body.env).isEqualTo(AgentEnvDto(type = "cloud", name = "acme/cursor-for-android (Windows)"))
-        assertThat(body.repos).isNull()
-        // The same draft on Linux is another chat.
-        assertThat(LaunchIdempotency.agentId(launch, "nonce")).isNotEqualTo(LaunchIdempotency.agentId(request, "nonce"))
+        val repo = "https://github.com/acme/cursor-for-android"
+        for (platform in listOf(CloudPlatform.Windows, CloudPlatform.MacOS)) {
+            val launch = request.copy(platform = platform)
+            remote.launch(launch.copy(agentId = LaunchIdempotency.agentId(launch, "nonce")), "Auto").getOrThrow()
+            val body = api.createRequests.last()
+            assertThat(body.env).isEqualTo(AgentEnvDto(type = "cloud", name = "acme/cursor-for-android (${platform.label})"))
+            assertThat(body.repos).isNull()
+            // The same draft on Linux is another chat.
+            assertThat(LaunchIdempotency.agentId(launch, "nonce")).isNotEqualTo(LaunchIdempotency.agentId(request, "nonce"))
+        }
+        assertThat(asked).containsExactly(CloudPlatform.Windows to repo, CloudPlatform.MacOS to repo).inOrder()
     }
 
     @Test

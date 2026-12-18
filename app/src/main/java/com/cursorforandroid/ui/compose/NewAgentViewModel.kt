@@ -124,7 +124,7 @@ data class NewAgentUiState(
     val extendedModes: Boolean = false,
     /** Where the next chat runs; Cloud until the user picks a machine or team pool. */
     val selectedDevice: DeviceTarget = DeviceTarget.Cloud,
-    /** The Cloud row's Linux / Windows toggle: what a chat on the ordinary cloud runs on. Shared by every composer. */
+    /** The Cloud row's Linux / Windows / macOS toggle: what a chat on the ordinary cloud runs on. Shared by every composer. */
     val cloudPlatform: CloudPlatform = CloudPlatform.Linux,
     /** Cloud, then live / harvested machines and pools. Always contains Cloud. */
     val devices: List<DeviceOption> = listOf(KnownDevices.cloud),

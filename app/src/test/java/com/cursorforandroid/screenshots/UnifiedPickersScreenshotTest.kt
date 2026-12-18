@@ -216,13 +216,13 @@ class UnifiedPickersScreenshotTest {
         capture(frame)
     }
 
-    /** Cloud's Linux / Windows switch turned to Windows: the picker stays open, and the chip behind wears the Windows mark. */
-    private fun deviceWindows(mode: ThemeMode, frame: String) {
+    /** Cloud's Linux / Windows / macOS switch turned to [platform]: the picker stays open, and the chip wears its mark. */
+    private fun devicePlatform(mode: ThemeMode, platform: CloudPlatform, frame: String) {
         openFromChip(mode) { clickChip(DEVICE_CHIP) }
         compose.waitUntil(20_000) { devicesLoaded() }
-        val windows = hasContentDescription(CloudPlatform.Windows.label) and hasAnyAncestor(hasTestTag(PickerTags.List))
-        compose.onNode(windows).performClick()
-        compose.waitUntil(10_000) { compose.onAllNodes(windows and isSelected()).fetchSemanticsNodes().isNotEmpty() }
+        val side = hasContentDescription(platform.label) and hasAnyAncestor(hasTestTag(PickerTags.List))
+        compose.onNode(side).performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(side and isSelected()).fetchSemanticsNodes().isNotEmpty() }
         capture(frame)
     }
 
@@ -327,8 +327,12 @@ class UnifiedPickersScreenshotTest {
     @Test @Config(sdk = [35], qualifiers = TABLET_DARK) fun deviceTabletDark() = devicePicker(ThemeMode.Dark, "1118_picker_device_tablet_dark")
     @Test @Config(sdk = [35], qualifiers = TABLET_LIGHT) fun deviceTabletLight() = devicePicker(ThemeMode.Light, "1119_picker_device_tablet_light")
 
-    @Test fun deviceWindowsPhoneDark() = deviceWindows(ThemeMode.Dark, "1199_picker_device_windows_phone_dark")
-    @Test @Config(sdk = [35], qualifiers = PHONE_LIGHT) fun deviceWindowsPhoneLight() = deviceWindows(ThemeMode.Light, "1200_picker_device_windows_phone_light")
+    @Test fun deviceWindowsPhoneDark() = devicePlatform(ThemeMode.Dark, CloudPlatform.Windows, "1199_picker_device_windows_phone_dark")
+    @Test @Config(sdk = [35], qualifiers = PHONE_LIGHT)
+    fun deviceWindowsPhoneLight() = devicePlatform(ThemeMode.Light, CloudPlatform.Windows, "1200_picker_device_windows_phone_light")
+    @Test fun deviceMacPhoneDark() = devicePlatform(ThemeMode.Dark, CloudPlatform.MacOS, "1201_picker_device_macos_phone_dark")
+    @Test @Config(sdk = [35], qualifiers = PHONE_LIGHT)
+    fun deviceMacPhoneLight() = devicePlatform(ThemeMode.Light, CloudPlatform.MacOS, "1202_picker_device_macos_phone_light")
 
     @Test fun deviceRemotePhoneDark() = deviceRemote(ThemeMode.Dark, "1120_picker_device_remote_phone_dark")
     @Test @Config(sdk = [35], qualifiers = PHONE_LIGHT) fun deviceRemotePhoneLight() = deviceRemote(ThemeMode.Light, "1121_picker_device_remote_phone_light")
