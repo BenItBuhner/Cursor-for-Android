@@ -32,6 +32,7 @@ import com.cursorforandroid.data.local.AttachmentStore
 import com.cursorforandroid.data.local.PreferencesStore
 import com.cursorforandroid.data.local.PromptKey
 import com.cursorforandroid.data.runCatchingCancellable
+import com.cursorforandroid.domain.CloudPlatform
 import com.cursorforandroid.domain.AccountModel
 import com.cursorforandroid.domain.Agent
 import com.cursorforandroid.domain.AgentLifecycle
@@ -219,6 +220,11 @@ data class LaunchRequest(
     val env: DeviceTarget = DeviceTarget.Cloud,
     /** [env]'s worker as the fleet endpoint last listed it, when [env] is a machine (see [MachineWorker]). */
     val worker: MachineWorker? = null,
+    /**
+     * The operating system on the ordinary cloud. Windows goes out as a named Windows environment of the repository
+     * (see [AgentRepository.launch]); on a named environment, a pool or a machine it says nothing.
+     */
+    val platform: CloudPlatform = CloudPlatform.Linux,
 ) {
     /**
      * What the chat is called until the server has named it: the prompt's first line of text, its slash commands
@@ -270,6 +276,8 @@ fun DeviceTarget.toEnvDto(): AgentEnvDto? = when (type) {
 fun LaunchRequest.toCreateAgentDto(): CreateAgentRequestDto {
     val envDto = env.toEnvDto()
     val onWorker = env.type == EnvType.MACHINE || env.type == EnvType.POOL
+    // A named cloud environment carries its own repositories; `repos` beside it is refused.
+    val namedCloud = !onWorker && envDto != null
     return CreateAgentRequestDto(
         prompt = PromptEncoding.toPromptDto(prompt, images),
         agentId = agentId,
@@ -277,6 +285,7 @@ fun LaunchRequest.toCreateAgentDto(): CreateAgentRequestDto {
         name = name,
         env = envDto,
         repos = when {
+            namedCloud -> null
             repoUrl != null -> listOf(
                 RepoConfigDto(
                     url = if (onWorker) RepoRemote.canonical(repoUrl) ?: repoUrl else repoUrl,
@@ -438,6 +447,11 @@ class AgentRepository(
      * refusal stands.
      */
     private val includedUsageStart: (suspend () -> AgentStartApi?)? = null,
+    /**
+     * The name of the Windows environment a chat on the given repository (null: none) starts in, found or made (see
+     * [com.cursorforandroid.data.api.WindowsEnvironments]). Null where there is none to ask: a Windows launch then fails.
+     */
+    private val windowsEnvironment: (suspend (String?) -> String)? = null,
 ) {
     private val restoreMutex = Mutex()
 
@@ -2308,8 +2322,13 @@ class AgentRepository(
      * A prompt with files, a machine's repository in Extended mode, and an Ask or Debug chat
      * ([LaunchRequest.accountMode]) start on the account instead (see [startOnAccount]).
      */
-    suspend fun launch(request: LaunchRequest, modelDisplayName: String?, saveImages: Boolean = true, progress: UploadProgress = UploadProgress.NONE): Result<Launched> {
+    suspend fun launch(asked: LaunchRequest, modelDisplayName: String?, saveImages: Boolean = true, progress: UploadProgress = UploadProgress.NONE): Result<Launched> {
         val startedIn = token()
+        val request = onPlatform(asked).getOrElse { failure ->
+            if (failure is CancellationException) throw failure
+            asked.agentId?.let { discardLaunch(it, startedIn) }
+            return Result.failure(failure)
+        }
         val onMachine = startsOnMachine(request)
         val onAccount = request.files.isNotEmpty() || onMachine || request.accountMode?.needsAccountService == true
         val trace = LaunchTrace(request, onAccount = onAccount)
@@ -2359,6 +2378,17 @@ class AgentRepository(
             if (failure is CancellationException) throw failure
         }
         return result
+    }
+
+    /**
+     * [request] on the operating system it asked for. Windows on the ordinary cloud is a named Windows environment of
+     * the repository, as Grok Build has no other way to choose it: the request then names that environment and, as a
+     * named environment carries its repositories, no longer sends `repos` (see [toCreateAgentDto]).
+     */
+    private suspend fun onPlatform(request: LaunchRequest): Result<LaunchRequest> {
+        if (request.platform != CloudPlatform.Windows || !request.env.isCloud) return Result.success(request)
+        val resolve = windowsEnvironment ?: return Result.failure(IllegalStateException(WINDOWS_UNAVAILABLE))
+        return runCatching { request.copy(env = DeviceTarget(EnvType.CLOUD, resolve(request.repoUrl))) }
     }
 
     /** [agentId] was started from this phone other than by [launch] (a side chat, a Project): it may read as unread here. */
@@ -3352,6 +3382,8 @@ class AgentRepository(
         private const val AGENT_ID_CONFLICT = "agent_id_conflict"
         /** What `POST /v1/agents` returns when it will not start the chat, included usage notwithstanding. */
         private const val USAGE_LIMIT_EXCEEDED = "usage_limit_exceeded"
+        const val WINDOWS_UNAVAILABLE =
+            "Windows cloud machines can't be reached from here; switch the Cloud toggle back to Linux."
         const val FILES_NEED_EXTENDED = "Attaching files needs Extended mode; turn it on in Settings, or take the files off."
         val FILES_NEED_CLOUD: String get() = "Files can go on a new chat that runs on ${Brand.name}'s cloud only. Start it on Cloud, or attach them in a follow-up once it is running."
 

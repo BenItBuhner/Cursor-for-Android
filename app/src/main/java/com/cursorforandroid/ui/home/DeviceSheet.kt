@@ -3,6 +3,7 @@ package com.cursorforandroid.ui.home
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import com.cursorforandroid.domain.CloudPlatform
 import com.cursorforandroid.domain.DeviceOption
 import com.cursorforandroid.domain.DeviceSection
 import com.cursorforandroid.domain.DeviceTarget
@@ -18,6 +19,8 @@ import com.cursorforandroid.ui.components.PickerItem
 import com.cursorforandroid.ui.components.PickerNote
 import com.cursorforandroid.ui.components.PickerPresentation
 import com.cursorforandroid.ui.components.PickerSection
+import com.cursorforandroid.ui.components.PickerSegment
+import com.cursorforandroid.ui.components.PickerSegments
 import com.cursorforandroid.ui.components.PickerSubmenu
 import com.cursorforandroid.ui.components.PickerWidths
 import com.cursorforandroid.ui.components.PopoverAnchor
@@ -29,6 +32,9 @@ import com.cursorforandroid.ui.components.pickerMatches
  * an offline machine dimmed — with a search of their own. There is no "this device" row: an Android client cannot
  * host the agent. A name typed into that search that matches none of the rows is offered as a machine and as a pool,
  * the way the branch picker offers an unseen branch.
+ *
+ * Cloud carries a small Linux / Windows switch ([platform], [onPlatform]): the operating system a cloud chat runs
+ * on, as the desktop marks a Windows environment with the Windows glyph. Picking a side picks Cloud too.
  */
 @Composable
 internal fun DeviceSheet(
@@ -40,6 +46,8 @@ internal fun DeviceSheet(
     onDismiss: () -> Unit,
     anchor: PopoverAnchor? = null,
     presentation: PickerPresentation? = null,
+    platform: CloudPlatform = CloudPlatform.Linux,
+    onPlatform: ((CloudPlatform) -> Unit)? = null,
 ) {
     CursorPicker(
         onDismiss = onDismiss,
@@ -48,11 +56,12 @@ internal fun DeviceSheet(
         width = PickerWidths.Default,
         presentation = presentation,
         testTag = DEVICE_PICKER_TAG,
-        entries = { deviceEntries(devices, selected, loading, onSelect, onRefresh) },
+        entries = { deviceEntries(devices, selected, loading, onSelect, onRefresh, platform, onPlatform) },
     )
 }
 
 internal const val DEVICE_PICKER_TAG = "device-picker"
+internal const val CLOUD_PLATFORM_TAG = "cloud-platform"
 
 /** The Remote row's label and its submenu's title. */
 internal const val REMOTE = "Remote"
@@ -63,9 +72,20 @@ private fun deviceEntries(
     loading: Boolean,
     onSelect: (DeviceTarget) -> Unit,
     onRefresh: () -> Unit,
+    platform: CloudPlatform,
+    onPlatform: ((CloudPlatform) -> Unit)?,
 ): List<PickerEntry> = buildList {
     val cloud = devices.firstOrNull { it.section == DeviceSection.Cloud } ?: KnownDevices.cloud
-    add(PickerItem("cloud", cloud.target.label, icon = CursorIcons.Cloud, selected = selected.isCloud, onPick = { onSelect(DeviceTarget.Cloud) }))
+    add(
+        PickerItem(
+            key = "cloud",
+            label = cloud.target.label,
+            icon = CursorIcons.Cloud,
+            selected = selected.isCloud,
+            onPick = { onSelect(DeviceTarget.Cloud) },
+            segments = onPlatform?.let { pick -> platformSwitch(platform, pick) },
+        ),
+    )
     add(
         PickerItem(
             key = "remote",
@@ -125,6 +145,24 @@ private fun remoteEntries(query: String, devices: List<DeviceOption>, selected: 
             add(PickerNote("empty", "No machines or team pools yet"))
     }
 }
+
+private val Platforms = listOf(CloudPlatform.Linux, CloudPlatform.Windows)
+
+private fun platformSwitch(platform: CloudPlatform, onPlatform: (CloudPlatform) -> Unit) = PickerSegments(
+    options = Platforms.map { PickerSegment(platformIcon(it), it.label) },
+    selected = Platforms.indexOf(platform).coerceAtLeast(0),
+    onSelect = { index -> onPlatform(Platforms[index]) },
+    testTag = CLOUD_PLATFORM_TAG,
+)
+
+internal fun platformIcon(platform: CloudPlatform): ImageVector = when (platform) {
+    CloudPlatform.Linux -> CursorIcons.Linux
+    CloudPlatform.Windows -> CursorIcons.Windows
+}
+
+/** The device chip's glyph: Cloud wears the Windows mark while cloud chats start on Windows. */
+internal fun deviceIcon(target: DeviceTarget, platform: CloudPlatform): ImageVector =
+    if (target.isCloud && platform == CloudPlatform.Windows) CursorIcons.Windows else deviceIcon(target)
 
 internal fun deviceIcon(target: DeviceTarget): ImageVector = when (target.type) {
     EnvType.MACHINE -> CursorIcons.Desktop

@@ -10,6 +10,8 @@ import androidx.compose.animation.core.SeekableTransitionState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.offset
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -17,6 +19,9 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
@@ -199,6 +204,8 @@ data class PickerItem(
     val dimmed: Boolean = false,
     val badge: String? = null,
     val trailingAction: PickerTrailingAction? = null,
+    /** A small switch of the row's own, before its check (Cloud's Linux / Windows): a tap on it keeps the picker open. */
+    val segments: PickerSegments? = null,
     val submenu: PickerSubmenu? = null,
     val dismiss: PickerDismiss = PickerDismiss.All,
     val testTag: String? = null,
@@ -211,6 +218,19 @@ data class PickerTrailingAction(
     val active: Boolean = false,
     val onClick: () -> Unit,
 )
+
+/**
+ * A row's compact segmented switch: one glyph per option, the [selected] one raised. Picking a segment calls
+ * [onSelect] with its index and leaves the picker open, so the choice shows where it was made.
+ */
+data class PickerSegments(
+    val options: List<PickerSegment>,
+    val selected: Int,
+    val onSelect: (Int) -> Unit,
+    val testTag: String? = null,
+)
+
+data class PickerSegment(val icon: ImageVector, val contentDescription: String)
 
 /** A switch row ("Thinking", "Show workspace"): flips in place, never closes the picker. */
 data class PickerToggle(
@@ -1172,6 +1192,10 @@ private fun PickerItemRow(
                 Text(item.subtitle, style = type.small, color = if (faded) colors.textQuaternary else colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
+        item.segments?.let { segments ->
+            Spacer(Modifier.width(8.dp))
+            PickerSegmentsSwitch(segments, metrics.row)
+        }
         if (item.selected) {
             Spacer(Modifier.width(8.dp))
             Icon(CursorIcons.Check, null, tint = colors.accent, modifier = Modifier.size(CursorDimens.menuIcon))
@@ -1234,6 +1258,81 @@ private fun LabelAndDetail(label: String, detail: String?, style: TextStyle, col
 }
 
 private const val DetailShare = 0.35f
+
+/**
+ * [PickerSegments] drawn as Settings draws its theme switch ([com.cursorforandroid.ui.settings.SegmentedSwitch]),
+ * at a picker row's size: a squared track on the plain fill, and a thumb with the track's corner less the inset
+ * that slides to the picked glyph with the same small bounce. Each segment takes touches over the row's full height,
+ * so the small switch is not a small target.
+ */
+@Composable
+private fun PickerSegmentsSwitch(segments: PickerSegments, rowHeight: Dp) {
+    val colors = CursorTheme.colors
+    val haptics = rememberHaptics()
+    val thumbOffset by animateDpAsState(SegmentWidth * segments.selected, Motion.bouncy(), label = "segment-thumb")
+    val thumb = if (colors.isDark) colors.fillMedium else colors.elevated
+    val thumbBorder = if (colors.isDark) colors.strokeSubtle else colors.stroke
+    Box(contentAlignment = Alignment.Center, modifier = segments.testTag?.let { Modifier.testTag(it) } ?: Modifier) {
+        Box(
+            Modifier
+                .size(width = SegmentWidth * segments.options.size + SegmentInset * 2, height = SegmentTrack)
+                .background(colors.fill, CursorTheme.shapes.base)
+                .padding(SegmentInset),
+        ) {
+            Box(
+                Modifier
+                    .offset { IntOffset(thumbOffset.roundToPx(), 0) }
+                    .size(width = SegmentWidth, height = SegmentTrack - SegmentInset * 2)
+                    .background(thumb, CursorTheme.shapes.sm)
+                    .border(CursorDimens.hairline, thumbBorder, CursorTheme.shapes.sm),
+            )
+        }
+        Row(Modifier.selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
+            segments.options.forEachIndexed { index, option ->
+                val on = index == segments.selected
+                // The end segments also take the track's inset, so each glyph sits over its thumb position.
+                val edge = index == 0 || index == segments.options.lastIndex
+                Box(
+                    Modifier
+                        .size(width = if (edge) SegmentWidth + SegmentInset else SegmentWidth, height = rowHeight)
+                        .selectable(
+                            selected = on,
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            role = Role.RadioButton,
+                        ) {
+                            if (!on) {
+                                haptics.perform(Haptic.Select)
+                                segments.onSelect(index)
+                            }
+                        }
+                        .semantics { contentDescription = option.contentDescription },
+                    contentAlignment = when (index) {
+                        0 -> Alignment.CenterEnd
+                        segments.options.lastIndex -> Alignment.CenterStart
+                        else -> Alignment.Center
+                    },
+                ) {
+                    SegmentGlyphBox(option.icon, on)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SegmentGlyphBox(icon: ImageVector, on: Boolean) {
+    val colors = CursorTheme.colors
+    Box(Modifier.size(width = SegmentWidth, height = SegmentTrack), contentAlignment = Alignment.Center) {
+        val tint = if (on) colors.iconPrimary else colors.iconTertiary
+        Icon(icon, null, tint = tint, modifier = Modifier.size(SegmentGlyph))
+    }
+}
+
+private val SegmentWidth = 30.dp
+private val SegmentTrack = 24.dp
+private val SegmentInset = 2.dp
+private val SegmentGlyph = 13.dp
 
 @Composable
 private fun PickerBadge(text: String) {

@@ -17,6 +17,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.cursorforandroid.data.api.CursorJson
+import com.cursorforandroid.domain.CloudPlatform
 import com.cursorforandroid.domain.MergeMethod
 import com.cursorforandroid.domain.CredentialInfo
 import com.cursorforandroid.domain.CursorUser
@@ -119,6 +120,8 @@ class PreferencesStore(
         val cursorNaming = booleanPreferencesKey("cursor_naming")
         /** The pull request merge method last picked, as the desktop keeps `DIFF_TAB_MERGE_METHOD`. Absent: Squash. */
         val mergeMethod = stringPreferencesKey("merge_method")
+        /** The Cloud row's Linux / Windows toggle in the device picker ([CloudPlatform.wire]). Absent: Linux. */
+        val cloudPlatform = stringPreferencesKey("cloud_platform")
         /** The New Project page's pitch was read and passed ("New Project" tapped); it opens on the form since. */
         val listPrefs = stringPreferencesKey("list_prefs")
         val pinned = stringSetPreferencesKey("pinned_ids")
@@ -575,6 +578,9 @@ class PreferencesStore(
     /** Whether the app's copy names the service Cursor, as before the Grok Build rename (see [com.cursorforandroid.domain.Brand]). Off by default. */
     val cursorNaming: Flow<Boolean> = data.map { it[Keys.cursorNaming] ?: false }.distinctUntilChanged()
 
+    /** The operating system a cloud chat starts on: the last pick on the device picker's toggle, for every composer. */
+    val cloudPlatform: Flow<CloudPlatform> = data.map { CloudPlatform.of(it[Keys.cloudPlatform]) }.distinctUntilChanged()
+
     /** How a GitHub pull request is merged from the PR tab; the last pick, for every chat. */
     val mergeMethod: Flow<MergeMethod> = data.map { MergeMethod.of(it[Keys.mergeMethod]) }.distinctUntilChanged()
 
@@ -701,6 +707,8 @@ class PreferencesStore(
     suspend fun setOledBlack(enabled: Boolean) = edit { it[Keys.oledBlack] = enabled }
 
     suspend fun setCursorNaming(enabled: Boolean) = edit { it[Keys.cursorNaming] = enabled }
+
+    suspend fun setCloudPlatform(platform: CloudPlatform) = edit { it[Keys.cloudPlatform] = platform.wire }
 
     suspend fun setMergeMethod(method: MergeMethod) = edit { it[Keys.mergeMethod] = method.wire }
 

@@ -460,6 +460,14 @@ object CursorApiFactory {
             }
         }
 
+    /** The saved-environments endpoints, on the same client and host as [retrofit]'s (see [EnvironmentsApi]). */
+    fun environments(client: OkHttpClient, baseUrl: String = CursorEndpoints.BASE_URL): EnvironmentsApi = Retrofit.Builder()
+        .baseUrl(baseUrl)
+        .client(client)
+        .addConverterFactory(CursorJson.asConverterFactory("application/json".toMediaType()))
+        .build()
+        .create(EnvironmentsApi::class.java)
+
     fun retrofit(client: OkHttpClient, baseUrl: String = CursorEndpoints.BASE_URL): CursorApi = Retrofit.Builder()
         .baseUrl(baseUrl)
         .client(client)

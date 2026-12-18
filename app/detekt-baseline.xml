@@ -121,7 +121,7 @@
     <ID>CyclomaticComplexMethod:AgentRepository.kt:AgentRepository$private suspend fun fetchMore(backend: CursorBackend, startedIn: Int, cursor: String, legacy: String?)</ID>
     <ID>CyclomaticComplexMethod:AgentRepository.kt:AgentRepository$private suspend fun startOnAccount( api: CursorApi, request: LaunchRequest, progress: UploadProgress, trace: LaunchTrace, onMachine: Boolean, starter: (suspend () -&gt; AgentStartApi)? = start, /** Off for the usage-limit reroute, which is not an Extended-mode feature (see [rerouteUsageLimit]). */ enforceCapabilities: Boolean = true, ): Pair&lt;AgentDto, RunDto?&gt;</ID>
     <ID>CyclomaticComplexMethod:AgentRepository.kt:AgentRepository$private suspend fun verifyRunStatuses(backend: CursorBackend, startedIn: Int, before: Map&lt;String, Agent&gt;, startedAt: Long): Int</ID>
-    <ID>CyclomaticComplexMethod:AgentRepository.kt:AgentRepository$suspend fun launch(request: LaunchRequest, modelDisplayName: String?, saveImages: Boolean = true, progress: UploadProgress = UploadProgress.NONE): Result&lt;Launched&gt;</ID>
+    <ID>CyclomaticComplexMethod:AgentRepository.kt:AgentRepository$suspend fun launch(asked: LaunchRequest, modelDisplayName: String?, saveImages: Boolean = true, progress: UploadProgress = UploadProgress.NONE): Result&lt;Launched&gt;</ID>
     <ID>CyclomaticComplexMethod:AgentRepository.kt:AgentRepository$suspend fun loadMore(): RefreshOutcome</ID>
     <ID>CyclomaticComplexMethod:AgentRepository.kt:AgentRepository$suspend fun materializeRecords(startedIn: Int = token(), budget: Int = MAX_MATERIALIZED_RECORDS): Int</ID>
     <ID>CyclomaticComplexMethod:AgentRepository.kt:AgentRepository$suspend fun materializeRoots(startedIn: Int = token(), budget: Int = MAX_MATERIALIZED_ROOTS): Int</ID>
@@ -272,6 +272,7 @@
     <ID>CyclomaticComplexMethod:KeepLiveFleetBenchmarkTest.kt:KeepLiveFleetBenchmarkTest$private fun scenario(total: Int, seconds: Int): Result</ID>
     <ID>CyclomaticComplexMethod:KeyboardShortcuts.kt:KeyboardShortcuts$private fun down(event: KeyEvent, code: Int): Boolean</ID>
     <ID>CyclomaticComplexMethod:KeyboardStandIn.kt:@Composable internal fun KeyboardStandIn(full: Dp, dark: Boolean, modifier: Modifier = Modifier)</ID>
+    <ID>CyclomaticComplexMethod:LaunchIdempotency.kt:LaunchIdempotency$fun agentId(request: LaunchRequest, nonce: String): String</ID>
     <ID>CyclomaticComplexMethod:ListInvariantsPropertyTest.kt:ListInvariantsPropertyTest$@Test fun `pinned shown, primaries never hidden, evidence children never primary, running as the server has it, nothing project-scoped notified`()</ID>
     <ID>CyclomaticComplexMethod:ListPreferences.kt:SourceFilter.Companion$fun of(source: AgentSource?): SourceFilter</ID>
     <ID>CyclomaticComplexMethod:LiveActivity.kt:DiffStats.Companion$fun fromToolResult(result: JsonElement?): DiffStats?</ID>
@@ -591,7 +592,9 @@
     <ID>FunctionNaming:CursorPicker.kt:@Composable private fun PickerNoteText(text: String, modifier: Modifier, sheet: Boolean)</ID>
     <ID>FunctionNaming:CursorPicker.kt:@Composable private fun PickerSearchField(page: PickerPage, placeholder: String, metrics: PickerMetrics, sheet: Boolean)</ID>
     <ID>FunctionNaming:CursorPicker.kt:@Composable private fun PickerSectionHeader(title: String, modifier: Modifier, sheet: Boolean)</ID>
+    <ID>FunctionNaming:CursorPicker.kt:@Composable private fun PickerSegmentsSwitch(segments: PickerSegments, rowHeight: Dp)</ID>
     <ID>FunctionNaming:CursorPicker.kt:@Composable private fun PickerToggleRow( toggle: PickerToggle, highlighted: Boolean, metrics: PickerMetrics, modifier: Modifier, sheet: Boolean, onHover: () -&gt; Unit, onClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CursorPicker.kt:@Composable private fun SegmentGlyphBox(icon: ImageVector, on: Boolean)</ID>
     <ID>FunctionNaming:CursorPicker.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun SheetPicker(state: PickerState, modifier: Modifier, testTag: String)</ID>
     <ID>FunctionNaming:CursorRoot.kt:@Composable fun CursorRoot( graph: AppGraph, deepLinkAgentId: String?, onDeepLinkConsumed: () -&gt; Unit, newChatRequested: Boolean = false, onNewChatConsumed: () -&gt; Unit = {}, searchRequested: Boolean = false, onSearchConsumed: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:CursorSheet.kt:@Composable fun RefreshableSheetHeader( title: String, loading: Boolean, refreshLabel: String, onRefresh: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
@@ -605,7 +608,7 @@
     <ID>FunctionNaming:DesktopScreen.kt:@Composable private fun DesktopWebView(viewer: DesktopViewer, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:DesktopScreen.kt:@Composable private fun ProgressView(modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:DesktopScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun FailureView(failure: DesktopFailure, onRetry: () -&gt; Unit, onShare: () -&gt; Unit, onClose: () -&gt; Unit, modifier: Modifier = Modifier, title: String? = null)</ID>
-    <ID>FunctionNaming:DeviceSheet.kt:@Composable internal fun DeviceSheet( devices: List&lt;DeviceOption&gt;, selected: DeviceTarget, loading: Boolean, onSelect: (DeviceTarget) -&gt; Unit, onRefresh: () -&gt; Unit, onDismiss: () -&gt; Unit, anchor: PopoverAnchor? = null, presentation: PickerPresentation? = null, )</ID>
+    <ID>FunctionNaming:DeviceSheet.kt:@Composable internal fun DeviceSheet( devices: List&lt;DeviceOption&gt;, selected: DeviceTarget, loading: Boolean, onSelect: (DeviceTarget) -&gt; Unit, onRefresh: () -&gt; Unit, onDismiss: () -&gt; Unit, anchor: PopoverAnchor? = null, presentation: PickerPresentation? = null, platform: CloudPlatform = CloudPlatform.Linux, onPlatform: ((CloudPlatform) -&gt; Unit)? = null, )</ID>
     <ID>FunctionNaming:DockedCard.kt:@Composable fun DockedJumpButton(onClick: () -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true)</ID>
     <ID>FunctionNaming:DraftRowItem.kt:@Composable private fun DraftGlyph(failed: Boolean)</ID>
     <ID>FunctionNaming:DraftRowItem.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun DraftRowItem( row: DraftRow, prefs: ListPreferences, onOpen: (DraftRow) -&gt; Unit, onDelete: (DraftRow) -&gt; Unit, modifier: Modifier = Modifier, nowMillis: Long = AppClock.now(), selected: Boolean = false, )</ID>
@@ -701,7 +704,7 @@
     <ID>FunctionNaming:ModelSheet.kt:@Composable internal fun ModelSheet( models: List&lt;ModelOption&gt;, selectedModel: ModelOption?, selectedVariant: ModelVariant?, loading: Boolean, unavailable: Boolean, /** Fetches the list again, whether or not it is fresh: the picker's Refresh row. */ onRefresh: () -&gt; Unit, onSelect: (ModelOption?, ModelVariant?) -&gt; Unit, onDismiss: () -&gt; Unit, pinnedIds: List&lt;String&gt; = emptyList(), onTogglePin: (String) -&gt; Unit = {}, noModelRow: NoModelRow? = null, anchor: PopoverAnchor? = null, presentation: PickerPresentation? = null, )</ID>
     <ID>FunctionNaming:NewChatHomeContent.kt:@Composable internal fun HomeBlockView(block: HomeBlock, nowMillis: Long, actions: HomeBlockActions)</ID>
     <ID>FunctionNaming:NewChatHomeContent.kt:@Composable internal fun NewChatPageMiniature( home: NewChatHome, list: AgentListUiState, projectsAvailable: Boolean, chips: ComposerChips, withHeader: Boolean, pageSize: DpSize, modifier: Modifier = Modifier, )</ID>
-    <ID>FunctionNaming:NewChatHomeContent.kt:@Composable internal fun NewChatSelectors( repoLabel: String, noRepo: Boolean, branchLabel: String, device: DeviceTarget, onRepo: () -&gt; Unit, onBranch: () -&gt; Unit, onDevice: () -&gt; Unit, anchors: ComposerPickerAnchors? = null, )</ID>
+    <ID>FunctionNaming:NewChatHomeContent.kt:@Composable internal fun NewChatSelectors( repoLabel: String, noRepo: Boolean, branchLabel: String, device: DeviceTarget, onRepo: () -&gt; Unit, onBranch: () -&gt; Unit, onDevice: () -&gt; Unit, anchors: ComposerPickerAnchors? = null, platform: CloudPlatform = CloudPlatform.Linux, )</ID>
     <ID>FunctionNaming:NewChatHomeContent.kt:@Composable internal fun NewChatSelectors(state: NewAgentUiState, onRepo: () -&gt; Unit, onBranch: () -&gt; Unit, onDevice: () -&gt; Unit, anchors: ComposerPickerAnchors? = null)</ID>
     <ID>FunctionNaming:NewChatHomeContent.kt:@Composable internal fun ProjectShortcut(row: AgentRow, modifier: Modifier = Modifier, arranging: Boolean = false, lifted: Boolean = false)</ID>
     <ID>FunctionNaming:NewChatHomeContent.kt:@Composable private fun CentredWhileItFits(top: Dp, bottom: Dp, modifier: Modifier = Modifier, content: @Composable () -&gt; Unit)</ID>
@@ -841,8 +844,8 @@
     <ID>FunctionNaming:ReviewTabs.kt:@Composable internal fun EmptyState(icon: ImageVector, title: String, detail: String?, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable internal fun FilesTabContent(state: PanelState, actions: PanelActions, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable internal fun PatchView(patch: String, modifier: Modifier = Modifier)</ID>
-    <ID>FunctionNaming:ReviewTabs.kt:@Composable internal fun PullRequestTab(state: PanelState, actions: PanelActions, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable internal fun PullRequestPrimaryButton( action: PullRequestAction, host: ScmHost, method: MergeMethod, actions: PanelActions, height: Dp, modifier: Modifier = Modifier, fill: Boolean = false, )</ID>
+    <ID>FunctionNaming:ReviewTabs.kt:@Composable internal fun PullRequestTab(state: PanelState, actions: PanelActions, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun BranchChip(name: String, modifier: Modifier = Modifier)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun ChangesEmpty(state: PanelState, actions: PanelActions)</ID>
     <ID>FunctionNaming:ReviewTabs.kt:@Composable private fun ChecksSummaryBar(view: PullRequestView)</ID>
@@ -2903,7 +2906,6 @@
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$if (!onMachine &amp;&amp; (request.env.type == EnvType.POOL || request.env.type == EnvType.MACHINE)) throw IllegalArgumentException(modeNeedsCloud(accountMode))</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$if (!wrote) throw lastError ?: IllegalStateException(if (archived) "Couldn't archive this chat." else "Couldn't unarchive this chat.")</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$if (current != null &amp;&amp; current.signal == LineageSignal.ACTION &amp;&amp; signal != LineageSignal.ACTION &amp;&amp; AppClock.now() - current.atMillis &lt; ACTION_GRACE_MS) return false</ID>
-    <ID>MaxLineLength:AgentRepository.kt:AgentRepository$if (found != null) return found to found.latestRunId?.let { runId -&gt; runCatching { api.getRun(found.id, runId) }.getOrNull() }</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$if (held != null &amp;&amp; held.runId != runId &amp;&amp; held.startedAtMillis != null &amp;&amp; startedAt != null &amp;&amp; startedAt &lt; held.startedAtMillis) return</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$if (holdNew &amp;&amp; s.agents.isNotEmpty()) holdNewRows(s, page.items.filter { parseIsoMillis(it.updatedAt) &gt; ceiling }, startedIn)</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$if (id in held || id in pendingLaunches || placements.containsKey(id) || pendingRecords.containsKey(id) || rootRecords.containsKey(id)) return@forEach</ID>
@@ -2935,7 +2937,6 @@
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$publish(null, startedIn) { s -&gt; if (s.isRefreshing &amp;&amp; !synchronized(this) { inFlight?.job?.let { it !== job &amp;&amp; it.isActive } == true }) s.copy(isRefreshing = false) else s }</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$request.env.type == EnvType.MACHINE &amp;&amp; request.env.apiName != null &amp;&amp; request.repoUrl != null &amp;&amp; request.files.isEmpty()</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$return</ID>
-    <ID>MaxLineLength:AgentRepository.kt:AgentRepository$return existing to existing.latestRunId?.let { runId -&gt; runCatching { api.getRun(existing.id, runId) }.getOrNull() }</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$return if (changed || held != awaitingPlacement) copy(agents = if (changed) next else agents, awaitingPlacement = held) else this</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$return if (theirs.exceptionOrNull() !is CancellationException) theirs.getOrThrow() else api.getRun(agentId, wireRunId)</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$return pending.track("running rows by id (${missing.size})") { byId(missing, startedIn) { id -&gt; loadDetail(id) } }</ID>
@@ -2958,7 +2959,6 @@
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$val keepWindow = !verdict.trusted || (depth == RefreshDepth.Quick &amp;&amp; synchronized(publishLock) { pagesLoaded } &gt; pagesRead)</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$val landed = synchronized(publishLock) { generation.get() == startedIn &amp;&amp; !_state.value.isLoadingMore &amp;&amp; _state.value.loadMoreError == null }</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$val legacy = async { pending.track("status scan (v0 pages)") { stats.timed("status scan (v0 pages)", calls = { r: LegacyRead -&gt; r.pagesRead }, note = { r -&gt; "${r.running.size} running" + if (r.complete) ", end reached" else "" }) { fetchLegacy(api, windowPages = pages, scanPages = scanPages) } } }</ID>
-    <ID>MaxLineLength:AgentRepository.kt:AgentRepository$val legacyPage = async { legacy?.let { runCatching { api.listAgentsV0(limit = PAGE_SIZE, cursor = it) }.getOrNull() } }</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$val list = if (exists) st.agents.map { if (it.id == agent.id) agent else it } else listOf(agent) + st.agents</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$val machine = if (onMachine) MachineStart(name = requireNotNull(request.env.apiName), worker = request.worker, ownerUserId = signedInUserId()) else null</ID>
     <ID>MaxLineLength:AgentRepository.kt:AgentRepository$val page = pending.track("list page ${pagesRead + 1}") { api.listAgents(limit = PAGE_SIZE, cursor = cursor, includeArchived = true) }</ID>
@@ -3044,6 +3044,7 @@
     <ID>MaxLineLength:AgentRepositoryLaunchTest.kt:AgentRepositoryLaunchTest$agents.launch(request.copy(env = DeviceTarget.pool("gpu"), repoUrl = null, ref = null, agentId = anyRepoPool), "Auto").getOrThrow()</ID>
     <ID>MaxLineLength:AgentRepositoryLaunchTest.kt:AgentRepositoryLaunchTest$api.failNextCreate = FakeCursorApi.httpError(400, "repository_required", "Repository is required. Configure a default at https://cursor.com/settings (agent bc-00000000-0000-0000-0000-000000000001).")</ID>
     <ID>MaxLineLength:AgentRepositoryLaunchTest.kt:AgentRepositoryLaunchTest$api.failNextCreate = FakeCursorApi.httpError(400, "repository_required", "Repository is required. Either provide a repository URL in the repos[0].url field, or configure a default repository at https://cursor.com/settings.")</ID>
+    <ID>MaxLineLength:AgentRepositoryLaunchTest.kt:AgentRepositoryLaunchTest$assertThat(api.createRequests.last().repos?.single()?.url).isEqualTo("https://github.com/acme/cursor-for-android")</ID>
     <ID>MaxLineLength:AgentRepositoryLaunchTest.kt:AgentRepositoryLaunchTest$assertThat(line.outcome).isEqualTo("accepted run=${com.cursorforandroid.domain.ProjectDiagnostics.tail(api.agents.getValue(accepted).latestRunId!!)}")</ID>
     <ID>MaxLineLength:AgentRepositoryLaunchTest.kt:AgentRepositoryLaunchTest$assertThat(refused.exceptionOrNull()!!.userMessage()).isEqualTo("Repository is required. Either provide a repository URL in the repos[0].url field, or configure a default repository at https://cursor.com/settings.")</ID>
     <ID>MaxLineLength:AgentRepositoryLaunchTest.kt:AgentRepositoryLaunchTest$assertThat(refused.exceptionOrNull()!!.userMessage()).isEqualTo("You've used your included usage for this week.")</ID>
@@ -3316,7 +3317,6 @@
     <ID>MaxLineLength:AgentsViewModel.kt:AgentsViewModel$AgentListUiState(projectRows = seedRows.get(), local = LocalAgentState(hiddenProjectIds = seed?.hiddenProjectIds.orEmpty()))</ID>
     <ID>MaxLineLength:AgentsViewModel.kt:AgentsViewModel$fun</ID>
     <ID>MaxLineLength:AgentsViewModel.kt:AgentsViewModel$fun toggleEnvironment(environment: EnvironmentFilter)</ID>
-    <ID>MaxLineLength:AgentsViewModel.kt:AgentsViewModel$if (report(graph.agents.delete(agentId))) { graph.conversations.forget(agentId); graph.presenters.forget(agentId) }</ID>
     <ID>MaxLineLength:AgentsViewModel.kt:AgentsViewModel$private</ID>
     <ID>MaxLineLength:AgentsViewModel.kt:AgentsViewModel$visibleIds.debounce(VISIBLE_DEBOUNCE_MS).map { ids -&gt; visibleUrls(ids) }.distinctUntilChanged()</ID>
     <ID>MaxLineLength:AgentsViewModel.kt:AgentsViewModel.Companion$/** How often what is relative to "now" is redrawn while the data stands still: the sidebar's rows, a Project's ages. */</ID>
@@ -4132,7 +4132,6 @@
     <ID>MaxLineLength:BranchSheet.kt:add(PickerItem("default", "Current branch", icon = CursorIcons.GitBranch, selected = current.isEmpty(), onPick = { onSelect("") }))</ID>
     <ID>MaxLineLength:BranchSheet.kt:add(PickerItem("default", "Default branch", icon = CursorIcons.GitBranch, selected = current.isEmpty(), onPick = { onSelect("") }))</ID>
     <ID>MaxLineLength:BranchSheet.kt:if (currentUnlisted) add(PickerItem("current", current, icon = CursorIcons.GitBranch, selected = true, onPick = { onSelect(current) }))</ID>
-    <ID>MaxLineLength:CallAudio.kt:AndroidCallMicrophone$if (AcousticEchoCanceler.isAvailable()) echo = AcousticEchoCanceler.create(next.audioSessionId)?.apply { enabled = true }</ID>
     <ID>MaxLineLength:CallAudio.kt:AndroidCallMicrophone$val next = AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, CHUNK_BYTES * 4))</ID>
     <ID>MaxLineLength:CallAudio.kt:AndroidCallSpeaker$.</ID>
     <ID>MaxLineLength:CallAudio.kt:AndroidCallSpeaker$if (item == null || item.itemId != chunk.itemId || item.contentIndex != chunk.contentIndex) current = Item(chunk.itemId, chunk.contentIndex, framesWritten)</ID>
@@ -4412,7 +4411,6 @@
     <ID>MaxLineLength:ChatsWidgetContent.kt:row.agent.hasBranch -&gt; Image(ImageProvider(R.drawable.widget_git_branch), "Branch", slot, colorFilter = ColorFilter.tint(palette.iconTertiary))</ID>
     <ID>MaxLineLength:ChatsWidgetContent.kt:row.agent.hasPullRequest -&gt; Image(ImageProvider(R.drawable.widget_git_pull_request), row.pullRequest?.label ?: "Pull request", slot, colorFilter = ColorFilter.tint(palette.pullRequestTint(row.pullRequest)))</ID>
     <ID>MaxLineLength:ChatsWidgetContent.kt:rows.isEmpty() &amp;&amp; !snapshot.hasLoaded &amp;&amp; refreshing -&gt; Notice(context.getString(R.string.widget_loading), palette, body)</ID>
-    <ID>MaxLineLength:ChatsWidgetContent.kt:rows.isEmpty() &amp;&amp; !snapshot.hasLoaded -&gt; Notice(context.getString(R.string.widget_open_app), palette, body)</ID>
     <ID>MaxLineLength:ChatsWidgetContent.kt:settings.mode == WidgetMode.Project &amp;&amp; settings.projectId == null -&gt; Notice(context.getString(R.string.widget_pick_project), palette, body, WidgetIntents.configure(context, appWidgetId).takeIf { appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID })</ID>
     <ID>MaxLineLength:ChatsWidgetContent.kt:val palette = remember(snapshot.theme, snapshot.oledBlack, settings.appearance) { WidgetPalette.forAppearance(settings.appearance, snapshot.theme, snapshot.oledBlack) }</ID>
     <ID>MaxLineLength:ChatsWidgetContent.kt:val rows = remember(snapshot, settings.mode, settings.projectId, nowMillis) { snapshot.rows(settings.mode, nowMillis, settings.projectId) }</ID>
@@ -5699,7 +5697,6 @@
     <ID>MaxLineLength:ConversationScreen.kt:haptics.perform(if (viewModel.steerQueued(item.id, turnUnderWay = isActive)) Haptic.Confirm else Haptic.Reject)</ID>
     <ID>MaxLineLength:ConversationScreen.kt:if (agent?.let(AgentListOrganizer::canPin) != false) CursorMenuItem(if (isPinned) "Unpin" else "Pin", CursorIcons.Pin) { menuOpen = false; viewModel.togglePinned() }</ID>
     <ID>MaxLineLength:ConversationScreen.kt:if (canReadStores &amp;&amp; target != null) openStorePath = path.text else runCatching { uriHandler.openUri(StorePath.webUrl(target?.ownerId ?: agentId)) }</ID>
-    <ID>MaxLineLength:ConversationScreen.kt:if (closed.isEmpty()) presentedTranscript.rows else presentedTranscript.rows.filterNot { row -&gt; row is TranscriptRow.Item &amp;&amp; (row.item as? NoticeCard)?.dismissKey in closed }</ID>
     <ID>MaxLineLength:ConversationScreen.kt:if (conversation.transcriptUnavailable) "The transcript isn't available for this chat." else "Nothing here yet."</ID>
     <ID>MaxLineLength:ConversationScreen.kt:if (isActive) CursorMenuItem("Stop", CursorIcons.Stop) { menuOpen = false; stopConfirmation.ask(RunInterruption.Stop, agentId, viewModel::cancelRun) }</ID>
     <ID>MaxLineLength:ConversationScreen.kt:if (isDemo || extendedMode) CursorMenuItem("Rename", CursorIcons.Pencil) { menuOpen = false; renameOpen = true }</ID>
@@ -5737,7 +5734,6 @@
     <ID>MaxLineLength:ConversationScreen.kt:val readerScroll = rememberReaderScroll(transcriptScroll, pull = catchUpPull, canCatchUp = viewModel::canCatchUp, onCatchUp = viewModel::catchUp)</ID>
     <ID>MaxLineLength:ConversationScreen.kt:val resolver = remember(graph) { FullFileResolver.of(graph.agentFileReads, { graph.extendedMode.capabilities().workspaceFiles &amp;&amp; !graph.session.isDemo }, graph.media) }</ID>
     <ID>MaxLineLength:ConversationScreen.kt:val showTraces = items.isNotEmpty() &amp;&amp; conversation.traceStatus.let { it.pending + it.expired + it.failed &gt; 0 }</ID>
-    <ID>MaxLineLength:ConversationScreen.kt:val showWorking = conversation.showsWorkingRow() &amp;&amp; (conversation.isReconnecting || (rows.lastOrNull() as? TranscriptRow.Stretch)?.live != true)</ID>
     <ID>MaxLineLength:ConversationScreen.kt:val snackbarLift = animateDpAsState(if (jumpShown) DockedRowHeight + DockGap else 0.dp, tween(160), label = "snackbar-lift")</ID>
     <ID>MaxLineLength:ConversationScreen.kt:val trayModifier = Modifier.widthIn(max = CursorDimens.composerMaxWidth).then(headerClearance.composerColumn).padding(bottom = DockGap)</ID>
     <ID>MaxLineLength:ConversationScreen.kt:val under = rows.indexOfLast { it.key == spot.under }.takeIf { !shown &amp;&amp; spot.shown &amp;&amp; spot.under != null &amp;&amp; it &gt;= 0 }</ID>
@@ -5814,7 +5810,6 @@
     <ID>MaxLineLength:ConversationViewModel.kt:ConversationViewModel$if (!allowed &amp;&amp; graph.followUps.state(agentId).value.draft.mode?.needsAccountService == true) graph.followUps.setDraftMode(agentId, null)</ID>
     <ID>MaxLineLength:ConversationViewModel.kt:ConversationViewModel$if (!presenter.isWarm || state.items.isEmpty()) return PresentedTranscript(state, TranscriptPresenter.Presented.EMPTY)</ID>
     <ID>MaxLineLength:ConversationViewModel.kt:ConversationViewModel$if (SlashCommands.has(text, SlashCommands.MULTITASK) &amp;&amp; mode != null &amp;&amp; mode != AgentMode.AGENT) setPickedMode(AgentMode.AGENT)</ID>
-    <ID>MaxLineLength:ConversationViewModel.kt:ConversationViewModel$if (text.isEmpty() || graph.session.isDemo || !capabilities.value.accountQueue) return VoiceChat.TaskSent.Refused</ID>
     <ID>MaxLineLength:ConversationViewModel.kt:ConversationViewModel$is TranscriptRow.Message -&gt; if (!row.call.isRunning) (row.call.payload as? ToolPayload.CoordinatorMessage)?.message?.let(MarkdownCache::prime)</ID>
     <ID>MaxLineLength:ConversationViewModel.kt:ConversationViewModel$private</ID>
     <ID>MaxLineLength:ConversationViewModel.kt:ConversationViewModel$private fun catchingUp(): Boolean</ID>
@@ -6263,7 +6258,6 @@
     <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$.</ID>
     <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$assertThat(encode(request.copy(ref = ""))).contains(""""repos":[{"url":"https://github.com/your-org/your-repo"}]""")</ID>
     <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$private fun encode(request: LaunchRequest): String</ID>
-    <ID>MaxLineLength:CreateAgentEncodingTest.kt:CreateAgentEncodingTest$val machine = encode(request.copy(env = DeviceTarget.machine("dana#/home/dev/app"), repoUrl = null, ref = null))</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:*</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:/** The on-demand sentence the create endpoint uses for the billing mismatch above, as opposed to a limit that was actually spent. */</ID>
     <ID>MaxLineLength:CursorApiFactory.kt:AuthInterceptor$if (original.header("Authorization") == null &amp;&amp; !key.isNullOrBlank()) header("Authorization", "Bearer $key")</ID>
@@ -6312,6 +6306,8 @@
     <ID>MaxLineLength:CursorIcons.kt:CursorIcons$/** Grid units between [ChevronDown]'s ink and either side of its box: the tips at 6 and 18, less half the stroke. */</ID>
     <ID>MaxLineLength:CursorIcons.kt:CursorIcons$ImageVector.Builder(name = name, defaultWidth = 16.dp, defaultHeight = 16.dp, viewportWidth = 16f, viewportHeight = 16f).apply(block).build()</ID>
     <ID>MaxLineLength:CursorIcons.kt:CursorIcons$ImageVector.Builder(name = name, defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f).apply(block).build()</ID>
+    <ID>MaxLineLength:CursorIcons.kt:CursorIcons$fill("""M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z""")</ID>
+    <ID>MaxLineLength:CursorIcons.kt:CursorIcons$fill("""M15.125 14.614c0 .178-.076.348-.209.466s-.31.175-.487.155l-6.304-.728V8.738h7zm-8.25-.252-5.446-.627c-.316-.037-.554-.304-.554-.621V8.738h6zm0-6.874h-6V3.113c0-.317.238-.584.554-.62l5.446-.63zM14.429.992c.177-.02.354.036.487.155.133.118.209.288.209.466v5.875h-7v-5.77z""")</ID>
     <ID>MaxLineLength:CursorIcons.kt:CursorIcons$fill("M12.558 2.558c.244-.244.64-.244.884 0s.244.64 0 .884L8.884 8l4.558 4.558c.244.244.244.64 0 .883-.244.244-.64.244-.884 0L8 8.884 3.443 13.44c-.244.244-.64.244-.885 0-.244-.244-.244-.64 0-.883l4.558-4.559-4.558-4.557c-.244-.244-.244-.64 0-.883.244-.244.64-.244.885 0l4.556 4.556z")</ID>
     <ID>MaxLineLength:CursorIcons.kt:CursorIcons$fill("M13 4.5A1.5 1.5 0 0 1 14.5 3h2A1.5 1.5 0 0 1 18 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 13 19.5z")</ID>
     <ID>MaxLineLength:CursorIcons.kt:CursorIcons$fill("M13 5.375c.345 0 .625.28.625.625v1.5c0 .739-.145 1.47-.428 2.152-.282.683-.697 1.303-1.22 1.826-.522.522-1.142.937-1.825 1.22-.489.202-1.003.331-1.527.39V15c0 .345-.28.625-.625.625s-.625-.28-.625-.625v-1.912c-.524-.059-1.038-.188-1.527-.39-.683-.283-1.303-.698-1.826-1.22-.522-.523-.937-1.143-1.22-1.826C2.52 8.97 2.376 8.24 2.376 7.5V6c0-.345.28-.625.625-.625s.625.28.625.625v1.5c0 .574.113 1.143.333 1.674s.542 1.014.948 1.42c.407.406.89.728 1.42.948s1.1.333 1.674.333 1.143-.113 1.674-.333 1.014-.542 1.42-.948.728-.89.948-1.42.333-1.1.333-1.674V6c0-.345.28-.625.625-.625m-5-5C9.45.375 10.625 1.55 10.625 3v4.5c0 1.45-1.175 2.625-2.625 2.625S5.375 8.95 5.375 7.5V3C5.375 1.55 6.55.375 8 .375m0 1.25c-.76 0-1.375.616-1.375 1.375v4.5c0 .76.616 1.375 1.375 1.375.76 0 1.375-.616 1.375-1.375V3c0-.76-.616-1.375-1.375-1.375")</ID>
@@ -6390,6 +6386,7 @@
     <ID>MaxLineLength:CursorPicker.kt:PickerFooter$return if (start == 0 || entries.subList(start, entries.size).none { it is PickerAction }) entries.size else start</ID>
     <ID>MaxLineLength:CursorPicker.kt:PickerGeometry$fun</ID>
     <ID>MaxLineLength:CursorPicker.kt:PickerGeometry$val pivotY = if (size.height &gt; 0) ((row.top + row.bottom) / 2f - y).coerceIn(0f, size.height.toFloat()) / size.height else 0f</ID>
+    <ID>MaxLineLength:CursorPicker.kt:PickerItem$/** A small switch of the row's own, before its check (Cloud's Linux / Windows): a tap on it keeps the picker open. */</ID>
     <ID>MaxLineLength:CursorPicker.kt:PickerNavigation$/** The next row after [from] whose label starts with [typed], round the ends, for a page with no search; else -1. */</ID>
     <ID>MaxLineLength:CursorPicker.kt:PickerNavigation$val selected = entries.indexOfFirst { (it is PickerItem &amp;&amp; it.selected || it is PickerAction &amp;&amp; it.selected) &amp;&amp; isSelectable(it) }</ID>
     <ID>MaxLineLength:CursorPicker.kt:PickerNavigation$val stops = entries.indices.filter { isSelectable(entries[it]) &amp;&amp; label(entries[it]).startsWith(typed, ignoreCase = true) }</ID>
@@ -6799,7 +6796,6 @@
     <ID>MaxLineLength:DeviceNetwork.kt:DeviceNetwork$val internet = manager.getNetworkCapabilities(active)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true</ID>
     <ID>MaxLineLength:DeviceSheet.kt:add(PickerAction("typed-machine", "Use \u201C$typed\u201D as a machine", onClick = { onSelect(DeviceTarget.machine(typed)) }, dismiss = PickerDismiss.All))</ID>
     <ID>MaxLineLength:DeviceSheet.kt:add(PickerAction("typed-pool", "Use \u201C$typed\u201D as a team pool", onClick = { onSelect(DeviceTarget.pool(typed)) }, dismiss = PickerDismiss.All))</ID>
-    <ID>MaxLineLength:DeviceSheet.kt:add(PickerItem("cloud", cloud.target.label, icon = CursorIcons.Cloud, selected = selected.isCloud, onPick = { onSelect(DeviceTarget.Cloud) }))</ID>
     <ID>MaxLineLength:DeviceSheet.kt:if (currentUnlisted) add(PickerItem("current", selected.label, icon = deviceIcon(selected), selected = true, onPick = { onSelect(selected) }))</ID>
     <ID>MaxLineLength:DeviceSheet.kt:private</ID>
     <ID>MaxLineLength:DeviceSheet.kt:submenu</ID>
@@ -6998,7 +6994,6 @@
     <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$assertThat(EventLine.of(notice("8", "Slack notification", "Bennett: ship it"))).isEqualTo(EventLine(EventLine.Source.Other, "Bennett: ship it", "Slack", null))</ID>
     <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$assertThat(EventLine.of(notice("9", "System notification", "The user paused the goal."))).isEqualTo(EventLine(EventLine.Source.Other, "The user paused the goal.", null, null))</ID>
     <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$assertThat(EventLine.of(notice("9", "System notification", "The user paused the goal.")).text).isEqualTo("The user paused the goal.")</ID>
-    <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$assertThat(group.events[1].notification.body).contains("https://github.com/acme/revenue-pipeline/pull/64")</ID>
     <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$fun</ID>
     <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$listOf(ToolCall("$id-call", ToolNames.USER_MESSAGE_TOOL, ToolKind.Coordinator, ToolCall.STATUS_COMPLETED, "", payload = ToolPayload.CoordinatorMessage(text)))</ID>
     <ID>MaxLineLength:EventGroupsTest.kt:EventGroupsTest$private</ID>
@@ -7841,7 +7836,6 @@
     <ID>MaxLineLength:GitHubReleases.kt:ReleaseCatalog$checksumsUrl = dto.assets.firstOrNull { it.name.equals(CHECKSUMS_ASSET, ignoreCase = true) }?.browserDownloadUrl</ID>
     <ID>MaxLineLength:GitHubReleases.kt:ReleaseCatalog$fun</ID>
     <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(first.releases.map { it.tagName }).containsExactly("v0.3.0-rc.1", "v0.3.0", "screenshots-2026-09", "v0.2.0", "v0.1.1", "v0.1.0").inOrder()</ID>
-    <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(request.path).isEqualTo("/repos/acme/cursor-for-android/releases/tags/${WhatsNewFixtures.TAG}")</ID>
     <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(runCatching { client.listReleases(null) }.exceptionOrNull()).isInstanceOf(UpdateCheckException::class.java)</ID>
     <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(runCatching { client.releaseByTag(WhatsNewFixtures.TAG) }.exceptionOrNull()!!.message).contains("couldn't read")</ID>
     <ID>MaxLineLength:GitHubReleasesClientTest.kt:GitHubReleasesClientTest$assertThat(runCatching { client.releaseByTag(WhatsNewFixtures.TAG) }.exceptionOrNull()!!.message).contains("error (500)")</ID>
@@ -8809,7 +8803,6 @@
     <ID>MaxLineLength:LiveRunHub.kt:LiveRunHub$val result = RunStreamEvent.Result(entry.runId, RunStatus.UNKNOWN, text = null, durationMs = null, git = null, fromRecord = true)</ID>
     <ID>MaxLineLength:LiveRunHub.kt:LiveRunHub$val result = RunStreamEvent.Result(entry.runId, said, text = null, durationMs = null, git = null, fromRecord = true)</ID>
     <ID>MaxLineLength:LiveRunHub.kt:LiveRunHub$val resumeFrom = entry.position?.takeIf { !replay &amp;&amp; !entry.live.finished &amp;&amp; entry.live.timed &amp;&amp; entry.live.applied &gt; 0 }</ID>
-    <ID>MaxLineLength:LiveRunHub.kt:LiveRunHub$val run = runCatching { agents.runById(entry.agentId, wire, backend.api) }.getOrNull() ?: return Record.Unreadable</ID>
     <ID>MaxLineLength:LiveRunHub.kt:LiveRunHub$val said = entry.live.status.takeIf { it.isTerminal } ?: entry.fallback?.status?.takeIf { it.isTerminal } ?: return false</ID>
     <ID>MaxLineLength:LiveRunHub.kt:LiveRunHub$val waiting = synchronized(entries) { entries.values.filter { it.agentId == agentId &amp;&amp; it.job?.isActive == true } }</ID>
     <ID>MaxLineLength:LiveRunHub.kt:LiveRunHub.Companion$/** Parked turns kept on disk, the last parked first; past these a reopen replays, as it did before there was parking. */</ID>
@@ -9243,9 +9236,9 @@
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$"The source control provider for repository acme/checkout-bot is not connected to Grok Build. Connect it and try again.\n"</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$// Robolectric's preferences and files outlive a test: nothing of the one before is this one's last launch or draft.</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$assertThat(sent()).isEqualTo(json("""{"prompt":{"text":"Sketch a CLI"},"agentId":"$id","env":{"type":"machine","name":"scratch-box"}}"""))</ID>
+    <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/acme/checkout-bot"}]"""))</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/acme/payments-service"}]"""))</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/acme/web"}]"""))</ID>
-    <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$assertThat(sent()["repos"]).isEqualTo(CursorJson.parseToJsonElement("""[{"url":"https://github.com/acme/checkout-bot"}]"""))</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$graph = AppGraph(ApplicationProvider.getApplicationContext&lt;Context&gt;(), real = CursorBackend(api, FakeRunStreamer(), isDemo = false))</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$graph.prefs.setComposerDefaults(repoUrl = "https://github.com/acme/web", ref = "", modelId = null, params = emptyMap(), env = DeviceTarget.machine("studio"))</ID>
     <ID>MaxLineLength:MachineLaunchWireTest.kt:MachineLaunchWireTest$json("""{"prompt":{"text":"Add a health check"},"agentId":"$id","repos":[{"url":"https://github.com/acme/web","startingRef":"main"}]}""")</ID>
@@ -9267,7 +9260,6 @@
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$assertThat(refused.path).isEqualTo("/aiserver.v1.BackgroundComposerService/StartBackgroundComposerFromSnapshot")</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$fun</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$private</ID>
-    <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$private val dana = MachineWorker(MachineFixtures.BENNETT_WORKER, "dana", "acme/checkout-bot", MachineFixtures.OWNER)</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$runBlocking { api.start(StartRequest(agentId = "bc-m2", text = "go", repoUrl = "https://github.com/acme/payments-service", machine = MachineStart("studio", MachineWorker(MachineFixtures.STUDIO_WORKER, "studio", "acme/payments-service", 42)))) }</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$startAnswer = { MockResponse().setResponseCode(refusal["status"]!!.jsonPrimitive.content.toInt()).setHeader("Content-Type", "application/json").setBody(refusal["body"].toString()) }</ID>
     <ID>MaxLineLength:MachineStartApiTest.kt:MachineStartApiTest$val record = api.start(StartRequest(agentId = "bc-m1", text = "Dig deep", repoUrl = repoUrl, ref = ref, machine = machine))</ID>
@@ -9280,17 +9272,14 @@
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$path.endsWith("/StartBackgroundComposerFromSnapshot") -&gt; start(CursorJson.parseToJsonElement(request.body.readUtf8()).jsonObject)</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$private fun json(status: Int, body: String)</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$private fun refusal(shape: JsonObject)</ID>
-    <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$private val workerNames = mapOf("dana" to MachineFixtures.BENNETT_WORKER, "studio" to MachineFixtures.STUDIO_WORKER)</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$val labels = (body["labels"] as? JsonArray).orEmpty().associate { (it.jsonObject["key"] as JsonPrimitive).content to (it.jsonObject["value"] as JsonPrimitive).content }</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineAccountServer$val repoUrl = CursorJson.parseToJsonElement(request.body.readUtf8()).jsonObject["repoUrl"]!!.jsonPrimitive.content</ID>
-    <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$*</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$.</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(CursorJson.parseToJsonElement(fleet.creates.single()).jsonObject["env"].toString()).isEqualTo("""{"type":"machine","name":"dana"}""")</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(CursorJson.parseToJsonElement(fleet.creates.single()).jsonObject["repos"].toString()).isEqualTo("""[{"url":"https://github.com/acme/web"}]""")</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(draft.error).isEqualTo(MachineFixtures.noAccess["body"]!!.jsonObject["message"]!!.jsonPrimitive.content)</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(draft.errorAsked).isEqualTo("POST /aiserver.v1.BackgroundComposerService/StartBackgroundComposerFromSnapshot → HTTP 400 invalid_argument")</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(listed.branches.map { it.name }).containsExactly("main", "feature/accuracy", "fix/slippage").inOrder()</ID>
-    <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$assertThat(start["snapshotNameOrId"]?.jsonPrimitive?.content).isEqualTo("origin.cursor.com/acme/checkout-bot")</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$fun</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$private fun refusedDraft()</ID>
     <ID>MaxLineLength:MachineStartWireTest.kt:MachineStartWireTest$runBlocking { withTimeout(10_000) { vm.state.first { it.models.isNotEmpty() &amp;&amp; !it.isLoadingRepos &amp;&amp; !it.isLoadingDevices &amp;&amp; it.repositories.isNotEmpty() } } }</ID>
@@ -9634,7 +9623,6 @@
     <ID>MaxLineLength:MediaLoader.kt:RemoteUrls$private val GITHUB_BLOB = Regex("""^https?://(?:www\.)?github\.com/([^/]+)/([^/]+)/blob/(.+)$""", RegexOption.IGNORE_CASE)</ID>
     <ID>MaxLineLength:MediaLoader.kt:TransferProgress$/** Hears a transfer's bytes as they arrive: [read] so far of [total], which is -1 when the source does not say. Called on a worker thread. */</ID>
     <ID>MaxLineLength:MediaLoaderCopiesTest.kt:MediaLoaderCopiesTest$/** The copies the loader makes for other apps and the viewer are held to a budget, and a day's leftovers go at start. */</ID>
-    <ID>MaxLineLength:MediaLoaderDecodeTest.kt:MediaLoaderDecodeTest$.</ID>
     <ID>MaxLineLength:MediaLoaderDecodeTest.kt:MediaLoaderDecodeTest$0x47</ID>
     <ID>MaxLineLength:MediaLoaderDecodeTest.kt:MediaLoaderDecodeTest$assertThat(RemoteUrls.fetchable("https://github.com/acme/cursor-for-android/blob/main/screenshots/45_panel_workspace_files.png"))</ID>
     <ID>MaxLineLength:MediaLoaderDecodeTest.kt:MediaLoaderDecodeTest$assertThat(decode(loader(), MediaRef.Remote(server.url("/shot.png").toString())).getOrThrow().width).isEqualTo(40)</ID>
@@ -10229,7 +10217,7 @@
     <ID>MaxLineLength:NewChatHomeContent.kt:CursorButton(action, onClick = onAction, icon = if (note == ProjectsNote.NoProjects) CursorIcons.Plus else null)</ID>
     <ID>MaxLineLength:NewChatHomeContent.kt:CursorCard</ID>
     <ID>MaxLineLength:NewChatHomeContent.kt:NewChatSelectors(chips.repoLabel, chips.noRepo, chips.ref.ifBlank { NewAgentUiState.DEFAULT_BRANCH }, chips.device, onRepo = {}, onBranch = {}, onDevice = {})</ID>
-    <ID>MaxLineLength:NewChatHomeContent.kt:NewChatSelectors(state.repoLabel, state.noRepo, state.branchLabel, state.selectedDevice, onRepo, onBranch, onDevice, anchors)</ID>
+    <ID>MaxLineLength:NewChatHomeContent.kt:NewChatSelectors(state.repoLabel, state.noRepo, state.branchLabel, state.selectedDevice, onRepo, onBranch, onDevice, anchors, state.cloudPlatform)</ID>
     <ID>MaxLineLength:NewChatHomeContent.kt:Row</ID>
     <ID>MaxLineLength:NewChatHomeContent.kt:SelectorChip(repoLabel, onClick = onRepo, icon = if (noRepo) CursorIcons.Cloud else CursorIcons.Repo, modifier = Modifier.weight(1f, fill = false), anchor = anchors?.repository)</ID>
     <ID>MaxLineLength:NewChatHomeContent.kt:Text(agent.name, style = type.rowMedium, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
@@ -10253,7 +10241,6 @@
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-pipeline", PIPELINE_NAME, 26 * 60, repo = "acme/etl", appearance = ProjectAppearance("logo-python", "yellow"))</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-1", "Release notes generator", 14, repo = "acme/shipyard", pr = 38, parent = worker("bc-shipyard"))</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-2", "Signed APK pipeline", 30, repo = "acme/shipyard", running = true, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-ship-3", "Changelog backfill", 55, repo = "acme/shipyard", pr = 36, parent = worker("bc-shipyard"))</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-shipyard", SHIPYARD_NAME, 12, repo = "acme/shipyard", running = true, appearance = ProjectAppearance("logo-github", "blue"))</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "acme/storefront", parent = worker("bc-design"))</ID>
     <ID>MaxLineLength:NewChatHomeFixtures.kt:NewChatHomeFixtures$branches = if (pr != null) listOf(GitBranch("github.com/$repo", "cursor/${id.removePrefix("bc-")}", "https://github.com/$repo/pull/$pr")) else emptyList()</ID>
@@ -10360,7 +10347,6 @@
     <ID>MaxLineLength:NewChatPageMemory.kt:val block = homeBlocks(NewChatHome.PROJECTS, list, projectsAvailable).firstNotNullOfOrNull { it as? HomeBlock.Projects }</ID>
     <ID>MaxLineLength:NewProjectDialog.kt:.</ID>
     <ID>MaxLineLength:NewProjectDialog.kt:Row</ID>
-    <ID>MaxLineLength:NewProjectDialog.kt:Text("Couldn't load models. Close and try again.", style = type.small, color = colors.red, modifier = Modifier.padding(horizontal = Gutter, vertical = 4.dp))</ID>
     <ID>MaxLineLength:NewProjectDialog.kt:Text(NewProjectCopy.TITLE, style = type.title, color = colors.textPrimary, modifier = Modifier.weight(1f))</ID>
     <ID>MaxLineLength:NewProjectDialog.kt:Trigger(label, placeholder = false, onClick = onOpenModels, modifier = Modifier.testTag("project-model"))</ID>
     <ID>MaxLineLength:NewProjectDialog.kt:Trigger(label, placeholder = repos.isEmpty(), onClick = { pickingRepos = true }, modifier = Modifier.testTag("project-repos"))</ID>
@@ -10891,7 +10877,6 @@
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$ContextPanelState.folderKey(projectStore, "") to RemoteLoad.Loaded(listOf(ContextEntry("docs", isDirectory = true, updatedAtMillis = PanelFixtures.NOW - 3_600_000L), ContextEntry("notes.md", isDirectory = false, sizeBytes = 120, updatedAtMillis = PanelFixtures.NOW - 60_000L)))</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$ContextPanelState.folderKey(projectStore, "docs") to RemoteLoad.Loaded(listOf(ContextEntry("docs/spec.md", isDirectory = false, sizeBytes = 900, updatedAtMillis = PanelFixtures.NOW - 3_600_000L)))</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$ContextPanelState.folderKey(userStore, "") to RemoteLoad.Loaded(listOf(ContextEntry("preferences.md", isDirectory = false, sizeBytes = 80, updatedAtMillis = PanelFixtures.NOW - 86_400_000L)))</ID>
-    <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(PanelLinks.glyphFor("https://github.com/acme/meridian/pull/218")).isEqualTo(LinkGlyph.PullRequest)</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(PanelLinks.glyphFor("https://github.com/acme/meridian/releases/tag/v0.4.0")).isEqualTo(LinkGlyph.GitHub)</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(PanelLinks.resolve("See [the plan](plan.md), [the web](https://cursor.com) and ![a shot](shot.png).", base))</ID>
     <ID>MaxLineLength:PanelTabsTest.kt:PanelTabsTest$assertThat(agentCaption(PanelFixtures.agent)).isEqualTo("Finished · cursor-for-android · cursor/theme-toggle-4f2a")</ID>
@@ -10978,7 +10963,6 @@
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$val draft = OutgoingMessages.Draft(text = message, typed = message, images = emptyList(), files = emptyList(), mode = null, planMode = null, override = null)</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$val opened = graph.remote.openDesktop(current, viewOnly, progress = { trace -&gt; desktop.update { if (it is DesktopState.Opening) it.copy(trace = trace) else it } })</ID>
     <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$val store = context.value.stores.valueOrNull?.all?.firstOrNull { it.storeId == tab.storeId } ?: AgentStoreRef(tab.storeId)</ID>
-    <ID>MaxLineLength:PanelViewModel.kt:PanelViewModel$val url = graph.agents.agent(agentId)?.prUrl ?: return Result.failure(IllegalStateException("This chat has no pull request."))</ID>
     <ID>MaxLineLength:PanelViewModel.kt:RemoteLoad.Unsupported$/** Nothing this app can read from here (Origin without a token, an SCM it has no client for): offer [url] in the browser instead. */</ID>
     <ID>MaxLineLength:PanelViewModel.kt:RepoBrowserState$/** Where the Files › Repository tab stands: the directory on screen. A file opened from it opens as a tab ([PanelTab.File]). */</ID>
     <ID>MaxLineLength:PendingMessageFadeScreenshotTest.kt:PendingMessageFadeScreenshotTest$/** Filed as [confirmed] with the flight in the air, then held exactly [into] its way (see QueueMotionScreenshotTest). */</ID>
@@ -11614,16 +11598,15 @@
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-release", "Latest release process", 3 * 60, repo = "acme/cursor-for-android", pr = 3, source = AgentSource.API)</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-1", "Release notes generator", 14, repo = "acme/shipyard", pr = 38, parent = worker("bc-shipyard"))</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-2", "Signed APK pipeline", 30, repo = "acme/shipyard", running = true, pr = 41, parent = worker("bc-shipyard"))</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-ship-3", "Changelog backfill", 55, repo = "acme/shipyard", pr = 36, parent = worker("bc-shipyard"))</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-shipyard", "Shipyard", 12, repo = "acme/shipyard", running = true, pr = 40, appearance = ProjectAppearance("logo-github", "blue"))</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$agent("bc-tokens", "Colour tokens from Figma", 3 * 60 + 20, repo = "acme/storefront", parent = worker("bc-design"))</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$assertThat(projects.filter { it.isStandIn }.map { it.agent.id }).containsExactly("bc-mobile", "bc-infra", "bc-linear", "bc-notion", "bc-rust").inOrder()</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$assertThat(projects.map { it.agent.name }).containsExactly("Shipyard", "Meridian billing launch", "Design system").inOrder()</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$assertThat(state.sections.filterNot { it.key == AgentListOrganizer.PROJECTS_KEY }.flatMap { it.rows }.map { it.agent.name })</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$branches = if (pr != null) listOf(GitBranch("github.com/$repo", "cursor/${id.removePrefix("bc-")}", "https://github.com/$repo/pull/$pr")) else emptyList()</ID>
-    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Meridian Revenue Strategy").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Latest release process").fetchSemanticsNodes().isEmpty() }</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Loading more\u2026").fetchSemanticsNodes().isNotEmpty() }</ID>
+    <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Meridian Revenue Strategy").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$compose.waitUntil(10_000) { compose.onAllNodesWithText("Rust rewrite spike").fetchSemanticsNodes().isNotEmpty() }</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$show(AgentListUiState(sections = sections, allAgents = agents, prefs = prefs, local = local, hasLoaded = true, nowMillis = NOW, shortenLongGroups = false))</ID>
     <ID>MaxLineLength:ProjectFilterScreenshotTest.kt:ProjectFilterScreenshotTest$val</ID>
@@ -12203,7 +12186,6 @@
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$if (partTimeoutMs &gt; 0) withTimeout(partTimeoutMs + 1_000) { client.newCall(request).await() } else client.newCall(request).await()</ID>
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$suspend</ID>
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$throw PromptUploadException(file.name, "Couldn't upload ${file.name}: ${Brand.name} returned no upload instructions.")</ID>
-    <ID>MaxLineLength:PromptUploader.kt:PromptUploader$throw PromptUploadException(file.name, "Couldn't upload ${file.name}: ${e.message ?: "the connection failed"}", e)</ID>
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$throw PromptUploadException(file.name, "Couldn't upload ${file.name}: the storage answered ${it.code}${code?.let { c -&gt; " ($c)" }.orEmpty()}.")</ID>
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$throw PromptUploadException(file.name, "Couldn't upload ${file.name}: the upload did not complete (${status.name.lowercase().replace('_', ' ')}).")</ID>
     <ID>MaxLineLength:PromptUploader.kt:PromptUploader$val client = if (partTimeoutMs &gt; 0) http.newBuilder().callTimeout(partTimeoutMs, TimeUnit.MILLISECONDS).build() else http</ID>
@@ -12321,8 +12303,6 @@
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$// ---- BackgroundComposerService ------------------------------------------------------------------------------------</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$// ---- SCMService ---------------------------------------------------------------------------------------------------</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$PullRequestAction.MarkReady -&gt; composer("ConvertPullRequestFromDraft", ReadyDto(agentId, prUrl), ReadyDto.serializer(), ActionResponseDto.serializer())</ID>
-    <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$PullRequestAction.Merge -&gt; composer("MergePullRequest", MergeDto(prUrl, useMergeQueue = false), MergeDto.serializer(), ActionResponseDto.serializer())</ID>
-    <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$PullRequestAction.MergeWhenReady -&gt; composer("EnablePullRequestAutoMerge", PrUrlDto(prUrl), PrUrlDto.serializer(), ActionResponseDto.serializer())</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$error = response.error?.takeIf { it.isNotBlank() } ?: if (response.success == false) "${Brand.name} could not open the pull request." else null</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$override suspend</ID>
     <ID>MaxLineLength:PullRequestApi.kt:PullRequestApi$private suspend</ID>
@@ -12862,10 +12842,10 @@
     <ID>MaxLineLength:QuickComposerActivity.kt:QuickComposerActivity$val shortcutBindings by graph.prefs.shortcutBindings.collectAsStateWithLifecycle(initialValue = ShortcutBindings.Defaults)</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:.</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:Box(Modifier.fillMaxWidth().height(96.dp), contentAlignment = Alignment.Center) { SpinnerRing(size = 16.dp, strokeWidth = 1.5.dp) }</ID>
-    <ID>MaxLineLength:QuickComposerScreen.kt:DeviceSheet(devices = state.devices, selected = state.selectedDevice, loading = state.isLoadingDevices, onSelect = viewModel::selectDevice, onRefresh = viewModel::refreshDevices, onDismiss = { deviceSheet = false }, anchor = pickerAnchors.device)</ID>
+    <ID>MaxLineLength:QuickComposerScreen.kt:DeviceSheet(devices = state.devices, selected = state.selectedDevice, loading = state.isLoadingDevices, onSelect = viewModel::selectDevice, onRefresh = viewModel::refreshDevices, onDismiss = { deviceSheet = false }, anchor = pickerAnchors.device, platform = state.cloudPlatform, onPlatform = viewModel::selectCloudPlatform)</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:Icon(CursorIcons.Cube, Brand.name, tint = colors.iconPrimary, modifier = Modifier.padding(start = 2.dp).size(CursorDimens.logo))</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:Row</ID>
-    <ID>MaxLineLength:QuickComposerScreen.kt:SelectorChip(state.deviceLabel, onClick = onDevice, icon = deviceIcon(state.selectedDevice), anchor = anchors?.device)</ID>
+    <ID>MaxLineLength:QuickComposerScreen.kt:SelectorChip(state.deviceLabel, onClick = onDevice, icon = deviceIcon(state.selectedDevice, state.cloudPlatform), anchor = anchors?.device)</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:SelectorChip(state.repoLabel, onClick = onRepo, icon = if (state.noRepo) CursorIcons.Cloud else CursorIcons.Repo, modifier = Modifier.weight(1f, fill = false), anchor = anchors?.repository)</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:SelectorChip(summary, onClick = onExpandContext, icon = if (state.noRepo) CursorIcons.Cloud else CursorIcons.Repo, modifier = Modifier.weight(1f, fill = false).testTag(QuickComposerTags.CONTEXT))</ID>
     <ID>MaxLineLength:QuickComposerScreen.kt:Text("Sign in to ${Brand.name} to start a chat.", style = CursorTheme.typography.base, color = CursorTheme.colors.textSecondary, modifier = Modifier.padding(start = 2.dp, top = 4.dp, bottom = 14.dp))</ID>
@@ -13404,8 +13384,6 @@
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("https://origin.cursor.com/acme/checkout-bot.git")).isEqualTo("https://origin.cursor.com/acme/checkout-bot")</ID>
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("https://user:secret@github.com/acme/app.git")).isEqualTo("https://github.com/acme/app")</ID>
     <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.canonical("ssh://git@github.com:22/acme/app.git")).isEqualTo("https://github.com/acme/app")</ID>
-    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.label("https://origin.cursor.com/acme/checkout-bot.git")).isEqualTo("acme/checkout-bot")</ID>
-    <ID>MaxLineLength:RepoRemoteTest.kt:RepoRemoteTest$assertThat(RepoRemote.label("https://origin.cursor.com/git/acme/checkout-bot")).isEqualTo("acme/checkout-bot")</ID>
     <ID>MaxLineLength:RepositoryBranchesApi.kt:AccountBranch$/** One of a repository's branches as the account lists it (`GetRepositoryBranchesResponse.Branch {name, is_default}`). */</ID>
     <ID>MaxLineLength:RepositoryBranchesApi.kt:ConnectRepositoryBranchesApi$class</ID>
     <ID>MaxLineLength:RepositoryBranchesApi.kt:ConnectRepositoryBranchesApi$return response.branches.mapNotNull { branch -&gt; branch.name.trim().takeIf { it.isNotEmpty() }?.let { AccountBranch(it, branch.isDefault) } }.distinctBy { it.name }</ID>
@@ -13497,7 +13475,6 @@
     <ID>MaxLineLength:ReviewTabs.kt:Box</ID>
     <ID>MaxLineLength:ReviewTabs.kt:Column</ID>
     <ID>MaxLineLength:ReviewTabs.kt:CursorButton("Open on ${details.host.label}", { actions.openUrl(details.url) }, icon = CursorIcons.ExternalLink, height = 36.dp, modifier = Modifier.weight(1f))</ID>
-    <ID>MaxLineLength:ReviewTabs.kt:CursorButton(action.label, { actions.pullRequestAction(action) }, primary = true, icon = CursorIcons.GitPullRequest, height = 36.dp, modifier = Modifier.weight(1f).testTag("pull-request-action"))</ID>
     <ID>MaxLineLength:ReviewTabs.kt:FadingLazyColumn</ID>
     <ID>MaxLineLength:ReviewTabs.kt:FlatIconButton(CursorIcons.ExternalLink, "Open in browser", onClick = { actions.openUrl(details.url) }, size = 36.dp, iconSize = 15.dp, tint = colors.iconSecondary)</ID>
     <ID>MaxLineLength:ReviewTabs.kt:FlatIconButton(CursorIcons.Refresh, "Refresh", onClick = onRefresh, size = 30.dp, iconSize = 14.dp, tint = colors.iconTertiary)</ID>
@@ -13531,7 +13508,6 @@
     <ID>MaxLineLength:ReviewTabs.kt:if (view.threads.isNotEmpty()) item(key = "threads-caption") { PanelCaption("Review threads · ${view.threads.size}") }</ID>
     <ID>MaxLineLength:ReviewTabs.kt:if (where.isNotEmpty()) Text(where, style = type.code, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:ReviewTabs.kt:items(view.checks, key = { "check:${it.name}:${it.source}" }) { check -&gt; CheckRow(check, onOpen = check.detailsUrl?.let { url -&gt; { actions.openUrl(url) } }) }</ID>
-    <ID>MaxLineLength:ReviewTabs.kt:line.startsWith("+++") || line.startsWith("---") || line.startsWith("diff ") || line.startsWith("index ") -&gt; null</ID>
     <ID>MaxLineLength:ReviewTabs.kt:listOf(summary.passed to colors.green, summary.pending to colors.orange, summary.failed to colors.red)</ID>
     <ID>MaxLineLength:ReviewTabs.kt:onOpen = if (diff != null || change.contentAfter != null) ({ actions.openChange(change) }) else null</ID>
     <ID>MaxLineLength:ReviewTabs.kt:onOpen = state.branchDiffFiles.takeIf { fileTag == "branch-diff-file" }?.firstOrNull { it.path == file.path }?.let { branch -&gt; { actions.openBranchDiffFile(branch) } }</ID>
@@ -13984,7 +13960,6 @@
     <ID>MaxLineLength:SectionViews.kt:CursorButton("Refresh", { actions.loadArtifacts(force = true) }, icon = CursorIcons.Refresh, height = 28.dp)</ID>
     <ID>MaxLineLength:SectionViews.kt:CursorButton("Refresh", { actions.loadDiff(force = true) }, icon = CursorIcons.Refresh, height = 28.dp)</ID>
     <ID>MaxLineLength:SectionViews.kt:CursorButton("Refresh", { actions.loadPullRequest(force = true) }, icon = CursorIcons.Refresh, height = 30.dp)</ID>
-    <ID>MaxLineLength:SectionViews.kt:CursorButton(action.label, { actions.pullRequestAction(action) }, primary = true, icon = CursorIcons.GitPullRequest, height = 30.dp, modifier = Modifier.testTag("pull-request-action"))</ID>
     <ID>MaxLineLength:SectionViews.kt:CursorButton(if (busy) "$label…" else label, onClick, icon = icon, enabled = enabled &amp;&amp; !busy, height = 28.dp, modifier = Modifier.testTag("control-$label"))</ID>
     <ID>MaxLineLength:SectionViews.kt:DiffBlock(ToolPayload.FileDiff(file.path, file.patch.orEmpty(), file.additions, file.deletions), Modifier.padding(horizontal = PanelGutter, vertical = 4.dp), showHeader = false)</ID>
     <ID>MaxLineLength:SectionViews.kt:EnvType.MACHINE -&gt; listOfNotNull("Remote Control", agent.envName?.substringBefore('#')?.trim()?.takeIf { it.isNotEmpty() }).joinToString(" · ")</ID>
@@ -14018,7 +13993,6 @@
     <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Failed -&gt; FailedRow(pr.message, onRetry = if (pr.retryable) ({ actions.loadPullRequest(force = true) }) else null, secondaryLabel = "Open in browser", onSecondary = { actions.openUrl(url) })</ID>
     <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Failed -&gt; FailedRow(pr.message, onRetry = if (pr.retryable) ({ actions.loadPullRequest(force = true) }) else null, secondaryLabel = "Open in browser", onSecondary = { state.prUrl?.let(actions::openUrl) })</ID>
     <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Loaded -&gt; PanelRow("Pull request opened", icon = CursorIcons.Check, iconTint = CursorTheme.colors.green, subtitle = creation.value.ifBlank { "${Brand.name} is opening it; the chat row follows." }, onClick = creation.value.takeIf { it.isNotBlank() }?.let { url -&gt; { actions.openUrl(url) } })</ID>
-    <ID>MaxLineLength:SectionViews.kt:is RemoteLoad.Loaded -&gt; PullRequestBody(pr.value, actions, canAct = state.capabilities.scmPullRequests &amp;&amp; !state.isDemo)</ID>
     <ID>MaxLineLength:SectionViews.kt:is TranscriptContent.MediaItem.Image -&gt; item.image.src?.let { src -&gt; if (seen.add(src)) tiles += MediaTile.Image(src, item.image.description ?: item.image.path?.let(ToolNames::basename) ?: "Generated image", "Generated") }</ID>
     <ID>MaxLineLength:SectionViews.kt:is TranscriptContent.MediaItem.Recording -&gt; if (seen.add(item.recording.path)) tiles += MediaTile.Video(item.recording.path, ToolNames.basename(item.recording.path), "Recording")</ID>
     <ID>MaxLineLength:SectionViews.kt:listing.value.entries.forEach { entry -&gt; RepoEntryRow(entry, onClick = { if (entry.isDirectory) actions.browse(entry.path) else actions.openRepoFile(entry.path) }) }</ID>
@@ -14237,7 +14211,6 @@
     <ID>MaxLineLength:SessionManager.kt:SessionManager$if (loginJob === me) _loginProgress.value = LoginProgress.Failed(t.message ?: "Couldn't sign in with ${Brand.name}.")</ID>
     <ID>MaxLineLength:SessionManager.kt:SessionManager$if (trimmed.isEmpty()) return Result.failure(IllegalArgumentException("Paste your ${Brand.name} API key first."))</ID>
     <ID>MaxLineLength:SessionManager.kt:SessionManager$private suspend</ID>
-    <ID>MaxLineLength:SessionManager.kt:SessionManager$runCatching { realBackend.api.me().toUser().copy(profilePictureUrl = cached?.profilePictureUrl?.takeIf { keepPicture }) }</ID>
     <ID>MaxLineLength:SessionManager.kt:SessionManager.Companion$const val KEY_STORE_RESET_MESSAGE = "This device's secure storage had to be reset, so the saved key was cleared. Sign in again."</ID>
     <ID>MaxLineLength:SessionManager.kt:SessionState.SignedIn$data</ID>
     <ID>MaxLineLength:SessionManagerCursorLoginTest.kt:SessionManagerCursorLoginTest$assertThat((session.state.value as SessionState.SignedIn).credential).isEqualTo(CredentialInfo(SignInMethod.ApiKey, null))</ID>
@@ -14305,9 +14278,7 @@
     <ID>MaxLineLength:SettingsScreen.kt:SettingsDebugSheet(graph = graph, isDemo = isDemo, extendedMode = extendedMode, open = uriHandler::openUri, onDismiss = { debugOpen = false })</ID>
     <ID>MaxLineLength:SettingsScreen.kt:Text(SettingsCopy.DISCLAIMER, style = type.small, color = colors.textQuaternary, modifier = Modifier.padding(top = GroupGap, start = 2.dp))</ID>
     <ID>MaxLineLength:SettingsScreen.kt:UpdateCopy$/** The updater's words that more than one surface shows: the Settings status line and the sidebar's hint row say the same thing. */</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:UpdateCopy$channel == UpdateChannel.Alpha -&gt; "You get pre-release builds as soon as they're published. They may be unfinished or unstable."</ID>
     <ID>MaxLineLength:SettingsScreen.kt:UpdateCopy$installedVersion?.let(AppVersion::parse)?.let { it.isPreRelease &amp;&amp; !it.isDevBuild } == true -&gt; "Return to stable: v${release.versionName}"</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:UpdateCopy$onAlphaBuild -&gt; "Off. This alpha stays installed until the next stable release, since Android can't go back a version."</ID>
     <ID>MaxLineLength:SettingsScreen.kt:context.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:${context.packageName}".toUri()))</ID>
     <ID>MaxLineLength:SettingsScreen.kt:description</ID>
     <ID>MaxLineLength:SettingsScreen.kt:description = (updateStatusLine(state, graph.appVersion) + UpdateCopy.channelSuffix(channel)).removePrefix(" · ").ifEmpty { null }</ID>
@@ -17312,12 +17283,14 @@
     <ID>MaxLineLength:UiDispatcherRearm.kt:UiDispatcherRearm.Companion$private val ensureStarted: Method = reflect("$MANAGER.ensureStarted") { Class.forName(MANAGER).getMethod("ensureStarted") }</ID>
     <ID>MaxLineLength:UiDispatcherRearm.kt:UiDispatcherRearm.Companion$synchronized(snapshotLock) { globalWriteObservers.set(null, (globalWriteObservers.get(null) as List&lt;*&gt;) - dead) }</ID>
     <ID>MaxLineLength:UiDispatcherRearmLooperTest.kt:UiDispatcherRearmLooperTest$// Needs both halves of the dispatcher: the effect is dispatched to it, the recomposition waits for its frame.</ID>
+    <ID>MaxLineLength:UnifiedPickersScreenshotTest.kt:UnifiedPickersScreenshotTest$/** Cloud's Linux / Windows switch turned to Windows: the picker stays open, and the chip behind wears the Windows mark. */</ID>
     <ID>MaxLineLength:UnifiedPickersScreenshotTest.kt:UnifiedPickersScreenshotTest$/** The branch chip reads the demo state's branch, so it is found where it sits: between the repository and device chips. */</ID>
     <ID>MaxLineLength:UnifiedPickersScreenshotTest.kt:UnifiedPickersScreenshotTest$@Test @Config(sdk = [35], qualifiers = PHONE_LIGHT) fun branchPhoneLight()</ID>
     <ID>MaxLineLength:UnifiedPickersScreenshotTest.kt:UnifiedPickersScreenshotTest$@Test @Config(sdk = [35], qualifiers = PHONE_LIGHT) fun chatsPhoneLight()</ID>
     <ID>MaxLineLength:UnifiedPickersScreenshotTest.kt:UnifiedPickersScreenshotTest$@Test @Config(sdk = [35], qualifiers = PHONE_LIGHT) fun chatsStatusPhoneLight()</ID>
     <ID>MaxLineLength:UnifiedPickersScreenshotTest.kt:UnifiedPickersScreenshotTest$@Test @Config(sdk = [35], qualifiers = PHONE_LIGHT) fun devicePhoneLight()</ID>
     <ID>MaxLineLength:UnifiedPickersScreenshotTest.kt:UnifiedPickersScreenshotTest$@Test @Config(sdk = [35], qualifiers = PHONE_LIGHT) fun deviceRemotePhoneLight()</ID>
+    <ID>MaxLineLength:UnifiedPickersScreenshotTest.kt:UnifiedPickersScreenshotTest$@Test @Config(sdk = [35], qualifiers = PHONE_LIGHT) fun deviceWindowsPhoneLight()</ID>
     <ID>MaxLineLength:UnifiedPickersScreenshotTest.kt:UnifiedPickersScreenshotTest$@Test @Config(sdk = [35], qualifiers = PHONE_LIGHT) fun modelOptionsPhoneLight()</ID>
     <ID>MaxLineLength:UnifiedPickersScreenshotTest.kt:UnifiedPickersScreenshotTest$@Test @Config(sdk = [35], qualifiers = PHONE_LIGHT) fun modelPhoneLight()</ID>
     <ID>MaxLineLength:UnifiedPickersScreenshotTest.kt:UnifiedPickersScreenshotTest$@Test @Config(sdk = [35], qualifiers = PHONE_LIGHT) fun repositoryPhoneLight()</ID>
@@ -17612,7 +17585,6 @@
     <ID>MaxLineLength:VoiceCallViews.kt:MuteButton(muted = state.muted, enabled = VoiceChatCopy.canMute(state), onMute = onMute, size = TrayButton)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:SettingsRow(VoiceChatCopy.Language, VoiceCallSettings.languageLabel(settings.language)) { page = SettingsPage.Language }</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:SettingsRow(VoiceChatCopy.Speed, VoiceCallSettings.speedLabel(settings.speed)) { page = SettingsPage.Speed }</ID>
-    <ID>MaxLineLength:VoiceCallViews.kt:SheetHeader(VoiceChatCopy.VoiceCall, trailing = { FlatIconButton(CursorIcons.CallClose, "Close", onClick = dismiss) })</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:Text(VoiceChatCopy.NothingSaid, style = type.base, color = colors.textTertiary, modifier = Modifier.padding(vertical = 12.dp))</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:Text(phase.message, style = type.base, color = colors.textSecondary, maxLines = 3, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:Text(value, style = CursorTheme.typography.base, color = CursorTheme.colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 140.dp))</ID>
@@ -17623,7 +17595,6 @@
     <ID>MaxLineLength:VoiceCallViews.kt:VoiceChatCopy$return if (h &gt; 0) String.format(Locale.US, "%d:%02d:%02d", h, m, s) else String.format(Locale.US, "%d:%02d", m, s)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:VoiceLine(phase = phase, level = state.level, muted = state.muted, modifier = Modifier.fillMaxWidth().testTag(VoiceChatTags.Line))</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:check(openLoginPage(context, url, canvas)) { "No browser is set up to open ${Brand.name}'s sign-in." }</ID>
-    <ID>MaxLineLength:VoiceCallViews.kt:if</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:if (phase != VoiceChatPhase.Connecting) Text(" · $elapsed", style = type.small, color = colors.textQuaternary, maxLines = 1)</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:if (selected) Icon(CursorIcons.Check, "Selected", tint = CursorTheme.colors.iconSecondary, modifier = Modifier.size(CursorDimens.menuIcon))</ID>
     <ID>MaxLineLength:VoiceCallViews.kt:modifier = modifier.then(if (pressed != null) Modifier.semantics { stateDescription = if (pressed) "On" else "Off" } else Modifier)</ID>
@@ -17634,7 +17605,6 @@
     <ID>MaxLineLength:VoiceCalls.kt:VoiceCalls$if (voice != null &amp;&amp; voice != before.voice &amp;&amp; agentId != null) callScope?.launch { runCatching { saveVoice(agentId, voice) } }</ID>
     <ID>MaxLineLength:VoiceCalls.kt:VoiceCalls$private</ID>
     <ID>MaxLineLength:VoiceCalls.kt:VoiceCalls.&lt;no name provided&gt;$if (sent != VoiceChat.TaskSent.Refused) _sentByVoice.update { it + (agentId to (it[agentId].orEmpty() + request.trim())) }</ID>
-    <ID>MaxLineLength:VoiceCallsTest.kt:VoiceCallsTest$dialers.single().push("""{"type":"response.function_call_arguments.done","call_id":"c2","name":"send_task","arguments":"{\"request\":\"Ship it\"}"}""")</ID>
     <ID>MaxLineLength:VoiceCallsTest.kt:VoiceCallsTest$fun</ID>
     <ID>MaxLineLength:VoiceCallsTest.kt:VoiceCallsTest$push("""{"type":"response.function_call_arguments.done","call_id":"c1","name":"send_task","arguments":"{\"request\":\"$request\"}"}""")</ID>
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$!minted.websocketUrl.startsWith(RealtimeVoiceSession.ALLOWED_HOST) -&gt; fail("Realtime voice host is not allowed.")</ID>
@@ -17656,7 +17626,6 @@
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$speaker?.interrupt()?.let { heard -&gt; send(RealtimeWire.truncate(heard.itemId, heard.contentIndex, heard.audioEndMs)) }</ID>
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$val nextSpeaker = try { newSpeaker() } catch (e: Exception) { return fail("The call's audio could not be opened.") }</ID>
     <ID>MaxLineLength:VoiceChat.kt:VoiceChat$val text = said.ifBlank { plan?.lines?.noReplyLine.orEmpty().ifBlank { "The work finished without a written reply. Say that." } }</ID>
-    <ID>MaxLineLength:VoiceChat.kt:VoiceChat.&lt;no name provided&gt;$if (call == generation &amp;&amp; !callerSpeaking) speaker?.play(decode(event.base64), event.itemId, event.contentIndex)</ID>
     <ID>MaxLineLength:VoiceChatTest.kt:VoiceChatTest$account.mintFailure = SessionUnavailableException("Calls use your Grok Build account.", SessionUnavailableException.NO_ACCOUNT_SESSION)</ID>
     <ID>MaxLineLength:VoiceChatTest.kt:VoiceChatTest$assertThat(dialer.frames("conversation.item.create").last()["item"]!!.jsonObject["output"]!!.jsonPrimitive.content).contains("No tool open_the_pod_bay_doors.")</ID>
     <ID>MaxLineLength:VoiceChatTest.kt:VoiceChatTest$assertThat(dialer.frames("conversation.item.create").last()["item"]!!.jsonObject["output"]!!.jsonPrimitive.content).isEqualTo("""{"result":"2 files changed"}""")</ID>
@@ -17776,7 +17745,6 @@
     <ID>MaxLineLength:WhatsNewFlowTest.kt:WhatsNewFlowTest$private fun onScreen(text: String)</ID>
     <ID>MaxLineLength:WhatsNewFlowTest.kt:WhatsNewFlowTest$val notes = WhatsNewFixtures.repository(prefs, folder.newFolder(), versionName = version, notes = if (withNotes) WhatsNewFixtures.notes(version) else null)</ID>
     <ID>MaxLineLength:WhatsNewRepositoryTest.kt:WhatsNewRepositoryTest$// The hour GitHub named is up at the same time as the repository's own interval; a refusal then is still no verdict.</ID>
-    <ID>MaxLineLength:WhatsNewRepositoryTest.kt:WhatsNewRepositoryTest$assertThat(paths()).containsExactly("/repos/acme/cursor-for-android/releases/tags/${WhatsNewFixtures.TAG}")</ID>
     <ID>MaxLineLength:WhatsNewRepositoryTest.kt:WhatsNewRepositoryTest$fun</ID>
     <ID>MaxLineLength:WhatsNewRepositoryTest.kt:WhatsNewRepositoryTest$responses[WhatsNewFixtures.TAG] = { MockResponse().setBody(WhatsNewFixtures.releaseJson(body = WhatsNewFixtures.BODY_WITHOUT_NOTES)) }</ID>
     <ID>MaxLineLength:WhatsNewRepositoryTest.kt:WhatsNewRepositoryTest$responses[WhatsNewFixtures.TAG] = { MockResponse().setResponseCode(403).setHeader("X-RateLimit-Remaining", "0").setBody("""{"message":"API rate limit exceeded"}""") }</ID>
@@ -17800,7 +17768,6 @@
     <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$AgentRow(agent = agent, indicator = indicator, isPinned = pinned, isUnread = indicator == AgentIndicator.Unread, launchedFromThisDevice = false)</ID>
     <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$AgentSection("date:Last 7 Days", "Last 7 Days", listOf(row(agent("deps", "Weekly dependency bump", 3 * 24 * 60, branch = "cursor/deps"))))</ID>
     <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$AgentSection(AgentListOrganizer.PINNED_KEY, "Pinned", listOf(row(agent("strategy", "Meridian Revenue Strategy", 26 * 60, running = true), indicator = AgentIndicator.Running, pinned = true)))</ID>
-    <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$row(agent("codex", "Checkout-Bot Scaling", 34, running = true), indicator = AgentIndicator.Running)</ID>
     <ID>MaxLineLength:WhatsNewScreenshotTest.kt:WhatsNewScreenshotTest.Companion$row(agent("revenue", "Revenue Scaling Pipeline Research", 2 * 60, branch = "cursor/revenue"), indicator = AgentIndicator.Unread)</ID>
     <ID>MaxLineLength:WidgetConfigureActivity.kt:Column</ID>
     <ID>MaxLineLength:WidgetConfigureActivity.kt:WidgetConfigureActivity$if (glanceId != null) return Bound(glanceId, WidgetKinds.forReceiver(info.provider.className) ?: ChatsWidgetKind)</ID>
@@ -17810,7 +17777,6 @@
     <ID>MaxLineLength:WidgetConfigureActivity.kt:fun</ID>
     <ID>MaxLineLength:WidgetConfigureActivity.kt:modifier = Modifier.pressable(onDone, CursorTheme.shapes.base).padding(horizontal = 10.dp, vertical = 8.dp)</ID>
     <ID>MaxLineLength:WidgetData.kt:WidgetData$/** How old the list may be before a widget render revalidates it; the app itself refreshes after 30 s in the foreground. */</ID>
-    <ID>MaxLineLength:WidgetData.kt:WidgetData$WidgetSnapshot(session, list.hasLoaded, list.shownAgents, prefs, local, appearance.first, appearance.second, knownRoots = roots, memberCounts = counts, extendedMode = extended)</ID>
     <ID>MaxLineLength:WidgetData.kt:WidgetData$agent("bc-preview-2", "House environment overhaul", 30, "storefront", branch = "cursor/house-environment-7b3e", pr = "https://github.com/acme/storefront/pull/67")</ID>
     <ID>MaxLineLength:WidgetData.kt:WidgetData$agent("bc-preview-3", "Checkout-Bot Scaling", 34, "checkout-bot", status = RunStatus.RUNNING, lifecycle = AgentLifecycle.ACTIVE, env = EnvType.MACHINE)</ID>
     <ID>MaxLineLength:WidgetData.kt:WidgetData$agent("bc-preview-5", "Revenue Scaling Pipeline Research", 120, "meridian", branch = "cursor/revenue-pipeline-3f2a", pr = "https://github.com/acme/meridian/pull/214")</ID>
@@ -17994,7 +17960,10 @@
     <ID>MaxLineLength:WidgetSync.kt:WidgetSync$private</ID>
     <ID>MaxLineLength:WidgetSync.kt:WidgetSync$private suspend</ID>
     <ID>MaxLineLength:WidgetSync.kt:WidgetSync$runCatching { renderer(app) }.onFailure { Log.w(TAG, "Widget render failed again; the widgets keep their last frame", it) }</ID>
-    <ID>MaxLineLength:WidgetSync.kt:WidgetSync$val themeChanged = rendered?.let { it.theme != current.theme || it.oledBlack != current.oledBlack } ?: true</ID>
+    <ID>MaxLineLength:WindowsEnvironmentsTest.kt:WindowsEnvironmentsTest$assertThat(WindowsEnvironments { api }.nameFor("https://github.com/acme/web")).isEqualTo("acme/web (Windows) (2)")</ID>
+    <ID>MaxLineLength:WindowsEnvironmentsTest.kt:WindowsEnvironmentsTest$environment("multi", "Monorepo", "https://github.com/acme/web", "https://github.com/acme/api", json = WindowsEnvironments.WINDOWS_JSON)</ID>
+    <ID>MaxLineLength:WindowsEnvironmentsTest.kt:WindowsEnvironmentsTest$environment("win", "Web on Windows", "https://github.com/Acme/web.git", json = """{"platform": "windows", "install": "pnpm i"}""")</ID>
+    <ID>MaxLineLength:WindowsEnvironmentsTest.kt:WindowsEnvironmentsTest.FakeEnvironments$val environment = EnvironmentDto(id = "env-${environments.size + 1}", name = body.name, repos = body.repos, environmentJson = body.environmentJson)</ID>
     <ID>MaxLineLength:WireStreams.kt:WireStreams$private val client: OkHttpClient = CursorApiFactory.sseClient(OkHttpClient.Builder().protocols(listOf(Protocol.H2_PRIOR_KNOWLEDGE)).build())</ID>
     <ID>MaxLineLength:WireStreams.kt:WireStreams$private val writer = Executors.newSingleThreadScheduledExecutor { Thread(it, "WireStreams writer").apply { isDaemon = true } }</ID>
     <ID>MaxLineLength:WireStreams.kt:WireStreams$val wire = SseRunStreamer(client, { "key" }, urlFor = { agentId, runId -&gt; server.url("/v1/agents/$agentId/runs/$runId/stream").toString() })</ID>
@@ -18136,6 +18105,7 @@
     <ID>ReturnCount:AgentRepository.kt:AgentRepository$private fun noteRoot(root: KnownRoot): Boolean</ID>
     <ID>ReturnCount:AgentRepository.kt:AgentRepository$private fun overruled(snap: ComposerSnapshot): Boolean</ID>
     <ID>ReturnCount:AgentRepository.kt:AgentRepository$private fun place(id: String, parent: AgentParent, signal: LineageSignal): Boolean</ID>
+    <ID>ReturnCount:AgentRepository.kt:AgentRepository$private suspend fun onPlatform(request: LaunchRequest): Result&lt;LaunchRequest&gt;</ID>
     <ID>ReturnCount:AgentRepository.kt:AgentRepository$private suspend fun recoverLostReply(api: CursorApi, id: String): Pair&lt;AgentDto, RunDto?&gt;?</ID>
     <ID>ReturnCount:AgentRepository.kt:AgentRepository$private suspend fun verifyRunStatuses(backend: CursorBackend, startedIn: Int, before: Map&lt;String, Agent&gt;, startedAt: Long): Int</ID>
     <ID>ReturnCount:AgentRepository.kt:AgentRepository$suspend fun agentRecord(id: String, api: CursorApi = session.current.api): AgentDto</ID>
@@ -18640,6 +18610,8 @@
     <ID>ReturnCount:WidgetPlacement.kt:WidgetPlacement$fun sizes(options: Bundle): List&lt;DpSize&gt;</ID>
     <ID>ReturnCount:WidgetPreviewParityTest.kt:WidgetPreviewParityTest$private fun AppWidgetHostView.rows(): List&lt;View&gt;</ID>
     <ID>ReturnCount:WidgetPreviews.kt:WidgetPreviews$suspend fun publishIfNeeded(context: Context, graph: AppGraph, stamp: String = stamp(context)): Boolean</ID>
+    <ID>ReturnCount:WindowsEnvironments.kt:WindowsEnvironments$private suspend fun existing(api: EnvironmentsApi, key: String): String?</ID>
+    <ID>ReturnCount:WindowsEnvironments.kt:WindowsEnvironments$private suspend fun resolve(repoUrl: String?, key: String): String</ID>
     <ID>ReturnCount:WorkspaceRepository.kt:WorkspaceRepository$suspend fun diff(agentId: String, force: Boolean = false): VmRead&lt;AgentDiff&gt;</ID>
     <ID>ReturnCount:WorkspaceRepository.kt:WorkspaceRepository$suspend fun file(agentId: String, path: String, force: Boolean = false, absolute: Boolean = false): VmRead&lt;RepoFile&gt;</ID>
     <ID>ReturnCount:WorkspaceRepository.kt:WorkspaceRepository$suspend fun tree(agentId: String, force: Boolean = false): VmRead&lt;WorkspaceTree&gt;</ID>
@@ -18657,7 +18629,7 @@
     <ID>SwallowedException:VoiceInput.kt:VoiceInput$e: Exception</ID>
     <ID>ThrowsCount:AgentRepository.kt:AgentRepository$private suspend fun rerouteUsageLimit(api: CursorApi, request: LaunchRequest, trace: LaunchTrace, original: Throwable): Pair&lt;AgentDto, RunDto?&gt;</ID>
     <ID>ThrowsCount:AgentRepository.kt:AgentRepository$private suspend fun startOnAccount( api: CursorApi, request: LaunchRequest, progress: UploadProgress, trace: LaunchTrace, onMachine: Boolean, starter: (suspend () -&gt; AgentStartApi)? = start, /** Off for the usage-limit reroute, which is not an Extended-mode feature (see [rerouteUsageLimit]). */ enforceCapabilities: Boolean = true, ): Pair&lt;AgentDto, RunDto?&gt;</ID>
-    <ID>ThrowsCount:AgentRepository.kt:AgentRepository$suspend fun launch(request: LaunchRequest, modelDisplayName: String?, saveImages: Boolean = true, progress: UploadProgress = UploadProgress.NONE): Result&lt;Launched&gt;</ID>
+    <ID>ThrowsCount:AgentRepository.kt:AgentRepository$suspend fun launch(asked: LaunchRequest, modelDisplayName: String?, saveImages: Boolean = true, progress: UploadProgress = UploadProgress.NONE): Result&lt;Launched&gt;</ID>
     <ID>ThrowsCount:ConversationRepository.kt:ConversationRepository$private suspend fun readRecordGrowth(e: Entry, strict: Boolean = false, refreshRuns: Boolean = true): Boolean?</ID>
     <ID>ThrowsCount:ConversationRepository.kt:ConversationRepository$suspend fun reconcileRunning(agentId: String, refused: String? = null, waited: Boolean = false): Boolean</ID>
     <ID>ThrowsCount:CursorLogin.kt:CursorLogin$suspend fun awaitTokens( handshake: LoginHandshake, maxAttempts: Int = POLL_MAX_ATTEMPTS, baseDelayMs: Long = POLL_BASE_DELAY_MS, maxDelayMs: Long = POLL_MAX_DELAY_MS, ): SessionTokens</ID>
@@ -18739,6 +18711,7 @@
     <ID>TooGenericExceptionCaught:VoiceRecorder.kt:MediaRecorderCapture$e: Exception</ID>
     <ID>TooGenericExceptionCaught:WidgetPreviews.kt:WidgetPreviews$t: Throwable</ID>
     <ID>TooGenericExceptionCaught:WidgetRefreshWork.kt:WidgetRefreshWorker$t: Throwable</ID>
+    <ID>TooGenericExceptionCaught:WindowsEnvironments.kt:WindowsEnvironments$t: Throwable</ID>
     <ID>TooGenericExceptionCaught:WorkspaceRepository.kt:WorkspaceRepository$t: Throwable</ID>
     <ID>TooManyFunctions:AgentListOrganizer.kt:AgentListOrganizer</ID>
     <ID>TooManyFunctions:AgentRepository.kt:AgentRepository</ID>
