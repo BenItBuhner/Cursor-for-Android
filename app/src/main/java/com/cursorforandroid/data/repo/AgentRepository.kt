@@ -448,10 +448,11 @@ class AgentRepository(
      */
     private val includedUsageStart: (suspend () -> AgentStartApi?)? = null,
     /**
-     * The name of the Windows environment a chat on the given repository (null: none) starts in, found or made (see
-     * [com.cursorforandroid.data.api.WindowsEnvironments]). Null where there is none to ask: a Windows launch then fails.
+     * The name of the Windows or macOS environment a chat on the given repository (null: none) starts in, found or
+     * made (see [com.cursorforandroid.data.api.PlatformEnvironments]). Null where there is none to ask: such a launch
+     * then fails.
      */
-    private val windowsEnvironment: (suspend (String?) -> String)? = null,
+    private val platformEnvironment: (suspend (CloudPlatform, String?) -> String)? = null,
 ) {
     private val restoreMutex = Mutex()
 
@@ -2381,14 +2382,15 @@ class AgentRepository(
     }
 
     /**
-     * [request] on the operating system it asked for. Windows on the ordinary cloud is a named Windows environment of
-     * the repository, as Grok Build has no other way to choose it: the request then names that environment and, as a
+     * [request] on the operating system it asked for. Windows or macOS on the ordinary cloud is a named environment of
+     * the repository on that platform, as Grok Build has no other way to choose it: the request then names that environment and, as a
      * named environment carries its repositories, no longer sends `repos` (see [toCreateAgentDto]).
      */
     private suspend fun onPlatform(request: LaunchRequest): Result<LaunchRequest> {
-        if (request.platform != CloudPlatform.Windows || !request.env.isCloud) return Result.success(request)
-        val resolve = windowsEnvironment ?: return Result.failure(IllegalStateException(WINDOWS_UNAVAILABLE))
-        return runCatching { request.copy(env = DeviceTarget(EnvType.CLOUD, resolve(request.repoUrl))) }
+        val platform = request.platform
+        if (platform == CloudPlatform.Linux || !request.env.isCloud) return Result.success(request)
+        val resolve = platformEnvironment ?: return Result.failure(IllegalStateException(platformUnavailable(platform)))
+        return runCatching { request.copy(env = DeviceTarget(EnvType.CLOUD, resolve(platform, request.repoUrl))) }
     }
 
     /** [agentId] was started from this phone other than by [launch] (a side chat, a Project): it may read as unread here. */
@@ -3382,8 +3384,8 @@ class AgentRepository(
         private const val AGENT_ID_CONFLICT = "agent_id_conflict"
         /** What `POST /v1/agents` returns when it will not start the chat, included usage notwithstanding. */
         private const val USAGE_LIMIT_EXCEEDED = "usage_limit_exceeded"
-        const val WINDOWS_UNAVAILABLE =
-            "Windows cloud machines can't be reached from here; switch the Cloud toggle back to Linux."
+        fun platformUnavailable(platform: CloudPlatform): String =
+            "${platform.label} cloud machines can't be reached from here; switch the Cloud toggle back to Linux."
         const val FILES_NEED_EXTENDED = "Attaching files needs Extended mode; turn it on in Settings, or take the files off."
         val FILES_NEED_CLOUD: String get() = "Files can go on a new chat that runs on ${Brand.name}'s cloud only. Start it on Cloud, or attach them in a follow-up once it is running."
 

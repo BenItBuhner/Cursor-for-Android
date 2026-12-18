@@ -33,8 +33,8 @@ import com.cursorforandroid.ui.components.pickerMatches
  * host the agent. A name typed into that search that matches none of the rows is offered as a machine and as a pool,
  * the way the branch picker offers an unseen branch.
  *
- * Cloud carries a small Linux / Windows switch ([platform], [onPlatform]): the operating system a cloud chat runs
- * on, as the desktop marks a Windows environment with the Windows glyph. Picking a side picks Cloud too.
+ * Cloud carries a small Linux / Windows / macOS switch ([platform], [onPlatform]): the operating system a cloud chat runs
+ * on, as the desktop marks a Windows or macOS environment with its glyph. Picking a side picks Cloud too.
  */
 @Composable
 internal fun DeviceSheet(
@@ -146,7 +146,7 @@ private fun remoteEntries(query: String, devices: List<DeviceOption>, selected: 
     }
 }
 
-private val Platforms = listOf(CloudPlatform.Linux, CloudPlatform.Windows)
+private val Platforms = listOf(CloudPlatform.Linux, CloudPlatform.Windows, CloudPlatform.MacOS)
 
 private fun platformSwitch(platform: CloudPlatform, onPlatform: (CloudPlatform) -> Unit) = PickerSegments(
     options = Platforms.map { PickerSegment(platformIcon(it), it.label) },
@@ -158,11 +158,12 @@ private fun platformSwitch(platform: CloudPlatform, onPlatform: (CloudPlatform) 
 internal fun platformIcon(platform: CloudPlatform): ImageVector = when (platform) {
     CloudPlatform.Linux -> CursorIcons.Linux
     CloudPlatform.Windows -> CursorIcons.Windows
+    CloudPlatform.MacOS -> CursorIcons.Apple
 }
 
-/** The device chip's glyph: Cloud wears the Windows mark while cloud chats start on Windows. */
+/** The device chip's glyph: Cloud wears the Windows or Apple mark while cloud chats start on that system. */
 internal fun deviceIcon(target: DeviceTarget, platform: CloudPlatform): ImageVector =
-    if (target.isCloud && platform == CloudPlatform.Windows) CursorIcons.Windows else deviceIcon(target)
+    if (target.isCloud && platform != CloudPlatform.Linux) platformIcon(platform) else deviceIcon(target)
 
 internal fun deviceIcon(target: DeviceTarget): ImageVector = when (target.type) {
     EnvType.MACHINE -> CursorIcons.Desktop

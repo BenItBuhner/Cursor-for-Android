@@ -120,7 +120,7 @@ class PreferencesStore(
         val cursorNaming = booleanPreferencesKey("cursor_naming")
         /** The pull request merge method last picked, as the desktop keeps `DIFF_TAB_MERGE_METHOD`. Absent: Squash. */
         val mergeMethod = stringPreferencesKey("merge_method")
-        /** The Cloud row's Linux / Windows toggle in the device picker ([CloudPlatform.wire]). Absent: Linux. */
+        /** The Cloud row's Linux / Windows / macOS toggle in the device picker ([CloudPlatform.wire]). Absent: Linux. */
         val cloudPlatform = stringPreferencesKey("cloud_platform")
         /** The New Project page's pitch was read and passed ("New Project" tapped); it opens on the form since. */
         val listPrefs = stringPreferencesKey("list_prefs")
