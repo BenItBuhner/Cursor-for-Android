@@ -1,0 +1,51 @@
+# Puts curated release notes on a published release.
+# release.yml writes a release's body as its build table, the install line and GitHub's generated
+# change list. The notes a reader sees in the app's What's new card are the part between the two
+# (see ReleaseNotesFormat). Committing release-notes/<tag>.md to main places that file's text
+# there, replacing any notes already in that spot; the build table and the change list stay.
+# No third-party actions: a checkout, then the GitHub API with gh.
+name: release-notes
+
+on:
+  push:
+    branches: [main]
+    paths: ["release-notes/*.md"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-notes
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # edit release bodies
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Write each release's notes into its body
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for file in release-notes/*.md; do
+            tag="$(basename "$file" .md)"
+            if ! gh api "repos/${GH_REPO}/releases/tags/${tag}" > release.json 2>/dev/null; then
+              echo "${tag}: no published release yet, skipped"
+              continue
+            fi
+            python3 .github/scripts/merge_release_notes.py release.json "$file" edit.json
+            if [ "$(jq -r .same edit.json)" = "true" ]; then
+              echo "${tag}: notes already in place"
+              continue
+            fi
+            jq '{body}' edit.json > patch.json
+            gh api -X PATCH "repos/${GH_REPO}/releases/$(jq -r .id edit.json)" --input patch.json --silent
+            echo "${tag}: notes written"
+          done
