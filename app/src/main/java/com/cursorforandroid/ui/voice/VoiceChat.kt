@@ -64,6 +64,8 @@ sealed interface VoiceChatPhase {
         val opensSettings: Boolean = false,
         /** The account session calls need is not kept: the tap connects the Cursor account in the browser. */
         val connectsAccount: Boolean = false,
+        /** The microphone permission was refused: calling again asks for it first, never dials without it. */
+        val needsMicrophone: Boolean = false,
     ) : VoiceChatPhase
 }
 
@@ -158,6 +160,11 @@ class VoiceChat(
     private var responding = false
     private var sawResponse = false
     private var callerSpoke = false
+    /** The server's id for this call's conversation, which a redial resumes. */
+    private var conversationId: String? = null
+    /** Times this call has dialled again after a drop, and whether the line being opened resumes one. */
+    private var redials = 0
+    private var resuming = false
     private var assistantText = StringBuilder()
     private var lastCallerAt = 0L
     private var landedSeq = 0
@@ -170,6 +177,8 @@ class VoiceChat(
     /** When the newest open job went, and whether its message has been seen in the chat since. */
     private var jobSentAt = 0L
     private var jobSeen = false
+    /** The written lines there were when the open jobs went: an older message with a job's words is not its message. */
+    private var jobBaseline: Set<String> = emptySet()
 
     /** The device took the audio away (a phone call, another app's call): nothing is played or sent till it is back. */
     @Volatile private var onHold = false
@@ -210,8 +219,30 @@ class VoiceChat(
 
     private fun dial() {
         leave()
+        redials = 0
+        conversationId = null
+        resuming = false
         val turns = _state.value.turns
         _state.value = VoiceChatState(muted = muted, turns = turns)
+        mintAndOpen()
+    }
+
+    /**
+     * A connected call's line dropped without a goodbye (a network hand-over, the phone waking from a doze): the call
+     * dials again on a fresh credential and resumes the same conversation, as the desktop's redial does, rather than
+     * ending. Jobs still under way stay open, so their answers land on the new line; the transcript stays; and the
+     * caller is not greeted a second time.
+     */
+    private fun redial() {
+        redials++
+        val jobs = openJobs.toList()
+        leave()
+        openJobs += jobs
+        resuming = true
+        mintAndOpen()
+    }
+
+    private fun mintAndOpen() {
         enter(VoiceChatPhase.Connecting)
         val call = ++generation
         connecting = scope.launch {
@@ -223,7 +254,7 @@ class VoiceChat(
                 when {
                     !minted.websocketUrl.startsWith(RealtimeVoiceSession.ALLOWED_HOST) -> fail("Realtime voice host is not allowed.")
                     minted.clientSecret.isBlank() || minted.model.isBlank() -> fail("${Brand.name} did not hand out a voice line for this chat.")
-                    else -> open(call, minted, mintedPlan)
+                    else -> open(call, minted, mintedPlan, conversationId)
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -241,7 +272,7 @@ class VoiceChat(
         }
     }
 
-    private fun open(call: Int, minted: RealtimeVoiceSession, plan: RealtimeVoicePlan) {
+    private fun open(call: Int, minted: RealtimeVoiceSession, plan: RealtimeVoicePlan, resume: String?) {
         session = minted
         this.plan = plan
         voices = plan.voices
@@ -261,7 +292,7 @@ class VoiceChat(
         microphone = nextMic
         lastCallerAt = clock()
         line = dialer.dial(
-            RealtimeWire.address(minted.websocketUrl, minted.model),
+            RealtimeWire.address(minted.websocketUrl, minted.model, resume),
             minted.clientSecret,
             object : RealtimeLineListener {
                 override fun onOpen() {
@@ -313,10 +344,14 @@ class VoiceChat(
         when (event) {
             RealtimeWire.Event.SessionReady -> if (!lineReady) {
                 lineReady = true
+                // A resumed call already said hello.
+                if (resuming) callerSpoke = true
+                resuming = false
                 armGreeting()
                 refresh()
             }
-            is RealtimeWire.Event.ConversationCreated, RealtimeWire.Event.Other, is RealtimeWire.Event.Audio -> Unit
+            is RealtimeWire.Event.ConversationCreated -> if (event.id != null) conversationId = event.id
+            RealtimeWire.Event.Other, is RealtimeWire.Event.Audio -> Unit
             RealtimeWire.Event.SpeechStarted -> {
                 callerSpeaking = true
                 callerSpoke = true
@@ -392,10 +427,13 @@ class VoiceChat(
             request.isEmpty() -> return answer(call.callId, error(plan.lines.sendTaskMissingRequestError.ifBlank { "send_task needs a request." }), respond = true)
             request.length > RealtimeWire.LANDED_CHAR_LIMIT -> return answer(call.callId, error(plan.lines.sendTaskRequestTooLongError.ifBlank { "The request is too long." }), respond = true)
         }
-        if (openJobs.isEmpty()) sawRunningSinceSend = false
-        when (host.sendTask(request)) {
+        if (openJobs.isEmpty()) {
+            sawRunningSinceSend = false
+            jobBaseline = latestLines.mapTo(HashSet()) { it.id }
+        }
+        when (val sent = host.sendTask(request)) {
             TaskSent.UnderWay, TaskSent.Queued -> {
-                val receipt = if (agentRunning) plan.queued else plan.underWay
+                val receipt = if (sent == TaskSent.Queued || agentRunning) plan.queued else plan.underWay
                 openJobs += request
                 jobSentAt = clock()
                 jobSeen = false
@@ -471,7 +509,7 @@ class VoiceChat(
         latestLines = lines
         val job = openJobs.lastOrNull() ?: return
         // The job's own message in the chat is where its answer starts; until it is there, the turn is not its turn.
-        val at = lines.indexOfLast { it.fromUser && it.text.trim() == job }
+        val at = lines.indexOfLast { it.fromUser && it.id !in jobBaseline && it.text.trim() == job }
         if (at < 0) return
         jobSeen = true
         if (running) {
@@ -518,7 +556,7 @@ class VoiceChat(
     /** The shortcut of the moment: after a failure, calls again; while the agent speaks, lets the caller in. */
     fun tap() {
         when (val now = phase) {
-            is VoiceChatPhase.Failed -> if (!now.opensSettings && !now.connectsAccount) start()
+            is VoiceChatPhase.Failed -> if (!now.opensSettings && !now.connectsAccount && !now.needsMicrophone) start()
             is VoiceChatPhase.Speaking -> speaker?.interrupt()?.let { heard -> send(RealtimeWire.truncate(heard.itemId, heard.contentIndex, heard.audioEndMs)) }
             VoiceChatPhase.Muted -> toggleMute()
             else -> Unit
@@ -565,6 +603,7 @@ class VoiceChat(
             VoiceChatPhase.Failed(
                 if (permanently) "Microphone access is off. Tap to open Settings." else "Voice chat needs microphone access.",
                 opensSettings = permanently,
+                needsMicrophone = true,
             ),
         )
     }
@@ -621,16 +660,16 @@ class VoiceChat(
         val wasReady = lineReady
         line = null
         lineReady = false
-        if (code == 1000 && hangingUp != null) return end()
         val said = message?.takeIf { it.isNotBlank() && it != "hang_up" }
-        fail(
-            when {
-                !wasReady && said != null -> "Couldn't connect to Grok Voice: $said"
-                !wasReady -> "Couldn't connect to Grok Voice. Your network may block api.x.ai."
-                said != null -> "The call dropped: $said"
-                else -> "The call dropped."
-            },
-        )
+        when {
+            code == 1000 && hangingUp != null -> end()
+            // A drop mid-call (not the server's own goodbye) is dialled again, a couple of times a call at most.
+            wasReady && code != 1000 && redials < MaxRedials -> redial()
+            !wasReady && said != null -> fail("Couldn't connect to Grok Voice: $said")
+            !wasReady -> fail("Couldn't connect to Grok Voice. Your network may block api.x.ai.")
+            said != null -> fail("The call dropped: $said")
+            else -> fail("The call dropped.")
+        }
     }
 
     private fun fail(message: String) {
@@ -663,6 +702,11 @@ class VoiceChat(
         callerSpoke = false
         openJobs.clear()
         onHold = false
+        // A mute the hold put on is the hold's, not the caller's: the next line, a redial or a retry, starts unmuted.
+        if (mutedForHold && muted) {
+            muted = false
+            _state.update { it.copy(muted = false) }
+        }
         mutedForHold = false
     }
 
@@ -682,6 +726,8 @@ class VoiceChat(
         /** A call nobody speaks into ends itself after about ten minutes, unless the account says otherwise. */
         internal const val IdleEndMillis = 600_000L
         internal const val RecallMessages = 8
+        /** How many drops one call rides out by dialling again before it gives up and says it dropped. */
+        internal const val MaxRedials = 2
         /** How long a job may go unseen in the chat, with the agent free, before the call stops waiting on it. */
         internal const val JobUnseenMillis = 120_000L
         /** How long the call waits on a job's turn at most before it says the work is still going and moves on. */

@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import androidx.glance.ColorFilter
 import androidx.glance.GlanceModifier
@@ -93,7 +94,12 @@ private fun ShortcutButton(target: ShortcutTarget, look: ShortcutLook, modifier:
  */
 @Composable
 private fun ComposeBar(target: ShortcutTarget, look: ShortcutLook, modifier: GlanceModifier) {
-    ComposerSurface(look, modifier.height(48.dp)) {
+    // A dense grid or a large display size can give a row less than the line's 48dp: the line fits the row then,
+    // rather than overflowing it and losing its rounded ends to the cell's clip.
+    // A preview composed with no size of its own (zero or unspecified) keeps the full line.
+    val row = LocalSize.current.height
+    val line = if (row.isSpecified && row >= 36.dp) (row - 4.dp).coerceIn(32.dp, 48.dp) else 48.dp
+    ComposerSurface(look, modifier.height(line)) {
         Row(GlanceModifier.fillMaxSize().padding(horizontal = 12.dp), verticalAlignment = Alignment.Vertical.CenterVertically) {
             PlusDisc(target, look)
             Spacer(GlanceModifier.width(10.dp))

@@ -540,7 +540,7 @@ internal fun VoiceStatus(voice: VoiceInput, onTap: () -> Unit, cancelTouchShift:
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
                             .weight(1f)
-                            .then(if (state.opensSettings) Modifier.clickable(onClick = onTap) else Modifier)
+                            .then(if (state.opensSettings) Modifier.clickable(role = Role.Button, onClick = onTap) else Modifier)
                             .testTag("voice-error"),
                     )
                     VoiceState.Idle -> Spacer(Modifier.weight(1f))

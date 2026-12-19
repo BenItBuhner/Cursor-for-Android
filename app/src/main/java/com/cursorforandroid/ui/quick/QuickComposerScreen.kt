@@ -212,7 +212,7 @@ private fun QuickComposer(
         )
     }
     if (deviceSheet) {
-        DeviceSheet(devices = state.devices, selected = state.selectedDevice, loading = state.isLoadingDevices, onSelect = viewModel::selectDevice, onRefresh = viewModel::refreshDevices, onDismiss = { deviceSheet = false }, anchor = pickerAnchors.device)
+        DeviceSheet(devices = state.devices, selected = state.selectedDevice, loading = state.isLoadingDevices, onSelect = viewModel::selectDevice, onRefresh = viewModel::refreshDevices, onDismiss = { deviceSheet = false }, anchor = pickerAnchors.device, platform = state.cloudPlatform, onPlatform = viewModel::selectCloudPlatform)
     }
     if (modelSheet) {
         ModelSheet(
@@ -271,7 +271,7 @@ fun QuickComposerSheet(
             SelectorRow {
                 SelectorChip(state.repoLabel, onClick = onRepo, icon = if (state.noRepo) CursorIcons.Cloud else CursorIcons.Repo, modifier = Modifier.weight(1f, fill = false), anchor = anchors?.repository)
                 if (!state.noRepo) SelectorChip(state.branchLabel, onClick = onBranch, icon = CursorIcons.GitBranch, anchor = anchors?.branch)
-                SelectorChip(state.deviceLabel, onClick = onDevice, icon = deviceIcon(state.selectedDevice), anchor = anchors?.device)
+                SelectorChip(state.deviceLabel, onClick = onDevice, icon = deviceIcon(state.selectedDevice, state.cloudPlatform), anchor = anchors?.device)
             }
         } else {
             // One chip for the three: what the chat will run against, as the last launch left it, until it is opened.

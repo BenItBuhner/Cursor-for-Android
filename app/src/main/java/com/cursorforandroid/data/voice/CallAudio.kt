@@ -87,6 +87,7 @@ class AndroidCallMicrophone : CallMicrophone {
     private var noise: NoiseSuppressor? = null
 
     @SuppressLint("MissingPermission") // The call asks for RECORD_AUDIO before it starts.
+    @Suppress("TooGenericExceptionCaught") // Whatever stops the recorder, it is undone and passed on as it came.
     override fun start(onChunk: (ByteArray) -> Unit) {
         val rate = RealtimeWire.SAMPLE_RATE
         val min = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
@@ -96,12 +97,21 @@ class AndroidCallMicrophone : CallMicrophone {
             next.release()
             error("The microphone could not be opened.")
         }
-        if (AcousticEchoCanceler.isAvailable()) echo = AcousticEchoCanceler.create(next.audioSessionId)?.apply { enabled = true }
-        if (NoiseSuppressor.isAvailable()) noise = NoiseSuppressor.create(next.audioSessionId)?.apply { enabled = true }
-        next.startRecording()
-        if (next.recordingState != AudioRecord.RECORDSTATE_RECORDING) {
+        try {
+            val session = next.audioSessionId
+            if (AcousticEchoCanceler.isAvailable()) {
+                echo = AcousticEchoCanceler.create(session)?.apply { enabled = true }
+            }
+            if (NoiseSuppressor.isAvailable()) noise = NoiseSuppressor.create(session)?.apply { enabled = true }
+            next.startRecording()
+            val recording = next.recordingState == AudioRecord.RECORDSTATE_RECORDING
+            check(recording) { "The microphone is in use by another app." }
+        } catch (e: Exception) {
+            // A recorder that never started leaves nothing open: the effects on its session go with it.
+            echo?.let { runCatching { it.release() } }; echo = null
+            noise?.let { runCatching { it.release() } }; noise = null
             next.release()
-            error("The microphone is in use by another app.")
+            throw e
         }
         record = next
         running = true
@@ -109,7 +119,12 @@ class AndroidCallMicrophone : CallMicrophone {
             val buffer = ByteArray(CHUNK_BYTES)
             while (running) {
                 val n = next.read(buffer, 0, buffer.size)
-                if (n <= 0) continue
+                if (n <= 0) {
+                    // An error (the device took the microphone back, a dead audio server) returns at once: wait a
+                    // moment rather than spin a core flat out until the call ends.
+                    if (n < 0) runCatching { Thread.sleep(MIC_RETRY_MILLIS) }
+                    continue
+                }
                 lastLevel = pcmLevel(buffer, n)
                 onChunk(buffer.copyOf(n))
             }
@@ -132,6 +147,9 @@ class AndroidCallMicrophone : CallMicrophone {
     companion object {
         /** 40 ms of audio a chunk, near the desktop's capture worklet's frames. */
         const val CHUNK_BYTES = RealtimeWire.SAMPLE_RATE / 25 * 2
+
+        /** How long the reader waits after a failed read before trying again. */
+        private const val MIC_RETRY_MILLIS = 20L
     }
 }
 
@@ -144,6 +162,9 @@ class AndroidCallMicrophone : CallMicrophone {
  * away for a while (a phone call ringing or answered, another app's call) and when it is back. A headset or Bluetooth
  * device that comes or goes mid-call moves the call's audio to it, or back to the loudspeaker.
  */
+// Opening and closing the call's audio are split out so a failed open can undo exactly what it took; whatever stops
+// the track is undone and passed on as it came.
+@Suppress("TooManyFunctions", "TooGenericExceptionCaught")
 class AndroidCallSpeaker(context: Context) : CallSpeaker {
     private val audio = context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val previousMode = audio.mode
@@ -198,23 +219,15 @@ class AndroidCallSpeaker(context: Context) : CallSpeaker {
     }
 
     init {
-        audio.mode = AudioManager.MODE_IN_COMMUNICATION
-        routeToLoudspeaker()
-        runCatching { audio.requestAudioFocus(focusRequest) }
-        runCatching { audio.registerAudioDeviceCallback(devices, main) }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val listener = modeListener as AudioManager.OnModeChangedListener
-            runCatching { audio.addOnModeChangedListener({ it.run() }, listener) }
+        // A track that can't be built leaves no call mode, focus or listener behind: the caller gets an exception and
+        // never an object to release.
+        track = try {
+            takeAudio()
+            buildTrack()
+        } catch (e: Exception) {
+            giveAudioBack()
+            throw e
         }
-        val rate = RealtimeWire.SAMPLE_RATE
-        val min = AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
-        track = AudioTrack.Builder()
-            .setAudioAttributes(attributes)
-            .setAudioFormat(AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
-            .setBufferSizeInBytes(maxOf(min, rate / 5 * 2))
-            .setTransferMode(AudioTrack.MODE_STREAM)
-            .build()
-        track.play()
         writer = Thread({
             while (running) {
                 val chunk = try { queue.take() } catch (e: InterruptedException) { break }
@@ -231,6 +244,49 @@ class AndroidCallSpeaker(context: Context) : CallSpeaker {
                 }
             }
         }, "call-speaker").apply { isDaemon = true; start() }
+    }
+
+    /** The call mode, the route, focus, and the device and mode listeners, as a call takes them. */
+    private fun takeAudio() {
+        audio.mode = AudioManager.MODE_IN_COMMUNICATION
+        routeToLoudspeaker()
+        runCatching { audio.requestAudioFocus(focusRequest) }
+        runCatching { audio.registerAudioDeviceCallback(devices, main) }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val listener = modeListener as AudioManager.OnModeChangedListener
+            runCatching { audio.addOnModeChangedListener({ it.run() }, listener) }
+        }
+    }
+
+    private fun buildTrack(): AudioTrack {
+        val rate = RealtimeWire.SAMPLE_RATE
+        val min = AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
+        val built = AudioTrack.Builder()
+            .setAudioAttributes(attributes)
+            .setAudioFormat(AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+            .setBufferSizeInBytes(maxOf(min, rate / 5 * 2))
+            .setTransferMode(AudioTrack.MODE_STREAM)
+            .build()
+        try {
+            built.play()
+        } catch (e: Exception) {
+            built.release()
+            throw e
+        }
+        return built
+    }
+
+    /** Undoes [takeAudio]: the listeners, focus, route and mode go back as they were before the call. */
+    private fun giveAudioBack() {
+        holdListener = null
+        runCatching { audio.unregisterAudioDeviceCallback(devices) }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            runCatching { audio.removeOnModeChangedListener(modeListener as AudioManager.OnModeChangedListener) }
+        }
+        runCatching { audio.abandonAudioFocusRequest(focusRequest) }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) runCatching { audio.clearCommunicationDevice() }
+        else legacySpeakerphone(on = false)
+        audio.mode = previousMode
     }
 
     override fun onHold(listener: (held: Boolean) -> Unit) {
@@ -309,19 +365,11 @@ class AndroidCallSpeaker(context: Context) : CallSpeaker {
 
     override fun release() {
         running = false
-        holdListener = null
-        runCatching { audio.unregisterAudioDeviceCallback(devices) }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            runCatching { audio.removeOnModeChangedListener(modeListener as AudioManager.OnModeChangedListener) }
-        }
-        runCatching { audio.abandonAudioFocusRequest(focusRequest) }
         writer.interrupt()
         queue.clear()
         runCatching { track.stop() }
         track.release()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) runCatching { audio.clearCommunicationDevice() }
-        else legacySpeakerphone(on = false)
-        audio.mode = previousMode
+        giveAudioBack()
     }
 
     private companion object {

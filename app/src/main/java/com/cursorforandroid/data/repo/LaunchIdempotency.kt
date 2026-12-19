@@ -1,5 +1,6 @@
 package com.cursorforandroid.data.repo
 
+import com.cursorforandroid.domain.CloudPlatform
 import java.nio.ByteBuffer
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
@@ -73,6 +74,8 @@ object LaunchIdempotency {
         }
         // Last, and only when set, so a draft in Agent or Plan mode hashes exactly as it did before Ask and Debug.
         request.accountMode?.let { field(it.name) }
+        // Likewise only off Linux: the same draft sent to Windows is another chat.
+        if (request.platform != CloudPlatform.Linux) field("platform=" + request.platform.wire)
         return "bc-" + UUID.nameUUIDFromBytes(digest.digest())
     }
 

@@ -95,8 +95,9 @@ class VoiceChatResilienceTest {
     }
 
     @Test
-    fun `a dropped line says so, lets go of the audio, keeps the transcript, and a tap calls again`() = scope.runTest {
+    fun `a dropped line dials again and resumes the conversation, without greeting again`() = scope.runTest {
         val chat = connected()
+        dialer.push("""{"type":"conversation.created","conversation":{"id":"conv-7"}}""")
         dialer.push(
             """{"type":"conversation.item.input_audio_transcription.completed",""" +
                 """"item_id":"i1","transcript":"Run the tests"}""",
@@ -106,14 +107,53 @@ class VoiceChatResilienceTest {
         dialer.listener.onClosed(1006, null)
         runCurrent()
 
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Connecting)
+        assertThat(account.mints).hasSize(2)
+        assertThat(mics.first().stopped).isEqualTo(1)
+        assertThat(speakers.first().released).isEqualTo(1)
+        assertThat(dialers).hasSize(2)
+        assertThat(dialer.dialled.single().first).contains("conversation_id=conv-7")
+        assertThat(chat.state.value.turns).containsExactly(VoiceTurn(fromUser = true, text = "Run the tests"))
+
+        dialer.open()
+        runCurrent()
+        dialer.ready()
+        runCurrent()
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Listening())
+        advanceTimeBy(VoiceChat.GreetingGraceMillis + 100)
+        runCurrent()
+        assertThat(dialer.frames("response.create")).isEmpty()
+        chat.end()
+    }
+
+    @Test
+    fun `a line that keeps dropping says so, keeps the transcript, and a tap calls again`() = scope.runTest {
+        val chat = connected()
+        dialer.push(
+            """{"type":"conversation.item.input_audio_transcription.completed",""" +
+                """"item_id":"i1","transcript":"Run the tests"}""",
+        )
+        runCurrent()
+
+        repeat(VoiceChat.MaxRedials) {
+            dialer.listener.onClosed(1006, null)
+            runCurrent()
+            dialer.open()
+            runCurrent()
+            dialer.ready()
+            runCurrent()
+        }
+        dialer.listener.onClosed(1006, null)
+        runCurrent()
+
         assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Failed("The call dropped."))
-        assertThat(mics.single().stopped).isEqualTo(1)
-        assertThat(speakers.single().released).isEqualTo(1)
+        assertThat(mics.last().stopped).isEqualTo(1)
+        assertThat(speakers.last().released).isEqualTo(1)
         assertThat(chat.state.value.turns).containsExactly(VoiceTurn(fromUser = true, text = "Run the tests"))
 
         chat.tap()
         runCurrent()
-        assertThat(account.mints).hasSize(2)
+        assertThat(account.mints).hasSize(VoiceChat.MaxRedials + 2)
         assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Connecting)
         assertThat(chat.state.value.turns).containsExactly(VoiceTurn(fromUser = true, text = "Run the tests"))
         chat.end()
@@ -122,14 +162,27 @@ class VoiceChatResilienceTest {
     @Test
     fun `a drop's reason is said, and a late word from the dropped line changes nothing`() = scope.runTest {
         val chat = connected()
+        val couldNotConnect = VoiceChatPhase.Failed("Couldn't connect to Grok Voice: server_error")
+        // A redial that never comes up is a failed connection, not another redial.
+        dialer.listener.onClosed(1011, "server_error")
+        runCurrent()
         val dropped = dialer
         dropped.listener.onClosed(1011, "server_error")
         runCurrent()
-        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Failed("The call dropped: server_error"))
+        assertThat(chat.state.value.phase).isEqualTo(couldNotConnect)
 
         dropped.push("""{"type":"input_audio_buffer.speech_started"}""")
         runCurrent()
-        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Failed("The call dropped: server_error"))
+        assertThat(chat.state.value.phase).isEqualTo(couldNotConnect)
+    }
+
+    @Test
+    fun `the server closing the line itself ends in a dropped call, not a redial`() = scope.runTest {
+        val chat = connected()
+        dialer.listener.onClosed(1000, "session_expired")
+        runCurrent()
+        assertThat(chat.state.value.phase).isEqualTo(VoiceChatPhase.Failed("The call dropped: session_expired"))
+        assertThat(account.mints).hasSize(1)
     }
 
     @Test
@@ -211,6 +264,20 @@ class VoiceChatResilienceTest {
         speaker.hold(false)
         runCurrent()
         assertThat(chat.state.value.muted).isTrue()
+        chat.end()
+    }
+
+    @Test
+    fun `a call left while a phone call held it starts again unmuted`() = scope.runTest {
+        val chat = connected()
+        speaker.hold(true)
+        runCurrent()
+        assertThat(chat.state.value.muted).isTrue()
+        chat.end()
+        runCurrent()
+        chat.start()
+        runCurrent()
+        assertThat(chat.state.value.muted).isFalse()
         chat.end()
     }
 }

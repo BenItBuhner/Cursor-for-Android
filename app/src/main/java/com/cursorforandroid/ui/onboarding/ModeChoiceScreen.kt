@@ -59,7 +59,7 @@ object ModeChoiceCopy {
 
     const val EXTENDED_TITLE = "Extended mode"
     val EXTENDED_BODY: String get() =
-        "Adds Projects, steering, the queue, workspace files and remote desktop through undocumented endpoints. " +
+        "Adds Projects, steering and more through private endpoints. " +
             "Against ${Brand.name}'s Terms of Service; accounts can be restricted."
 
     const val CONTINUE = "Continue"

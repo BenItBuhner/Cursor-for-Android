@@ -88,6 +88,14 @@ class CreateAgentEncodingTest {
     }
 
     @Test
+    fun `a named cloud environment picked with a repository still sends no repos`() {
+        // A Windows chat names its repository's Windows environment, which carries the repository itself.
+        val named = encode(request.copy(env = DeviceTarget.of(EnvType.CLOUD, "acme/web (Windows)")))
+        assertThat(named).contains(""""env":{"type":"cloud","name":"acme/web (Windows)"}""")
+        assertThat(named).doesNotContain("\"repos\"")
+    }
+
+    @Test
     fun `plan mode and an unset model or id are encoded as the reference shows`() {
         val bare = encode(request.copy(modelId = null, modelParams = emptyList(), agentId = null, planMode = true))
         assertThat(bare).isEqualTo(

@@ -6,16 +6,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.cursorforandroid.domain.CloudPlatform
 import com.cursorforandroid.domain.DeviceOption
 import com.cursorforandroid.domain.DeviceSection
 import com.cursorforandroid.domain.DeviceTarget
@@ -60,10 +63,12 @@ class DeviceSheetTest {
 
     private var picked: DeviceTarget? = null
     private var dismissed = false
+    private var platform: CloudPlatform? = null
 
     private fun show(selected: DeviceTarget = DeviceTarget.Cloud, rows: List<DeviceOption> = devices) {
         compose.setContent {
             var current by remember { mutableStateOf(selected) }
+            var os by remember { mutableStateOf(CloudPlatform.Linux) }
             CursorTheme(mode = ThemeMode.Dark) {
                 DeviceSheet(
                     devices = rows,
@@ -75,6 +80,11 @@ class DeviceSheetTest {
                     },
                     onRefresh = {},
                     onDismiss = { dismissed = true },
+                    platform = os,
+                    onPlatform = {
+                        platform = it
+                        os = it
+                    },
                 )
             }
         }
@@ -99,6 +109,22 @@ class DeviceSheetTest {
         compose.onNodeWithText("dana", substring = true).assertExists()
         compose.onNodeWithText("Team pools").assertExists()
         compose.onNodeWithText("gpu", substring = true).assertExists()
+    }
+
+    @Test
+    fun `cloud's switch picks Windows or macOS and keeps the picker open`() {
+        show(selected = dana.target)
+        compose.onNodeWithContentDescription("Linux").assertIsSelected()
+        compose.onNodeWithContentDescription("Windows").assertIsNotSelected().performClick()
+        assertThat(platform).isEqualTo(CloudPlatform.Windows)
+        compose.onNodeWithContentDescription("Windows").assertIsSelected()
+        compose.onNodeWithContentDescription("Linux").assertIsNotSelected()
+        compose.onNodeWithContentDescription("macOS").assertIsNotSelected().performClick()
+        assertThat(platform).isEqualTo(CloudPlatform.MacOS)
+        compose.onNodeWithContentDescription("macOS").assertIsSelected()
+        compose.onNodeWithContentDescription("Windows").assertIsNotSelected()
+        compose.waitForIdle()
+        assertThat(dismissed).isFalse()
     }
 
     @Test

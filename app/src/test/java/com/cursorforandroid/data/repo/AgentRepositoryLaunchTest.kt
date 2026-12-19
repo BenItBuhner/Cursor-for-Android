@@ -9,6 +9,7 @@ import com.cursorforandroid.data.api.ComposerSnapshot
 import com.cursorforandroid.data.api.ConnectRpcException
 import com.cursorforandroid.data.api.CursorApiException
 import com.cursorforandroid.data.api.ON_DEMAND_BILLING_MISMATCH
+import com.cursorforandroid.data.api.PlatformEnvironments
 import com.cursorforandroid.data.api.PresignedPromptUpload
 import com.cursorforandroid.data.api.PromptUploadApi
 import com.cursorforandroid.data.api.PromptUploadCompletion
@@ -24,6 +25,7 @@ import com.cursorforandroid.data.local.SecureKeyStore
 import com.cursorforandroid.data.api.dto.AgentEnvDto
 import com.cursorforandroid.domain.AgentMode
 import com.cursorforandroid.domain.Capabilities
+import com.cursorforandroid.domain.CloudPlatform
 import com.cursorforandroid.domain.DeviceTarget
 import com.cursorforandroid.domain.EnvType
 import com.cursorforandroid.domain.PromptFile
@@ -73,6 +75,7 @@ class AgentRepositoryLaunchTest {
 
     private lateinit var prefs: PreferencesStore
     private lateinit var agents: AgentRepository
+    private lateinit var session: SessionManager
 
     private val request = LaunchRequest(
         prompt = "merge and chat states often fail to sync between these two for some reason",
@@ -88,7 +91,7 @@ class AgentRepositoryLaunchTest {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         prefs = PreferencesStore(context)
         val backend = CursorBackend(api, FakeRunStreamer(), isDemo = true)
-        val session = SessionManager(SecureKeyStore(context), prefs, backend, backend)
+        session = SessionManager(SecureKeyStore(context), prefs, backend, backend)
         session.enterDemo()
         // The reads a lost reply is followed by are spaced seconds apart in the app; here they only need to happen.
         agents = AgentRepository(session, prefs, AttachmentStore(context), lostReplyProbeDelayMs = 10)
@@ -101,6 +104,41 @@ class AgentRepositoryLaunchTest {
 
     private suspend fun awaitUntil(timeoutMs: Long = 5_000, condition: suspend () -> Boolean) = withTimeout(timeoutMs) {
         while (!condition()) delay(10)
+    }
+
+    @Test
+    fun `a Windows or macOS launch on the cloud names the repository's environment on it and no repos`() = runBlocking<Unit> {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val asked = mutableListOf<Pair<CloudPlatform, String?>>()
+        val remote = AgentRepository(
+            session,
+            prefs,
+            AttachmentStore(context),
+            lostReplyProbeDelayMs = 10,
+            platformEnvironment = { platform, repo -> asked += platform to repo; PlatformEnvironments.baseName(platform, repo) },
+        )
+        val repo = "https://github.com/acme/cursor-for-android"
+        for (platform in listOf(CloudPlatform.Windows, CloudPlatform.MacOS)) {
+            val launch = request.copy(platform = platform)
+            remote.launch(launch.copy(agentId = LaunchIdempotency.agentId(launch, "nonce")), "Auto").getOrThrow()
+            val body = api.createRequests.last()
+            assertThat(body.env).isEqualTo(AgentEnvDto(type = "cloud", name = "acme/cursor-for-android (${platform.label})"))
+            assertThat(body.repos).isNull()
+            // The same draft on Linux is another chat.
+            assertThat(LaunchIdempotency.agentId(launch, "nonce")).isNotEqualTo(LaunchIdempotency.agentId(request, "nonce"))
+        }
+        assertThat(asked).containsExactly(CloudPlatform.Windows to repo, CloudPlatform.MacOS to repo).inOrder()
+    }
+
+    @Test
+    fun `a Windows launch with nowhere to ask fails before anything is sent, and Linux is untouched`() = runBlocking<Unit> {
+        val before = api.createRequests.size
+        val failed = agents.launch(request.copy(platform = CloudPlatform.Windows, agentId = "bc-windows"), "Auto")
+        assertThat(failed.isFailure).isTrue()
+        assertThat(api.createRequests.size).isEqualTo(before)
+        agents.launch(request.copy(agentId = LaunchIdempotency.agentId(request, "n")), "Auto").getOrThrow()
+        assertThat(api.createRequests.last().repos?.single()?.url).isEqualTo("https://github.com/acme/cursor-for-android")
+        assertThat(api.createRequests.last().env).isNull()
     }
 
     @Test

@@ -385,6 +385,8 @@ fun HomeScreen(
             onRefresh = viewModel::refreshDevices,
             onDismiss = { deviceSheet = false },
             anchor = pickerAnchors.device,
+            platform = state.cloudPlatform,
+            onPlatform = viewModel::selectCloudPlatform,
         )
     }
     if (modelSheet) {
@@ -472,13 +474,28 @@ fun RecentChatRow(
                     else -> Icon(CursorIcons.Sparkle, null, tint = colors.iconQuaternary, modifier = Modifier.size(14.dp))
                 }
                 agent.modelName?.let { Text(it, style = type.small, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                val workspace = agent.envName?.takeIf { it.contains('#') } ?: agent.repoShortName
+                val workspace = agent.envName?.let(::machineWorkspace) ?: agent.repoShortName
                 workspace?.let { Text(it, style = type.small, color = colors.textQuaternary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false)) }
                 Text(TimeFormat.relativeShort(agent.listedAtMillis, nowMillis), style = type.small, color = colors.textQuaternary)
             }
         }
     }
         if (actions != null && menuOpen) ChatRowMenu(row = row, expanded = true, onDismiss = { menuOpen = false }, actions = actions, at = menuAt)
+    }
+}
+
+/**
+ * A chat on one of the user's machines names the machine and its folder ("dana · checkout-bot") rather than the
+ * account's raw `machine#/path` key; null for any other environment.
+ */
+internal fun machineWorkspace(envName: String): String? {
+    val machine = envName.substringBefore('#', missingDelimiterValue = "").trim()
+    val path = envName.substringAfter('#', missingDelimiterValue = "").trimEnd('/', '\\')
+    val folder = path.substringAfterLast('/').substringAfterLast('\\')
+    return when {
+        machine.isEmpty() -> null
+        folder.isEmpty() -> machine
+        else -> "$machine · $folder"
     }
 }
 
@@ -552,7 +569,7 @@ internal fun ComposerErrorLine(error: String, asked: String?, onDismiss: () -> U
 
 internal object ComposerErrorCopy {
     /** Where Grok Build's GitHub integration is connected or given access to more repositories (its docs' link). */
-    const val INTEGRATIONS_URL = "https://grok.com/dashboard/integrations"
+    const val INTEGRATIONS_URL = "https://cursor.com/dashboard/integrations"
 
     fun needsGitHub(error: String): Boolean {
         val lower = error.lowercase()
