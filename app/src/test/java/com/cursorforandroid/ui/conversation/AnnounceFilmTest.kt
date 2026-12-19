@@ -804,8 +804,11 @@ class AnnounceFilmTest {
         val field = hasSetTextAction() and homeComposer
         val send = hasContentDescription("Send") and homeComposer
         frames(30)
-        tap("device", hasText("Cloud") and homeComposer, after = 60)
+        tap("device", hasText("Cloud") and homeComposer, after = 70)
         dump("device")
+        tryTap("windows", hasContentDescription("Windows"), after = 75)
+        tryTap("macos", hasContentDescription("macOS"), after = 75)
+        dump("macos")
         tap("remote", hasText("Remote"), after = 70)
         dump("remote")
         tap("machine", hasText("dana"), after = 70)
