@@ -27,4 +27,4 @@ Uses the public [Cloud Agents API](https://cursor.com/docs/cloud-agent/api/endpo
 
 ## License
 
-[MIT](LICENSE) © 2026 Bennett Buhner
+[MIT](LICENSE) © 2027 Bennett Buhner
